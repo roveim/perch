@@ -51,7 +51,7 @@
     "message": "添加"
   },
   "privacy": {
-    "message": "只对你保留的网站排序。列表、排序和访问次数都留在当前 Chrome 配置，不上传。"
+    "message": "站点和访问次数都留在当前 Chrome 配置，浏览历史不会上传。"
   },
   "visits": {
     "message": "$1 次"
@@ -124,5 +124,59 @@
   },
   "shortcutInvalid": {
     "message": "没有这个编号。请重新输入，或按 Esc 关闭。"
+  },
+  "onboardTitle": {
+    "message": "设置你的新标签页"
+  },
+  "onboardPrivacy": {
+    "message": "Perch 可以根据这台设备近 30 天的 Chrome 历史推荐网站，历史不会上传。也可以从空列表开始，自己添加。"
+  },
+  "startAuto": {
+    "message": "按本机访问推荐"
+  },
+  "startManual": {
+    "message": "手动添加"
+  },
+  "listMode": {
+    "message": "快捷方式模式"
+  },
+  "manualMode": {
+    "message": "手动列表"
+  },
+  "autoMode": {
+    "message": "本机推荐"
+  },
+  "modePrivacy": {
+    "message": "推荐模式只读取本机历史；手动模式不读取历史。切换模式时，固定站点不会丢失。"
+  },
+  "restoreHidden": {
+    "message": "恢复已隐藏的推荐"
+  },
+  "pin": {
+    "message": "固定"
+  },
+  "pinSite": {
+    "message": "固定 $1"
+  },
+  "pinned": {
+    "message": "已固定 $1。"
+  },
+  "hide": {
+    "message": "隐藏"
+  },
+  "hideSite": {
+    "message": "隐藏 $1"
+  },
+  "hiddenSite": {
+    "message": "已隐藏 $1。"
+  },
+  "autoEmpty": {
+    "message": "暂时没有可推荐的公开网站，可以在设置里手动添加。"
+  },
+  "autoApprox": {
+    "message": "近 30 天 · 次数为估算"
+  },
+  "autoLimited": {
+    "message": "近 30 天 · 历史抽样上限"
   }
 }

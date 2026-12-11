@@ -1,0 +1,53 @@
+import {bounds} from "./ranking.mjs";
+
+// A conservative offline allowlist, not a public-reachability test.
+const tiers=new Set(("com org net edu gov mil io ai me app dev co info biz tv xyz online site tech shop store blog cloud news digital design live media world art mobi work link social games wiki "+
+ "de fr es it nl be ch at dk se no fi is pl cz sk hu ro bg gr pt ie lt lv ee hr si rs ua tr ru il jp kr cn tw hk mo sg my th vn id ph in pk bd np au nz ca us mx br ar cl pe co uy za eg ng ke ma sa ae qa om kw bh uk"+
+ " eus cat gal scot wales").split(/\s+/));
+const unrestrictedCountryTiers=new Set("de fr es it nl be ch at dk se no fi is pl cz sk hu ro bg gr pt ie lt lv ee hr si rs ua tr ru il jp kr cn tw hk mo sg my th vn id ph in pk bd np au nz ca us mx br ar cl pe co uy za eg ng ke ma sa ae qa om kw bh".split(" "));
+const multiTiers=new Set(("co.uk org.uk me.uk ac.uk gov.uk net.uk ltd.uk plc.uk com.cn net.cn org.cn gov.cn edu.cn com.tw net.tw org.tw gov.tw edu.tw idv.tw "+
+"co.jp ne.jp or.jp ac.jp go.jp co.kr or.kr go.kr ac.kr com.hk net.hk org.hk com.sg net.sg org.sg com.au net.au org.au edu.au gov.au co.nz net.nz org.nz "+
+"co.in net.in org.in ac.in gov.in com.br net.br org.br com.mx org.mx com.ar com.tr com.my com.ph com.vn co.id web.id co.th com.sa co.za com.ua").split(" "));
+const privateLabels=new Set("localhost local intranet internal private lan home corp office vpn test example invalid onion".split(" "));
+const localSubdomains=new Set("staging stage vpn intranet corp internal private local localhost admin uat".split(" "));
+const sharedHosting=new Set("github.io pages.dev netlify.app vercel.app appspot.com herokuapp.com cloudfront.net firebaseapp.com web.app workers.dev fly.dev azurewebsites.net".split(" "));
+export function publicDomain(raw){
+ try{
+  const u=new URL(raw);
+  if(!/^https?:$/.test(u.protocol)||u.username||u.password||u.port)return null;
+  const labels=u.hostname.toLowerCase().replace(/\.$/,"").split(".");
+  if(labels.length<2||labels.some(l=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(l)||privateLabels.has(l)))return null;
+  const tld=labels.at(-1),pair=labels.slice(-2).join(".");
+  if(!tiers.has(tld)||tld==="us"&&labels.length>2&&labels.at(-2).length===2)return null;
+  const suffixSize=multiTiers.has(pair)?2:1;
+  if(labels.length<=suffixSize)return null;
+  if(tld.length===2&&suffixSize===1&&!unrestrictedCountryTiers.has(tld))return null;
+  if(tld.length===2&&suffixSize===1&&labels.length>2&&/^(com|co|net|org|gov|edu|ac|ne|or|go)$/.test(labels.at(-2)))return null;
+  if(labels.slice(0,-suffixSize-1).some(l=>localSubdomains.has(l)))return null;
+  if(sharedHosting.has(pair)&&labels.length<3)return null;
+  return labels.join(".");
+ }catch{return null;}
+}
+const LIMIT=1000, MAX_VISIT_QUERIES=750, SKIP=new Set(["auto_subframe","manual_subframe"]);
+export const MAX_RECOMMENDED=12;
+export async function recommend(history,now=Date.now()){
+ const {start,end}=bounds(now);
+ const hits=await history.search({text:"",startTime:start,endTime:end,maxResults:LIMIT});
+ const urls=new Map();
+ for(const hit of hits){const domain=publicDomain(hit.url);if(domain)urls.set(hit.url,domain);}
+ const bounded=[...urls].slice(0,MAX_VISIT_QUERIES);
+ const counts=Object.create(null);
+ let next=0,failed=0;
+ async function read(){while(next<bounded.length){
+  const [url,domain]=bounded[next++];
+  try{
+   const visits=await history.getVisits({url});
+   const n=visits.filter(v=>v.isLocal===true&&v.visitTime>=start&&v.visitTime<end&&!SKIP.has(v.transition)).length;
+   if(n)counts[domain]=(counts[domain]??0)+n;
+  }catch{failed++;}
+ }}
+ await Promise.all(Array.from({length:Math.min(10,bounded.length)},read));
+ if(bounded.length&&failed===bounded.length)throw Error("History visit detail unavailable");
+ const ordered=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ return {domains:ordered.slice(0,100),limited:hits.length>=LIMIT||urls.size>MAX_VISIT_QUERIES||failed>0,end,savedAt:now};
+}

@@ -12,3 +12,7 @@ h1 .brand{width:.85em;height:.85em;object-fit:contain;vertical-align:-.03em;marg
 @media(prefers-reduced-motion:reduce){.shortcut-key{transition:none}}
 
 .shortcut-status{margin:8px 0 0;text-align:center;color:var(--muted);font-size:12px}
+.onboard{max-width:490px;margin:35px auto 0;padding:17px 20px;border:1px solid var(--border);border-radius:15px;text-align:center}
+.onboard h2{font-size:16px;margin:0 0 5px}.onboard p{color:var(--muted);margin:0 0 13px}.onboard-actions{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#list-mode{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 7px}
+#restore-hidden{margin-top:7px}

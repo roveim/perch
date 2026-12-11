@@ -1,6 +1,6 @@
 # Perch
 
-A small Chrome new tab that puts the sites you actually use within reach. Perch starts with a list of public shortcuts and ranks the ones you keep by visits recorded on this device. Add or remove sites in Settings.
+A small Chrome new tab that puts the sites you actually use within reach. Start with an empty manual list, or opt into recommendations based on your own Chrome history. Pin, hide, add, or remove sites in Settings.
 
 ## Try it
 
@@ -19,12 +19,12 @@ With focus on the page, tap **⌘ Command** on Mac or **Ctrl** on Windows/Linux 
 ## Search and privacy
 
 - Search uses Chrome's default provider. Select another provider for one search without changing the browser setting.
-- The history permission is used to count visits to listed sites, based on the last 30 completed days (UTC+8). Synced visits made on other devices are excluded.
-- Settings and aggregate counts stay in this Chrome profile. There's no account, backend, or analytics. Perch does not transmit browsing history. Your query goes to your chosen search provider only when you submit it.
+- On opt-in, Perch samples the last 30 completed days (UTC+8), counts visits made on this device only, and recommends up to 12 public-looking hostnames. Counts are approximate; a label indicates when collection hits its cap. Offline domain filtering excludes known internal suffixes and IP addresses but cannot verify public reachability. Manual mode does not read Chrome history.
+- Settings and sampled domain counts stay in this Chrome profile. Raw history URLs and page titles are not saved. There's no account, backend, or analytics. Perch does not transmit browsing history. Your query goes to your chosen search provider only when you submit it.
 - The repository includes no personal shortcuts, imported browser data, or private configuration.
 
 ## 中文说明
 
-Perch 是一个 Chrome 新标签页扩展。界面跟随 Chrome 语言，中文使用简体中文，其他语言使用英文。默认跟随 Chrome 搜索引擎，也支持单次换用其他引擎。可在「设置」增删常用站点，再按本机近 30 天访问次数排序；访问记录不上传。安装时在 `chrome://extensions` 打开开发者模式，选择「加载已解压的扩展程序」，选中含有 `manifest.json` 的目录。
+Perch 是一个 Chrome 新标签页扩展。界面跟随 Chrome 语言，中文使用简体中文，其他语言使用英文。默认跟随 Chrome 搜索引擎，也支持单次换用其他引擎。可从空列表手动添加或选择按本机近 30 天历史推荐；访问记录不上传。可在「设置」固定、隐藏或增删站点。安装时在 `chrome://extensions` 打开开发者模式，选择「加载已解压的扩展程序」，选中含有 `manifest.json` 的目录。
 
 在新标签页内轻按并松开 Mac 的 ⌘ Command 键或 Windows/Linux 的 Ctrl 键，即可显示站点编号。输入编号并按 Enter 打开；按 Esc 关闭提示。
