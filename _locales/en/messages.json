@@ -51,7 +51,7 @@
     "message": "Add"
   },
   "privacy": {
-    "message": "Only your chosen sites are ranked. Shortcuts and visit counts stay in this Chrome profile and are not uploaded."
+    "message": "Shortcuts and visit counts stay in this Chrome profile. Nothing from your browsing history is uploaded."
   },
   "visits": {
     "message": "$1 visits"
@@ -124,5 +124,59 @@
   },
   "shortcutInvalid": {
     "message": "No shortcut has that number. Try again or press Esc."
+  },
+  "onboardTitle": {
+    "message": "Make this new tab yours"
+  },
+  "onboardPrivacy": {
+    "message": "Perch can suggest sites from your last 30 days of Chrome history on this device. History is never uploaded. Or start with a blank list and add your own."
+  },
+  "startAuto": {
+    "message": "Recommend from this device"
+  },
+  "startManual": {
+    "message": "Start manually"
+  },
+  "listMode": {
+    "message": "Shortcut mode"
+  },
+  "manualMode": {
+    "message": "Manual list"
+  },
+  "autoMode": {
+    "message": "Local recommendations"
+  },
+  "modePrivacy": {
+    "message": "Recommendations use history only on this device. Manual mode does not read history. Pinned sites are kept in both modes."
+  },
+  "restoreHidden": {
+    "message": "Restore hidden suggestions"
+  },
+  "pin": {
+    "message": "Pin"
+  },
+  "pinSite": {
+    "message": "Pin $1"
+  },
+  "pinned": {
+    "message": "Pinned $1."
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "hideSite": {
+    "message": "Hide $1"
+  },
+  "hiddenSite": {
+    "message": "Hidden $1."
+  },
+  "autoEmpty": {
+    "message": "No public site suggestions yet. You can add a site in Settings."
+  },
+  "autoApprox": {
+    "message": "Last 30 days · Approximate counts"
+  },
+  "autoLimited": {
+    "message": "Last 30 days · Limited history sample"
   }
 }
