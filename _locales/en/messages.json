@@ -283,5 +283,77 @@
         "content": "$1"
       }
     }
+  },
+  "moreFor": {
+    "message": "More actions for $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardActions": {
+    "message": "Site actions"
+  },
+  "layoutCategory": {
+    "message": "Category"
+  },
+  "removeFromPage": {
+    "message": "Remove from this page"
+  },
+  "dismissToday": {
+    "message": "Hide for today"
+  },
+  "blockSite": {
+    "message": "Don't recommend this site"
+  },
+  "removedNotice": {
+    "message": "$value$ removed.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedNotice": {
+    "message": "$value$ won't be recommended.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "undoDone": {
+    "message": "Change undone."
+  },
+  "ignoredSites": {
+    "message": "Ignored sites ($value$)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoreOne": {
+    "message": "Restore"
+  },
+  "restoreDomain": {
+    "message": "Restore $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredDomain": {
+    "message": "$value$ can be recommended again.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

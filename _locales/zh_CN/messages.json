@@ -283,5 +283,77 @@
         "content": "$1"
       }
     }
+  },
+  "moreFor": {
+    "message": "$value$ 的更多操作",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardActions": {
+    "message": "站点操作"
+  },
+  "layoutCategory": {
+    "message": "分类"
+  },
+  "removeFromPage": {
+    "message": "从本页移除"
+  },
+  "dismissToday": {
+    "message": "今天不显示"
+  },
+  "blockSite": {
+    "message": "不再推荐此网站"
+  },
+  "removedNotice": {
+    "message": "已移除 $value$。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedNotice": {
+    "message": "不再推荐 $value$。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo": {
+    "message": "撤销"
+  },
+  "undoDone": {
+    "message": "已撤销。"
+  },
+  "ignoredSites": {
+    "message": "已忽略网站（$value$）",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoreOne": {
+    "message": "恢复"
+  },
+  "restoreDomain": {
+    "message": "恢复 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredDomain": {
+    "message": "已恢复推荐 $value$。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

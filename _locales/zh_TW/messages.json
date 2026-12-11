@@ -283,5 +283,77 @@
         "content": "$1"
       }
     }
+  },
+  "moreFor": {
+    "message": "$value$ 的更多操作",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardActions": {
+    "message": "網站操作"
+  },
+  "layoutCategory": {
+    "message": "分類"
+  },
+  "removeFromPage": {
+    "message": "從本頁移除"
+  },
+  "dismissToday": {
+    "message": "今天不顯示"
+  },
+  "blockSite": {
+    "message": "不再推薦此網站"
+  },
+  "removedNotice": {
+    "message": "已移除 $value$。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "blockedNotice": {
+    "message": "不再推薦 $value$。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undo": {
+    "message": "復原"
+  },
+  "undoDone": {
+    "message": "已復原。"
+  },
+  "ignoredSites": {
+    "message": "已忽略的網站（$value$）",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoreOne": {
+    "message": "恢復"
+  },
+  "restoreDomain": {
+    "message": "恢復 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "restoredDomain": {
+    "message": "已恢復推薦 $value$。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }
