@@ -240,5 +240,48 @@
         "content": "$1"
       }
     }
+  },
+  "cat_social": {
+    "message": "社交媒体"
+  },
+  "layoutHeading": {
+    "message": "页面布局"
+  },
+  "layoutGrouped": {
+    "message": "按分类"
+  },
+  "layoutFlat": {
+    "message": "平铺"
+  },
+  "showFilters": {
+    "message": "显示底部分类栏"
+  },
+  "editCategories": {
+    "message": "分类管理"
+  },
+  "categoryName": {
+    "message": "分类名称"
+  },
+  "addCategory": {
+    "message": "添加分类"
+  },
+  "saveCategory": {
+    "message": "保存"
+  },
+  "deleteCategory": {
+    "message": "删除分类 $1",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardRemove": {
+    "message": "移除 $1",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   }
 }

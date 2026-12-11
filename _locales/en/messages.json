@@ -240,5 +240,48 @@
         "content": "$1"
       }
     }
+  },
+  "cat_social": {
+    "message": "Social media"
+  },
+  "layoutHeading": {
+    "message": "Page layout"
+  },
+  "layoutGrouped": {
+    "message": "Grouped"
+  },
+  "layoutFlat": {
+    "message": "Grid"
+  },
+  "showFilters": {
+    "message": "Show category filters"
+  },
+  "editCategories": {
+    "message": "Categories"
+  },
+  "categoryName": {
+    "message": "Category name"
+  },
+  "addCategory": {
+    "message": "Add category"
+  },
+  "saveCategory": {
+    "message": "Save"
+  },
+  "deleteCategory": {
+    "message": "Delete category $1",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardRemove": {
+    "message": "Remove $1",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   }
 }

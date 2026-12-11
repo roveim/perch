@@ -29,13 +29,14 @@ export function publicDomain(raw){
   return labels.join(".");
  }catch{return null;}
 }
+export function excludedHost(host,excluded){return !!host&&(excluded.has(host)||excluded.has(host.startsWith("www.")?host.slice(4):"www."+host));}
 const LIMIT=1000, MAX_VISIT_QUERIES=750, SKIP=new Set(["auto_subframe","manual_subframe"]);
 export const MAX_RECOMMENDED=12;
-export async function recommend(history,now=Date.now(),iconPages=new Map()){
+export async function recommend(history,now=Date.now(),iconPages=new Map(),excluded=new Set()){
  const {start,end}=bounds(now);
  const hits=await history.search({text:"",startTime:start,endTime:end,maxResults:LIMIT});
  const urls=new Map();
- for(const hit of hits){const domain=publicDomain(hit.url);if(domain)urls.set(hit.url,[domain,hit.title]);}
+ for(const hit of hits){const domain=publicDomain(hit.url);if(domain&&!excludedHost(domain,excluded))urls.set(hit.url,[domain,hit.title]);}
  const bounded=[...urls].slice(0,MAX_VISIT_QUERIES);
  const counts=Object.create(null),namings=new Map();
  let next=0,failed=0;
