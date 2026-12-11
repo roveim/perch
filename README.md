@@ -14,7 +14,7 @@ Perch follows the Chrome interface language: Simplified Chinese for Chinese loca
 
 ## Keyboard shortcuts
 
-With focus on the page, tap **⌘ Command** on Mac or **Ctrl** on Windows/Linux to show the shortcuts. Release the key, type a number, then press **Enter** to open the site. Press **Esc** to dismiss the hints.
+With focus on the page, tap **Ctrl** on Mac, Windows, or Linux to show the shortcuts. Release the key, type a number, then press **Enter** to open the site. Press **Esc** to dismiss the hints.
 
 ## Search and privacy
 
@@ -27,10 +27,10 @@ With focus on the page, tap **⌘ Command** on Mac or **Ctrl** on Windows/Linux 
 
 Perch 是一个 Chrome 新标签页扩展。界面跟随 Chrome 语言，中文使用简体中文，其他语言使用英文。默认跟随 Chrome 搜索引擎，也支持单次换用其他引擎。可从空列表手动添加或选择按本机近 30 天历史推荐；访问记录不上传。可在「设置」固定、隐藏或增删站点。安装时在 `chrome://extensions` 打开开发者模式，选择「加载已解压的扩展程序」，选中含有 `manifest.json` 的目录。
 
-在新标签页内轻按并松开 Mac 的 ⌘ Command 键或 Windows/Linux 的 Ctrl 键，即可显示站点编号。输入编号并按 Enter 打开；按 Esc 关闭提示。
+在新标签页内轻按并松开 Ctrl 键，即可显示站点编号。输入编号并按 Enter 打开；按 Esc 关闭提示。
 
 Website names come from short titles or repeated title fragments in local Chrome history. Only the selected short label is cached, not full URLs or original title lists. Icons use Chrome’s local favicon API, not an external lookup service.
 
 Site categories are inferred on-device from the hostname. Edit a site's category in Manage sites. The filters only show categories with sites. Drag a shortcut to move it and keep its new position; Restore order returns to the default.
 
-Use grouped or flat layout from Manage sites, with optional category filters. Create and edit custom categories locally, including overrides to Social media and other suggested categories. Remove a shortcut with its × button; removed domains are excluded from local recommendations until restored. In grouped layout, drag within a group; in the flat layout, drag across the grid.
+Grid is the default, with grouped layout and optional category filters under Manage sites. Hover over or focus a shortcut to see its visit count and actions. Hide a suggestion for today or exclude the site until restored in Ignored sites; Undo is available immediately. Drag a shortcut to keep it at its new position while the rest continue ranking. In grouped layout, drag within a group. Press / to focus the search field.
