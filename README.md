@@ -2,6 +2,15 @@
 
 **Perch - 极简新标签页** · A quiet Chrome new tab that keeps the sites you actually use within reach.
 
+![Perch Home Preview](./docs/preview-home.png)
+
+<details>
+<summary>Manage sites &amp; Layout modal preview</summary>
+
+![Perch Manage Sites Preview](./docs/preview-settings.png)
+
+</details>
+
 ## Highlights
 
 - **Naturally organized by category**: 11 built-in on-device categories (`AI`, `Work`, `Design`, `Dev`, `Search`, `Media`, `Video`, `Learn`, `Tools`, `Shop`, `Other`) plus custom categories with drag-and-drop ordering and inline rename. Shows up to 4 clean rows (up to 8 sites per row on desktop), or switch to a flat grid anytime.
