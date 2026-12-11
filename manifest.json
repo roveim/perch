@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Perch",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "__MSG_description__",
   "minimum_chrome_version": "115",
   "chrome_url_overrides": {
