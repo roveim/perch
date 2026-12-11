@@ -1,4 +1,5 @@
 {
+  "extName": { "message": "Perch" },
   "description": { "message": "A new tab for familiar places." },
   "title": { "message": "New Tab" },
   "searchWeb": { "message": "Search the web" },
