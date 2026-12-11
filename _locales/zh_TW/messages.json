@@ -15,7 +15,7 @@
     "message": "本次搜索引擎"
   },
   "follow": {
-    "message": "跟随 Chrome"
+    "message": "搜尋"
   },
   "baidu": {
     "message": "百度"
@@ -69,16 +69,16 @@
     "message": "近 30 天"
   },
   "reading": {
-    "message": "正在读取本机访问次数…"
+    "message": "正在更新快捷入口…"
   },
   "counting": {
     "message": "正在统计本机历史 $1/$2…"
   },
   "stale": {
-    "message": "暂未更新，显示上次本机统计"
+    "message": "暂未更新，显示上次结果"
   },
   "noHistory": {
-    "message": "无法读取 Chrome 历史，暂按列表顺序显示"
+    "message": "暂时无法更新快捷入口"
   },
   "delete": {
     "message": "删除"
@@ -113,11 +113,8 @@
   "xiaohongshu": {
     "message": "小红书"
   },
-  "tagline": {
-    "message": "新的一页，熟悉的去处。"
-  },
   "shortcutHelp": {
-    "message": "输入站点编号，按回车打开；Esc 关闭。"
+    "message": "輸入編號後按 Enter 開啟網站。"
   },
   "shortcutNumber": {
     "message": "编号 $1：按回车打开；Esc 关闭。"
@@ -178,5 +175,70 @@
   },
   "autoLimited": {
     "message": "近 30 天 · 历史抽样上限"
+  },
+  "resetOrder": {
+    "message": "恢復排序"
+  },
+  "moveEarlier": {
+    "message": "前移 $1",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveLater": {
+    "message": "後移 $1",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "orderNotSaved": {
+    "message": "未能儲存網站順序"
+  },
+  "addSiteHeading": {
+    "message": "新增網站"
+  },
+  "shownSites": {
+    "message": "目前顯示"
+  },
+  "categories": {
+    "message": "網站分類"
+  },
+  "cat_all": {
+    "message": "全部"
+  },
+  "cat_ai": {
+    "message": "AI"
+  },
+  "cat_work": {
+    "message": "工作"
+  },
+  "cat_design": {
+    "message": "設計"
+  },
+  "cat_search": {
+    "message": "搜尋"
+  },
+  "cat_other": {
+    "message": "其他"
+  },
+  "categoryFor": {
+    "message": "$1 的分類",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "categoryAuto": {
+    "message": "自動：$1",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   }
 }

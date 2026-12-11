@@ -1,3 +1,4 @@
+import {preferredTitle} from "./site-names.mjs";
 import {bounds} from "./ranking.mjs";
 
 // A conservative offline allowlist, not a public-reachability test.
@@ -30,24 +31,32 @@ export function publicDomain(raw){
 }
 const LIMIT=1000, MAX_VISIT_QUERIES=750, SKIP=new Set(["auto_subframe","manual_subframe"]);
 export const MAX_RECOMMENDED=12;
-export async function recommend(history,now=Date.now()){
+export async function recommend(history,now=Date.now(),iconPages=new Map()){
  const {start,end}=bounds(now);
  const hits=await history.search({text:"",startTime:start,endTime:end,maxResults:LIMIT});
  const urls=new Map();
- for(const hit of hits){const domain=publicDomain(hit.url);if(domain)urls.set(hit.url,domain);}
+ for(const hit of hits){const domain=publicDomain(hit.url);if(domain)urls.set(hit.url,[domain,hit.title]);}
  const bounded=[...urls].slice(0,MAX_VISIT_QUERIES);
- const counts=Object.create(null);
+ const counts=Object.create(null),namings=new Map();
  let next=0,failed=0;
  async function read(){while(next<bounded.length){
-  const [url,domain]=bounded[next++];
+  const [url,[domain,title]]=bounded[next++];
   try{
    const visits=await history.getVisits({url});
    const n=visits.filter(v=>v.isLocal===true&&v.visitTime>=start&&v.visitTime<end&&!SKIP.has(v.transition)).length;
-   if(n)counts[domain]=(counts[domain]??0)+n;
+   if(n){
+    counts[domain]=(counts[domain]??0)+n;
+    if(!namings.has(domain))namings.set(domain,[]);
+    namings.get(domain).push({title,url,count:n});
+   }
   }catch{failed++;}
  }}
  await Promise.all(Array.from({length:Math.min(10,bounded.length)},read));
  if(bounded.length&&failed===bounded.length)throw Error("History visit detail unavailable");
+ for(const [domain,pages] of namings){
+  const ranked=pages.sort((a,b)=>b.count-a.count||a.url.length-b.url.length);
+  iconPages.set(domain,ranked.slice(0,3).map(v=>v.url));
+ }
  const ordered=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
- return {domains:ordered.slice(0,100),limited:hits.length>=LIMIT||urls.size>MAX_VISIT_QUERIES||failed>0,end,savedAt:now};
+ return {domains:ordered.slice(0,100).map(([domain,count])=>[domain,count,preferredTitle(namings.get(domain),domain)]),limited:hits.length>=LIMIT||urls.size>MAX_VISIT_QUERIES||failed>0,end,savedAt:now};
 }
