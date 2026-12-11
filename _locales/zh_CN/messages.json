@@ -1,359 +1,108 @@
 {
-  "description": {
-    "message": "新的一页，熟悉的去处。"
-  },
-  "title": {
-    "message": "新标签页"
-  },
-  "searchWeb": {
-    "message": "搜索网页"
-  },
-  "search": {
-    "message": "搜索"
-  },
-  "engine": {
-    "message": "本次搜索引擎"
-  },
-  "follow": {
-    "message": "搜索"
-  },
-  "baidu": {
-    "message": "百度"
-  },
-  "popular": {
-    "message": "常用网站"
-  },
-  "shortcuts": {
-    "message": "快捷方式"
-  },
-  "settings": {
-    "message": "设置"
-  },
-  "close": {
-    "message": "关闭"
-  },
-  "engineHint": {
-    "message": "每次打开新标签页都跟随 Chrome。选其他引擎只用于本次搜索，不改 Chrome 设置。"
-  },
-  "manage": {
-    "message": "管理网站"
-  },
-  "siteName": {
-    "message": "网站名称"
-  },
-  "nameHint": {
-    "message": "只填网址也可以"
-  },
-  "siteUrl": {
-    "message": "网址"
-  },
-  "add": {
-    "message": "添加"
-  },
-  "privacy": {
-    "message": "站点和访问次数都留在当前 Chrome 配置，浏览历史不会上传。"
-  },
-  "visits": {
-    "message": "$1 次"
-  },
-  "visit": {
-    "message": "$1 次"
-  },
-  "empty": {
-    "message": "还没有网站，可点「设置」添加。"
-  },
-  "limited": {
-    "message": "近 30 天 · 历史记录过多，次数为下限"
-  },
-  "period": {
-    "message": "近 30 天"
-  },
-  "reading": {
-    "message": "正在更新快捷入口…"
-  },
-  "counting": {
-    "message": "正在统计本机历史 $1/$2…"
-  },
-  "stale": {
-    "message": "暂未更新，显示上次结果"
-  },
-  "noHistory": {
-    "message": "暂时无法更新快捷入口"
-  },
-  "delete": {
-    "message": "删除"
-  },
-  "deleteSite": {
-    "message": "删除 $1"
-  },
-  "deleted": {
-    "message": "已删除 $1。"
-  },
-  "notSaved": {
-    "message": "Chrome 没能保存此次更改。"
-  },
-  "added": {
-    "message": "已添加 $1。"
-  },
-  "invalidUrl": {
-    "message": "请输入有效的 HTTP 或 HTTPS 网址，且不要包含账号或密码。"
-  },
-  "duplicateUrl": {
-    "message": "这个网址已在列表里。"
-  },
-  "duplicateDomain": {
-    "message": "这个域名已有入口。"
-  },
-  "searchWith": {
-    "message": "用 $1 搜索"
-  },
-  "searchError": {
-    "message": "无法开始搜索，请重试或使用 Chrome 地址栏。"
-  },
-  "xiaohongshu": {
-    "message": "小红书"
-  },
-  "shortcutHelp": {
-    "message": "输入编号后按回车打开网站。"
-  },
-  "shortcutNumber": {
-    "message": "编号 $1：按回车打开；Esc 关闭。"
-  },
-  "shortcutInvalid": {
-    "message": "没有这个编号。请重新输入，或按 Esc 关闭。"
-  },
-  "onboardTitle": {
-    "message": "设置你的新标签页"
-  },
-  "onboardPrivacy": {
-    "message": "Perch 可以根据这台设备近 30 天的 Chrome 历史推荐网站，历史不会上传。也可以从空列表开始，自己添加。"
-  },
-  "startAuto": {
-    "message": "按本机访问推荐"
-  },
-  "startManual": {
-    "message": "手动添加"
-  },
-  "listMode": {
-    "message": "快捷方式模式"
-  },
-  "manualMode": {
-    "message": "手动列表"
-  },
-  "autoMode": {
-    "message": "本机推荐"
-  },
-  "modePrivacy": {
-    "message": "推荐模式只读取本机历史；手动模式不读取历史。切换模式时，固定站点不会丢失。"
-  },
-  "restoreHidden": {
-    "message": "恢复已隐藏的推荐"
-  },
-  "pin": {
-    "message": "固定"
-  },
-  "pinSite": {
-    "message": "固定 $1"
-  },
-  "pinned": {
-    "message": "已固定 $1。"
-  },
-  "hide": {
-    "message": "隐藏"
-  },
-  "hideSite": {
-    "message": "隐藏 $1"
-  },
-  "hiddenSite": {
-    "message": "已隐藏 $1。"
-  },
-  "autoEmpty": {
-    "message": "暂时没有可推荐的公开网站，可以在设置里手动添加。"
-  },
-  "autoApprox": {
-    "message": "近 30 天 · 次数为估算"
-  },
-  "autoLimited": {
-    "message": "近 30 天 · 历史抽样上限"
-  },
-  "resetOrder": {
-    "message": "恢复排序"
-  },
-  "moveEarlier": {
-    "message": "前移 $1",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
-  "moveLater": {
-    "message": "后移 $1",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
-  "orderNotSaved": {
-    "message": "未能保存网站顺序"
-  },
-  "addSiteHeading": {
-    "message": "添加网站"
-  },
-  "shownSites": {
-    "message": "当前显示"
-  },
-  "categories": {
-    "message": "网站分类"
-  },
-  "cat_all": {
-    "message": "全部"
-  },
-  "cat_ai": {
-    "message": "AI"
-  },
-  "cat_work": {
-    "message": "工作"
-  },
-  "cat_design": {
-    "message": "设计"
-  },
-  "cat_search": {
-    "message": "搜索"
-  },
-  "cat_other": {
-    "message": "其他"
-  },
-  "categoryFor": {
-    "message": "$1 的分类",
-    "placeholders": {
-      "label": {
-        "content": "$1"
-      }
-    }
-  },
-  "categoryAuto": {
-    "message": "自动：$1",
-    "placeholders": {
-      "label": {
-        "content": "$1"
-      }
-    }
-  },
-  "cat_social": {
-    "message": "社交媒体"
-  },
-  "layoutHeading": {
-    "message": "页面布局"
-  },
-  "layoutGrouped": {
-    "message": "按分类"
-  },
-  "layoutFlat": {
-    "message": "平铺"
-  },
-  "showFilters": {
-    "message": "显示底部分类栏"
-  },
-  "editCategories": {
-    "message": "分类管理"
-  },
-  "categoryName": {
-    "message": "分类名称"
-  },
-  "addCategory": {
-    "message": "添加分类"
-  },
-  "saveCategory": {
-    "message": "保存"
-  },
-  "deleteCategory": {
-    "message": "删除分类 $1",
-    "placeholders": {
-      "label": {
-        "content": "$1"
-      }
-    }
-  },
-  "cardRemove": {
-    "message": "移除 $1",
-    "placeholders": {
-      "label": {
-        "content": "$1"
-      }
-    }
-  },
-  "moreFor": {
-    "message": "$value$ 的更多操作",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "cardActions": {
-    "message": "站点操作"
-  },
-  "layoutCategory": {
-    "message": "分类"
-  },
-  "removeFromPage": {
-    "message": "从本页移除"
-  },
-  "dismissToday": {
-    "message": "今天不显示"
-  },
-  "blockSite": {
-    "message": "不再推荐此网站"
-  },
-  "removedNotice": {
-    "message": "已移除 $value$。",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "blockedNotice": {
-    "message": "不再推荐 $value$。",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "undo": {
-    "message": "撤销"
-  },
-  "undoDone": {
-    "message": "已撤销。"
-  },
-  "ignoredSites": {
-    "message": "已忽略网站（$value$）",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "restoreOne": {
-    "message": "恢复"
-  },
-  "restoreDomain": {
-    "message": "恢复 $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "restoredDomain": {
-    "message": "已恢复推荐 $value$。",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  }
+  "description": { "message": "新的一页，熟悉的去处。" },
+  "title": { "message": "新标签页" },
+  "searchWeb": { "message": "搜索网页" },
+  "searchPlaceholder": { "message": "搜索网页" },
+  "search": { "message": "搜索" },
+  "engine": { "message": "搜索引擎" },
+  "follow": { "message": "搜索" },
+  "baidu": { "message": "百度" },
+  "popular": { "message": "常用网站" },
+  "shortcuts": { "message": "快捷方式" },
+  "settings": { "message": "管理网站" },
+  "close": { "message": "关闭" },
+  "engineHint": { "message": "默认跟随 Chrome，切换仅本次搜索有效。" },
+  "manage": { "message": "管理网站" },
+  "tabSites": { "message": "网站管理" },
+  "tabLayout": { "message": "布局与分类" },
+  "siteName": { "message": "网站名称" },
+  "nameHint": { "message": "选填" },
+  "siteUrl": { "message": "网址" },
+  "add": { "message": "添加" },
+  "privacy": { "message": "数据仅保存在本机 Chrome，不上传。" },
+  "visits": { "message": "$1 次" },
+  "visit": { "message": "$1 次" },
+  "empty": { "message": "还没有网站，可点「设置」添加。" },
+  "emptyCategory": { "message": "该分类下还没有网站，可在「设置」中添加或调整分类。" },
+  "limited": { "message": "近 30 天 · 历史记录过多，次数为下限" },
+  "period": { "message": "近 30 天" },
+  "reading": { "message": "正在更新快捷入口…" },
+  "stale": { "message": "暂未更新，显示上次本机统计" },
+  "noHistory": { "message": "暂时无法读取 Chrome 历史" },
+  "delete": { "message": "删除" },
+  "deleteSite": { "message": "删除 $1" },
+  "notSaved": { "message": "Chrome 没能保存此次更改。" },
+  "added": { "message": "已添加 $1。" },
+  "invalidUrl": { "message": "请输入有效的 HTTP 或 HTTPS 网址，且不要包含账号或密码。" },
+  "duplicateUrl": { "message": "这个网址已在列表里。" },
+  "duplicateDomain": { "message": "这个域名已有入口。" },
+  "searchError": { "message": "无法开始搜索，请重试或使用 Chrome 地址栏。" },
+  "onboardTitle": { "message": "设置你的新标签页" },
+  "onboardPrivacy": { "message": "Perch 可根据本机近 30 天的 Chrome 访问历史推荐常用公开网站，历史永不上传；也可以从空列表开始手动添加。" },
+  "startAuto": { "message": "按本机历史推荐" },
+  "startManual": { "message": "手动添加" },
+  "autoRecommend": { "message": "自动推荐常用网站" },
+  "autoRecommendDesc": { "message": "按本机近 30 天访问历史自动推荐公开网站，不上传历史" },
+  "autoEnabled": { "message": "已开启按本机历史推荐。" },
+  "autoDisabled": { "message": "已切换为手动管理模式。" },
+  "pin": { "message": "固定" },
+  "pinSite": { "message": "固定 $1" },
+  "pinned": { "message": "已固定 $1。" },
+  "autoEmpty": { "message": "暂时没有可推荐的公开网站，可在「设置」中手动添加。" },
+  "resetOrder": { "message": "恢复排序" },
+  "shownSites": { "message": "当前网站" },
+  "homeDisplay": { "message": "主页显示" },
+  "layoutHeading": { "message": "排列方式" },
+  "layoutDesc": { "message": "选择按分类分行显示，或全部平铺" },
+  "layoutGrouped": { "message": "分类" },
+  "layoutFlat": { "message": "平铺" },
+  "layoutChangedGrouped": { "message": "已切换为按分类显示。" },
+  "layoutChangedFlat": { "message": "已切换为平铺显示。" },
+  "showFilters": { "message": "底部分类栏" },
+  "showFiltersDesc": { "message": "在网格下方显示分类筛选标签" },
+  "filtersShown": { "message": "已显示底部分类栏。" },
+  "filtersHidden": { "message": "已隐藏底部分类栏。" },
+  "searchSection": { "message": "搜索" },
+  "searchEngineTitle": { "message": "本次搜索引擎" },
+  "editCategories": { "message": "分类管理" },
+  "categoryName": { "message": "输入新分类名称" },
+  "categoryTip": { "message": "点击名称可直接重命名，拖动胶囊可调整主页分类顺序；空分类不会在主页显示。" },
+  "categoryExists": { "message": "分类「$1」已存在。" },
+  "categoryAdded": { "message": "已添加分类「$1」。" },
+  "categoryRenamed": { "message": "已重命名分类为「$1」。" },
+  "categoryDeleted": { "message": "已删除分类「$1」。" },
+  "categoryOrderUpdated": { "message": "已更新分类顺序。" },
+  "siteCategoryUpdated": { "message": "已将 $1 归类到「$2」。" },
+  "uncategorized": { "message": "未分类" },
+  "saveCategory": { "message": "保存" },
+  "cancel": { "message": "取消" },
+  "deleteCategory": { "message": "删除分类 $1" },
+  "editCategory": { "message": "编辑分类 $1" },
+  "cat_all": { "message": "全部" },
+  "cat_ai": { "message": "AI" },
+  "cat_work": { "message": "工作" },
+  "cat_design": { "message": "设计" },
+  "cat_dev": { "message": "开发" },
+  "cat_search": { "message": "搜索" },
+  "cat_media": { "message": "媒体" },
+  "cat_video": { "message": "影音" },
+  "cat_learn": { "message": "学习" },
+  "cat_tool": { "message": "工具" },
+  "cat_shop": { "message": "购物" },
+  "cat_other": { "message": "其他" },
+  "categoryFor": { "message": "$1 的分类" },
+  "moreFor": { "message": "更多操作：$1" },
+  "editShortcut": { "message": "编辑快捷方式" },
+  "layoutCategory": { "message": "分类" },
+  "dismissToday": { "message": "今天不显示" },
+  "removeAndIgnore": { "message": "删除（不再统计）" },
+  "removedNotice": { "message": "已移除 $1。" },
+  "blockedNotice": { "message": "已删除 $1（不再推荐）。" },
+  "undo": { "message": "撤销" },
+  "undoDone": { "message": "已撤销。" },
+  "ignoredSites": { "message": "已忽略网站" },
+  "ignoredCount": { "message": "$1 个 · 点击展开" },
+  "restoreOne": { "message": "恢复" },
+  "restoreDomain": { "message": "恢复 $1" },
+  "restoredDomain": { "message": "已从忽略名单移除 $1。" }
 }

@@ -1,20 +1,145 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="./icons/perch-32.png"><link rel="icon" type="image/svg+xml" href="./icons/perch.svg"><title data-msg="title">New Tab</title><link rel="stylesheet" href="./style.css"></head>
-<body><main><h1><img class="brand" src="./icons/perch.svg" alt="Perch"></h1>
-<form id="search" role="search">
-<div class="search-field"><label for="query" class="sr-only" data-msg="searchWeb">Search the web</label>
-<button type="submit" class="search-icon" data-aria="search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 4.3 4.3"/></svg></button>
-<input id="query" type="search" autocomplete="off" required>
-<div class="engine-wrap"><select id="engine" data-aria="engine" data-title="engine" aria-label="Search engine for this query" title="Search engine for this query">
-<option value="" data-msg="follow">Search</option><option value="google">Google</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option><option value="brave">Brave Search</option><option value="yahoo">Yahoo</option><option value="baidu" data-msg="baidu">Baidu</option>
-</select></div></div>
-</form><p id="search-status" role="status"></p>
-<section id="onboard" class="onboard" hidden aria-labelledby="onboard-title"><h2 id="onboard-title" data-msg="onboardTitle">Choose your shortcuts</h2><p data-msg="onboardPrivacy">Recommendations use only local history and never upload it.</p><div class="onboard-actions"><button id="start-auto" type="button" data-msg="startAuto">Recommend from this device</button><button id="start-manual" class="quiet" type="button" data-msg="startManual">Start manually</button></div></section>
-<section class="links" data-aria="popular" aria-label="Frequently visited sites"><div class="bar"><span id="status" aria-live="polite"></span><div class="bar-actions"><button id="reset-order-top" class="quiet" type="button" data-msg="resetOrder" hidden>Restore default order</button><button id="manage" class="quiet" type="button" data-msg="manage">Manage sites</button></div></div><ul id="sites" class="grid" data-aria="shortcuts" aria-label="Shortcuts"></ul><div id="categories" role="group" data-aria="categories" aria-label="Site categories" hidden></div><p id="shortcut-status" class="shortcut-status" aria-live="polite" hidden></p></section></main>
-<dialog id="editor" aria-labelledby="editor-title"><div class="title"><h2 id="editor-title" data-msg="manage">Manage sites</h2><button id="close" class="quiet" data-aria="close" aria-label="Close" type="button">×</button></div><div class="editor-controls"><div class="search-setting"><label for="settings-engine" data-msg="engine">Search engine for this query</label><select id="settings-engine"></select><p class="hint" data-msg="engineHint">Choosing another engine applies only to this search.</p></div><div class="search-setting"><label for="list-mode" data-msg="listMode">Shortcuts</label><select id="list-mode"><option value="manual" data-msg="manualMode">Manual list</option><option value="auto" data-msg="autoMode">Local recommendations</option></select><p class="hint" data-msg="modePrivacy">Recommendations read history on this device. Manual mode does not read history.</p><button id="reset-order" class="quiet" type="button" data-msg="resetOrder" hidden>Restore default order</button></div></div><section class="editor-layout" aria-labelledby="layout-title">
-<h3 class="editor-section-title" id="layout-title" data-msg="layoutHeading">Page layout</h3>
-<div class="editor-setting-card"><div class="layout-segment" role="group" data-aria="layoutHeading"><button id="layout-grouped" type="button" aria-pressed="false" data-msg="layoutGrouped">Grouped</button><button id="layout-flat" type="button" aria-pressed="true" data-msg="layoutFlat">Grid</button></div><label class="filter-switch"><span data-msg="showFilters">Show category filters</span><input type="checkbox" id="filter-switch" role="switch"></label></div>
-</section><section class="editor-custom" aria-labelledby="category-editor-title"><h3 class="editor-section-title" id="category-editor-title" data-msg="editCategories">Categories</h3><div id="custom-categories"></div><form id="add-category"><label class="sr-only" for="new-category" data-msg="categoryName">Category name</label><input id="new-category" maxlength="20" data-placeholder="categoryName" placeholder="Category name" required><button type="submit" data-msg="addCategory">Add category</button></form></section><h3 class="editor-section-title" data-msg="addSiteHeading">Add a site</h3><form id="add"><label><span data-msg="siteName">Site name</span><input id="name" maxlength="40" data-placeholder="nameHint" placeholder="Optional"></label><label><span data-msg="siteUrl">Website URL</span><input id="url" maxlength="2048" placeholder="example.com" required></label><button type="submit" data-msg="add">Add</button></form><p id="notice" role="status"></p><button id="editor-undo" class="quiet" type="button" data-msg="undo" hidden>Undo</button><h3 class="editor-section-title" data-msg="shownSites">Shown on this page</h3><ul id="edit-list" aria-labelledby="editor-title"></ul><details id="ignored-sites" hidden><summary id="ignored-summary"></summary><ul id="ignored-list"></ul></details><p class="hint" data-msg="privacy">Only your chosen sites are ranked. Shortcuts and visit counts are not uploaded.</p></dialog>
-<section id="card-menu" class="card-menu" hidden data-aria="cardActions" aria-label="Site actions"><form id="card-fields"><label><span data-msg="siteName">Site name</span><input id="card-name" maxlength="40"></label><label><span data-msg="layoutCategory">Category</span><select id="card-category"></select></label><button type="submit" data-msg="saveCategory">Save</button></form><div class="card-menu-actions"><button class="quiet" id="card-dismiss" type="button" data-msg="removeFromPage">Remove from this page</button><button class="quiet" id="card-block" type="button" data-msg="blockSite">Don’t recommend this site</button></div></section>
-<div id="undo-panel" class="undo-panel" hidden><span id="undo-message" role="status"></span><button id="undo-action" class="quiet" type="button" data-msg="undo">Undo</button><button id="undo-dismiss" class="quiet" type="button" data-aria="close" aria-label="Close">×</button></div>
-<script type="module" src="./app.mjs"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="./icons/perch-32.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/perch.svg">
+  <title data-msg="title">New Tab</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1 aria-label="Perch"><img class="brand" src="./icons/perch.svg" alt="Perch"></h1>
+    <form id="search" role="search">
+      <button type="submit" class="search-icon" data-aria="search" aria-label="Search"><svg class="search-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 4.3 4.3"/></svg></button>
+      <label for="query" class="sr-only" data-msg="searchWeb">Search the web</label>
+      <input id="query" name="q" type="search" data-placeholder="searchPlaceholder" placeholder="Search the web" autocomplete="off" autofocus required>
+      <div class="engine-wrap">
+        <select id="engine" data-aria="engine" data-title="engine" aria-label="Search engine" title="Search engine">
+          <option value="" data-msg="follow">Search</option>
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="brave">Brave</option>
+          <option value="yahoo">Yahoo</option>
+          <option value="baidu" data-msg="baidu">Baidu</option>
+        </select>
+      </div>
+    </form>
+    <p id="search-status" role="status"></p>
+
+    <section id="onboard" class="onboard" hidden aria-labelledby="onboard-title">
+      <h2 id="onboard-title" data-msg="onboardTitle">Make this new tab yours</h2>
+      <p data-msg="onboardPrivacy">Perch can suggest sites from your last 30 days of Chrome history on this device. History is never uploaded. Or start with a blank list and add your own.</p>
+      <div class="onboard-actions">
+        <button id="start-auto" class="primary" type="button" data-msg="startAuto">Recommend from this device</button>
+        <button id="start-manual" class="quiet" type="button" data-msg="startManual">Start manually</button>
+      </div>
+    </section>
+
+    <section class="links" data-aria="popular" aria-label="Frequently visited sites">
+      <div class="bar">
+        <span id="status" aria-live="polite"></span>
+        <span class="actions">
+          <button id="reset-order" class="quiet" type="button" data-msg="resetOrder" hidden>Restore order</button>
+          <button id="manage" class="quiet" type="button" data-msg="manage">Settings</button>
+        </span>
+      </div>
+      <div id="sites" data-aria="shortcuts" aria-label="Shortcuts"></div>
+      <div id="cats" class="cats" role="tablist" data-aria="editCategories" aria-label="Categories" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="sheet-head">
+      <div class="title">
+        <h2 id="editor-title" data-msg="settings">Settings</h2>
+        <button id="close" class="icon-close" data-aria="close" aria-label="Close" type="button">×</button>
+      </div>
+      <div class="seg" role="tablist">
+        <button type="button" class="seg-btn" data-tab="sites" role="tab" aria-selected="true" data-msg="tabSites">Sites</button>
+        <button type="button" class="seg-btn" data-tab="layout" role="tab" aria-selected="false" data-msg="tabLayout">Layout &amp; Categories</button>
+      </div>
+    </div>
+
+    <div class="sheet-body">
+      <div id="panel-sites" class="panel" role="tabpanel">
+        <div class="card card-pad">
+          <form id="add">
+            <label><span data-msg="siteName">Name</span><input id="name" maxlength="40" data-placeholder="nameHint" placeholder="Optional"></label>
+            <label><span data-msg="siteUrl">URL</span><input id="url" maxlength="2048" placeholder="example.com" required></label>
+            <button class="primary" type="submit" data-msg="add">Add</button>
+          </form>
+        </div>
+        <div class="sec-label" data-msg="shownSites">Saved &amp; visible sites</div>
+        <div class="card"><ul id="edit-list"></ul></div>
+      </div>
+
+      <div id="panel-layout" class="panel" role="tabpanel" hidden>
+        <div class="sec-label" data-msg="homeDisplay">Home display</div>
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong data-msg="layoutHeading">Layout</strong>
+              <span data-msg="layoutDesc">Show sites grouped by category or in a flat grid</span>
+            </div>
+            <div class="mini-seg" role="radiogroup" data-aria="layoutHeading">
+              <button type="button" id="mode-group" role="radio" aria-checked="true" data-msg="layoutGrouped">Grouped</button>
+              <button type="button" id="mode-flat" role="radio" aria-checked="false" data-msg="layoutFlat">Grid</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong data-msg="showFilters">Bottom category bar</strong>
+              <span data-msg="showFiltersDesc">Show category filter pills below shortcuts</span>
+            </div>
+            <label class="switch"><input id="show-cats" type="checkbox"><span class="slider"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong data-msg="autoRecommend">Local recommendations</strong>
+              <span data-msg="autoRecommendDesc">Suggest frequently visited public sites from your last 30 days of local history</span>
+            </div>
+            <label class="switch"><input id="auto-mode" type="checkbox"><span class="slider"></span></label>
+          </div>
+        </div>
+
+        <div class="sec-label" data-msg="editCategories">Categories</div>
+        <div class="card card-pad">
+          <form id="add-cat">
+            <input id="cat-name" maxlength="20" data-placeholder="categoryName" placeholder="New category name" required>
+            <button class="primary" type="submit" data-msg="add">Add</button>
+          </form>
+          <ul id="cat-list"></ul>
+          <p class="card-tip" data-msg="categoryTip">Click a name to rename, drag pills to reorder rows. Empty categories stay hidden.</p>
+        </div>
+
+        <details id="ignored-box" class="ignored-box" hidden>
+          <summary><span data-msg="ignoredSites">Ignored sites</span><span id="ignored-count" class="badge"></span></summary>
+          <div class="card"><ul id="ignored-list"></ul></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="sheet-foot">
+      <div class="foot-left">
+        <p id="notice" role="status"></p>
+        <button id="editor-undo" class="quiet undo-btn" type="button" data-msg="undo" hidden>Undo</button>
+      </div>
+      <p class="hint" data-msg="privacy">Data stays in this Chrome profile. Nothing is uploaded.</p>
+    </div>
+  </dialog>
+
+  <div id="tile-menu" class="tile-menu" role="menu" hidden></div>
+
+  <div id="undo-panel" class="undo-panel" hidden>
+    <span id="undo-message" role="status"></span>
+    <button id="undo-action" class="quiet undo-btn" type="button" data-msg="undo">Undo</button>
+    <button id="undo-dismiss" class="quiet" type="button" data-aria="close" aria-label="Close">×</button>
+  </div>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
