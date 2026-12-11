@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Perch",
+  "version": "1.1.2",
+  "description": "新标签页的本机常用网站导航与搜索。",
+  "minimum_chrome_version": "115",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "history",
+    "storage",
+    "search"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+  },
+  "icons": {
+    "16": "icons/perch-16.png",
+    "32": "icons/perch-32.png",
+    "48": "icons/perch-48.png",
+    "128": "icons/perch-128.png"
+  }
+}
