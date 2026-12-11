@@ -25,7 +25,7 @@ function show(result=null){
   else circ.textContent=[...display][0]??"·";
   label.textContent=display;
   const keyHint=el("span","shortcut-key");
-  keyHint.textContent="⌃"+String(nodes.length+1);keyHint.setAttribute("aria-hidden","true");
+  keyHint.textContent=triggerGlyph+String(nodes.length+1);keyHint.setAttribute("aria-hidden","true");
   a.append(circ,label);
   if(result){const n=el("span","count");n.textContent=t(result.counts[item.id]===1?"visit":"visits",fmt.format(result.counts[item.id]??0));a.append(n);}
   a.append(keyHint);li.append(a);nodes.push(li);
@@ -100,41 +100,66 @@ by("search").addEventListener("submit",async ev=>{
   }
  }catch{searchStatus.textContent=t("searchError");}
 });choose("");
-const board=by("sites");
-let controlHeld=false,keyDigits="",keyOverflow=false;
+const board=by("sites"),shortcutStatus=by("shortcut-status");
+const mac=/^mac/i.test(navigator.userAgentData?.platform||navigator.platform||"");
+const trigger=mac?"Meta":"Control", triggerGlyph=mac?"⌘":"Ctrl ";
+let armed=false,hints=false,keyDigits="";
 function cancelKeys(){
- controlHeld=false;keyDigits="";keyOverflow=false;
+ armed=false;hints=false;keyDigits="";
  board.classList.remove("show-shortcut-keys");
+ shortcutStatus.hidden=true;shortcutStatus.textContent="";
 }
 function inEditor(target){
  return by("editor").open||!!target?.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false]), [role=textbox]");
 }
-function hasOtherModifiers(e){return e.altKey||e.metaKey||e.shiftKey;}
+function otherModifiers(e){return e.altKey||e.shiftKey||(mac?e.ctrlKey:e.metaKey);}
+function anyModifiers(e){return e.metaKey||e.ctrlKey||e.altKey||e.shiftKey;}
+function moveNumber(text){
+ keyDigits=text;shortcutStatus.textContent=text?t("shortcutNumber",text):t("shortcutHelp");
+}
 window.addEventListener("keydown",e=>{
- if(hasOtherModifiers(e)||inEditor(e.target)||e.isComposing||e.defaultPrevented){cancelKeys();return;}
- if(e.key==="Control"){
-  if(e.repeat||controlHeld||!board.childElementCount)return;
-  controlHeld=true;board.classList.add("show-shortcut-keys");return;
+ if(inEditor(e.target)||e.isComposing||e.defaultPrevented){cancelKeys();return;}
+ if(e.key===trigger){
+  if(e.repeat){if(otherModifiers(e))cancelKeys();return;}
+  if(otherModifiers(e)){cancelKeys();return;}
+  armed=board.childElementCount>0;
+  return;
  }
- if(!controlHeld)return;
- if(!e.ctrlKey||!/^\d$/.test(e.key)){cancelKeys();return;}
- e.preventDefault();
- if(e.repeat)return;
- const maxDigits=String(board.childElementCount).length;
- if(keyDigits.length>=maxDigits)keyOverflow=true;
- else keyDigits+=e.key;
+ if(armed)cancelKeys();
+ if(!hints)return;
+ if(anyModifiers(e)){cancelKeys();return;}
+ if(e.key==="Escape"){
+  e.preventDefault();cancelKeys();return;
+ }
+ if(/^\d$/.test(e.key)){
+  e.preventDefault();
+  if(!e.repeat&&keyDigits.length<=String(board.childElementCount).length)moveNumber(keyDigits+e.key);
+  return;
+ }
+ if(e.key==="Backspace"){
+  e.preventDefault();moveNumber(keyDigits.slice(0,-1));return;
+ }
+ if(e.key==="Enter"){
+  e.preventDefault();
+  const candidate=/^[1-9]\d*$/.test(keyDigits)?board.children[Number(keyDigits)-1]?.querySelector("a[href]"):null;
+  if(!candidate){keyDigits="";shortcutStatus.textContent=t("shortcutInvalid");return;}
+  cancelKeys();candidate.click();return;
+ }
+ cancelKeys();
 });
 window.addEventListener("keyup",e=>{
- if(e.key!=="Control")return;
- const number=Number(keyDigits);
- const selected=controlHeld&&!keyOverflow&&!hasOtherModifiers(e)&&!inEditor(e.target)&&/^[1-9]\d*$/.test(keyDigits)
-  ? board.children[number-1]?.querySelector("a[href]") : null;
- cancelKeys();
- if(selected){e.preventDefault();selected.click();}
+ if(e.key!==trigger||!armed)return;
+ armed=false;
+ if(otherModifiers(e)||inEditor(e.target)){cancelKeys();return;}
+ if(hints){cancelKeys();return;}
+ hints=true;board.classList.add("show-shortcut-keys");
+ shortcutStatus.hidden=false;moveNumber("");
 });
 window.addEventListener("blur",cancelKeys);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelKeys();});
 document.addEventListener("focusin",e=>{if(inEditor(e.target))cancelKeys();});
+document.addEventListener("pointerdown",cancelKeys);
+document.addEventListener("click",cancelKeys);
 const init=await store.get(["sites","cache"]).catch(()=>({}));
 if(Array.isArray(init.sites)){
  const known=new Map(defaults.map(item=>[item.id,item]));
