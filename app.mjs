@@ -23,11 +23,14 @@ function show(result=null){
   const display=labelFor(item);a.href=item.url;a.referrerPolicy="no-referrer";a.title=display;
   if(item.icon){const img=el("img");img.src=item.icon;img.alt="";img.addEventListener("error",()=>{circ.textContent=[...display][0]??"·"},{once:true});circ.append(img);}
   else circ.textContent=[...display][0]??"·";
-  label.textContent=display;a.append(circ,label);
+  label.textContent=display;
+  const keyHint=el("span","shortcut-key");
+  keyHint.textContent="⌃"+String(nodes.length+1);keyHint.setAttribute("aria-hidden","true");
+  a.append(circ,label);
   if(result){const n=el("span","count");n.textContent=t(result.counts[item.id]===1?"visit":"visits",fmt.format(result.counts[item.id]??0));a.append(n);}
-  li.append(a);nodes.push(li);
+  a.append(keyHint);li.append(a);nodes.push(li);
  }
- by("sites").replaceChildren(...nodes);
+ cancelKeys();by("sites").replaceChildren(...nodes);
  if(!nodes.length)by("status").textContent=t("empty");
  else if(result)by("status").textContent=result.limited?t("limited"):t("period");
  else by("status").textContent=t("reading");
@@ -58,7 +61,7 @@ function edit(){
  by("edit-list").replaceChildren(...rows);
 }
 async function save(msg){edit();by("notice").textContent=msg;try{await store.set({sites});await refresh();}catch{by("notice").textContent=t("notSaved");}}
-by("manage").addEventListener("click",()=>{edit();by("notice").textContent="";by("editor").showModal();});
+by("manage").addEventListener("click",()=>{cancelKeys();edit();by("notice").textContent="";by("editor").showModal();});
 by("close").addEventListener("click",()=>by("editor").close());
 by("add").addEventListener("submit",async ev=>{ev.preventDefault();
  const parsed=normalizeAdded(by("name").value,by("url").value,sites);
@@ -97,6 +100,41 @@ by("search").addEventListener("submit",async ev=>{
   }
  }catch{searchStatus.textContent=t("searchError");}
 });choose("");
+const board=by("sites");
+let controlHeld=false,keyDigits="",keyOverflow=false;
+function cancelKeys(){
+ controlHeld=false;keyDigits="";keyOverflow=false;
+ board.classList.remove("show-shortcut-keys");
+}
+function inEditor(target){
+ return by("editor").open||!!target?.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false]), [role=textbox]");
+}
+function hasOtherModifiers(e){return e.altKey||e.metaKey||e.shiftKey;}
+window.addEventListener("keydown",e=>{
+ if(hasOtherModifiers(e)||inEditor(e.target)||e.isComposing||e.defaultPrevented){cancelKeys();return;}
+ if(e.key==="Control"){
+  if(e.repeat||controlHeld||!board.childElementCount)return;
+  controlHeld=true;board.classList.add("show-shortcut-keys");return;
+ }
+ if(!controlHeld)return;
+ if(!e.ctrlKey||!/^\d$/.test(e.key)){cancelKeys();return;}
+ e.preventDefault();
+ if(e.repeat)return;
+ const maxDigits=String(board.childElementCount).length;
+ if(keyDigits.length>=maxDigits)keyOverflow=true;
+ else keyDigits+=e.key;
+});
+window.addEventListener("keyup",e=>{
+ if(e.key!=="Control")return;
+ const number=Number(keyDigits);
+ const selected=controlHeld&&!keyOverflow&&!hasOtherModifiers(e)&&!inEditor(e.target)&&/^[1-9]\d*$/.test(keyDigits)
+  ? board.children[number-1]?.querySelector("a[href]") : null;
+ cancelKeys();
+ if(selected){e.preventDefault();selected.click();}
+});
+window.addEventListener("blur",cancelKeys);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelKeys();});
+document.addEventListener("focusin",e=>{if(inEditor(e.target))cancelKeys();});
 const init=await store.get(["sites","cache"]).catch(()=>({}));
 if(Array.isArray(init.sites)){
  const known=new Map(defaults.map(item=>[item.id,item]));
