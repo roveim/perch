@@ -1,7 +1,7 @@
 import {CATEGORIES,categoryFor} from "./categories.mjs";
 import {hostLabel} from "./site-names.mjs";
 import {bounds,normalizeAdded} from "./ranking.mjs";
-import {MAX_RECOMMENDED,publicDomain,recommend} from "./recommendations.mjs";
+import {MAX_RECOMMENDED,publicDomain,recommend,excludedHost} from "./recommendations.mjs";
 const by=id=>document.getElementById(id), el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls??""});
 const ui=chrome.i18n.getUILanguage();
 const language=/^zh(?:[-_]|$)/i.test(ui)?"zh-CN":"en";
@@ -14,16 +14,16 @@ for(const [data,attr] of [["aria","aria-label"],["title","title"],["placeholder"
 const nameKeys=new Map([["baidu","baidu"],["xhs","xiaohongshu"]]);
 const labelFor=item=>item.customLabel||(item.custom!==true&&nameKeys.has(item.id)?t(nameKeys.get(item.id)):item.label);
 const store=chrome.storage.local, fmt=new Intl.NumberFormat(language);
-let siteOrder=[],draggedID=null,highlighted=null,activeCategory="all",categoryOverrides=new Map();
+let siteOrder=[],draggedID=null,highlighted=null,activeCategory="all",categoryOverrides=new Map(),customCategories=new Map(),layout="grouped",showFilters=false;
 let pinned=[], hidden=new Set(), mode=null, aggregate=null, revision=0, loading=false, failed=false;
 let iconPages=new Map();
 const CACHE_MS=10*60*1000;
 function rows(){
  const matched=new Set(pinned.map(item=>publicDomain(item.url)).filter(Boolean));
- const auto=mode==="auto"?(aggregate?.domains??[]).filter(([domain])=>!matched.has(domain)&&!hidden.has(domain)).slice(0,MAX_RECOMMENDED)
+ const auto=mode==="auto"?(aggregate?.domains??[]).filter(([domain])=>!matched.has(domain)&&!excludedHost(domain,hidden)).slice(0,MAX_RECOMMENDED)
  .map(([domain,count,label])=>({id:"auto-"+domain,domain,label:label||hostLabel(domain),url:"https://"+domain+"/",auto:true,count})):[];
  const counts=new Map((aggregate?.domains??[]).map(([domain,count])=>[domain,count]));
- const natural=[...pinned.map(v=>({...v,count:mode==="auto"?counts.get(publicDomain(v.url)):undefined})),...auto];
+ const natural=[...pinned.filter(v=>!excludedHost(publicDomain(v.url),hidden)).map(v=>({...v,count:mode==="auto"?counts.get(publicDomain(v.url)):undefined})),...auto];
  const positions=new Map(siteOrder.map((id,i)=>[id,i]));
  return natural.sort((a,b)=>(positions.get(a.id)??Infinity)-(positions.get(b.id)??Infinity));
 }
@@ -68,14 +68,17 @@ async function drawSiteIcon(item,icon,initials,circ){
   }
  }catch{}
 }
+const categoryIDs=()=>[...CATEGORIES.filter(x=>x!=="other"),...customCategories.keys(),"other"];
+const catName=id=>customCategories.get(id)??t("cat_"+id);
+const validCategory=id=>CATEGORIES.includes(id)||customCategories.has(id);
 function siteCategory(item){return categoryOverrides.get(item.id)??categoryFor(item.url);}
 function filtered(items){return activeCategory==="all"?items:items.filter(item=>siteCategory(item)===activeCategory);}
 function categoryTabs(items){
  const target=by("categories"),used=new Set(items.map(siteCategory)), restore=document.activeElement?.dataset.category;
- if(activeCategory!=="all"&&!used.has(activeCategory))activeCategory="all";
- const shown=items.length?["all",...CATEGORIES.filter(cat=>used.has(cat))]:[];
+ if(!showFilters||activeCategory!=="all"&&!used.has(activeCategory))activeCategory="all";
+ const shown=showFilters&&items.length?["all",...categoryIDs().filter(cat=>used.has(cat))]:[];
  target.replaceChildren(...shown.map(cat=>{
-  const b=el("button","quiet category-tab");b.type="button";b.dataset.category=cat;b.textContent=t("cat_"+cat);
+  const b=el("button","quiet category-tab");b.type="button";b.dataset.category=cat;b.textContent=catName(cat);
   b.setAttribute("aria-pressed",String(activeCategory===cat));
   b.addEventListener("click",()=>{activeCategory=cat;show();});return b;
  }));
@@ -84,26 +87,36 @@ function categoryTabs(items){
 }
 function show(){
  const all=rows(),nodes=[];categoryTabs(all);const items=filtered(all);
- for(const item of items){if(!safeURL(item.url))continue;
+ const grouped=layout==="grouped"&&activeCategory==="all";
+ const groups=grouped?categoryIDs().map(id=>[id,items.filter(site=>siteCategory(site)===id)]).filter(([,v])=>v.length):[[null,items]];
+ let siteCount=0;
+ for(const [group,list] of groups){
+  if(group){const heading=el("li","site-group");heading.textContent=catName(group);nodes.push(heading);}
+  for(const item of list){if(!safeURL(item.url))continue;
   const li=el("li"),a=el("a"),circ=el("span","bubble"),label=el("span","label");
-  li.dataset.siteId=item.id;a.draggable=true;
+  li.dataset.siteId=item.id;li.dataset.siteCategory=siteCategory(item);a.draggable=true;
   const display=labelFor(item);a.href=item.url;a.referrerPolicy="no-referrer";a.title=display;
   const initials=el("span");initials.textContent=[...display][0]?.toUpperCase()??"·";circ.append(initials);
   const icon=el("img");icon.alt="";icon.draggable=false;icon.decoding="async";icon.hidden=true;
   drawSiteIcon(item,icon,initials,circ);
   label.textContent=display;
   const keyHint=el("span","shortcut-key");
-  keyHint.textContent=String(nodes.length+1);keyHint.setAttribute("aria-hidden","true");
+  keyHint.textContent=String(++siteCount);keyHint.setAttribute("aria-hidden","true");
   a.append(circ,label);
   if(typeof item.count==="number"){const n=el("span","count");n.textContent=t(item.count===1?"visit":"visits",fmt.format(item.count));a.append(n);}
-  a.append(keyHint);li.append(a);nodes.push(li);
+  a.append(keyHint);li.append(a);
+  const remove=el("button","card-remove");remove.type="button";remove.textContent="×";
+  remove.setAttribute("aria-label",t("cardRemove",display));remove.title=t("cardRemove",display);
+  remove.addEventListener("click",()=>removeSite(item));
+  li.append(remove);nodes.push(li);
+  }
  }
  cancelKeys();by("sites").replaceChildren(...nodes);
  by("onboard").hidden=mode!==null;
  by("list-mode").value=mode??"manual";
- by("status").textContent=mode===null?"":mode==="manual"?(nodes.length?"":t("empty")):
+ by("status").textContent=mode===null?"":mode==="manual"?(siteCount?"":t("empty")):
   failed?(aggregate?t("stale"):t("noHistory")):loading&&!aggregate?t("reading"):
-  !nodes.length?t("autoEmpty"):t("period");
+  !siteCount?t("autoEmpty"):t("period");
 }
 async function refresh(){
  const token=++revision;
@@ -114,7 +127,7 @@ async function refresh(){
  loading=true;show();edit();
  try{
   const pages=new Map();
-  const result=await recommend(chrome.history,now,pages);
+  const result=await recommend(chrome.history,now,pages,new Set(hidden));
   if(token!==revision||mode!=="auto")return;
   aggregate=result;iconPages=pages;
   if(mode==="auto")await store.set({recommendationCache:result}).catch(()=>{});
@@ -130,17 +143,13 @@ function edit(){
   const li=el("li"),txt=el("span"),name=el("strong"),host=el("span","host"),buttons=el("span"),del=el("button","quiet remove");
   const display=labelFor(item);name.textContent=display;host.textContent=new URL(item.url).hostname;txt.append(name,host);
   del.textContent=t(item.auto?"hide":"delete");del.type="button";del.setAttribute("aria-label",t(item.auto?"hideSite":"deleteSite",display));
-  del.addEventListener("click",async()=>{
-   if(item.auto)hidden.add(item.domain);
-   else {pinned=pinned.filter(s=>s.id!==item.id);const domain=publicDomain(item.url);if(domain)hidden.add(domain);}
-   await save(t(item.auto?"hiddenSite":"deleted",display));
-  });
+  del.addEventListener("click",()=>removeSite(item));
   if(item.auto){
    const pin=el("button","quiet");pin.type="button";pin.textContent=t("pin");pin.setAttribute("aria-label",t("pinSite",display));
    pin.addEventListener("click",async()=>{
     const parsed=normalizeAdded(display,item.url,pinned);
     if(parsed.error){by("notice").textContent=t(parsed.error);return;}
-    pinned.push(parsed.item);hidden.delete(item.domain);await save(t("pinned",display));
+    pinned.push(parsed.item);if(categoryOverrides.has(item.id)){categoryOverrides.set(parsed.item.id,categoryOverrides.get(item.id));categoryOverrides.delete(item.id);}hidden.delete(item.domain);await save(t("pinned",display));
    });
    buttons.append(pin);
   }
@@ -154,9 +163,9 @@ function edit(){
   }
   const category=el("select","site-category");
   category.setAttribute("aria-label",t("categoryFor",display));
-  for(const value of ["",...CATEGORIES]){
+  for(const value of ["",...categoryIDs()]){
    const o=el("option");o.value=value;
-   o.textContent=value?t("cat_"+value):t("categoryAuto",t("cat_"+categoryFor(item.url)));
+   o.textContent=value?catName(value):t("categoryAuto",catName(categoryFor(item.url)));
    category.append(o);
   }
   category.value=categoryOverrides.get(item.id)??"";
@@ -170,10 +179,22 @@ function edit(){
  }
  by("edit-list").replaceChildren(...entries);
  by("reset-order").hidden=by("reset-order-top").hidden=!siteOrder.length;
- by("restore-hidden").hidden=mode!=="auto"||!hidden.size;
+ by("restore-hidden").hidden=!hidden.size;
+ by("layout-grouped").setAttribute("aria-pressed",String(layout==="grouped"));
+ by("layout-flat").setAttribute("aria-pressed",String(layout==="flat"));
+ by("filter-switch").checked=showFilters;
+ const editor=by("custom-categories");editor.replaceChildren(...[...customCategories].map(([id,title])=>{
+  const form=el("form","category-row"), input=el("input"), ok=el("button","quiet"), del=el("button","quiet remove");
+  input.value=title;input.maxLength=20;input.required=true;input.setAttribute("aria-label",t("categoryName"));
+  ok.textContent=t("saveCategory");ok.type="submit";del.textContent="×";del.type="button";
+  del.setAttribute("aria-label",t("deleteCategory",title));
+  form.addEventListener("submit",e=>{e.preventDefault();const val=input.value.trim();if(val){customCategories.set(id,val);void save();}});
+  del.addEventListener("click",()=>{customCategories.delete(id);for(const [site,value] of categoryOverrides){if(value===id)categoryOverrides.delete(site);}void save();});
+  form.append(input,ok,del);return form;
+ }));
 }
 async function save(msg=""){
- const snapshot={shortcutMode:mode,pinnedSites:pinned,hiddenDomains:[...hidden]};
+ const snapshot={shortcutMode:mode,pinnedSites:pinned,hiddenDomains:[...hidden],layout,showFilters,categoryOverrides:[...categoryOverrides],customCategories:[...customCategories]};
  by("notice").textContent=msg;show();edit();
  try{await store.set(snapshot);}catch{by("notice").textContent=t("notSaved");}
 }
@@ -188,14 +209,30 @@ async function setMode(next,open=false){
 by("start-auto").addEventListener("click",()=>setMode("auto"));
 by("start-manual").addEventListener("click",()=>setMode("manual",true));
 by("list-mode").addEventListener("change",()=>setMode(by("list-mode").value==="auto"?"auto":"manual"));
-by("restore-hidden").addEventListener("click",()=>{hidden.clear();return save();});
+async function removeSite(item){
+ const domain=publicDomain(item.url);
+ if(!item.auto)pinned=pinned.filter(site=>site.id!==item.id);
+ if(domain){
+  ++revision;hidden.add(domain);iconPages.delete(domain);
+  if(aggregate)aggregate={...aggregate,domains:aggregate.domains.filter(([key])=>!excludedHost(key,hidden)),savedAt:0};
+ }
+ await save(t(item.auto?"hiddenSite":"deleted",labelFor(item)));
+ if(mode==="auto"){if(aggregate)await store.set({recommendationCache:aggregate}).catch(()=>{});await refresh();}
+}
+by("restore-hidden").addEventListener("click",async()=>{hidden.clear();if(aggregate)aggregate={...aggregate,savedAt:0};await save();await refresh();});
+for(const value of ["grouped","flat"])by("layout-"+value).addEventListener("click",()=>{layout=value;return save();});
+by("filter-switch").addEventListener("change",()=>{showFilters=by("filter-switch").checked;return save();});
+by("add-category").addEventListener("submit",e=>{
+ e.preventDefault();const input=by("new-category"), value=input.value.trim();if(!value||customCategories.size>=24)return;
+ customCategories.set("custom-"+crypto.randomUUID(),value);input.value="";void save();
+});
 by("manage").addEventListener("click",()=>{cancelKeys();edit();by("notice").textContent="";by("editor").showModal();});
 by("close").addEventListener("click",()=>by("editor").close());
 by("add").addEventListener("submit",async ev=>{ev.preventDefault();
  const parsed=normalizeAdded(by("name").value,by("url").value,pinned);
  if(parsed.error){by("notice").textContent=t(parsed.error);return;}
  if(mode===null)mode="manual";
- pinned=[...pinned,parsed.item];by("add").reset();await save(t("added",labelFor(parsed.item)));
+ pinned=[...pinned,parsed.item];const unhide=publicDomain(parsed.item.url);if(unhide){hidden.delete(unhide);hidden.delete(unhide.startsWith("www.")?unhide.slice(4):"www."+unhide);}by("add").reset();await save(t("added",labelFor(parsed.item)));
 });
 const searchEngines=new Map([
  ["google",["https://www.google.com/search","q"]],
@@ -235,11 +272,12 @@ async function saveOrder(next){
  }
 }
 function moveSite(from,to,visibleOnly=false){
- const all=rows(), scope=visibleOnly?filtered(all):all;
+ const all=rows(),source=all.find(x=>x.id===from);
+ const scope=visibleOnly?filtered(all).filter(x=>layout!=="grouped"||activeCategory!=="all"||source&&siteCategory(x)===siteCategory(source)):all;
  const ids=scope.map(site=>site.id), start=ids.indexOf(from), finish=ids.indexOf(to);
  if(start<0||finish<0||start===finish)return;
  ids.splice(start,1);ids.splice(finish,0,from);
- if(!visibleOnly||activeCategory==="all")return saveOrder(ids);
+ if(scope.length===all.length)return saveOrder(ids);
  const positions=new Set(ids);let i=0;return saveOrder(all.map(site=>positions.has(site.id)?ids[i++]:site.id));
 }
 function setDropTarget(target){
@@ -259,7 +297,7 @@ board.addEventListener("dragstart",event=>{
 board.addEventListener("dragover",event=>{
  if(!draggedID)return;
  const card=event.target.closest("li[data-site-id]");
- if(!card||card.dataset.siteId===draggedID){setDropTarget(null);return;}
+ if(!card||card.dataset.siteId===draggedID||layout==="grouped"&&activeCategory==="all"&&board.querySelector(".dragging")?.dataset.siteCategory!==card.dataset.siteCategory){setDropTarget(null);return;}
  event.preventDefault();event.dataTransfer.dropEffect="move";
  if(highlighted!==card)setDropTarget(card);
 });
@@ -272,6 +310,7 @@ board.addEventListener("drop",event=>{
 board.addEventListener("dragend",stopDrag);
 for(const id of ["reset-order","reset-order-top"])by(id).addEventListener("click",()=>saveOrder([]));
 const trigger="Control";
+const siteCards=()=>[...board.querySelectorAll("li[data-site-id]")];
 let armed=false,hints=false,keyDigits="";
 function cancelKeys(){
  armed=false;hints=false;keyDigits="";
@@ -291,7 +330,7 @@ window.addEventListener("keydown",e=>{
  if(e.key===trigger){
   if(e.repeat){if(otherModifiers(e))cancelKeys();return;}
   if(otherModifiers(e)){cancelKeys();return;}
-  armed=board.childElementCount>0;
+  armed=siteCards().length>0;
   return;
  }
  if(armed)cancelKeys();
@@ -302,7 +341,7 @@ window.addEventListener("keydown",e=>{
  }
  if(/^\d$/.test(e.key)){
   e.preventDefault();
-  if(!e.repeat&&keyDigits.length<=String(board.childElementCount).length)moveNumber(keyDigits+e.key);
+  if(!e.repeat&&keyDigits.length<=String(siteCards().length).length)moveNumber(keyDigits+e.key);
   return;
  }
  if(e.key==="Backspace"){
@@ -310,7 +349,7 @@ window.addEventListener("keydown",e=>{
  }
  if(e.key==="Enter"){
   e.preventDefault();
-  const candidate=/^[1-9]\d*$/.test(keyDigits)?board.children[Number(keyDigits)-1]?.querySelector("a[href]"):null;
+  const candidate=/^[1-9]\d*$/.test(keyDigits)?siteCards()[Number(keyDigits)-1]?.querySelector("a[href]"):null;
   if(!candidate){keyDigits="";shortcutStatus.textContent=t("shortcutInvalid");return;}
   cancelKeys();candidate.click();return;
  }
@@ -329,9 +368,11 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelKeys(
 document.addEventListener("focusin",e=>{if(inEditor(e.target))cancelKeys();});
 document.addEventListener("pointerdown",cancelKeys);
 document.addEventListener("click",cancelKeys);
-const init=await store.get(["shortcutMode","pinnedSites","hiddenDomains","recommendationCache","sites","siteOrder","categoryOverrides"]).catch(()=>({}));
+const init=await store.get(["shortcutMode","pinnedSites","hiddenDomains","recommendationCache","sites","siteOrder","categoryOverrides","customCategories","layout","showFilters"]).catch(()=>({}));
 siteOrder=Array.isArray(init.siteOrder)?[...new Set(init.siteOrder.filter(v=>typeof v==="string"))].slice(0,500):[];
-categoryOverrides=new Map(Array.isArray(init.categoryOverrides)?init.categoryOverrides.filter(v=>Array.isArray(v)&&typeof v[0]==="string"&&CATEGORIES.includes(v[1])).slice(0,500):[]);
+layout=init.layout==="flat"?"flat":"grouped";showFilters=init.showFilters===true;
+customCategories=new Map(Array.isArray(init.customCategories)?init.customCategories.filter(v=>Array.isArray(v)&&typeof v[0]==="string"&&/^custom-[a-f0-9-]{36}$/.test(v[0])&&typeof v[1]==="string"&&v[1].trim()).slice(0,24).map(([k,v])=>[k,v.trim().slice(0,20)]):[]);
+categoryOverrides=new Map(Array.isArray(init.categoryOverrides)?init.categoryOverrides.filter(v=>Array.isArray(v)&&typeof v[0]==="string"&&validCategory(v[1])).slice(0,500):[]);
 mode=init.shortcutMode==="auto"||init.shortcutMode==="manual"?init.shortcutMode:Array.isArray(init.sites)?"manual":null;
 pinned=(init.pinnedSites??init.sites??[]).filter(s=>s?.label&&typeof s.id==="string"&&Array.isArray(s.aliases)&&safeURL(s.url))
  .map(({icon,...s})=>s);

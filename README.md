@@ -32,3 +32,5 @@ Perch 是一个 Chrome 新标签页扩展。界面跟随 Chrome 语言，中文�
 Website names come from short titles or repeated title fragments in local Chrome history. Only the selected short label is cached, not full URLs or original title lists. Icons use Chrome’s local favicon API, not an external lookup service.
 
 Site categories are inferred on-device from the hostname. Edit a site's category in Manage sites. The filters only show categories with sites. Drag a shortcut to move it and keep its new position; Restore order returns to the default.
+
+Use grouped or flat layout from Manage sites, with optional category filters. Create and edit custom categories locally, including overrides to Social media and other suggested categories. Remove a shortcut with its × button; removed domains are excluded from local recommendations until restored. In grouped layout, drag within a group; in the flat layout, drag across the grid.

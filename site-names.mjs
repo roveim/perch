@@ -11,7 +11,7 @@ export function preferredTitle(pages,host){
   const u=new URL(url),home=u.pathname==="/"&&!u.search;
   const parts=clean(title).split(/\s+(?:[|·•—–:\-])\s+|[｜丨]/u).map(clean).filter(Boolean);
   for(const [part,i] of [...new Map(parts.map((p,i)=>[p,i]))]){
-   if(!brief(part))continue;
+   if(!brief(part)&&!(hostLabel(host)==="x.com"&&part==="X"))continue;
    if(!home&&(parts.length===1||(i!==0&&i!==parts.length-1)))continue;
    const key=part.toLocaleLowerCase("en");
    const v=candidates.get(key)??{name:part,pages:0,visits:0,home:false};

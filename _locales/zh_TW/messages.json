@@ -240,5 +240,48 @@
         "content": "$1"
       }
     }
+  },
+  "cat_social": {
+    "message": "社群媒體"
+  },
+  "layoutHeading": {
+    "message": "頁面配置"
+  },
+  "layoutGrouped": {
+    "message": "依分類"
+  },
+  "layoutFlat": {
+    "message": "平鋪"
+  },
+  "showFilters": {
+    "message": "顯示底部分類列"
+  },
+  "editCategories": {
+    "message": "分類管理"
+  },
+  "categoryName": {
+    "message": "分類名稱"
+  },
+  "addCategory": {
+    "message": "新增分類"
+  },
+  "saveCategory": {
+    "message": "儲存"
+  },
+  "deleteCategory": {
+    "message": "刪除分類 $1",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "cardRemove": {
+    "message": "移除 $1",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   }
 }
