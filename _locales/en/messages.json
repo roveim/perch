@@ -1,0 +1,119 @@
+{
+  "description": {
+    "message": "A Chrome new tab with local shortcut ranking and search."
+  },
+  "title": {
+    "message": "New Tab · Perch"
+  },
+  "searchWeb": {
+    "message": "Search the web"
+  },
+  "search": {
+    "message": "Search"
+  },
+  "engine": {
+    "message": "Search engine for this query"
+  },
+  "follow": {
+    "message": "Chrome default"
+  },
+  "baidu": {
+    "message": "Baidu"
+  },
+  "popular": {
+    "message": "Frequently visited sites"
+  },
+  "shortcuts": {
+    "message": "Shortcuts"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "engineHint": {
+    "message": "New tabs follow Chrome’s default search engine. Choosing another engine applies only to this search and does not change Chrome settings."
+  },
+  "manage": {
+    "message": "Manage sites"
+  },
+  "siteName": {
+    "message": "Site name"
+  },
+  "nameHint": {
+    "message": "Optional"
+  },
+  "siteUrl": {
+    "message": "Website URL"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "privacy": {
+    "message": "Only your chosen sites are ranked. Shortcuts and visit counts stay in this Chrome profile and are not uploaded."
+  },
+  "visits": {
+    "message": "$1 visits"
+  },
+  "visit": {
+    "message": "$1 visit"
+  },
+  "empty": {
+    "message": "No shortcuts yet. Add a site in Settings."
+  },
+  "limited": {
+    "message": "Past 30 days · Counts are minimums because the history limit was reached"
+  },
+  "period": {
+    "message": "Last 30 days"
+  },
+  "reading": {
+    "message": "Reading local visit counts…"
+  },
+  "counting": {
+    "message": "Counting local history: $1/$2…"
+  },
+  "stale": {
+    "message": "Could not refresh; showing previous local counts"
+  },
+  "noHistory": {
+    "message": "Could not read Chrome history; showing shortcut order"
+  },
+  "delete": {
+    "message": "Remove"
+  },
+  "deleteSite": {
+    "message": "Remove $1"
+  },
+  "deleted": {
+    "message": "Removed $1."
+  },
+  "notSaved": {
+    "message": "Chrome could not save this change."
+  },
+  "added": {
+    "message": "Added $1."
+  },
+  "invalidUrl": {
+    "message": "Enter a valid HTTP or HTTPS URL without a username or password."
+  },
+  "duplicateUrl": {
+    "message": "This URL is already on your list."
+  },
+  "duplicateDomain": {
+    "message": "This domain already has a shortcut."
+  },
+  "searchWith": {
+    "message": "Search with $1"
+  },
+  "searchError": {
+    "message": "Could not start the search. Try again or use Chrome’s address bar."
+  },
+  "xiaohongshu": {
+    "message": "Xiaohongshu"
+  },
+  "tagline": {
+    "message": "A new tab for familiar places."
+  }
+}

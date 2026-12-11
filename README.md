@@ -10,6 +10,8 @@ A small Chrome new tab that puts the sites you actually use within reach. Perch 
 
 Perch isn't available on the Chrome Web Store. To restore Chrome's normal new tab, disable or remove Perch on the Extensions page. If updating an unpacked install, replace the files in the same directory and click **Reload** to keep your shortcuts.
 
+Perch follows the Chrome interface language: Simplified Chinese for Chinese locales, English otherwise.
+
 ## Search and privacy
 
 - Search uses Chrome's default provider. Select another provider for one search without changing the browser setting.
@@ -19,4 +21,4 @@ Perch isn't available on the Chrome Web Store. To restore Chrome's normal new ta
 
 ## 中文说明
 
-Perch 是一个 Chrome 新标签页扩展。默认跟随 Chrome 搜索引擎，也支持单次换用其他引擎。可在「设置」增删常用站点，再按本机近 30 天访问次数排序；访问记录不上传。安装时在 `chrome://extensions` 打开开发者模式，选择「加载已解压的扩展程序」，选中含有 `manifest.json` 的目录。
+Perch 是一个 Chrome 新标签页扩展。界面跟随 Chrome 语言，中文使用简体中文，其他语言使用英文。默认跟随 Chrome 搜索引擎，也支持单次换用其他引擎。可在「设置」增删常用站点，再按本机近 30 天访问次数排序；访问记录不上传。安装时在 `chrome://extensions` 打开开发者模式，选择「加载已解压的扩展程序」，选中含有 `manifest.json` 的目录。

@@ -2,3 +2,5 @@
 form#search{height:auto;display:block;text-align:center;box-shadow:none;border:0;background:transparent;padding:0}.search-field{display:flex;align-items:center;gap:12px;padding:0 14px 0 17px;height:49px;border:1px solid var(--border);border-radius:999px;background:var(--bg);box-shadow:0 1px 6px var(--shadow)}.search-field:focus-within{border-color:var(--blue)}#search svg{stroke:#9aa0a6}.search-submit{margin-top:23px;background:#f8f9fa;color:#3c4043;border:1px solid #f8f9fa;border-radius:4px;height:36px;min-width:64px;font:14px Arial,"PingFang SC",sans-serif;padding:0 16px}.search-submit:hover{background:#f8f9fa;border-color:#dadce0;box-shadow:0 1px 1px #0001;color:#202124}.search-submit:focus-visible{outline:1px solid var(--blue);outline-offset:1px}@media(prefers-color-scheme:dark){.search-submit,.search-submit:hover{background:#303134;color:#e8eaed;border-color:#303134}.search-submit:hover{border-color:#5f6368}}
 
 h1 .brand{width:.85em;height:.85em;object-fit:contain;vertical-align:-.03em;margin-right:.15em}
+
+.tagline{text-align:center;margin:44px 0 0;padding-bottom:4px;color:var(--muted);font-size:12px;letter-spacing:.015em}

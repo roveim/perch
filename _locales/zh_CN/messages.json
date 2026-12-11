@@ -1,0 +1,119 @@
+{
+  "description": {
+    "message": "新标签页的本机常用网站导航与搜索。"
+  },
+  "title": {
+    "message": "新标签页 · Perch"
+  },
+  "searchWeb": {
+    "message": "搜索网页"
+  },
+  "search": {
+    "message": "搜索"
+  },
+  "engine": {
+    "message": "本次搜索引擎"
+  },
+  "follow": {
+    "message": "跟随 Chrome"
+  },
+  "baidu": {
+    "message": "百度"
+  },
+  "popular": {
+    "message": "常用网站"
+  },
+  "shortcuts": {
+    "message": "快捷方式"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "engineHint": {
+    "message": "每次打开新标签页都跟随 Chrome。选其他引擎只用于本次搜索，不改 Chrome 设置。"
+  },
+  "manage": {
+    "message": "管理网站"
+  },
+  "siteName": {
+    "message": "网站名称"
+  },
+  "nameHint": {
+    "message": "只填网址也可以"
+  },
+  "siteUrl": {
+    "message": "网址"
+  },
+  "add": {
+    "message": "添加"
+  },
+  "privacy": {
+    "message": "只对你保留的网站排序。列表、排序和访问次数都留在当前 Chrome 配置，不上传。"
+  },
+  "visits": {
+    "message": "$1 次"
+  },
+  "visit": {
+    "message": "$1 次"
+  },
+  "empty": {
+    "message": "还没有网站，可点「设置」添加。"
+  },
+  "limited": {
+    "message": "近 30 天 · 历史记录过多，次数为下限"
+  },
+  "period": {
+    "message": "近 30 天"
+  },
+  "reading": {
+    "message": "正在读取本机访问次数…"
+  },
+  "counting": {
+    "message": "正在统计本机历史 $1/$2…"
+  },
+  "stale": {
+    "message": "暂未更新，显示上次本机统计"
+  },
+  "noHistory": {
+    "message": "无法读取 Chrome 历史，暂按列表顺序显示"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "deleteSite": {
+    "message": "删除 $1"
+  },
+  "deleted": {
+    "message": "已删除 $1。"
+  },
+  "notSaved": {
+    "message": "Chrome 没能保存此次更改。"
+  },
+  "added": {
+    "message": "已添加 $1。"
+  },
+  "invalidUrl": {
+    "message": "请输入有效的 HTTP 或 HTTPS 网址，且不要包含账号或密码。"
+  },
+  "duplicateUrl": {
+    "message": "这个网址已在列表里。"
+  },
+  "duplicateDomain": {
+    "message": "这个域名已有入口。"
+  },
+  "searchWith": {
+    "message": "用 $1 搜索"
+  },
+  "searchError": {
+    "message": "无法开始搜索，请重试或使用 Chrome 地址栏。"
+  },
+  "xiaohongshu": {
+    "message": "小红书"
+  },
+  "tagline": {
+    "message": "新的一页，熟悉的去处。"
+  }
+}

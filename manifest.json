@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Perch",
-  "version": "1.1.5",
-  "description": "新标签页的本机常用网站导航与搜索。",
+  "version": "1.1.6",
+  "description": "__MSG_description__",
   "minimum_chrome_version": "115",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
@@ -20,5 +20,6 @@
     "32": "icons/perch-32.png",
     "48": "icons/perch-48.png",
     "128": "icons/perch-128.png"
-  }
+  },
+  "default_locale": "en"
 }
