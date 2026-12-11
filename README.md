@@ -1,36 +1,26 @@
 # Perch
 
-A small Chrome new tab that puts the sites you actually use within reach. Start with an empty manual list, or opt into recommendations based on your own Chrome history. Pin, hide, add, or remove sites in Settings.
+A quiet Chrome new tab that puts the sites you actually use within reach. Start with an empty manual list, or opt into recommendations based on your own Chrome history on this device.
 
-## Try it
+## Highlights
 
-1. Download and extract this repository, or clone it.
-2. Open `chrome://extensions` in Chrome 115 or later. Turn on **Developer mode** and choose **Load unpacked**.
-3. Select the folder containing `manifest.json`, then open a new tab. If prompted, choose to keep the change.
-
-Perch isn't available on the Chrome Web Store. To restore Chrome's normal new tab, disable or remove Perch on the Extensions page. If updating an unpacked install, replace the files in the same directory and click **Reload** to keep your shortcuts.
-
-Perch follows the Chrome interface language: Simplified Chinese for Chinese locales, English otherwise.
-
-## Keyboard shortcuts
-
-With focus on the page, tap **Ctrl** on Mac, Windows, or Linux to show the shortcuts. Release the key, type a number, then press **Enter** to open the site. Press **Esc** to dismiss the hints.
+- **Grouped by category, one clean row per group**: Built-in on-device categorization across 11 categories (AI, Work, Design, Dev, Search, Media, Video, Learn, Tools, Shop, Other) plus custom categories. Empty categories stay hidden; when more than 4 categories have sites, the top 3 show individually and the rest roll into a single Other row (up to 8 sites per row on desktop).
+- **Real-time rolling 30-day ranking**: In local recommendation mode, Perch renders instantly from cache and quietly refreshes rolling 30-day local visit counts (including today's visits) on this device.
+- **Apple-style frosted Settings & quick card menu**: Two-tab Settings modal (`Sites` / `Layout & Categories`), drag-and-drop category pill ordering, inline rename, cross-category tile dragging, and a `⋮` hover menu on every tile to edit name/URL, switch category, hide for today, or ignore (with instant Undo).
+- **Keyboard-first navigation**: Search box auto-focuses on new tab; press `/` anytime to jump back to search. Hold **Control** to reveal `1`–`9` shortcut badges (`Control + 1~9` opens in current tab, `Control + Shift + 1~9` opens in a new tab).
+- **Localized**: Follows Chrome UI language automatically (`en`, `zh_CN`, `zh_TW`).
 
 ## Search and privacy
 
-- Search uses Chrome's default provider. Select another provider for one search without changing the browser setting.
-- On opt-in, Perch samples the last 30 completed days (UTC+8), counts visits made on this device only, and recommends up to 12 public-looking hostnames. Counts are approximate; a label indicates when collection hits its cap. Offline domain filtering excludes known internal suffixes and IP addresses but cannot verify public reachability. Manual mode does not read Chrome history.
-- Settings and sampled domain counts stay in this Chrome profile. Raw history URLs and page titles are not saved. There's no account, backend, or analytics. Perch does not transmit browsing history. Your query goes to your chosen search provider only when you submit it.
-- The repository includes no personal shortcuts, imported browser data, or private configuration.
+- Search uses Chrome's default search engine via `chrome.search.query`. You can optionally pick another engine for a single query without changing Chrome's default setting.
+- On opt-in, Perch samples the rolling last 30 days of local visits on this device and filters out internal/private domains, IP addresses, and auth/CDN noise subdomains. Manual mode does not read Chrome history.
+- Icons use Chrome's local `/_favicon/` API (`size=64`) with automatic blank-icon detection and initial-letter fallback — no external favicon requests.
+- Settings, shortcuts, and cached counts stay strictly in your Chrome profile (`connect-src 'none'`). There is no account, backend, or analytics.
 
 ## 中文说明
 
-Perch 是一个 Chrome 新标签页扩展。界面跟随 Chrome 语言，中文使用简体中文，其他语言使用英文。默认跟随 Chrome 搜索引擎，也支持单次换用其他引擎。可从空列表手动添加或选择按本机近 30 天历史推荐；访问记录不上传。可在「设置」固定、隐藏或增删站点。安装时在 `chrome://extensions` 打开开发者模式，选择「加载已解压的扩展程序」，选中含有 `manifest.json` 的目录。
+Perch 是一个极简的 Chrome 新标签页扩展，界面自动跟随 Chrome 语言（英文 / 简体中文 / 繁体中文）。
 
-在新标签页内轻按并松开 Ctrl 键，即可显示站点编号。输入编号并按 Enter 打开；按 Esc 关闭提示。
-
-Website names come from short titles or repeated title fragments in local Chrome history. Only the selected short label is cached, not full URLs or original title lists. Icons use Chrome’s local favicon API, not an external lookup service.
-
-Site categories are inferred on-device from the hostname. Edit a site's category in Manage sites. The filters only show categories with sites. Drag a shortcut to move it and keep its new position; Restore order returns to the default.
-
-Grid is the default, with grouped layout and optional category filters under Manage sites. Hover over or focus a shortcut to see its visit count and actions. Hide a suggestion for today or exclude the site until restored in Ignored sites; Undo is available immediately. Drag a shortcut to keep it at its new position while the rest continue ranking. In grouped layout, drag within a group. Press / to focus the search field.
+- **按分类分组展示**：内置 11 大类本地自动归类（AI / 工作 / 设计 / 开发 / 搜索 / 媒体 / 影音 / 学习 / 工具 / 购物 / 其他）并支持自定义分类、拖拽调整分类顺序；主页最多展示 4 组（超出自动汇总为末行「其他」），每行最多 8 个不折行。
+- **实时滚动近 30 天统计**：开启「按本机历史推荐」后，缓存秒开并后台实时重算近 30 天（含当天）本机访问次数，不上传任何历史记录。
+- **快捷操作与键盘直达**：搜索框自动聚焦，按 `/` 随时跳回搜索；按住 `Ctrl` 显示 `1–9` 编号，`Ctrl + 1~9` 当前页直达，`Ctrl + Shift + 1~9` 新标签页打开；悬停卡片右上角「⋮」可编辑名称/网址、改分类、今日隐藏或删除忽略（支持撤销）。

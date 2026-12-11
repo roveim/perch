@@ -1,12 +1,167 @@
-export const CATEGORIES=["ai","work","design","search","social","other"];
-const patterns=[
- ["ai",["chatgpt.com","openai.com","claude.ai","gemini.google.com","antigravity.google.com","muse.ai","perplexity.ai","copilot.microsoft.com","poe.com","deepseek.com","qwen.ai"]],
- ["work",["notion.com","notion.so","docs.dingtalk.com","dingtalk.com","larksuite.com","feishu.cn","mail.google.com","drive.google.com","docs.google.com","calendar.google.com","github.com","slack.com","atlassian.net","trello.com","linear.app","dropbox.com"]],
- ["design",["figma.com","canva.com","behance.net","dribbble.com","adobe.com","framer.com","sketch.com","penpot.app"]],
- ["social",["x.com","twitter.com","xiaohongshu.com","xhslink.com","weibo.com","weibo.cn","threads.com","threads.net","instagram.com","facebook.com","linkedin.com","reddit.com","tiktok.com","bilibili.com","youtube.com","youtu.be","douyin.com","kwai.com","kuaishou.com","discord.com","pinterest.com","mastodon.social","bsky.app"]],
- ["search",["google.com","bing.com","baidu.com","duckduckgo.com","search.yahoo.com","search.brave.com","kagi.com","ecosia.org"]]
+import { key, safeURL } from "./ranking.mjs";
+
+export const CATEGORIES = [
+  "ai",
+  "work",
+  "design",
+  "dev",
+  "search",
+  "media",
+  "video",
+  "learn",
+  "tool",
+  "shop",
+  "other"
 ];
-export function categoryFor(url){
- const host=new URL(url).hostname.toLowerCase().replace(/\.$/,"");
- return patterns.find(([,domains])=>domains.some(x=>host===x||host.endsWith("."+x)))?.[0]??"other";
+
+const CAT_RULES = [
+  {
+    id: "ai",
+    hosts: [
+      "notion.com", "notion.so", "chatgpt.com", "chat.openai.com", "openai.com",
+      "claude.ai", "anthropic.com", "gemini.google.com", "aistudio.google.com",
+      "antigravity.google.com", "antigravity.google", "muse.ai", "perplexity.ai",
+      "deepseek.com", "kimi.moonshot.cn", "doubao.com", "yuanbao.tencent.com",
+      "poe.com", "grok.com", "cursor.com", "midjourney.com", "huggingface.co",
+      "notebooklm.google.com", "coze.cn", "coze.com", "dify.ai", "v0.dev",
+      "bolt.new", "lovable.dev", "replit.com", "copilot.microsoft.com",
+      "qwen.ai", "tongyi.aliyun.com", "yiyan.baidu.com", "zhipuai.cn",
+      "chatglm.cn", "manus.im", "monica.im", "gamma.app", "runwayml.com",
+      "suno.com", "elevenlabs.io"
+    ],
+    re: /\b(ai|gpt|llm|claude|gemini|deepseek|kimi|perplexity|copilot|notion)\b/i
+  },
+  {
+    id: "design",
+    hosts: [
+      "figma.com", "canva.com", "canva.cn", "dribbble.com", "behance.net",
+      "pinterest.com", "huaban.com", "js.design", "mastergo.com", "lanhuapp.com",
+      "modao.cc", "sketch.com", "framer.com", "webflow.com", "unsplash.com",
+      "pexels.com", "iconfont.cn", "iconpark.oceanengine.com", "adobe.com",
+      "coolors.co", "awwwards.com", "mobbin.com", "spline.design",
+      "excalidraw.com", "miro.com", "processon.com", "penpot.app"
+    ],
+    re: /设计|原型|素材|配色|图标|画板|figma|canva|sketch|framer|dribbble|behance/i
+  },
+  {
+    id: "dev",
+    hosts: [
+      "github.com", "gitlab.com", "bitbucket.org", "stackoverflow.com",
+      "developer.mozilla.org", "npmjs.com", "pypi.org", "vercel.com",
+      "netlify.com", "cloudflare.com", "aws.amazon.com", "console.cloud.google.com",
+      "azure.microsoft.com", "docker.com", "supabase.com", "firebase.google.com",
+      "juejin.cn", "csdn.net", "v2ex.com", "leetcode.cn", "leetcode.com",
+      "codepen.io", "codesandbox.io", "postman.com", "linear.app", "sentry.io",
+      "datadoghq.com", "npmjs.org", "yarnpkg.com", "rust-lang.org",
+      "python.org", "go.dev"
+    ],
+    re: /开发|代码|编程|掘金|接口|部署|\b(github|gitlab|vercel|docker|cloud|dev|api|sdk)\b/i
+  },
+  {
+    id: "work",
+    hosts: [
+      "docs.dingtalk.com", "dingtalk.com", "feishu.cn", "larksuite.com",
+      "larkoffice.com", "docs.google.com", "drive.google.com", "calendar.google.com",
+      "atlassian.net", "slack.com", "teams.microsoft.com", "outlook.live.com",
+      "outlook.office.com", "office.com", "yuque.com", "wolai.com", "flowus.cn",
+      "asana.com", "trello.com", "zoom.us", "meet.google.com", "docs.qq.com",
+      "shimo.im", "wps.cn", "kdocs.cn", "work.weixin.qq.com", "teambition.com",
+      "tapd.cn", "ones.cn"
+    ],
+    re: /文档|知识库|办公|会议|日程|飞书|钉钉|协作|审批|绩效|\b(wiki|jira|slack|zoom|wps)\b/i
+  },
+  {
+    id: "search",
+    hosts: [
+      "google.com", "mail.google.com", "baidu.com", "bing.com", "duckduckgo.com",
+      "sogou.com", "so.com", "yandex.com", "yahoo.com", "search.yahoo.com",
+      "search.brave.com", "kagi.com", "ecosia.org", "wikipedia.org",
+      "wolframalpha.com"
+    ],
+    re: /搜索|邮箱|维基|google|gmail|百度|bing/i
+  },
+  {
+    id: "video",
+    hosts: [
+      "youtube.com", "youtu.be", "bilibili.com", "netflix.com", "spotify.com",
+      "music.163.com", "y.qq.com", "iqiyi.com", "v.qq.com", "youku.com",
+      "twitch.tv", "vimeo.com", "douyin.com", "tiktok.com", "kwai.com",
+      "kuaishou.com", "xiaoyuzhoufm.com", "podcasts.apple.com",
+      "music.apple.com", "tv.apple.com", "mgtv.com"
+    ],
+    re: /视频|音乐|播客|影视|直播|哔哩|抖音|\b(youtube|bilibili|netflix|spotify|twitch)\b/i
+  },
+  {
+    id: "media",
+    hosts: [
+      "x.com", "twitter.com", "xiaohongshu.com", "xhslink.com", "weibo.com",
+      "weibo.cn", "zhihu.com", "instagram.com", "facebook.com", "linkedin.com",
+      "reddit.com", "threads.com", "threads.net", "mp.weixin.qq.com",
+      "okjike.com", "sspai.com", "36kr.com", "huxiu.com", "medium.com",
+      "substack.com", "news.ycombinator.com", "theverge.com", "techcrunch.com",
+      "toutiao.com", "jianshu.com", "discord.com", "mastodon.social", "bsky.app"
+    ],
+    re: /小红书|微博|知乎|媒体|资讯|头条|博客|社区|\b(x|twitter|reddit|medium|substack)\b/i
+  },
+  {
+    id: "learn",
+    hosts: [
+      "coursera.org", "edx.org", "udemy.com", "khanacademy.org", "arxiv.org",
+      "scholar.google.com", "weread.qq.com", "dedao.cn", "duolingo.com",
+      "quizlet.com", "ankiweb.net", "douban.com", "goodreads.com", "cnki.net",
+      "icourse163.org", "xuetangx.com", "imooc.com", "geekbang.org"
+    ],
+    re: /学习|课程|论文|读书|阅读|百科|慕课|得到|\b(arxiv|coursera|udemy|scholar)\b/i
+  },
+  {
+    id: "tool",
+    hosts: [
+      "deepl.com", "translate.google.com", "fanyi.baidu.com", "dropbox.com",
+      "pan.baidu.com", "aliyundrive.com", "alipan.com", "quark.cn", "icloud.com",
+      "1password.com", "bitwarden.com", "tinypng.com", "remove.bg",
+      "ilovepdf.com", "smallpdf.com", "speedtest.net", "regex101.com",
+      "json.cn", "time.is", "weather.com", "amap.com", "map.baidu.com",
+      "maps.google.com"
+    ],
+    re: /翻译|网盘|工具|地图|压缩|转换|测速|密码|\b(deepl|dropbox|icloud|pdf|translate)\b/i
+  },
+  {
+    id: "shop",
+    hosts: [
+      "taobao.com", "tmall.com", "jd.com", "amazon.com", "amazon.cn",
+      "pinduoduo.com", "apple.com", "mi.com", "suning.com", "ebay.com",
+      "shopify.com", "smzdm.com", "1688.com", "ctrip.com", "meituan.com",
+      "dianping.com", "fliggy.com", "12306.cn"
+    ],
+    re: /淘宝|天猫|京东|拼多多|购物|商城|外卖|出行|机票|酒店|\b(amazon|ebay|apple|shop)\b/i
+  }
+];
+
+export function categoryFor(url, label = "", categories = null) {
+  const valid = categories ? new Set(categories.map(c => c.id)) : new Set(CATEGORIES);
+  const u = safeURL(url);
+  const host = u ? key(u.hostname) : "";
+  if (host) {
+    for (const rule of CAT_RULES) {
+      if (valid.has(rule.id) && rule.hosts.some(d => host === d || host.endsWith("." + d))) {
+        return rule.id;
+      }
+    }
+  }
+  const text = String(label || "");
+  if (text) {
+    for (const rule of CAT_RULES) {
+      if (valid.has(rule.id) && rule.re.test(text)) return rule.id;
+    }
+    if (categories) {
+      const builtIn = new Set(CATEGORIES);
+      const lower = text.toLowerCase();
+      for (const c of categories) {
+        if (!builtIn.has(c.id) && c.label.length >= 2 && lower.includes(c.label.toLowerCase())) {
+          return c.id;
+        }
+      }
+    }
+  }
+  return valid.has("other") ? "other" : "";
 }

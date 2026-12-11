@@ -1,359 +1,108 @@
 {
-  "description": {
-    "message": "A new tab for familiar places."
-  },
-  "title": {
-    "message": "New Tab"
-  },
-  "searchWeb": {
-    "message": "Search the web"
-  },
-  "search": {
-    "message": "Search"
-  },
-  "engine": {
-    "message": "Search engine for this query"
-  },
-  "follow": {
-    "message": "Search"
-  },
-  "baidu": {
-    "message": "Baidu"
-  },
-  "popular": {
-    "message": "Frequently visited sites"
-  },
-  "shortcuts": {
-    "message": "Shortcuts"
-  },
-  "settings": {
-    "message": "Settings"
-  },
-  "close": {
-    "message": "Close"
-  },
-  "engineHint": {
-    "message": "New tabs follow Chrome’s default search engine. Choosing another engine applies only to this search and does not change Chrome settings."
-  },
-  "manage": {
-    "message": "Manage sites"
-  },
-  "siteName": {
-    "message": "Site name"
-  },
-  "nameHint": {
-    "message": "Optional"
-  },
-  "siteUrl": {
-    "message": "Website URL"
-  },
-  "add": {
-    "message": "Add"
-  },
-  "privacy": {
-    "message": "Shortcuts and visit counts stay in this Chrome profile. Nothing from your browsing history is uploaded."
-  },
-  "visits": {
-    "message": "$1 visits"
-  },
-  "visit": {
-    "message": "$1 visit"
-  },
-  "empty": {
-    "message": "No shortcuts yet. Add a site in Settings."
-  },
-  "limited": {
-    "message": "Past 30 days · Counts are minimums because the history limit was reached"
-  },
-  "period": {
-    "message": "Last 30 days"
-  },
-  "reading": {
-    "message": "Updating shortcuts…"
-  },
-  "counting": {
-    "message": "Counting local history: $1/$2…"
-  },
-  "stale": {
-    "message": "Showing previous results"
-  },
-  "noHistory": {
-    "message": "Shortcuts couldn’t be updated"
-  },
-  "delete": {
-    "message": "Remove"
-  },
-  "deleteSite": {
-    "message": "Remove $1"
-  },
-  "deleted": {
-    "message": "Removed $1."
-  },
-  "notSaved": {
-    "message": "Chrome could not save this change."
-  },
-  "added": {
-    "message": "Added $1."
-  },
-  "invalidUrl": {
-    "message": "Enter a valid HTTP or HTTPS URL without a username or password."
-  },
-  "duplicateUrl": {
-    "message": "This URL is already on your list."
-  },
-  "duplicateDomain": {
-    "message": "This domain already has a shortcut."
-  },
-  "searchWith": {
-    "message": "Search with $1"
-  },
-  "searchError": {
-    "message": "Could not start the search. Try again or use Chrome’s address bar."
-  },
-  "xiaohongshu": {
-    "message": "Xiaohongshu"
-  },
-  "shortcutHelp": {
-    "message": "Type a number, then press Enter."
-  },
-  "shortcutNumber": {
-    "message": "Shortcut $1: press Enter to open. Esc cancels."
-  },
-  "shortcutInvalid": {
-    "message": "No shortcut has that number. Try again or press Esc."
-  },
-  "onboardTitle": {
-    "message": "Make this new tab yours"
-  },
-  "onboardPrivacy": {
-    "message": "Perch can suggest sites from your last 30 days of Chrome history on this device. History is never uploaded. Or start with a blank list and add your own."
-  },
-  "startAuto": {
-    "message": "Recommend from this device"
-  },
-  "startManual": {
-    "message": "Start manually"
-  },
-  "listMode": {
-    "message": "Shortcut mode"
-  },
-  "manualMode": {
-    "message": "Manual list"
-  },
-  "autoMode": {
-    "message": "Local recommendations"
-  },
-  "modePrivacy": {
-    "message": "Recommendations use history only on this device. Manual mode does not read history. Pinned sites are kept in both modes."
-  },
-  "restoreHidden": {
-    "message": "Restore hidden suggestions"
-  },
-  "pin": {
-    "message": "Pin"
-  },
-  "pinSite": {
-    "message": "Pin $1"
-  },
-  "pinned": {
-    "message": "Pinned $1."
-  },
-  "hide": {
-    "message": "Hide"
-  },
-  "hideSite": {
-    "message": "Hide $1"
-  },
-  "hiddenSite": {
-    "message": "Hidden $1."
-  },
-  "autoEmpty": {
-    "message": "No public site suggestions yet. You can add a site in Settings."
-  },
-  "autoApprox": {
-    "message": "Last 30 days · Approximate counts"
-  },
-  "autoLimited": {
-    "message": "Last 30 days · Limited history sample"
-  },
-  "resetOrder": {
-    "message": "Restore order"
-  },
-  "moveEarlier": {
-    "message": "Move $1 earlier",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
-  "moveLater": {
-    "message": "Move $1 later",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
-  "orderNotSaved": {
-    "message": "Couldn’t save the site order"
-  },
-  "addSiteHeading": {
-    "message": "Add a site"
-  },
-  "shownSites": {
-    "message": "Shown on this page"
-  },
-  "categories": {
-    "message": "Site categories"
-  },
-  "cat_all": {
-    "message": "All"
-  },
-  "cat_ai": {
-    "message": "AI"
-  },
-  "cat_work": {
-    "message": "Work"
-  },
-  "cat_design": {
-    "message": "Design"
-  },
-  "cat_search": {
-    "message": "Search"
-  },
-  "cat_other": {
-    "message": "Other"
-  },
-  "categoryFor": {
-    "message": "Category for $1",
-    "placeholders": {
-      "label": {
-        "content": "$1"
-      }
-    }
-  },
-  "categoryAuto": {
-    "message": "Auto: $1",
-    "placeholders": {
-      "label": {
-        "content": "$1"
-      }
-    }
-  },
-  "cat_social": {
-    "message": "Social media"
-  },
-  "layoutHeading": {
-    "message": "Page layout"
-  },
-  "layoutGrouped": {
-    "message": "Grouped"
-  },
-  "layoutFlat": {
-    "message": "Grid"
-  },
-  "showFilters": {
-    "message": "Show category filters"
-  },
-  "editCategories": {
-    "message": "Categories"
-  },
-  "categoryName": {
-    "message": "Category name"
-  },
-  "addCategory": {
-    "message": "Add category"
-  },
-  "saveCategory": {
-    "message": "Save"
-  },
-  "deleteCategory": {
-    "message": "Delete category $1",
-    "placeholders": {
-      "label": {
-        "content": "$1"
-      }
-    }
-  },
-  "cardRemove": {
-    "message": "Remove $1",
-    "placeholders": {
-      "label": {
-        "content": "$1"
-      }
-    }
-  },
-  "moreFor": {
-    "message": "More actions for $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "cardActions": {
-    "message": "Site actions"
-  },
-  "layoutCategory": {
-    "message": "Category"
-  },
-  "removeFromPage": {
-    "message": "Remove from this page"
-  },
-  "dismissToday": {
-    "message": "Hide for today"
-  },
-  "blockSite": {
-    "message": "Don't recommend this site"
-  },
-  "removedNotice": {
-    "message": "$value$ removed.",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "blockedNotice": {
-    "message": "$value$ won't be recommended.",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "undo": {
-    "message": "Undo"
-  },
-  "undoDone": {
-    "message": "Change undone."
-  },
-  "ignoredSites": {
-    "message": "Ignored sites ($value$)",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "restoreOne": {
-    "message": "Restore"
-  },
-  "restoreDomain": {
-    "message": "Restore $value$",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "restoredDomain": {
-    "message": "$value$ can be recommended again.",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  }
+  "description": { "message": "A new tab for familiar places." },
+  "title": { "message": "New Tab" },
+  "searchWeb": { "message": "Search the web" },
+  "searchPlaceholder": { "message": "Search the web" },
+  "search": { "message": "Search" },
+  "engine": { "message": "Search engine" },
+  "follow": { "message": "Search" },
+  "baidu": { "message": "Baidu" },
+  "popular": { "message": "Frequently visited sites" },
+  "shortcuts": { "message": "Shortcuts" },
+  "settings": { "message": "Manage sites" },
+  "close": { "message": "Close" },
+  "engineHint": { "message": "Uses Chrome’s default unless you choose another for this search." },
+  "manage": { "message": "Manage sites" },
+  "tabSites": { "message": "Sites" },
+  "tabLayout": { "message": "Layout & Categories" },
+  "siteName": { "message": "Name" },
+  "nameHint": { "message": "Optional" },
+  "siteUrl": { "message": "URL" },
+  "add": { "message": "Add" },
+  "privacy": { "message": "Data stays in this Chrome profile. Nothing is uploaded." },
+  "visits": { "message": "$1 visits" },
+  "visit": { "message": "$1 visit" },
+  "empty": { "message": "No shortcuts yet. Open Settings to add a site." },
+  "emptyCategory": { "message": "No sites in this category yet. Adjust categories in Settings." },
+  "limited": { "message": "Last 30 days · History limit reached" },
+  "period": { "message": "Last 30 days" },
+  "reading": { "message": "Updating shortcuts…" },
+  "stale": { "message": "Showing previous results" },
+  "noHistory": { "message": "Shortcuts couldn’t be updated" },
+  "delete": { "message": "Remove" },
+  "deleteSite": { "message": "Remove $1" },
+  "notSaved": { "message": "Couldn’t save changes." },
+  "added": { "message": "Added $1." },
+  "invalidUrl": { "message": "Enter a valid HTTP or HTTPS URL without a username or password." },
+  "duplicateUrl": { "message": "This URL is already on your list." },
+  "duplicateDomain": { "message": "This domain already has a shortcut." },
+  "searchError": { "message": "Could not start the search. Try again or use Chrome’s address bar." },
+  "onboardTitle": { "message": "Make this new tab yours" },
+  "onboardPrivacy": { "message": "Perch can suggest sites from your last 30 days of Chrome history on this device. History is never uploaded. Or start with a blank list and add your own." },
+  "startAuto": { "message": "Recommend from this device" },
+  "startManual": { "message": "Start manually" },
+  "autoRecommend": { "message": "Local recommendations" },
+  "autoRecommendDesc": { "message": "Suggest frequently visited public sites from your last 30 days of local history" },
+  "autoEnabled": { "message": "Enabled local recommendations." },
+  "autoDisabled": { "message": "Switched to manual mode." },
+  "pin": { "message": "Pin" },
+  "pinSite": { "message": "Pin $1" },
+  "pinned": { "message": "Pinned $1." },
+  "autoEmpty": { "message": "No public site suggestions yet. You can add a site in Settings." },
+  "resetOrder": { "message": "Restore order" },
+  "shownSites": { "message": "Saved & visible sites" },
+  "homeDisplay": { "message": "Home display" },
+  "layoutHeading": { "message": "Layout" },
+  "layoutDesc": { "message": "Show sites grouped by category or in a flat grid" },
+  "layoutGrouped": { "message": "Grouped" },
+  "layoutFlat": { "message": "Grid" },
+  "layoutChangedGrouped": { "message": "Switched to grouped layout." },
+  "layoutChangedFlat": { "message": "Switched to flat grid." },
+  "showFilters": { "message": "Bottom category bar" },
+  "showFiltersDesc": { "message": "Show category filter pills below shortcuts" },
+  "filtersShown": { "message": "Category bar shown." },
+  "filtersHidden": { "message": "Category bar hidden." },
+  "searchSection": { "message": "Search" },
+  "searchEngineTitle": { "message": "Engine for next search" },
+  "editCategories": { "message": "Categories" },
+  "categoryName": { "message": "New category name" },
+  "categoryTip": { "message": "Click a name to rename, drag pills to reorder rows. Empty categories stay hidden." },
+  "categoryExists": { "message": "Category “$1” already exists." },
+  "categoryAdded": { "message": "Added category “$1”." },
+  "categoryRenamed": { "message": "Renamed category to “$1”." },
+  "categoryDeleted": { "message": "Deleted category “$1”." },
+  "categoryOrderUpdated": { "message": "Updated category order." },
+  "siteCategoryUpdated": { "message": "Moved $1 to “$2”." },
+  "uncategorized": { "message": "Uncategorized" },
+  "saveCategory": { "message": "Save" },
+  "cancel": { "message": "Cancel" },
+  "deleteCategory": { "message": "Delete category $1" },
+  "editCategory": { "message": "Rename category $1" },
+  "cat_all": { "message": "All" },
+  "cat_ai": { "message": "AI" },
+  "cat_work": { "message": "Work" },
+  "cat_design": { "message": "Design" },
+  "cat_dev": { "message": "Dev" },
+  "cat_search": { "message": "Search" },
+  "cat_media": { "message": "Media" },
+  "cat_video": { "message": "Video" },
+  "cat_learn": { "message": "Learn" },
+  "cat_tool": { "message": "Tools" },
+  "cat_shop": { "message": "Shop" },
+  "cat_other": { "message": "Other" },
+  "categoryFor": { "message": "Category for $1" },
+  "moreFor": { "message": "More actions for $1" },
+  "editShortcut": { "message": "Edit shortcut" },
+  "layoutCategory": { "message": "Category" },
+  "dismissToday": { "message": "Hide for today" },
+  "removeAndIgnore": { "message": "Remove (don’t suggest again)" },
+  "removedNotice": { "message": "Removed $1." },
+  "blockedNotice": { "message": "$1 won’t be suggested again." },
+  "undo": { "message": "Undo" },
+  "undoDone": { "message": "Change undone." },
+  "ignoredSites": { "message": "Ignored sites" },
+  "ignoredCount": { "message": "$1 · Click to expand" },
+  "restoreOne": { "message": "Restore" },
+  "restoreDomain": { "message": "Restore $1" },
+  "restoredDomain": { "message": "Restored $1." }
 }

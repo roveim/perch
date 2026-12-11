@@ -1,468 +1,1214 @@
-import {normalizePinnedOrder,applyPinnedOrder,movePinnedSite} from "./pinned-order.mjs";
-import {CATEGORIES,categoryFor} from "./categories.mjs";
-import {hostLabel} from "./site-names.mjs";
-import {bounds,normalizeAdded} from "./ranking.mjs";
-import {MAX_RECOMMENDED,publicDomain,recommend,excludedHost} from "./recommendations.mjs";
-const by=id=>document.getElementById(id), el=(tag,cls)=>Object.assign(document.createElement(tag),{className:cls??""});
-const ui=chrome.i18n.getUILanguage();
-const language=/^zh(?:[-_]|$)/i.test(ui)?"zh-CN":"en";
-const t=(key,...subs)=>chrome.i18n.getMessage(key,subs.map(String));
-document.documentElement.lang=language;
-for(const item of document.querySelectorAll("[data-msg]"))item.textContent=t(item.dataset.msg);
-for(const [data,attr] of [["aria","aria-label"],["title","title"],["placeholder","placeholder"]]){
- for(const item of document.querySelectorAll("[data-"+data+"]"))item.setAttribute(attr,t(item.dataset[data]));
+import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
+import { CATEGORIES, categoryFor } from "./categories.mjs";
+import { hostLabel } from "./site-names.mjs";
+import { DAY, bounds, key, normalizeAdded, safeURL } from "./ranking.mjs";
+import { MAX_RECOMMENDED, publicDomain, recommend, excludedHost } from "./recommendations.mjs";
+
+const by = id => document.getElementById(id);
+const el = (tag, cls) => Object.assign(document.createElement(tag), { className: cls ?? "" });
+const ui = chrome.i18n.getUILanguage();
+const language = /^zh[-_](TW|HK|MO|Hant)/i.test(ui) ? "zh-TW" : /^zh(?:[-_]|$)/i.test(ui) ? "zh-CN" : "en";
+const t = (msgKey, ...subs) => chrome.i18n.getMessage(msgKey, subs.map(String)) || msgKey;
+
+document.documentElement.lang = language;
+for (const item of document.querySelectorAll("[data-msg]")) {
+  item.textContent = t(item.dataset.msg);
 }
-const nameKeys=new Map([["baidu","baidu"],["xhs","xiaohongshu"]]);
-const labelFor=item=>siteLabels.get(item.id)||item.customLabel||(item.custom!==true&&nameKeys.has(item.id)?t(nameKeys.get(item.id)):item.label);
-const store=chrome.storage.local, fmt=new Intl.NumberFormat(language);
-let siteOrder=[],draggedID=null,highlighted=null,activeCategory="all",categoryOverrides=new Map(),customCategories=new Map(),layout="flat",showFilters=false;
-let pinned=[], hidden=new Set(), mode=null, aggregate=null, revision=0, loading=false, failed=false;
-let iconPages=new Map(),siteLabels=new Map(),fixedLabels=new Map(),dismissed=new Map(), undoRemoval=null, menuAnchor=null, menuItem=null;
-const CACHE_MS=10*60*1000;
-function rows(){
- const matched=new Set(pinned.map(item=>publicDomain(item.url)).filter(Boolean));
- const ranked=aggregate?.domains??[], lookup=new Map(ranked.map(row=>[row[0],row]));
- const fixed=new Set(siteOrder.map(entry=>entry.id));
- const allowed=domain=>!matched.has(domain)&&!excludedHost(domain,hidden)&&(dismissed.get("auto-"+domain)||0)<=Date.now();
- const fixedRows=[...fixed].filter(id=>id.startsWith("auto-")).map(id=>id.slice(5))
-  .filter(domain=>publicDomain("https://"+domain+"/")===domain&&allowed(domain))
-  .map(domain=>lookup.get(domain)??[domain,undefined,fixedLabels.get("auto-"+domain)||hostLabel(domain)]);
- const auto=mode==="auto"?[...fixedRows,...ranked.filter(([domain])=>!fixed.has("auto-"+domain)&&allowed(domain))
-  .slice(0,Math.max(0,MAX_RECOMMENDED-fixedRows.length))]
- .map(([domain,count,label])=>({id:"auto-"+domain,domain,label:label||hostLabel(domain),url:"https://"+domain+"/",auto:true,count})):[];
- const counts=new Map((aggregate?.domains??[]).map(([domain,count])=>[domain,count]));
- const natural=[...pinned.filter(v=>!excludedHost(publicDomain(v.url),hidden)).map(v=>({...v,count:mode==="auto"?counts.get(publicDomain(v.url)):undefined})),...auto];
- return applyPinnedOrder(natural.filter(item=>(dismissed.get(item.id)||0)<=Date.now()),siteOrder);
-}
-function safeURL(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password;}catch{return false;}}
-function faviconURL(page){
- const u=new URL(chrome.runtime.getURL("/_favicon/"));
- u.searchParams.set("pageUrl",page);
- u.searchParams.set("size","32");
- return u.href;
-}
-function readIcon(src){
- return new Promise(resolve=>{
-  const image=new Image();
-  image.onload=()=>{
-   try{
-    const canvas=document.createElement("canvas");canvas.width=canvas.height=32;
-    const context=canvas.getContext("2d");context.drawImage(image,0,0,32,32);
-    resolve(canvas.toDataURL());
-   }catch{resolve(null);}
-  };
-  image.onerror=()=>resolve(null);image.src=src;
- });
-}
-let emptyIcon;
-async function drawSiteIcon(item,icon,initials,circ){
- try{
-  const url=new URL(item.url), plain=url.hostname.replace(/^www\./,"");
-  url.hash="";
-  const alternate=new URL(url);alternate.hostname=url.hostname===plain?"www."+plain:plain;
-  const list=[url.href,...(iconPages.get(item.domain??publicDomain(item.url))??[]),url.origin+"/"];
-  if(publicDomain(alternate.href))list.push(alternate.origin+"/");
-  if(url.protocol==="https:"&&publicDomain(url.href)){const legacy=new URL(url);legacy.protocol="http:";list.push(legacy.origin+"/");}
-  emptyIcon??=readIcon(faviconURL("https://perch-favicon-missing.invalid/"));
-  const missing=await emptyIcon;
-  for(const page of new Set(list)){
-   if(!circ.isConnected)return;
-   const src=faviconURL(page), pixels=await readIcon(src);
-   if(!pixels||pixels===missing)continue;
-   if(!circ.isConnected)return;
-   icon.addEventListener("load",()=>{icon.hidden=false;initials.hidden=true;},{once:true});
-   circ.append(icon);icon.src=src;return;
+for (const [data, attr] of [["aria", "aria-label"], ["title", "title"], ["placeholder", "placeholder"]]) {
+  for (const item of document.querySelectorAll("[data-" + data + "]")) {
+    item.setAttribute(attr, t(item.dataset[data]));
   }
- }catch{}
 }
-const categoryIDs=()=>[...CATEGORIES.filter(x=>x!=="other"),...customCategories.keys(),"other"];
-const catName=id=>customCategories.get(id)??t("cat_"+id);
-const validCategory=id=>CATEGORIES.includes(id)||customCategories.has(id);
-function siteCategory(item){return categoryOverrides.get(item.id)??categoryFor(item.url);}
-function filtered(items){return activeCategory==="all"?items:items.filter(item=>siteCategory(item)===activeCategory);}
-function categoryTabs(items){
- const target=by("categories"),used=new Set(items.map(siteCategory)), restore=document.activeElement?.dataset.category;
- if(!showFilters||activeCategory!=="all"&&!used.has(activeCategory))activeCategory="all";
- const shown=showFilters&&items.length?["all",...categoryIDs().filter(cat=>used.has(cat))]:[];
- target.replaceChildren(...shown.map(cat=>{
-  const b=el("button","quiet category-tab");b.type="button";b.dataset.category=cat;b.textContent=catName(cat);
-  b.setAttribute("aria-pressed",String(activeCategory===cat));
-  b.addEventListener("click",()=>{activeCategory=cat;show();});return b;
- }));
- target.hidden=!shown.length;
- if(restore)target.querySelector('[data-category="'+(shown.includes(restore)?restore:"all")+'"]')?.focus({preventScroll:true});
+
+const store = chrome.storage.local;
+const fmt = new Intl.NumberFormat(language);
+const MAX_GROUPS = 4;
+const MAX_PER_ROW = 8;
+
+const defaultCategories = () => CATEGORIES.map(id => ({ id, label: t("cat_" + id) }));
+
+let categories = defaultCategories();
+let removedCatIds = [];
+let siteOrder = [];
+let categoryOverrides = new Map();
+let pinned = [];
+let hidden = new Set();
+let mode = null; // null | "auto" | "manual"
+let groupCats = true;
+let showCats = false;
+let activeCat = "all";
+let aggregate = null;
+let revision = 0;
+let loading = false;
+let failed = false;
+let iconPages = new Map();
+let siteLabels = new Map();
+let fixedLabels = new Map();
+let dismissed = new Map();
+let undoRemoval = null;
+let menuTileEl = null;
+let draggedEl = null;
+let startOrder = [];
+let startCat = null;
+
+function labelFor(item) {
+  return siteLabels.get(item.id) || item.customLabel || item.label;
 }
-function show(){
- closeCardMenu(false);
- const all=rows(),nodes=[];categoryTabs(all);const items=filtered(all);
- const grouped=layout==="grouped"&&activeCategory==="all";
- const groups=grouped?categoryIDs().map(id=>[id,items.filter(site=>siteCategory(site)===id)]).filter(([,v])=>v.length):[[null,items]];
- let siteCount=0;
- for(const [group,list] of groups){
-  if(group){const heading=el("li","site-group");heading.textContent=catName(group);nodes.push(heading);}
-  for(const item of list){if(!safeURL(item.url))continue;
-  const li=el("li"),a=el("a"),circ=el("span","bubble"),label=el("span","label");
-  li.dataset.siteId=item.id;li.dataset.siteCategory=siteCategory(item);a.draggable=true;
-  const display=labelFor(item);a.href=item.url;a.referrerPolicy="no-referrer";a.title=display;
-  const initials=el("span");initials.textContent=[...display][0]?.toUpperCase()??"·";circ.append(initials);
-  const icon=el("img");icon.alt="";icon.draggable=false;icon.decoding="async";icon.hidden=true;
-  drawSiteIcon(item,icon,initials,circ);
-  label.textContent=display;
-  const keyHint=el("span","shortcut-key");
-  keyHint.textContent=String(++siteCount);keyHint.setAttribute("aria-hidden","true");
-  a.append(circ,label);
-  if(typeof item.count==="number"){const n=el("span","count");n.textContent=t(item.count===1?"visit":"visits",fmt.format(item.count));a.append(n);}
-  a.append(keyHint);li.append(a);
-  const more=el("button","card-more");more.type="button";more.textContent="⋯";
-  more.setAttribute("aria-label",t("moreFor",display));more.title=t("moreFor",display);
-  more.setAttribute("aria-expanded","false");more.setAttribute("aria-controls","card-menu");
-  more.addEventListener("click",()=>openCardMenu(item,more));
-  li.append(more);nodes.push(li);
-  }
- }
- cancelKeys();by("sites").replaceChildren(...nodes);
- by("onboard").hidden=mode!==null;
- by("list-mode").value=mode??"manual";
- by("status").textContent=mode===null?"":mode==="manual"?(siteCount?"":t("empty")):
-  failed?(aggregate?t("stale"):t("noHistory")):loading&&!aggregate?t("reading"):
-  !siteCount?t("autoEmpty"):t("period");
+
+function hostsOf(item) {
+  const set = new Set((item.aliases ?? []).map(key));
+  const u = safeURL(item.url);
+  if (u) set.add(key(u.hostname));
+  const pub = publicDomain(item.url);
+  if (pub) set.add(pub);
+  return [...set].filter(Boolean);
 }
-async function refresh(){
- const token=++revision;
- failed=false;loading=false;
- if(mode!=="auto"){show();edit();return;}
- const now=Date.now(),end=bounds(now).end;
- if(iconPages.size&&aggregate?.end===end&&aggregate.domains?.every(row=>typeof row[2]==="string")&&now-aggregate.savedAt<CACHE_MS){show();edit();return;}
- loading=true;show();edit();
- try{
-  const pages=new Map();
-  const result=await recommend(chrome.history,now,pages,new Set(hidden));
-  if(token!==revision||mode!=="auto")return;
-  aggregate=result;iconPages=pages;
-  if(mode==="auto")await store.set({recommendationCache:result}).catch(()=>{});
- }catch{
-  if(token===revision)failed=true;
- }finally{
-  if(token===revision){loading=false;show();edit();}
- }
+
+function siteCategory(item) {
+  const valid = new Set(categories.map(c => c.id));
+  const over = categoryOverrides.get(item.id);
+  if (over && valid.has(over)) return over;
+  if (item.category && valid.has(item.category)) return item.category;
+  return categoryFor(item.url, labelFor(item), categories);
 }
-function edit(){
- const entries=[],items=rows();
- for(const [index,item] of items.entries()){
-  const li=el("li"),txt=el("span"),name=el("strong"),host=el("span","host"),buttons=el("span"),del=el("button","quiet remove");
-  const display=labelFor(item);name.textContent=display;host.textContent=new URL(item.url).hostname;txt.append(name,host);
-  del.textContent=t(item.auto?"hide":"delete");del.type="button";del.setAttribute("aria-label",t(item.auto?"hideSite":"deleteSite",display));
-  del.addEventListener("click",()=>removeSite(item,item.auto));
-  if(item.auto){
-   const pin=el("button","quiet");pin.type="button";pin.textContent=t("pin");pin.setAttribute("aria-label",t("pinSite",display));
-   pin.addEventListener("click",async()=>{
-    const parsed=normalizeAdded(display,item.url,pinned);
-    if(parsed.error){by("notice").textContent=t(parsed.error);return;}
-    pinned.push(parsed.item);siteOrder=siteOrder.map(entry=>entry.id===item.id?{...entry,id:parsed.item.id}:entry);if(categoryOverrides.has(item.id)){categoryOverrides.set(parsed.item.id,categoryOverrides.get(item.id));categoryOverrides.delete(item.id);}hidden.delete(item.domain);await save(t("pinned",display));
-   });
-   buttons.append(pin);
+
+function rows() {
+  const matched = new Set(pinned.map(item => publicDomain(item.url) || key(safeURL(item.url)?.hostname || "")).filter(Boolean));
+  const ranked = aggregate?.domains ?? [];
+  const lookup = new Map(ranked.map(row => [row[0], row]));
+  const fixed = new Set(siteOrder.map(entry => entry.id));
+  const now = Date.now();
+  const allowed = domain => !matched.has(domain) && !matched.has(key(domain)) && !excludedHost(domain, hidden) && (dismissed.get("auto-" + domain) || 0) <= now;
+
+  const fixedRows = [...fixed]
+    .filter(id => id.startsWith("auto-"))
+    .map(id => id.slice(5))
+    .filter(domain => publicDomain("https://" + domain + "/") === domain && allowed(domain))
+    .map(domain => lookup.get(domain) ?? [domain, undefined, fixedLabels.get("auto-" + domain) || hostLabel(domain)]);
+
+  const auto = mode === "auto"
+    ? [...fixedRows, ...ranked.filter(([domain]) => !fixed.has("auto-" + domain) && allowed(domain)).slice(0, Math.max(0, MAX_RECOMMENDED - fixedRows.length))]
+      .map(([domain, count, label]) => ({
+        id: "auto-" + domain,
+        domain,
+        label: label || hostLabel(domain),
+        url: "https://" + domain + "/",
+        aliases: [key(domain)],
+        auto: true,
+        count
+      }))
+    : [];
+
+  const counts = new Map();
+  for (const [domain, count] of ranked) {
+    counts.set(domain, count);
+    counts.set(key(domain), (counts.get(key(domain)) ?? 0) + count);
   }
-  const arrows=el("span","order-controls");
-  for(const [offset,glyph,key] of [[-1,"↑","moveEarlier"],[1,"↓","moveLater"]]){
-   const button=el("button","quiet");button.type="button";button.textContent=glyph;
-   const neighbor=items[index+offset];button.disabled=!neighbor;
-   button.setAttribute("aria-label",t(key,display));button.title=t(key,display);
-   if(neighbor)button.addEventListener("click",()=>moveSite(item.id,neighbor.id));
-   arrows.append(button);
+
+  const pinnedRows = pinned
+    .filter(v => safeURL(v.url) && !excludedHost(publicDomain(v.url) || key(safeURL(v.url).hostname), hidden))
+    .map(v => {
+      const h = key(safeURL(v.url).hostname);
+      const c = mode === "auto" ? (counts.get(publicDomain(v.url)) ?? counts.get(h)) : undefined;
+      return { ...v, count: c };
+    });
+
+  const natural = [...pinnedRows, ...auto].filter(item => (dismissed.get(item.id) || 0) <= now);
+  natural.sort((a, b) => (b.count ?? -1) - (a.count ?? -1));
+  return applyPinnedOrder(natural, siteOrder);
+}
+
+function faviconURL(page) {
+  if (!chrome?.runtime?.getURL) return "";
+  try {
+    const u = new URL(chrome.runtime.getURL("/_favicon/"));
+    u.searchParams.set("pageUrl", page);
+    u.searchParams.set("size", "64");
+    return u.href;
+  } catch {
+    return "";
   }
-  const category=el("select","site-category");
-  category.setAttribute("aria-label",t("categoryFor",display));
-  for(const value of ["",...categoryIDs()]){
-   const o=el("option");o.value=value;
-   o.textContent=value?catName(value):t("categoryAuto",catName(categoryFor(item.url)));
-   category.append(o);
-  }
-  category.value=categoryOverrides.get(item.id)??"";
-  category.addEventListener("change",async()=>{
-   const value=category.value, old=categoryOverrides.get(item.id);
-   if(value)categoryOverrides.set(item.id,value);else categoryOverrides.delete(item.id);
-   try{await store.set({categoryOverrides:[...categoryOverrides]});show();}
-   catch{if(old)categoryOverrides.set(item.id,old);else categoryOverrides.delete(item.id);category.value=old??"";by("notice").textContent=t("notSaved");}
+}
+
+function readIcon(src) {
+  return new Promise(resolve => {
+    const image = new Image();
+    image.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 32;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(image, 0, 0, 32, 32);
+        resolve(canvas.toDataURL());
+      } catch {
+        resolve(null);
+      }
+    };
+    image.onerror = () => resolve(null);
+    image.src = src;
   });
-  buttons.prepend(category,arrows);buttons.append(del);li.append(txt,buttons);entries.push(li);
- }
- by("edit-list").replaceChildren(...entries);
- by("reset-order").hidden=by("reset-order-top").hidden=!siteOrder.length;
- const ignored=by("ignored-sites"), ignoredList=by("ignored-list"), ignoredOpen=ignored.open;
- ignored.hidden=!hidden.size;
- by("ignored-summary").textContent=t("ignoredSites",fmt.format(hidden.size));
- ignoredList.replaceChildren(...[...hidden].sort().map(domain=>{
-  const li=el("li"),name=el("span"),restore=el("button","quiet");name.textContent=domain;
-  restore.type="button";restore.textContent=t("restoreOne");restore.setAttribute("aria-label",t("restoreDomain",domain));
-  restore.addEventListener("click",async()=>{hidden.delete(domain);const id="auto-"+domain;dismissed.delete(id);
-   if(aggregate)aggregate={...aggregate,savedAt:0};await save(t("restoredDomain",domain));await refresh();});
-  li.append(name,restore);return li;
- }));
- ignored.open=ignoredOpen&&hidden.size>0;
- by("layout-grouped").setAttribute("aria-pressed",String(layout==="grouped"));
- by("layout-flat").setAttribute("aria-pressed",String(layout==="flat"));
- by("filter-switch").checked=showFilters;
- const editor=by("custom-categories");editor.replaceChildren(...[...customCategories].map(([id,title])=>{
-  const form=el("form","category-row"), input=el("input"), ok=el("button","quiet"), del=el("button","quiet remove");
-  input.value=title;input.maxLength=20;input.required=true;input.setAttribute("aria-label",t("categoryName"));
-  ok.textContent=t("saveCategory");ok.type="submit";del.textContent="×";del.type="button";
-  del.setAttribute("aria-label",t("deleteCategory",title));
-  form.addEventListener("submit",e=>{e.preventDefault();const val=input.value.trim();if(val){customCategories.set(id,val);void save();}});
-  del.addEventListener("click",()=>{customCategories.delete(id);for(const [site,value] of categoryOverrides){if(value===id)categoryOverrides.delete(site);}void save();});
-  form.append(input,ok,del);return form;
- }));
 }
-async function save(msg=""){
- const snapshot={shortcutMode:mode,pinnedSites:pinned,hiddenDomains:[...hidden],layout,showFilters,siteOrder,categoryOverrides:[...categoryOverrides],customCategories:[...customCategories],siteLabels:[...siteLabels],fixedLabels:[...fixedLabels].filter(([id])=>siteOrder.some(entry=>entry.id===id)),dismissedSites:[...dismissed].filter(([,until])=>until>Date.now())};
- by("notice").textContent=msg;show();edit();
- try{await store.set(snapshot);}catch{by("notice").textContent=t("notSaved");}
+
+let emptyIcon;
+async function drawSiteIcon(item, icon, initials, container) {
+  try {
+    const u = safeURL(item.url);
+    if (!u) return;
+    u.hash = "";
+    const plain = u.hostname.replace(/^www\./, "");
+    const alternate = new URL(u);
+    alternate.hostname = u.hostname === plain ? "www." + plain : plain;
+    const list = [u.href, ...(iconPages.get(item.domain ?? publicDomain(item.url)) ?? []), u.origin + "/"];
+    if (publicDomain(alternate.href)) list.push(alternate.origin + "/");
+    if (u.protocol === "https:" && publicDomain(u.href)) {
+      const legacy = new URL(u);
+      legacy.protocol = "http:";
+      list.push(legacy.origin + "/");
+    }
+    emptyIcon ??= readIcon(faviconURL("https://perch-favicon-missing.invalid/"));
+    const missing = await emptyIcon;
+    for (const page of new Set(list)) {
+      if (!container.isConnected) return;
+      const src = faviconURL(page);
+      if (!src) return;
+      const pixels = await readIcon(src);
+      if (!pixels || pixels === missing) continue;
+      if (!container.isConnected) return;
+      icon.addEventListener("load", () => { icon.hidden = false; initials.hidden = true; }, { once: true });
+      icon.src = src;
+      return;
+    }
+  } catch {}
 }
-async function setMode(next,open=false){
- mode=next;++revision;
- if(mode!=="auto"){aggregate=null;iconPages.clear();await store.remove("recommendationCache").catch(()=>{});}
- await save();
- const scanning=refresh();
- if(open)by("editor").showModal();
- await scanning;
+
+function makeIconNode(item) {
+  const display = labelFor(item);
+  const initials = el("span", "initials");
+  initials.textContent = [...display][0]?.toUpperCase() ?? "·";
+  const img = el("img");
+  img.alt = "";
+  img.draggable = false;
+  img.decoding = "async";
+  img.hidden = true;
+  return { initials, img };
 }
-by("start-auto").addEventListener("click",()=>setMode("auto"));
-by("start-manual").addEventListener("click",()=>setMode("manual",true));
-by("list-mode").addEventListener("change",()=>setMode(by("list-mode").value==="auto"?"auto":"manual"));
-const cardMenu=by("card-menu");
-function closeCardMenu(restoreFocus=true){
- const anchor=menuAnchor;menuAnchor=null;menuItem=null;
- if(anchor)anchor.setAttribute("aria-expanded","false");
- cardMenu.hidden=true;
- if(restoreFocus&&anchor?.isConnected)anchor.focus({preventScroll:true});
-}
-function focusCard(id){
- [...by("sites").querySelectorAll("[data-site-id]")].find(node=>node.dataset.siteId===id)?.querySelector(".card-more")?.focus({preventScroll:true});
-}
-function openCardMenu(item,anchor){
- if(menuAnchor===anchor){closeCardMenu();return;}
- closeCardMenu(false);cancelKeys();menuAnchor=anchor;menuItem=item;
- anchor.setAttribute("aria-expanded","true");
- by("card-name").value=labelFor(item);
- const select=by("card-category");select.replaceChildren(...["",...categoryIDs()].map(value=>{
-  const o=el("option");o.value=value;o.textContent=value?catName(value):t("categoryAuto",catName(categoryFor(item.url)));return o;
- }));
- select.value=categoryOverrides.get(item.id)??"";
- by("card-block").hidden=!publicDomain(item.url)||mode!=="auto";
- by("card-dismiss").textContent=t(item.auto?"dismissToday":"removeFromPage");
- cardMenu.hidden=false;
- const r=anchor.getBoundingClientRect(),w=cardMenu.offsetWidth,h=cardMenu.offsetHeight;
- cardMenu.style.left=Math.max(10,Math.min(innerWidth-w-10,r.right-w))+"px";
- cardMenu.style.top=Math.max(10,r.bottom+h+14<=innerHeight?r.bottom+6:r.top-h-6)+"px";
- by("card-name").focus({preventScroll:true});
-}
-by("card-fields").addEventListener("submit",async e=>{
- e.preventDefault();const item=menuItem;if(!item)return;
- const name=by("card-name").value.trim();
- if(name)siteLabels.set(item.id,name);else siteLabels.delete(item.id);
- const cat=by("card-category").value;
- if(validCategory(cat))categoryOverrides.set(item.id,cat);else categoryOverrides.delete(item.id);
- await save();focusCard(item.id);
-});
-by("card-dismiss").addEventListener("click",()=>{if(menuItem)void removeSite(menuItem,false);});
-by("card-block").addEventListener("click",()=>{if(menuItem)void removeSite(menuItem,true);});
-document.addEventListener("pointerdown",e=>{if(menuAnchor&&!cardMenu.contains(e.target)&&!menuAnchor.contains(e.target))closeCardMenu(false);});
-document.addEventListener("focusin",e=>{if(menuAnchor&&!cardMenu.contains(e.target)&&!menuAnchor.contains(e.target))closeCardMenu(false);});
-window.addEventListener("resize",()=>closeCardMenu(false));
-window.addEventListener("keydown",e=>{if(menuAnchor&&e.key==="Escape"){e.preventDefault();closeCardMenu();}},true);
-function showUndo(message){
- const panel=by("undo-panel");by("editor-undo").hidden=false;
- by("undo-message").textContent=message;panel.hidden=false;
-}
-function clearUndo(){undoRemoval=null;by("undo-panel").hidden=true;by("editor-undo").hidden=true;}
-async function removeSite(item,block=false){
- const domain=publicDomain(item.url), index=pinned.findIndex(site=>site.id===item.id);
- if(block&&!domain)return;
- const oldEntry=siteOrder.find(entry=>entry.id===item.id);
- const previousDismiss=dismissed.get(item.id), alreadyHidden=domain&&hidden.has(domain);
- undoRemoval={item,index,site:pinned[index],domain,block,previousDismiss,alreadyHidden,oldEntry};
- if(index>=0){pinned=pinned.filter(site=>site.id!==item.id);siteOrder=siteOrder.filter(entry=>entry.id!==item.id);}
- if(block){
-  ++revision;hidden.add(domain);iconPages.delete(domain);
-  if(aggregate)aggregate={...aggregate,domains:aggregate.domains.filter(([key])=>!excludedHost(key,hidden)),savedAt:0};
- }else if(item.auto){dismissed.set(item.id,bounds(Date.now()).end+86400000);}
- const message=t(block?"blockedNotice":"removedNotice",labelFor(item));
- showUndo(message);
- await save(message);
- if(block&&mode==="auto"){if(aggregate)await store.set({recommendationCache:aggregate}).catch(()=>{});await refresh();}
- if(!by("editor").open)by("undo-action").focus({preventScroll:true});
- else by("editor-undo").focus({preventScroll:true});
-}
-async function undoLast(){
- const old=undoRemoval;if(!old)return;clearUndo();
- const {item,index,site,domain,block,previousDismiss,alreadyHidden,oldEntry}=old;
- if(site&&!pinned.some(x=>x.id===item.id)){pinned.splice(Math.min(index,pinned.length),0,site);if(oldEntry&&!siteOrder.some(entry=>entry.id===item.id))siteOrder=[oldEntry,...siteOrder];}
- if(previousDismiss)dismissed.set(item.id,previousDismiss);else dismissed.delete(item.id);
- if(block&&!alreadyHidden)hidden.delete(domain);
- if(block&&aggregate)aggregate={...aggregate,savedAt:0};
- await save(t("undoDone"));if(block)await refresh();
- if(!by("editor").open)focusCard(item.id);
-}
-by("undo-action").addEventListener("click",undoLast);
-by("editor-undo").addEventListener("click",undoLast);
-by("undo-dismiss").addEventListener("click",clearUndo);
-for(const value of ["grouped","flat"])by("layout-"+value).addEventListener("click",()=>{layout=value;return save();});
-by("filter-switch").addEventListener("change",()=>{showFilters=by("filter-switch").checked;return save();});
-by("add-category").addEventListener("submit",e=>{
- e.preventDefault();const input=by("new-category"), value=input.value.trim();if(!value||customCategories.size>=24)return;
- customCategories.set("custom-"+crypto.randomUUID(),value);input.value="";void save();
-});
-by("manage").addEventListener("click",()=>{cancelKeys();edit();by("notice").textContent="";by("editor").showModal();});
-by("close").addEventListener("click",()=>by("editor").close());
-by("add").addEventListener("submit",async ev=>{ev.preventDefault();
- const parsed=normalizeAdded(by("name").value,by("url").value,pinned);
- if(parsed.error){by("notice").textContent=t(parsed.error);return;}
- if(mode===null)mode="manual";
- pinned=[...pinned,parsed.item];const unhide=publicDomain(parsed.item.url);if(unhide){hidden.delete(unhide);hidden.delete(unhide.startsWith("www.")?unhide.slice(4):"www."+unhide);}by("add").reset();await save(t("added",labelFor(parsed.item)));
-});
-const searchEngines=new Map([
- ["google",["https://www.google.com/search","q"]],
- ["bing",["https://www.bing.com/search","q"]],
- ["duckduckgo",["https://duckduckgo.com/","q"]],
- ["brave",["https://search.brave.com/search","q"]],
- ["yahoo",["https://search.yahoo.com/search","p"]],
- ["baidu",["https://www.baidu.com/s","wd"]],
-]);
-const engine=by("engine"),alternate=by("settings-engine"),query=by("query"),searchStatus=by("search-status");
-for(const o of engine.options)alternate.append(o.cloneNode(true));
-function choose(value){
- engine.value=value;alternate.value=engine.value;
- query.removeAttribute("placeholder");
- searchStatus.textContent="";
-}
-engine.addEventListener("change",()=>choose(engine.value));
-alternate.addEventListener("change",()=>choose(alternate.value));
-by("search").addEventListener("submit",async ev=>{
- ev.preventDefault();
- const text=query.value.trim();if(!text)return;
- const chosen=searchEngines.get(engine.value);choose("");
- try{
-  if(chosen){
-   const url=new URL(chosen[0]);url.searchParams.set(chosen[1],text);window.location.assign(url);
-  }else{
-   await chrome.search.query({text,disposition:"CURRENT_TAB"});
+
+function buildGroups(ordered) {
+  const buckets = new Map(categories.map(c => [c.id, []]));
+  const uncat = [];
+  for (const item of ordered) {
+    const cid = siteCategory(item);
+    if (buckets.has(cid)) buckets.get(cid).push(item);
+    else uncat.push(item);
   }
- }catch{searchStatus.textContent=t("searchError");}
-});choose("");
-const board=by("sites"),shortcutStatus=by("shortcut-status");
-async function saveOrder(next){
- const previous=siteOrder;siteOrder=next;by("notice").textContent="";show();edit();
- try{await store.set({siteOrder:next,fixedLabels:[...fixedLabels].filter(([id])=>next.some(entry=>entry.id===id))});}
- catch{
-  if(siteOrder===next){siteOrder=previous;show();edit();by("notice").textContent=t("orderNotSaved");by("status").textContent=t("orderNotSaved");}
- }
+  const nonEmpty = [];
+  for (const cat of categories) {
+    const list = buckets.get(cat.id);
+    if (list?.length) nonEmpty.push({ id: cat.id, label: cat.label, items: list, catIds: new Set([cat.id]) });
+  }
+  if (uncat.length) nonEmpty.push({ id: "", label: t("cat_other"), items: uncat, catIds: new Set([""]) });
+  if (nonEmpty.length <= MAX_GROUPS) return nonEmpty;
+
+  const head = nonEmpty.slice(0, MAX_GROUPS - 1);
+  const tail = nonEmpty.slice(MAX_GROUPS - 1);
+  const mergedItems = tail.flatMap(g => g.items);
+  const mergedIds = new Set(tail.flatMap(g => [...g.catIds]));
+  const finalItems = siteOrder.length ? mergedItems : [...mergedItems].sort((a, b) => (b.count ?? -1) - (a.count ?? -1));
+  return [
+    ...head,
+    {
+      id: "__other__",
+      label: t("cat_other"),
+      items: finalItems,
+      catIds: mergedIds,
+      dropCat: categories.some(c => c.id === "other") ? "other" : ""
+    }
+  ];
 }
-function moveSite(from,to,visibleOnly=false){
- const all=rows(),source=all.find(x=>x.id===from);
- const scope=visibleOnly?filtered(all).filter(x=>layout!=="grouped"||activeCategory!=="all"||source&&siteCategory(x)===siteCategory(source)):all;
- const next=movePinnedSite(all,scope,siteOrder,from,to);
- if(next){if(source?.auto)fixedLabels.set(from,labelFor(source));return saveOrder(next);}
+
+function renderCats(groups) {
+  if (!showCats) {
+    activeCat = "all";
+    by("cats").hidden = true;
+    by("cats").replaceChildren();
+    return;
+  }
+  if (activeCat !== "all" && !groups.some(g => g.id === activeCat)) activeCat = "all";
+  if (groups.length <= 1) {
+    by("cats").hidden = true;
+    by("cats").replaceChildren();
+    return;
+  }
+  by("cats").hidden = false;
+  const visible = [{ id: "all", label: t("cat_all") }, ...groups];
+  const tabs = [];
+  for (const cat of visible) {
+    const btn = el("button", "cat");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.textContent = cat.label;
+    btn.setAttribute("aria-selected", String(activeCat === cat.id));
+    btn.addEventListener("click", () => {
+      if (activeCat === cat.id) return;
+      activeCat = cat.id;
+      show();
+    });
+    tabs.push(btn);
+  }
+  by("cats").replaceChildren(...tabs);
 }
-function setDropTarget(target){
- highlighted?.classList.remove("drop-target");highlighted=target;
- highlighted?.classList.add("drop-target");
+
+function closeTileMenu() {
+  const menu = by("tile-menu");
+  if (menu && !menu.hidden) {
+    menu.hidden = true;
+    menu.replaceChildren();
+  }
+  if (menuTileEl) {
+    menuTileEl.classList.remove("menu-open");
+    menuTileEl = null;
+  }
 }
-function stopDrag(){
- draggedID=null;setDropTarget(null);board.querySelector(".dragging")?.classList.remove("dragging");
+
+function positionTileMenu(btn) {
+  const menu = by("tile-menu");
+  const r = btn.getBoundingClientRect();
+  menu.style.left = "0px";
+  menu.style.top = "0px";
+  menu.hidden = false;
+  const mw = menu.offsetWidth, mh = menu.offsetHeight, pad = 10;
+  let left = r.right - mw, top = r.bottom + 6;
+  if (left < pad) left = Math.min(r.left, window.innerWidth - mw - pad);
+  if (top + mh > window.innerHeight - pad) top = Math.max(pad, r.top - mh - 6);
+  menu.style.left = Math.max(pad, left) + "px";
+  menu.style.top = Math.max(pad, top) + "px";
 }
-board.addEventListener("dragstart",event=>{
- const link=event.target.closest("a[draggable=true]"), card=link?.closest("li[data-site-id]");
- if(!card||!event.dataTransfer)return;
- cancelKeys();draggedID=card.dataset.siteId;card.classList.add("dragging");
- event.dataTransfer.effectAllowed="move";
- event.dataTransfer.setData("text/plain",draggedID);
+
+function showUndo(message) {
+  by("undo-message").textContent = message;
+  by("undo-panel").hidden = false;
+  by("editor-undo").hidden = false;
+}
+
+function clearUndo() {
+  undoRemoval = null;
+  by("undo-panel").hidden = true;
+  by("editor-undo").hidden = true;
+}
+
+async function removeSite(item, block = true) {
+  const domain = publicDomain(item.url) || key(safeURL(item.url)?.hostname || "");
+  const index = pinned.findIndex(site => site.id === item.id);
+  const oldEntry = siteOrder.find(entry => entry.id === item.id);
+  const previousDismiss = dismissed.get(item.id);
+  const alreadyHidden = domain && hidden.has(domain);
+  undoRemoval = { item, index, site: pinned[index], domain, block, previousDismiss, alreadyHidden, oldEntry };
+
+  if (index >= 0) {
+    pinned = pinned.filter(site => site.id !== item.id);
+    siteOrder = siteOrder.filter(entry => entry.id !== item.id);
+  }
+  if (block && domain) {
+    ++revision;
+    hidden.add(domain);
+    iconPages.delete(domain);
+    if (aggregate) {
+      aggregate = { ...aggregate, domains: aggregate.domains.filter(([k]) => !excludedHost(k, hidden)), savedAt: 0 };
+    }
+  } else if (item.auto) {
+    dismissed.set(item.id, Date.now() + DAY);
+  }
+  const display = labelFor(item);
+  const message = t(block ? "blockedNotice" : "removedNotice", display);
+  showUndo(message);
+  await save(message);
+  if (block && mode === "auto") {
+    if (aggregate) await store.set({ recommendationCache: aggregate }).catch(() => {});
+    await refresh();
+  }
+}
+
+async function undoLast() {
+  const old = undoRemoval;
+  if (!old) return;
+  clearUndo();
+  const { item, index, site, domain, block, previousDismiss, alreadyHidden, oldEntry } = old;
+  if (site && !pinned.some(x => x.id === item.id)) {
+    pinned.splice(Math.min(index, pinned.length), 0, site);
+    if (oldEntry && !siteOrder.some(entry => entry.id === item.id)) {
+      siteOrder = [oldEntry, ...siteOrder];
+    }
+  }
+  if (previousDismiss) dismissed.set(item.id, previousDismiss);
+  else dismissed.delete(item.id);
+  if (block && domain && !alreadyHidden) hidden.delete(domain);
+  if (block && aggregate) aggregate = { ...aggregate, savedAt: 0 };
+  await save(t("undoDone"));
+  if (block && mode === "auto") await refresh();
+}
+
+function openTileMenu(item, btn, li) {
+  if (menuTileEl === li && !by("tile-menu").hidden) {
+    closeTileMenu();
+    return;
+  }
+  closeTileMenu();
+  menuTileEl = li;
+  li.classList.add("menu-open");
+  const menu = by("tile-menu");
+
+  const renderMain = () => {
+    const nodes = [];
+    const editBtn = el("button", "tm-item");
+    editBtn.type = "button";
+    editBtn.textContent = t("editShortcut");
+    editBtn.addEventListener("click", () => renderEdit());
+    nodes.push(editBtn);
+
+    if (categories.length) {
+      const sep1 = el("div", "tm-sep");
+      const cap = el("div", "tm-cap");
+      const wrap = el("div", "tm-cats");
+      cap.textContent = t("layoutCategory");
+      const curCat = siteCategory(item);
+      for (const c of categories) {
+        const pill = el("button", "tm-cat");
+        pill.type = "button";
+        pill.textContent = c.label;
+        pill.setAttribute("aria-checked", String(c.id === curCat));
+        pill.addEventListener("click", async () => {
+          categoryOverrides.set(item.id, c.id);
+          pinned = pinned.map(s => s.id === item.id ? { ...s, category: c.id } : s);
+          closeTileMenu();
+          await save();
+        });
+        wrap.append(pill);
+      }
+      nodes.push(sep1, cap, wrap);
+    }
+
+    const sep2 = el("div", "tm-sep");
+    nodes.push(sep2);
+
+    if (item.auto) {
+      const dismissBtn = el("button", "tm-item");
+      dismissBtn.type = "button";
+      dismissBtn.textContent = t("dismissToday");
+      dismissBtn.addEventListener("click", async () => {
+        closeTileMenu();
+        await removeSite(item, false);
+      });
+      nodes.push(dismissBtn);
+    }
+
+    const delBtn = el("button", "tm-item danger");
+    delBtn.type = "button";
+    delBtn.textContent = t("removeAndIgnore");
+    delBtn.addEventListener("click", async () => {
+      closeTileMenu();
+      await removeSite(item, true);
+    });
+    nodes.push(delBtn);
+
+    menu.replaceChildren(...nodes);
+    positionTileMenu(btn);
+  };
+
+  const renderEdit = () => {
+    const form = el("form", "tm-form");
+    const l1 = el("label"), i1 = el("input");
+    const l2 = el("label"), i2 = el("input");
+    const err = el("p", "tm-err");
+    const ops = el("div", "tm-ops");
+    const cancel = el("button", "quiet"), ok = el("button", "primary");
+
+    l1.textContent = t("siteName");
+    i1.value = labelFor(item);
+    i1.maxLength = 40;
+    i1.required = true;
+    l1.append(i1);
+
+    l2.textContent = t("siteUrl");
+    i2.value = item.url;
+    i2.maxLength = 2048;
+    i2.required = true;
+    l2.append(i2);
+
+    cancel.type = "button";
+    cancel.textContent = t("cancel");
+    cancel.addEventListener("click", () => renderMain());
+
+    ok.type = "submit";
+    ok.textContent = t("saveCategory");
+
+    ops.append(cancel, ok);
+    form.append(l1, l2, err, ops);
+
+    form.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const u = safeURL(i2.value, true);
+      if (!u) {
+        err.textContent = t("invalidUrl");
+        return;
+      }
+      u.hash = "";
+      const nextLabel = i1.value.trim().slice(0, 40) || hostLabel(u.hostname);
+      const nextHost = key(u.hostname);
+      const oldUrl = safeURL(item.url)?.href;
+
+      if (item.auto && u.href !== oldUrl) {
+        // Convert edited auto-recommended item into a pinned custom item.
+        const newId = "custom-" + nextHost + "-" + Date.now().toString(36);
+        pinned = [...pinned, { id: newId, label: nextLabel, url: u.href, aliases: [nextHost], custom: true, category: siteCategory(item) }];
+        siteOrder = siteOrder.map(e => e.id === item.id ? { ...e, id: newId } : e);
+        if (categoryOverrides.has(item.id)) {
+          categoryOverrides.set(newId, categoryOverrides.get(item.id));
+          categoryOverrides.delete(item.id);
+        }
+        if (item.domain) hidden.add(item.domain);
+      } else if (item.auto) {
+        siteLabels.set(item.id, nextLabel);
+      } else {
+        siteLabels.set(item.id, nextLabel);
+        pinned = pinned.map(s => s.id === item.id ? { ...s, label: nextLabel, url: u.href, aliases: [nextHost] } : s);
+      }
+      closeTileMenu();
+      await save();
+      if (u.href !== oldUrl) await refresh();
+    });
+
+    menu.replaceChildren(form);
+    positionTileMenu(btn);
+    i1.focus();
+    i1.select();
+  };
+
+  renderMain();
+}
+
+function makeTile(item, index) {
+  const li = el("li");
+  const a = el("a");
+  const circ = el("span", "bubble");
+  const label = el("span", "label");
+  const more = el("button", "tile-more");
+
+  const display = labelFor(item);
+  li.dataset.id = item.id;
+  li.dataset.cat = siteCategory(item);
+  li.draggable = true;
+
+  a.href = item.url;
+  a.referrerPolicy = "no-referrer";
+  a.title = display;
+  a.draggable = false;
+
+  const { initials, img } = makeIconNode(item);
+  circ.append(initials, img);
+  drawSiteIcon(item, img, initials, circ);
+
+  if (index < 9) {
+    const idx = String(index + 1);
+    const kbd = el("span", "kbd");
+    a.dataset.key = idx;
+    kbd.textContent = idx;
+    kbd.setAttribute("aria-hidden", "true");
+    circ.append(kbd);
+  }
+
+  label.textContent = display;
+  a.append(circ, label);
+
+  if (typeof item.count === "number") {
+    const n = el("span", "count");
+    n.textContent = t(item.count === 1 ? "visit" : "visits", fmt.format(item.count));
+    a.append(n);
+  }
+
+  more.type = "button";
+  more.title = t("moreFor", display);
+  more.setAttribute("aria-label", t("moreFor", display));
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("aria-hidden", "true");
+  for (const cy of [3, 8, 13]) {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", "8");
+    c.setAttribute("cy", String(cy));
+    c.setAttribute("r", "1.35");
+    svg.append(c);
+  }
+  more.append(svg);
+  more.addEventListener("click", ev => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    openTileMenu(item, more, li);
+  });
+
+  li.append(a, more);
+  return li;
+}
+
+function show() {
+  closeTileMenu();
+  const ordered = rows().filter(s => safeURL(s.url));
+  const groups = buildGroups(ordered);
+  renderCats(groups);
+
+  const grouped = groupCats && activeCat === "all" && categories.length > 0;
+  let count = 0;
+
+  if (grouped && groups.length) {
+    const wrap = el("div", "groups");
+    for (const g of groups) {
+      const row = el("div", "group");
+      const name = el("span", "group-name");
+      const ul = el("ul", "grid");
+      name.textContent = g.label;
+      ul.dataset.cat = g.dropCat ?? g.id;
+      for (const item of g.items.slice(0, MAX_PER_ROW)) {
+        ul.append(makeTile(item, count++));
+      }
+      row.append(name, ul);
+      wrap.append(row);
+    }
+    by("sites").replaceChildren(wrap);
+  } else {
+    const activeGroup = activeCat === "all" ? null : groups.find(g => g.id === activeCat);
+    const items = activeGroup ? activeGroup.items : ordered;
+    const ul = el("ul", "grid");
+    for (const item of items) ul.append(makeTile(item, count++));
+    if (!count && ordered.length) {
+      const empty = el("li", "empty");
+      empty.textContent = t("emptyCategory");
+      ul.append(empty);
+    }
+    by("sites").replaceChildren(ul);
+  }
+
+  by("onboard").hidden = mode !== null;
+  by("reset-order").hidden = !siteOrder.length;
+  by("status").textContent = mode === null
+    ? ""
+    : mode === "manual"
+      ? (count ? "" : t("empty"))
+      : failed
+        ? (aggregate ? t("stale") : t("noHistory"))
+        : loading && !aggregate
+          ? t("reading")
+          : !count
+            ? t("autoEmpty")
+            : aggregate?.limited
+              ? t("limited")
+              : t("period");
+}
+
+async function refresh() {
+  const token = ++revision;
+  failed = false;
+  loading = false;
+  if (mode !== "auto") {
+    show();
+    edit();
+    return;
+  }
+  // Cache renders immediately; silently recompute in background for real-time stats.
+  loading = true;
+  show();
+  edit();
+  try {
+    const pages = new Map();
+    const now = Date.now();
+    const result = await recommend(chrome.history, now, pages, new Set(hidden));
+    if (token !== revision || mode !== "auto") return;
+    aggregate = result;
+    iconPages = pages;
+    await store.set({ recommendationCache: result }).catch(() => {});
+  } catch {
+    if (token === revision) failed = true;
+  } finally {
+    if (token === revision) {
+      loading = false;
+      show();
+      edit();
+    }
+  }
+}
+
+function syncLayoutControls() {
+  by("mode-group").setAttribute("aria-checked", String(groupCats));
+  by("mode-flat").setAttribute("aria-checked", String(!groupCats));
+  by("show-cats").checked = showCats;
+  by("auto-mode").checked = mode === "auto";
+}
+
+function editIgnored() {
+  const box = by("ignored-box");
+  const list = [...hidden].sort();
+  if (!list.length) {
+    box.hidden = true;
+    by("ignored-list").replaceChildren();
+    return;
+  }
+  box.hidden = false;
+  by("ignored-count").textContent = t("ignoredCount", fmt.format(list.length));
+  const rowsNodes = [];
+  for (const domain of list) {
+    const li = el("li");
+    const txt = el("span");
+    const btn = el("button", "row-restore");
+    txt.textContent = domain;
+    btn.type = "button";
+    btn.textContent = t("restoreOne");
+    btn.setAttribute("aria-label", t("restoreDomain", domain));
+    btn.addEventListener("click", async () => {
+      hidden.delete(domain);
+      dismissed.delete("auto-" + domain);
+      if (aggregate) aggregate = { ...aggregate, savedAt: 0 };
+      await save(t("restoredDomain", domain));
+      if (mode === "auto") await refresh();
+    });
+    li.append(txt, btn);
+    rowsNodes.push(li);
+  }
+  by("ignored-list").replaceChildren(...rowsNodes);
+}
+
+function editCats() {
+  syncLayoutControls();
+  editIgnored();
+  const items = [];
+  for (const cat of categories) {
+    const li = el("li");
+    const grip = el("span", "cat-grip");
+    const inp = el("input", "cat-edit");
+    const del = el("button", "cat-del");
+
+    li.dataset.cid = cat.id;
+    li.draggable = true;
+    grip.textContent = "⋮⋮";
+    grip.setAttribute("aria-hidden", "true");
+
+    inp.value = cat.label;
+    inp.maxLength = 20;
+    inp.setAttribute("aria-label", t("editCategory", cat.label));
+    inp.size = Math.max(3, Math.min(14, cat.label.length + 1));
+    inp.addEventListener("focus", () => { li.draggable = false; });
+    inp.addEventListener("blur", () => { li.draggable = true; });
+
+    const commit = async () => {
+      const next = inp.value.trim().slice(0, 20);
+      if (!next) { inp.value = cat.label; return; }
+      if (next === cat.label) return;
+      if (categories.some(c => c.id !== cat.id && c.label === next)) {
+        by("notice").textContent = t("categoryExists", next);
+        inp.value = cat.label;
+        return;
+      }
+      categories = categories.map(c => c.id === cat.id ? { ...c, label: next } : c);
+      await save(t("categoryRenamed", next));
+    };
+    inp.addEventListener("change", commit);
+    inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); inp.blur(); } });
+
+    del.type = "button";
+    del.textContent = "×";
+    del.setAttribute("aria-label", t("deleteCategory", cat.label));
+    del.addEventListener("click", async () => {
+      categories = categories.filter(c => c.id !== cat.id);
+      if (!removedCatIds.includes(cat.id)) removedCatIds = [...removedCatIds, cat.id];
+      for (const [sid, cid] of categoryOverrides) {
+        if (cid === cat.id) categoryOverrides.delete(sid);
+      }
+      pinned = pinned.map(s => s.category === cat.id ? { ...s, category: undefined } : s);
+      if (activeCat === cat.id) activeCat = "all";
+      await save(t("categoryDeleted", cat.label));
+    });
+
+    li.append(grip, inp, del);
+    items.push(li);
+  }
+  by("cat-list").replaceChildren(...items);
+}
+
+function edit() {
+  editCats();
+  const list = rows();
+  const rowsNodes = [];
+  for (const item of list) {
+    const li = el("li");
+    const main = el("span", "row-main");
+    const ico = el("span", "mini-ico");
+    const txt = el("span", "row-txt");
+    const name = el("strong");
+    const host = el("span", "host");
+    const ops = el("span", "row-ops");
+    const sel = el("select");
+    const del = el("button", "row-del");
+
+    const display = labelFor(item);
+    const { initials, img } = makeIconNode(item);
+    ico.append(initials, img);
+    drawSiteIcon(item, img, initials, ico);
+
+    name.textContent = display;
+    host.textContent = safeURL(item.url)?.hostname ?? item.url;
+    txt.append(name, host);
+    main.append(ico, txt);
+
+    const curCat = siteCategory(item);
+    sel.setAttribute("aria-label", t("categoryFor", display));
+    if (!curCat) {
+      const none = el("option");
+      none.value = "";
+      none.textContent = t("uncategorized");
+      none.selected = true;
+      sel.append(none);
+    }
+    for (const c of categories) {
+      const opt = el("option");
+      opt.value = c.id;
+      opt.textContent = c.label;
+      if (c.id === curCat) opt.selected = true;
+      sel.append(opt);
+    }
+    sel.addEventListener("change", async () => {
+      if (sel.value) categoryOverrides.set(item.id, sel.value);
+      else categoryOverrides.delete(item.id);
+      pinned = pinned.map(s => s.id === item.id ? { ...s, category: sel.value || undefined } : s);
+      const label = categories.find(c => c.id === sel.value)?.label ?? t("uncategorized");
+      await save(t("siteCategoryUpdated", display, label));
+    });
+
+    if (item.auto) {
+      const pinBtn = el("button", "row-pin");
+      pinBtn.type = "button";
+      pinBtn.textContent = t("pin");
+      pinBtn.setAttribute("aria-label", t("pinSite", display));
+      pinBtn.addEventListener("click", async () => {
+        const parsed = normalizeAdded(display, item.url, pinned);
+        if (parsed.error) { by("notice").textContent = t(parsed.error); return; }
+        parsed.item.category = siteCategory(item) || undefined;
+        pinned = [...pinned, parsed.item];
+        siteOrder = siteOrder.map(e => e.id === item.id ? { ...e, id: parsed.item.id } : e);
+        if (categoryOverrides.has(item.id)) {
+          categoryOverrides.set(parsed.item.id, categoryOverrides.get(item.id));
+          categoryOverrides.delete(item.id);
+        }
+        if (item.domain) hidden.delete(item.domain);
+        await save(t("pinned", display));
+      });
+      ops.append(pinBtn);
+    }
+
+    del.textContent = t("delete");
+    del.type = "button";
+    del.setAttribute("aria-label", t("deleteSite", display));
+    del.addEventListener("click", () => removeSite(item, true));
+
+    ops.append(sel, del);
+    li.append(main, ops);
+    rowsNodes.push(li);
+  }
+  by("edit-list").replaceChildren(...rowsNodes);
+}
+
+async function save(msg = "") {
+  const snapshot = {
+    shortcutMode: mode,
+    pinnedSites: pinned,
+    hiddenDomains: [...hidden],
+    layout: groupCats ? "grouped" : "flat",
+    showFilters: showCats,
+    siteOrder,
+    categories,
+    removedCatIds,
+    categoryOverrides: [...categoryOverrides],
+    siteLabels: [...siteLabels],
+    fixedLabels: [...fixedLabels].filter(([id]) => siteOrder.some(e => e.id === id)),
+    dismissedSites: [...dismissed].filter(([, until]) => until > Date.now())
+  };
+  if (msg) by("notice").textContent = msg;
+  show();
+  edit();
+  try {
+    await store.set(snapshot);
+  } catch {
+    by("notice").textContent = t("notSaved");
+  }
+}
+
+async function setMode(next, openDialog = false) {
+  mode = next;
+  ++revision;
+  if (mode !== "auto") {
+    aggregate = null;
+    iconPages.clear();
+    await store.remove("recommendationCache").catch(() => {});
+  }
+  await save(mode === "auto" ? t("autoEnabled") : t("autoDisabled"));
+  const scanning = refresh();
+  if (openDialog) by("editor").showModal();
+  await scanning;
+}
+
+// Onboarding & mode toggles
+by("start-auto").addEventListener("click", () => setMode("auto"));
+by("start-manual").addEventListener("click", () => setMode("manual", true));
+by("auto-mode").addEventListener("change", () => setMode(by("auto-mode").checked ? "auto" : "manual"));
+
+// Settings tabs & controls
+function setEditorTab(tab) {
+  for (const b of document.querySelectorAll(".seg-btn")) {
+    b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+  }
+  by("panel-sites").hidden = tab !== "sites";
+  by("panel-layout").hidden = tab !== "layout";
+}
+for (const b of document.querySelectorAll(".seg-btn")) {
+  b.addEventListener("click", () => setEditorTab(b.dataset.tab));
+}
+
+async function setGroupMode(grouped) {
+  if (groupCats === grouped) return;
+  groupCats = grouped;
+  await save(groupCats ? t("layoutChangedGrouped") : t("layoutChangedFlat"));
+}
+by("mode-group").addEventListener("click", () => setGroupMode(true));
+by("mode-flat").addEventListener("click", () => setGroupMode(false));
+
+by("show-cats").addEventListener("change", async () => {
+  showCats = by("show-cats").checked;
+  if (!showCats) activeCat = "all";
+  await save(showCats ? t("filtersShown") : t("filtersHidden"));
 });
-board.addEventListener("dragover",event=>{
- if(!draggedID)return;
- const card=event.target.closest("li[data-site-id]");
- if(!card||card.dataset.siteId===draggedID||layout==="grouped"&&activeCategory==="all"&&board.querySelector(".dragging")?.dataset.siteCategory!==card.dataset.siteCategory){setDropTarget(null);return;}
- event.preventDefault();event.dataTransfer.dropEffect="move";
- if(highlighted!==card)setDropTarget(card);
+
+by("manage").addEventListener("click", () => {
+  edit();
+  by("notice").textContent = "";
+  by("editor").showModal();
 });
-board.addEventListener("dragleave",event=>{if(!board.contains(event.relatedTarget))setDropTarget(null);});
-board.addEventListener("drop",event=>{
- if(!draggedID)return;
- const card=event.target.closest("li[data-site-id]"),from=draggedID;event.preventDefault();
- stopDrag();if(card)void moveSite(from,card.dataset.siteId,true);
+by("close").addEventListener("click", () => by("editor").close());
+by("editor").addEventListener("click", ev => { if (ev.target === by("editor")) by("editor").close(); });
+
+by("add").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const parsed = normalizeAdded(by("name").value, by("url").value, pinned);
+  if (parsed.error) { by("notice").textContent = t(parsed.error); return; }
+  if (mode === null) mode = "manual";
+  pinned = [...pinned, parsed.item];
+  for (const h of hostsOf(parsed.item)) {
+    hidden.delete(h);
+    hidden.delete("www." + h);
+  }
+  by("add").reset();
+  await save(t("added", labelFor(parsed.item)));
 });
-board.addEventListener("dragend",stopDrag);
-for(const id of ["reset-order","reset-order-top"])by(id).addEventListener("click",()=>saveOrder([]));
-const trigger="Control";
-const siteCards=()=>[...board.querySelectorAll("li[data-site-id]")];
-let armed=false,hints=false,keyDigits="";
-function cancelKeys(){
- armed=false;hints=false;keyDigits="";
- board.classList.remove("show-shortcut-keys");
- shortcutStatus.hidden=true;shortcutStatus.textContent="";
+
+by("add-cat").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const label = by("cat-name").value.trim().slice(0, 20);
+  if (!label) return;
+  if (categories.some(c => c.label === label)) {
+    by("notice").textContent = t("categoryExists", label);
+    return;
+  }
+  const id = "custom-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  categories = [...categories, { id, label }];
+  by("add-cat").reset();
+  await save(t("categoryAdded", label));
+});
+
+// Drag-and-drop reorder for category pills in Settings
+const catList = by("cat-list");
+let draggedCat = null, startCatOrder = [];
+catList.addEventListener("dragstart", ev => {
+  const li = ev.target.closest("li[data-cid]");
+  if (!li || !li.draggable) return;
+  draggedCat = li;
+  startCatOrder = [...catList.children].map(n => n.dataset.cid);
+  ev.dataTransfer.effectAllowed = "move";
+  ev.dataTransfer.setData("text/plain", li.dataset.cid);
+  requestAnimationFrame(() => li.classList.add("dragging"));
+});
+catList.addEventListener("dragover", ev => {
+  if (!draggedCat) return;
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "move";
+  const target = ev.target.closest("li[data-cid]");
+  if (!target || target === draggedCat) return;
+  const list = [...catList.children];
+  if (list.indexOf(draggedCat) < list.indexOf(target)) target.after(draggedCat);
+  else target.before(draggedCat);
+});
+catList.addEventListener("drop", ev => { if (draggedCat) ev.preventDefault(); });
+catList.addEventListener("dragend", async () => {
+  if (!draggedCat) return;
+  draggedCat.classList.remove("dragging");
+  draggedCat = null;
+  const nextOrder = [...catList.children].map(n => n.dataset.cid);
+  if (nextOrder.join("\0") === startCatOrder.join("\0")) return;
+  const map = new Map(categories.map(c => [c.id, c]));
+  categories = nextOrder.map(id => map.get(id)).filter(Boolean);
+  await save(t("categoryOrderUpdated"));
+});
+
+// Undo controls
+by("undo-action").addEventListener("click", undoLast);
+by("editor-undo").addEventListener("click", undoLast);
+by("undo-dismiss").addEventListener("click", clearUndo);
+
+// Search bar: Perch-style single pill selector ("Search" by default; click to pick another engine for this query).
+const searchEngines = new Map([
+  ["google", ["https://www.google.com/search", "q"]],
+  ["bing", ["https://www.bing.com/search", "q"]],
+  ["duckduckgo", ["https://duckduckgo.com/", "q"]],
+  ["brave", ["https://search.brave.com/search", "q"]],
+  ["yahoo", ["https://search.yahoo.com/search", "p"]],
+  ["baidu", ["https://www.baidu.com/s", "wd"]]
+]);
+const engine = by("engine");
+const query = by("query");
+const searchStatus = by("search-status");
+
+function chooseEngine(value) {
+  engine.value = searchEngines.has(value) ? value : "";
+  searchStatus.textContent = "";
 }
-function inEditor(target){
- return by("editor").open||!!target?.closest?.("input, textarea, select, [contenteditable]:not([contenteditable=false]), [role=textbox]");
+
+async function runSearch(engineKey = engine.value) {
+  const text = query.value.trim();
+  if (!text) {
+    query.focus();
+    return;
+  }
+  const chosen = searchEngines.get(engineKey);
+  chooseEngine("");
+  try {
+    if (chosen) {
+      const url = new URL(chosen[0]);
+      url.searchParams.set(chosen[1], text);
+      window.location.assign(url);
+    } else {
+      await chrome.search.query({ text, disposition: "CURRENT_TAB" });
+    }
+  } catch {
+    searchStatus.textContent = t("searchError");
+  }
 }
-function otherModifiers(e){return e.altKey||e.shiftKey||e.metaKey;}
-function anyModifiers(e){return e.metaKey||e.ctrlKey||e.altKey||e.shiftKey;}
-function moveNumber(text){
- keyDigits=text;shortcutStatus.textContent=text?t("shortcutNumber",text):t("shortcutHelp");
+
+engine.addEventListener("change", () => {
+  if (query.value.trim()) {
+    void runSearch(engine.value);
+  } else {
+    searchStatus.textContent = "";
+    query.focus();
+  }
+});
+
+by("search").addEventListener("submit", ev => {
+  ev.preventDefault();
+  void runSearch(engine.value);
+});
+
+chooseEngine("");
+
+// Keyboard shortcuts: hold Control -> show 1-9 badges; Ctrl+1~9 opens (Ctrl+Shift+1~9 new tab); / focuses search
+const setHints = on => document.body.classList.toggle("show-hints", on && !by("editor").open);
+window.addEventListener("keydown", ev => {
+  if (by("editor").open) return;
+  if (ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) {
+    ev.preventDefault();
+    query?.focus();
+    return;
+  }
+  if (ev.key === "Control" && !ev.metaKey && !ev.altKey) {
+    setHints(true);
+    return;
+  }
+  if (ev.key === "Escape") {
+    setHints(false);
+    closeTileMenu();
+    return;
+  }
+  if (ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+    const m = /^Digit([1-9])$/.exec(ev.code);
+    const d = m ? m[1] : (/^[1-9]$/.test(ev.key) ? ev.key : null);
+    if (!d) return;
+    const link = by("sites").querySelector(`a[data-key="${d}"]`);
+    if (!link) return;
+    ev.preventDefault();
+    setHints(false);
+    if (ev.shiftKey) window.open(link.href, "_blank", "noopener");
+    else location.href = link.href;
+  }
+});
+window.addEventListener("keyup", ev => { if (ev.key === "Control") setHints(false); });
+window.addEventListener("blur", () => { setHints(false); closeTileMenu(); });
+let lastVisibleRefresh = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    setHints(false);
+    return;
+  }
+  if (by("editor").open || !by("tile-menu").hidden) return;
+  const now = Date.now();
+  if (now - lastVisibleRefresh < 1500) return;
+  lastVisibleRefresh = now;
+  void refresh();
+});
+
+// Close tile menu on outside clicks / resize / scroll
+by("tile-menu").addEventListener("click", ev => ev.stopPropagation());
+document.addEventListener("click", ev => {
+  if (!by("tile-menu").hidden && !by("tile-menu").contains(ev.target) && !ev.target.closest(".tile-more")) {
+    closeTileMenu();
+  }
+});
+window.addEventListener("resize", closeTileMenu);
+window.addEventListener("scroll", closeTileMenu, true);
+
+// Drag-and-drop tiles (supports reordering AND cross-category dragging)
+by("reset-order").addEventListener("click", async () => {
+  siteOrder = [];
+  await save();
+});
+
+const gridWrap = by("sites");
+gridWrap.addEventListener("dragstart", ev => {
+  closeTileMenu();
+  const li = ev.target.closest("li[data-id]");
+  if (!li) return;
+  draggedEl = li;
+  startOrder = [...gridWrap.querySelectorAll("li[data-id]")].map(n => n.dataset.id);
+  startCat = li.closest("ul[data-cat]")?.dataset.cat ?? null;
+  ev.dataTransfer.effectAllowed = "move";
+  ev.dataTransfer.setData("text/plain", li.dataset.id);
+  requestAnimationFrame(() => li.classList.add("dragging"));
+});
+gridWrap.addEventListener("dragover", ev => {
+  if (!draggedEl) return;
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "move";
+  const target = ev.target.closest("li[data-id]");
+  if (target && target !== draggedEl) {
+    const list = [...gridWrap.querySelectorAll("li[data-id]")];
+    if (list.indexOf(draggedEl) < list.indexOf(target)) target.after(draggedEl);
+    else target.before(draggedEl);
+    return;
+  }
+  const ul = ev.target.closest("ul.grid");
+  if (ul && ul !== draggedEl.parentElement) ul.append(draggedEl);
+});
+gridWrap.addEventListener("drop", ev => { if (draggedEl) ev.preventDefault(); });
+gridWrap.addEventListener("dragend", async () => {
+  if (!draggedEl) return;
+  const elMoved = draggedEl;
+  elMoved.classList.remove("dragging");
+  draggedEl = null;
+
+  const newOrder = [...gridWrap.querySelectorAll("li[data-id]")].map(n => n.dataset.id);
+  const newCat = elMoved.closest("ul[data-cat]")?.dataset.cat ?? null;
+  const catChanged = newCat !== null && newCat !== startCat;
+  const orderChanged = newOrder.join("\0") !== startOrder.join("\0");
+  if (!orderChanged && !catChanged) return;
+
+  const movedId = elMoved.dataset.id;
+  if (catChanged) {
+    if (newCat) categoryOverrides.set(movedId, newCat);
+    else categoryOverrides.delete(movedId);
+    pinned = pinned.map(s => s.id === movedId ? { ...s, category: newCat || undefined } : s);
+  }
+  if (orderChanged) {
+    const all = rows();
+    const visibleSet = new Set(newOrder);
+    const scope = all.filter(r => visibleSet.has(r.id));
+    const idx = newOrder.indexOf(movedId);
+    const neighborId = newOrder[idx + 1] ?? newOrder[idx - 1];
+    if (neighborId) {
+      const targetId = idx === newOrder.length - 1 ? newOrder[idx - 1] : newOrder[idx + 1];
+      const next = movePinnedSite(all, scope, siteOrder, movedId, targetId);
+      if (next) {
+        const src = all.find(r => r.id === movedId);
+        if (src?.auto) fixedLabels.set(movedId, labelFor(src));
+        siteOrder = next;
+      } else {
+        siteOrder = newOrder.map((id, i) => ({ id, index: i }));
+      }
+    }
+  }
+  await save();
+});
+
+// Hydrate state from chrome.storage.local (with seamless upgrade from 0.3/0.4)
+const init = await store.get([
+  "shortcutMode", "pinnedSites", "hiddenDomains", "recommendationCache", "sites",
+  "siteOrder", "categories", "removedCatIds", "categoryOverrides", "customCategories",
+  "layout", "showFilters", "siteLabels", "fixedLabels", "dismissedSites"
+]).catch(() => ({}));
+
+siteOrder = normalizePinnedOrder(init.siteOrder);
+groupCats = init.layout !== "flat";
+showCats = init.showFilters === true;
+
+if (Array.isArray(init.removedCatIds)) {
+  removedCatIds = init.removedCatIds.filter(id => typeof id === "string" && id);
 }
-window.addEventListener("keydown",e=>{
- if(inEditor(e.target)||e.isComposing||e.defaultPrevented){cancelKeys();return;}
- if(e.key==="/"&&!anyModifiers(e)){e.preventDefault();cancelKeys();query.focus();return;}
- if(e.key===trigger){
-  if(e.repeat){if(otherModifiers(e))cancelKeys();return;}
-  if(otherModifiers(e)){cancelKeys();return;}
-  armed=siteCards().length>0;
-  return;
- }
- if(armed)cancelKeys();
- if(!hints)return;
- if(anyModifiers(e)){cancelKeys();return;}
- if(e.key==="Escape"){
-  e.preventDefault();cancelKeys();return;
- }
- if(/^\d$/.test(e.key)){
-  e.preventDefault();
-  if(!e.repeat&&keyDigits.length<=String(siteCards().length).length)moveNumber(keyDigits+e.key);
-  return;
- }
- if(e.key==="Backspace"){
-  e.preventDefault();moveNumber(keyDigits.slice(0,-1));return;
- }
- if(e.key==="Enter"){
-  e.preventDefault();
-  const candidate=/^[1-9]\d*$/.test(keyDigits)?siteCards()[Number(keyDigits)-1]?.querySelector("a[href]"):null;
-  if(!candidate){keyDigits="";shortcutStatus.textContent=t("shortcutInvalid");return;}
-  cancelKeys();candidate.click();return;
- }
- cancelKeys();
-});
-window.addEventListener("keyup",e=>{
- if(e.key!==trigger||!armed)return;
- armed=false;
- if(otherModifiers(e)||inEditor(e.target)){cancelKeys();return;}
- if(hints){cancelKeys();return;}
- hints=true;board.classList.add("show-shortcut-keys");
- shortcutStatus.hidden=false;moveNumber("");
-});
-window.addEventListener("blur",cancelKeys);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelKeys();});
-document.addEventListener("focusin",e=>{if(inEditor(e.target))cancelKeys();});
-document.addEventListener("pointerdown",cancelKeys);
-document.addEventListener("click",cancelKeys);
-const init=await store.get(["shortcutMode","pinnedSites","hiddenDomains","recommendationCache","sites","siteOrder","categoryOverrides","customCategories","layout","showFilters","siteLabels","fixedLabels","dismissedSites"]).catch(()=>({}));
-siteOrder=normalizePinnedOrder(init.siteOrder);
-layout=init.layout==="grouped"?"grouped":"flat";showFilters=init.showFilters===true;
-customCategories=new Map(Array.isArray(init.customCategories)?init.customCategories.filter(v=>Array.isArray(v)&&typeof v[0]==="string"&&/^custom-[a-f0-9-]{36}$/.test(v[0])&&typeof v[1]==="string"&&v[1].trim()).slice(0,24).map(([k,v])=>[k,v.trim().slice(0,20)]):[]);
-categoryOverrides=new Map(Array.isArray(init.categoryOverrides)?init.categoryOverrides.filter(v=>Array.isArray(v)&&typeof v[0]==="string"&&validCategory(v[1])).slice(0,500):[]);
-mode=init.shortcutMode==="auto"||init.shortcutMode==="manual"?init.shortcutMode:Array.isArray(init.sites)?"manual":null;
-pinned=(init.pinnedSites??init.sites??[]).filter(s=>s?.label&&typeof s.id==="string"&&Array.isArray(s.aliases)&&safeURL(s.url))
- .map(({icon,...s})=>s);
-hidden=new Set((init.hiddenDomains??[]).filter(v=>typeof v==="string"));
-siteLabels=new Map(Array.isArray(init.siteLabels)?init.siteLabels.filter(v=>Array.isArray(v)&&typeof v[0]==="string"&&typeof v[1]==="string"&&v[1].trim()).slice(0,500).map(([k,v])=>[k,v.trim().slice(0,40)]):[]);
-fixedLabels=new Map(Array.isArray(init.fixedLabels)?init.fixedLabels.filter(v=>Array.isArray(v)&&typeof v[0]==="string"&&typeof v[1]==="string").slice(0,500).map(([k,v])=>[k,v.slice(0,40)]):[]);
-dismissed=new Map(Array.isArray(init.dismissedSites)?init.dismissedSites.filter(v=>Array.isArray(v)&&typeof v[0]==="string"&&Number.isFinite(v[1])&&v[1]>Date.now()).slice(0,500):[]);
-if(mode==="auto")aggregate=init.recommendationCache??null;
-if(Array.isArray(init.sites)&&!Array.isArray(init.pinnedSites))await save();
+
+const defaultsCatList = defaultCategories();
+if (Array.isArray(init.categories)) {
+  const saved = init.categories.filter(c => c?.id && c?.label);
+  const existingIds = new Set(saved.map(c => c.id));
+  const removedSet = new Set(removedCatIds);
+  const extras = defaultsCatList.filter(c => !existingIds.has(c.id) && !removedSet.has(c.id));
+  const otherIdx = saved.findIndex(c => c.id === "other");
+  categories = otherIdx >= 0
+    ? [...saved.slice(0, otherIdx), ...extras, ...saved.slice(otherIdx)]
+    : [...saved, ...extras];
+} else if (Array.isArray(init.customCategories)) {
+  const legacyCustom = init.customCategories
+    .filter(v => Array.isArray(v) && typeof v[0] === "string" && typeof v[1] === "string" && v[1].trim())
+    .map(([id, label]) => ({ id, label: label.trim().slice(0, 20) }));
+  const otherIdx = defaultsCatList.findIndex(c => c.id === "other");
+  categories = otherIdx >= 0
+    ? [...defaultsCatList.slice(0, otherIdx), ...legacyCustom, ...defaultsCatList.slice(otherIdx)]
+    : [...defaultsCatList, ...legacyCustom];
+}
+
+const validCatIds = new Set(categories.map(c => c.id));
+categoryOverrides = new Map(
+  Array.isArray(init.categoryOverrides)
+    ? init.categoryOverrides.filter(v => Array.isArray(v) && typeof v[0] === "string" && validCatIds.has(v[1])).slice(0, 500)
+    : []
+);
+
+mode = init.shortcutMode === "auto" || init.shortcutMode === "manual"
+  ? init.shortcutMode
+  : Array.isArray(init.sites) ? "manual" : null;
+
+pinned = (init.pinnedSites ?? init.sites ?? [])
+  .filter(s => s?.label && typeof s.id === "string" && Array.isArray(s.aliases) && safeURL(s.url))
+  .map(({ icon, ...s }) => s);
+
+hidden = new Set((init.hiddenDomains ?? []).filter(v => typeof v === "string"));
+
+siteLabels = new Map(
+  Array.isArray(init.siteLabels)
+    ? init.siteLabels.filter(v => Array.isArray(v) && typeof v[0] === "string" && typeof v[1] === "string" && v[1].trim()).slice(0, 500).map(([k, v]) => [k, v.trim().slice(0, 40)])
+    : []
+);
+
+fixedLabels = new Map(
+  Array.isArray(init.fixedLabels)
+    ? init.fixedLabels.filter(v => Array.isArray(v) && typeof v[0] === "string" && typeof v[1] === "string").slice(0, 500).map(([k, v]) => [k, v.slice(0, 40)])
+    : []
+);
+
+dismissed = new Map(
+  Array.isArray(init.dismissedSites)
+    ? init.dismissedSites.filter(v => Array.isArray(v) && typeof v[0] === "string" && Number.isFinite(v[1]) && v[1] > Date.now()).slice(0, 500)
+    : []
+);
+
+if (mode === "auto") aggregate = init.recommendationCache ?? null;
 await refresh();
