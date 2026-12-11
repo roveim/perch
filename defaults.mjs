@@ -8,8 +8,7 @@ export default [
       "notion.so"
     ],
     "prefix": "",
-    "wild": true,
-    "icon": "./icons/notion.ico"
+    "wild": true
   },
   {
     "id": "dot",
@@ -20,8 +19,7 @@ export default [
       "chat.openai.com"
     ],
     "prefix": "/dots",
-    "wild": false,
-    "icon": "./icons/dot.png"
+    "wild": false
   },
   {
     "id": "duet",
@@ -31,8 +29,7 @@ export default [
       "claude.ai"
     ],
     "prefix": "/duet",
-    "wild": false,
-    "icon": "./icons/duet.ico"
+    "wild": false
   },
   {
     "id": "muse",
@@ -42,8 +39,7 @@ export default [
       "muse.ai"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/muse.ico"
+    "wild": false
   },
   {
     "id": "chatgpt",
@@ -54,8 +50,7 @@ export default [
       "chat.openai.com"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/chatgpt.png"
+    "wild": false
   },
   {
     "id": "claude",
@@ -65,8 +60,7 @@ export default [
       "claude.ai"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/claude.ico"
+    "wild": false
   },
   {
     "id": "gemini",
@@ -76,8 +70,7 @@ export default [
       "gemini.google.com"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/gemini.png"
+    "wild": false
   },
   {
     "id": "antigravity",
@@ -88,8 +81,7 @@ export default [
       "antigravity.google"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/antigravity.png"
+    "wild": false
   },
   {
     "id": "google",
@@ -99,8 +91,7 @@ export default [
       "google.com"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/google.ico"
+    "wild": false
   },
   {
     "id": "baidu",
@@ -110,8 +101,7 @@ export default [
       "baidu.com"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/baidu.ico"
+    "wild": false
   },
   {
     "id": "gmail",
@@ -121,8 +111,7 @@ export default [
       "mail.google.com"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/gmail.ico"
+    "wild": false
   },
   {
     "id": "x",
@@ -133,8 +122,7 @@ export default [
       "twitter.com"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/x.png"
+    "wild": false
   },
   {
     "id": "xhs",
@@ -145,7 +133,6 @@ export default [
       "xhslink.com"
     ],
     "prefix": "",
-    "wild": false,
-    "icon": "./icons/xhs.ico"
+    "wild": false
   }
 ];
