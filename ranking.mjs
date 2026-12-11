@@ -7,11 +7,11 @@ function pathMatches(value,prefix){return !prefix||value===prefix||value.startsW
 export function rulesFor(sites,defaults){const seen=new Set(sites.map(s=>s.id));const all=[...sites,...defaults.filter(s=>!seen.has(s.id)&&(s.id==="dot"||s.id==="duet"))];return all.flatMap(s=>(s.aliases??[]).map(d=>({id:s.id,host:key(d),prefix:s.prefix??"",wild:s.wild??false,active:seen.has(s.id)}))).sort((a,b)=>b.prefix.length-a.prefix.length||b.host.length-a.host.length);}
 export function classify(raw,rules){const u=safeURL(raw);if(!u)return null;const host=key(u.hostname);const r=rules.find(r=>(host===r.host||(r.wild&&host.endsWith("."+r.host)))&&pathMatches(u.pathname,r.prefix));return r?.active?r.id:null;}
 export function normalizeAdded(name,url,sites){
- const u=safeURL(url,true);if(!u)return {error:"请输入有效的 HTTP 或 HTTPS 网址，且不要包含账号或密码。"};
+ const u=safeURL(url,true);if(!u)return {error:"invalidUrl"};
  u.hash="";const host=key(u.hostname);
- if(sites.some(s=>safeURL(s.url)?.href===u.href))return {error:"这个网址已在列表里。"};
+ if(sites.some(s=>safeURL(s.url)?.href===u.href))return {error:"duplicateUrl"};
  const isPresetChild=(host==="claude.ai"&&u.pathname.replace(/\/$/,"")==="/duet")||(host==="chatgpt.com"&&u.pathname.replace(/\/$/,"")==="/dots");
- if(!isPresetChild&&sites.some(s=>!s.prefix&&s.aliases.some(a=>key(a)===host)))return {error:"这个域名已有入口。"};
+ if(!isPresetChild&&sites.some(s=>!s.prefix&&s.aliases.some(a=>key(a)===host)))return {error:"duplicateDomain"};
  return {item:{id:"custom-"+host,label:String(name||"").trim().slice(0,40)||host,url:u.href,aliases:[host],custom:true}};
 }
 export function sortSites(sites,counts){return [...sites].sort((a,b)=>(counts?.[b.id]??0)-(counts?.[a.id]??0));}
