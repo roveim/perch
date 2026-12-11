@@ -115,5 +115,14 @@
   },
   "tagline": {
     "message": "新的一页，熟悉的去处。"
+  },
+  "shortcutHelp": {
+    "message": "输入站点编号，按回车打开；Esc 关闭。"
+  },
+  "shortcutNumber": {
+    "message": "编号 $1：按回车打开；Esc 关闭。"
+  },
+  "shortcutInvalid": {
+    "message": "没有这个编号。请重新输入，或按 Esc 关闭。"
   }
 }

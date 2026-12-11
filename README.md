@@ -14,7 +14,7 @@ Perch follows the Chrome interface language: Simplified Chinese for Chinese loca
 
 ## Keyboard shortcuts
 
-Hold **Control** with focus on the page to show shortcut numbers. Type a number while holding Control, then release Control to open that site. Browser or system shortcuts can intercept some combinations.
+With focus on the page, tap **⌘ Command** on Mac or **Ctrl** on Windows/Linux to show the shortcuts. Release the key, type a number, then press **Enter** to open the site. Press **Esc** to dismiss the hints.
 
 ## Search and privacy
 
@@ -27,4 +27,4 @@ Hold **Control** with focus on the page to show shortcut numbers. Type a number 
 
 Perch 是一个 Chrome 新标签页扩展。界面跟随 Chrome 语言，中文使用简体中文，其他语言使用英文。默认跟随 Chrome 搜索引擎，也支持单次换用其他引擎。可在「设置」增删常用站点，再按本机近 30 天访问次数排序；访问记录不上传。安装时在 `chrome://extensions` 打开开发者模式，选择「加载已解压的扩展程序」，选中含有 `manifest.json` 的目录。
 
-新标签页内按住 Control 会显示站点编号；按住时输入编号，松开后打开对应网站。系统或浏览器可能优先使用部分快捷键。
+在新标签页内轻按并松开 Mac 的 ⌘ Command 键或 Windows/Linux 的 Ctrl 键，即可显示站点编号。输入编号并按 Enter 打开；按 Esc 关闭提示。

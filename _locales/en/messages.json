@@ -115,5 +115,14 @@
   },
   "tagline": {
     "message": "A new tab for familiar places."
+  },
+  "shortcutHelp": {
+    "message": "Type a shortcut number and press Enter. Esc cancels."
+  },
+  "shortcutNumber": {
+    "message": "Shortcut $1: press Enter to open. Esc cancels."
+  },
+  "shortcutInvalid": {
+    "message": "No shortcut has that number. Try again or press Esc."
   }
 }
