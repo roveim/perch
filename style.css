@@ -35,7 +35,7 @@ body {
 
 main {
   max-width: 860px;
-  margin: clamp(72px, 17vh, 164px) auto 54px;
+  margin: clamp(56px, 13vh, 132px) auto 54px;
   padding: 0 24px;
 }
 

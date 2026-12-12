@@ -1,18 +1,6 @@
 import { key, safeURL } from "./ranking.mjs";
 
-export const CATEGORIES = [
-  "ai",
-  "work",
-  "design",
-  "dev",
-  "search",
-  "media",
-  "video",
-  "learn",
-  "tool",
-  "shop",
-  "other"
-];
+export const CATEGORIES = ["ai", "work", "media", "tool", "design", "dev", "search", "learn", "shop", "other"];
 
 const CAT_RULES = [
   {
@@ -81,7 +69,7 @@ const CAT_RULES = [
     re: /搜索|邮箱|维基|google|gmail|百度|bing/i
   },
   {
-    id: "video",
+    id: "media",
     hosts: [
       "youtube.com", "youtu.be", "bilibili.com", "netflix.com", "spotify.com",
       "music.163.com", "y.qq.com", "iqiyi.com", "v.qq.com", "youku.com",
@@ -164,4 +152,45 @@ export function categoryFor(url, label = "", categories = null) {
     }
   }
   return valid.has("other") ? "other" : "";
+}
+
+// Before 0.5.2 storage contained translated labels with no rename flag.
+const oldLabels = {
+  ai: ["AI"],
+  work: ["Work", "工作"],
+  design: ["Design", "设计", "設計"],
+  dev: ["Dev", "开发", "開發"],
+  search: ["Search", "搜索", "搜尋"],
+  media: ["Media", "媒体", "媒體"],
+  video: ["Video", "影音"],
+  learn: ["Learn", "学习", "學習"],
+  tool: ["Tools", "工具"],
+  shop: ["Shop", "购物", "購物"],
+  other: ["Other", "其他"],
+};
+
+export const currentCategory = id => id === "video" ? "media" : id;
+
+export function restoreCategories(rows, defaults, removed, migrated) {
+  const saved = rows.filter(c => c?.id && c?.label);
+  const names = new Map(defaults.map(c => [c.id, c.label]));
+  const hasMedia = saved.some(c => c.id === "media");
+  const result = [];
+  for (const row of saved) {
+    if (row.id === "video" && hasMedia) continue;
+    const id = currentCategory(row.id);
+    const renamed = row.renamed ?? !oldLabels[row.id]?.includes(row.label);
+    result.push(renamed || !names.has(id)
+      ? { ...row, id, renamed: true }
+      : { id, label: names.get(id) });
+  }
+  const ids = new Set(result.map(c => c.id));
+  const extras = defaults.filter(c => !ids.has(c.id) && !removed.includes(c.id));
+  const end = result.findIndex(c => c.id === "other");
+  result.splice(end < 0 ? result.length : end, 0, ...extras);
+  if (migrated) return result;
+  // Upgrade the built-in order once, keeping custom categories in their slots.
+  const builtins = result.filter(c => names.has(c.id))
+    .sort((a, b) => CATEGORIES.indexOf(a.id) - CATEGORIES.indexOf(b.id));
+  return result.map(c => names.has(c.id) ? builtins.shift() : c);
 }
