@@ -1,6 +1,7 @@
 {
+  "languageTag": { "message": "zh-CN" },
   "extName": { "message": "Perch - 简洁高效的新标签页" },
-  "description": { "message": "新的一页，熟悉的去处。" },
+  "description": { "message": "打开新标签页，搜索网页或直达常用网站。支持分类、平铺和拖拽排序，也可选择根据本机历史记录获取推荐。" },
   "title": { "message": "新标签页" },
   "searchWeb": { "message": "搜索网页" },
   "searchPlaceholder": { "message": "搜索网页" },

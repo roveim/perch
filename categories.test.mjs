@@ -5,11 +5,11 @@ import { CATEGORIES, categoryFor, currentCategory, restoreCategories } from "./c
 
 function defaults(locale) {
   const messages = JSON.parse(readFileSync(new URL(`./_locales/${locale}/messages.json`, import.meta.url)));
-  return CATEGORIES.map(id => ({ id, label: messages["cat_" + id].message }));
+  return CATEGORIES.map(id => ({ id, label: messages["cat_" + id].message, renamed: false }));
 }
 
 test("old defaults follow the UI language and merge video into media", () => {
-  const old = [...defaults("zh_CN").reverse(), { id: "video", label: "影音" }];
+  const old = [...defaults("zh_CN").map(({ id, label }) => ({ id, label })).reverse(), { id: "video", label: "影音" }];
   const rows = restoreCategories(old, defaults("en"), [], false);
   assert.deepEqual(rows.map(c => c.label), "AI Work Media Tools Design Dev Search Learn Shop Other".split(" "));
   assert.deepEqual(restoreCategories(rows.reverse(), defaults("zh_TW"), [], true), defaults("zh_TW").reverse());

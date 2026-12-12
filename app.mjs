@@ -6,8 +6,8 @@ import { MAX_RECOMMENDED, publicDomain, recommend, excludedHost } from "./recomm
 
 const by = id => document.getElementById(id);
 const el = (tag, cls) => Object.assign(document.createElement(tag), { className: cls ?? "" });
-const ui = chrome.i18n.getUILanguage();
-const language = /^zh[-_](TW|HK|MO|Hant)/i.test(ui) ? "zh-TW" : /^zh(?:[-_]|$)/i.test(ui) ? "zh-CN" : "en";
+const ui = chrome.i18n.getUILanguage().replaceAll("_", "-");
+const language = chrome.i18n.getMessage("languageTag") || "en";
 const t = (msgKey, ...subs) => chrome.i18n.getMessage(msgKey, subs.map(String)) || msgKey;
 
 document.documentElement.lang = language;
@@ -21,11 +21,11 @@ for (const [data, attr] of [["aria", "aria-label"], ["title", "title"], ["placeh
 }
 
 const store = chrome.storage.local;
-const fmt = new Intl.NumberFormat(language);
+const fmt = new Intl.NumberFormat(ui || language);
 const MAX_GROUPS = 4;
 const MAX_PER_ROW = 8;
 
-const defaultCategories = () => CATEGORIES.map(id => ({ id, label: t("cat_" + id) }));
+const defaultCategories = () => CATEGORIES.map(id => ({ id, label: t("cat_" + id), renamed: false }));
 
 let categories = defaultCategories();
 let removedCatIds = [];
@@ -565,6 +565,7 @@ function show() {
       const name = el("span", "group-name");
       const ul = el("ul", "grid");
       name.textContent = g.label;
+      name.title = g.label;
       ul.dataset.cat = g.dropCat ?? g.id;
       for (const item of g.items.slice(0, MAX_PER_ROW)) {
         ul.append(makeTile(item, count++));

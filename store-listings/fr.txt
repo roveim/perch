@@ -1,0 +1,11 @@
+Ouvrez un nouvel onglet et accédez directement aux sites que vous utilisez le plus. Perch place un champ de recherche et vos raccourcis sur une seule page simple.
+
+Choisissez une grille ou regroupez les sites par catégorie. Faites glisser les raccourcis pour les réorganiser, créez vos propres catégories et utilisez la barre de filtrage pour trouver rapidement un site.
+
+Ajoutez des sites manuellement ou activez les recommandations locales. Perch utilise les 30 derniers jours de l'historique Chrome sur cet appareil pour suggérer les sites fréquemment visités. Le nombre de visites est une estimation.
+
+Utilisez votre moteur habituel ou changez de moteur pour une seule recherche. Appuyez sur / pour accéder au champ de recherche.
+
+Pas de compte ni de suivi. Votre historique de navigation reste sur cet appareil. Lorsque vous soumettez une recherche, votre requête est transmise au moteur de recherche sélectionné.
+
+Perch suit la langue et le thème clair ou sombre de votre navigateur.

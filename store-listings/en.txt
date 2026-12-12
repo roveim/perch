@@ -1,0 +1,11 @@
+Open a new tab and get straight to the sites you use most. Perch puts a search box and your shortcuts on one simple page.
+
+Choose a grid or group sites by category. Drag shortcuts to rearrange them, create your own categories and use the filter bar to find a site quickly.
+
+Add sites by hand or turn on local recommendations. Perch uses the last 30 days of Chrome history on this device to suggest frequently visited sites. Visit counts are estimates.
+
+Use your default search engine or choose a different one for a single search. Press / to focus the search box.
+
+No account or tracking. Your browsing history stays on this device. When you submit a search, your query goes to the selected search provider.
+
+Perch follows the language and light or dark theme of your browser.

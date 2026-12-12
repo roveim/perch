@@ -1,94 +1,58 @@
-# Perch — A new tab for familiar places
+# Perch
 
-**Perch - 简洁高效的新标签页** · A quiet, privacy-first Chrome new tab that keeps the sites you actually use within reach.
+A new tab for familiar places. Open Chrome, start a search, or jump straight to a favorite site.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-34a853.svg)](./manifest.json)
-[![Version](https://img.shields.io/badge/Version-0.5.2-111111.svg)](https://github.com/roveim/perch/releases)
+[Add to Chrome](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [中文介绍](#中文介绍) · [Privacy policy](./PRIVACY.md) · [MIT license](./LICENSE)
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Releases](https://github.com/roveim/perch/releases) · [Privacy Policy](./PRIVACY.md) · [中文文档](#中文文档)
+![Perch in English with a grid of shortcuts and category filters](./docs/preview-grid.png)
 
----
+## Make it yours
 
-![Perch Home Preview](./docs/preview-home.png)
+- **Choose your sites.** Start with a blank page or turn on suggestions based on the last 30 days of Chrome history on this device.
+- **Find a site faster.** Use the grid with category filters, or group shortcuts in rows. Drag a site to move it. Create and rename categories to fit your routine.
+- **Keep the list useful.** Hover over a shortcut to see estimated visits. Open its menu to edit, hide it for today or stop future suggestions. Undo is available.
+- **Search your way.** Press `/` to focus the search box. Use Chrome’s default search engine or pick another for one search. Press `Esc` to close a menu.
 
-<details>
-<summary>Manage sites &amp; Layout modal preview</summary>
+Grouped mode shows up to four rows with up to eight sites per row. Empty categories stay hidden. When more than four categories have sites, the last row combines the remaining groups under **Other**.
 
-![Perch Manage Sites Preview](./docs/preview-settings.png)
+## Privacy and permissions
 
-</details>
+Perch works without an account, a backend or analytics. It stores shortcuts and preferences in your Chrome profile. Searches go to the engine you select. [Read the full policy](./PRIVACY.md).
 
-## Features
+| Permission | What Perch uses it for |
+| --- | --- |
+| `history` | Suggest sites locally when you enable recommendations. Perch never uploads browsing history. |
+| `storage` | Save your layout, shortcuts, preferences and cached recommendations. |
+| `favicon` | Get site icons from Chrome’s local cache. |
+| `search` | Send a search to Chrome’s default search engine. |
 
-- **Smart categorization**: 10 built-in on-device categories (`AI`, `Work`, `Media`, `Tools`, `Design`, `Dev`, `Search`, `Learn`, `Shop`, `Other`) plus custom categories with inline rename and drag ordering.
-- **Clean home layout**: Grouped mode shows up to 4 rows (overflow merges into `Other`, up to 8 sites per row) with empty categories hidden. Switch to a flat grid or toggle the bottom category bar anytime.
-- **Manual or local recommendations**: Start with an empty list, or opt into rolling 30-day recommendations from Chrome history on this device. Renders instantly from cache and refreshes counts and local favicons when you return to the tab.
-- **Direct controls**: Drag shortcuts to reorder or move across categories, with one-click **Restore order**. Hover any tile for visit counts and the `⋮` menu (edit name/URL, switch category, hide for today, or ignore with Undo).
-- **Respectful search & native polish**: Uses Chrome’s default search engine (click `Search` to pick another for a single query), automatic Light & Dark mode, HD local favicons (`/_favicon/?size=64`), and built-in `en` / `zh_CN` / `zh_TW` localization.
+## 中文介绍
 
-## Keyboard Shortcuts
+**Perch - 简洁高效的新标签页**
 
-| Shortcut | Action |
-| :--- | :--- |
-| `/` | Focus the search box |
-| Hold `Ctrl` | Show `1–9` shortcut badges on the first 9 tiles |
-| `Ctrl + 1–9` | Open shortcut in the current tab (`Ctrl + Shift + 1–9` in a new tab) |
-| `Esc` | Dismiss hints or close menus |
+打开新标签页，搜索或直达常用网站。可以从空白页开始自己添加，也可以开启本机推荐，让 Perch 根据这台设备上近 30 天的 Chrome 浏览记录推荐常用网站。
 
-## Installation
+![中文平铺界面，鼠标悬停在 Notion 上时显示访问次数和操作菜单](./docs/preview-zh.png)
 
-- **Chrome Web Store (Recommended)**: Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) *(available once review completes)*.
-- **Manual (Chrome 115+)**: Download `Perch-Chrome-*.zip` from [Releases](https://github.com/roveim/perch/releases), extract it, open `chrome://extensions`, enable **Developer mode**, and click **Load unpacked**. Disable or remove Perch there anytime to restore Chrome’s default new tab.
+- **平铺或分组**　平铺时可以打开底部分类栏，快速筛选网站。分组时最多显示四行，每行最多八个网站，超出的分类会合并到「其他」。
+- **整理常用网站**　拖动图标即可调整顺序或更换分类。你也可以新建分类，或直接点击分类名改名。
+- **随时调整推荐**　悬停查看估算访问次数。点击右上角的「⋮」可以编辑、今日隐藏或不再推荐，误操作也能撤销。
+- **快速搜索**　按 `/` 聚焦搜索框。默认使用 Chrome 的搜索引擎，也可以为单次搜索切换引擎。
 
-## Permissions & Privacy
+无需账号。浏览记录留在本机，搜索词只在提交搜索时发送给所选搜索引擎。[隐私政策](./PRIVACY.md#perch-隐私政策) · [在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj)
 
-Built with a strict CSP (`script-src 'self'; connect-src 'none'`). No account, no backend, no analytics—everything stays in your Chrome profile.
+## Languages and development
 
-| Permission | Purpose |
-| :--- | :--- |
-| `history` | Optional. Read only when **Local recommendations** is enabled (rolling 30 days on this device). Never read in manual mode and never uploaded. |
-| `storage` | Stores shortcuts, categories, layout preferences, ignored domains, and local visit cache in `chrome.storage.local`. |
-| `search` | Submits searches using Chrome’s default search engine via `chrome.search.query`. |
-| `favicon` | Reads cached website icons from Chrome’s local `/_favicon/` API with no external requests. |
+The **0.5.3 development version** includes 18 locales. The [Chrome Web Store version](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) may differ.
 
-[Privacy Policy](./PRIVACY.md)
+English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Español · Português (Brasil) · Deutsch · Français · Русский · Italiano · Bahasa Indonesia · Tiếng Việt · ไทย · Türkçe · Nederlands · Polski · हिन्दी
 
-## Development
+Chrome selects the interface language automatically. English is the fallback. Custom category names stay as you wrote them. [Interface translations](./_locales) · [Store descriptions](./store-listings)
 
-Vanilla HTML, CSS, and ES Modules—no build step or runtime dependencies. Run unit tests (Node.js 18+):
+To try the development version, download the source, unzip it, open `chrome://extensions` in Chrome 115 or later, enable Developer mode and choose **Load unpacked**. Select the folder containing `manifest.json`.
 
-```bash
+Perch uses HTML, CSS and ES modules. No build step is required. Run the tests with Node.js 18 or later.
+
+```sh
 node --test
 ```
-
----
-
-## 中文文档
-
-**Perch - 简洁高效的新标签页**，一个安静、克制的 Chrome 新标签页扩展，把你真正常用的网站放到手边。
-
-### 核心特性
-
-- **自动分类整理**：内置 10 大类本地自动归类（AI / 工作 / 媒体 / 工具 / 设计 / 开发 / 搜索 / 学习 / 购物 / 其他），支持自定义分类、行内重命名与拖拽排序。
-- **清爽主页布局**：默认按分类分组展示，空分类自动隐藏；最多 4 组（超出自动汇总为「其他」）、每行最多 8 个不折行，也可在「管理网站」一键切换平铺或开启底部分类栏。
-- **手动或本机实时推荐**：可从空列表手动管理，也可开启「按本机近 30 天访问历史自动推荐」。缓存秒开，切回新标签页时自动刷新访问次数与高清本地 Favicon。
-- **快捷操作与搜索**：支持跨分类拖拽与一键「恢复排序」；悬停卡片查看访问次数，点右上角「⋮」编辑名称/网址、换分类、今日隐藏或删除忽略（支持撤销）；默认跟随 Chrome 搜索（点「搜索」可单次切换其他引擎），自动适配深浅色模式。
-
-### 快捷键
-
-| 快捷键 | 功能 |
-| :--- | :--- |
-| `/` | 一键聚焦搜索框 |
-| 按住 `Ctrl` | 在前 9 个站点右上角显示 `1–9` 编号 |
-| `Ctrl + 1–9` | 当前页直达对应网站（`Ctrl + Shift + 1–9` 新标签页打开） |
-| `Esc` | 关闭提示或菜单 |
-
-### 安装与隐私
-
-- **安装**：前往 [Chrome Web Store](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) 安装，或从 [Releases](https://github.com/roveim/perch/releases) 下载 `Perch-Chrome-*.zip` 解压后在 `chrome://extensions` 中加载。
-- **隐私**：严格遵循 `connect-src 'none'`，所有数据仅保存在本地 Chrome 配置——无账号、无后端、无追踪，浏览历史绝不上传。详情见 [隐私政策](./PRIVACY.md)。
-
-## License
-
-[MIT](./LICENSE) © 2026 roveim

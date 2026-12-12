@@ -1,0 +1,11 @@
+Yeni bir sekme açın ve en çok kullandığınız sitelere doğrudan ulaşın. Perch, arama kutusunu ve kısayollarınızı tek bir basit sayfaya yerleştirir.
+
+Bir tablo seçin veya siteleri kategoriye göre gruplayın. Yeniden düzenlemek için kısayolları sürükleyin, kendi kategorilerinizi oluşturun ve bir siteyi hızlı bir şekilde bulmak için filtre çubuğunu kullanın.
+
+Siteleri elle ekleyin veya yerel önerileri açın. Perch, sık ziyaret edilen siteleri önermek için bu cihazdaki son 30 günlük Chrome geçmişini kullanır. Ziyaret sayıları tahminidir.
+
+Varsayılan arama motorunuzu kullanın veya tek bir arama için farklı bir arama motoru seçin. Arama kutusuna odaklanmak için / tuşuna basın.
+
+Hesap veya takip yok. Tarama geçmişiniz bu cihazda kalır. Bir arama gönderdiğinizde sorgunuz seçilen arama sağlayıcısına gider.
+
+Perch, tarayıcınızın dilini ve açık veya koyu temasını takip eder.

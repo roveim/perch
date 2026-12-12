@@ -1331,3 +1331,25 @@ button.primary:active { transform: scale(.96); }
     --switch-on: #30d158;
   }
 }
+
+/* Allow longer translations without shrinking the shortcut icons. */
+.onboard-actions button, .seg-btn, .mini-seg button, .tm-item, .bar button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.group-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.count { text-align: center; line-height: 1.25; }
+.setting-info, .seg-btn, .mini-seg button { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .setting-row:has(.mini-seg) { flex-wrap: wrap; }
+  .mini-seg { max-width: 100%; }
+  .bar, .actions { flex-wrap: wrap; }
+}
+.sheet-foot { flex-wrap: wrap; }
+.sheet-foot .hint { max-width: 100%; overflow-wrap: anywhere; }
+.foot-left:has(#notice:not(:empty)) { flex-basis: 100%; }
+#notice { white-space: normal; overflow-wrap: anywhere; }
