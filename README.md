@@ -1,6 +1,6 @@
 # Perch — A new tab for familiar places
 
-**Perch - 新标签页** · A quiet, privacy-first Chrome new tab that keeps the sites you actually use within reach.
+**Perch - 简洁高效的新标签页** · A quiet, privacy-first Chrome new tab that keeps the sites you actually use within reach.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-34a853.svg)](./manifest.json)
@@ -66,7 +66,7 @@ node --test
 
 ## 中文文档
 
-**Perch - 新标签页**，一个安静、克制的 Chrome 新标签页扩展，把你真正常用的网站放到手边。
+**Perch - 简洁高效的新标签页**，一个安静、克制的 Chrome 新标签页扩展，把你真正常用的网站放到手边。
 
 ### 核心特性
 
