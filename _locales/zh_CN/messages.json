@@ -1,108 +1,320 @@
 {
-  "languageTag": { "message": "zh-CN" },
-  "extName": { "message": "Perch - 简洁高效的新标签页" },
-  "description": { "message": "打开新标签页，搜索网页或直达常用网站。支持分类、平铺和拖拽排序，也可选择根据本机历史记录获取推荐。" },
-  "title": { "message": "新标签页" },
-  "searchWeb": { "message": "搜索网页" },
-  "searchPlaceholder": { "message": "搜索网页" },
-  "search": { "message": "搜索" },
-  "engine": { "message": "搜索引擎" },
-  "follow": { "message": "搜索" },
-  "baidu": { "message": "百度" },
-  "popular": { "message": "常用网站" },
-  "shortcuts": { "message": "快捷方式" },
-  "settings": { "message": "管理网站" },
-  "close": { "message": "关闭" },
-  "engineHint": { "message": "默认跟随 Chrome，切换仅本次搜索有效。" },
-  "manage": { "message": "管理网站" },
-  "tabSites": { "message": "网站管理" },
-  "tabLayout": { "message": "布局与分类" },
-  "siteName": { "message": "网站名称" },
-  "nameHint": { "message": "选填" },
-  "siteUrl": { "message": "网址" },
-  "add": { "message": "添加" },
-  "privacy": { "message": "数据仅保存在本机 Chrome，不上传。" },
-  "visits": { "message": "$1 次" },
-  "visit": { "message": "$1 次" },
-  "empty": { "message": "还没有网站，可点「设置」添加。" },
-  "emptyCategory": { "message": "该分类下还没有网站，可在「设置」中添加或调整分类。" },
-  "period": { "message": "近 30 天" },
-  "reading": { "message": "正在更新快捷入口…" },
-  "stale": { "message": "暂未更新，显示上次本机统计" },
-  "noHistory": { "message": "暂时无法读取 Chrome 历史" },
-  "delete": { "message": "删除" },
-  "deleteSite": { "message": "删除 $1" },
-  "notSaved": { "message": "Chrome 没能保存此次更改。" },
-  "added": { "message": "已添加 $1。" },
-  "invalidUrl": { "message": "请输入有效的 HTTP 或 HTTPS 网址，且不要包含账号或密码。" },
-  "duplicateUrl": { "message": "这个网址已在列表里。" },
-  "duplicateDomain": { "message": "这个域名已有入口。" },
-  "searchError": { "message": "无法开始搜索，请重试或使用 Chrome 地址栏。" },
-  "onboardTitle": { "message": "设置你的新标签页" },
-  "onboardPrivacy": { "message": "Perch 可根据本机近 30 天的 Chrome 访问历史推荐常用公开网站，历史永不上传；也可以从空列表开始手动添加。" },
-  "startAuto": { "message": "按本机历史推荐" },
-  "startManual": { "message": "手动添加" },
-  "autoRecommend": { "message": "自动推荐常用网站" },
-  "autoRecommendDesc": { "message": "按本机近 30 天访问历史自动推荐公开网站，不上传历史" },
-  "autoEnabled": { "message": "已开启按本机历史推荐。" },
-  "autoDisabled": { "message": "已切换为手动管理模式。" },
-  "pin": { "message": "固定" },
-  "pinSite": { "message": "固定 $1" },
-  "pinned": { "message": "已固定 $1。" },
-  "autoEmpty": { "message": "暂时没有可推荐的公开网站，可在「设置」中手动添加。" },
-  "resetOrder": { "message": "恢复排序" },
-  "shownSites": { "message": "当前网站" },
-  "homeDisplay": { "message": "主页显示" },
-  "layoutHeading": { "message": "排列方式" },
-  "layoutDesc": { "message": "选择按分类分行显示，或全部平铺" },
-  "layoutGrouped": { "message": "分类" },
-  "layoutFlat": { "message": "平铺" },
-  "layoutChangedGrouped": { "message": "已切换为按分类显示。" },
-  "layoutChangedFlat": { "message": "已切换为平铺显示。" },
-  "showFilters": { "message": "底部分类栏" },
-  "showFiltersDesc": { "message": "在网格下方显示分类筛选标签" },
-  "filtersShown": { "message": "已显示底部分类栏。" },
-  "filtersHidden": { "message": "已隐藏底部分类栏。" },
-  "searchSection": { "message": "搜索" },
-  "searchEngineTitle": { "message": "本次搜索引擎" },
-  "editCategories": { "message": "分类管理" },
-  "categoryName": { "message": "输入新分类名称" },
-  "categoryTip": { "message": "点击名称可直接重命名，拖动胶囊可调整主页分类顺序；空分类不会在主页显示。" },
-  "categoryExists": { "message": "分类「$1」已存在。" },
-  "categoryAdded": { "message": "已添加分类「$1」。" },
-  "categoryRenamed": { "message": "已重命名分类为「$1」。" },
-  "categoryDeleted": { "message": "已删除分类「$1」。" },
-  "categoryOrderUpdated": { "message": "已更新分类顺序。" },
-  "siteCategoryUpdated": { "message": "已将 $1 归类到「$2」。" },
-  "uncategorized": { "message": "未分类" },
-  "saveCategory": { "message": "保存" },
-  "cancel": { "message": "取消" },
-  "deleteCategory": { "message": "删除分类 $1" },
-  "editCategory": { "message": "编辑分类 $1" },
-  "cat_all": { "message": "全部" },
-  "cat_ai": { "message": "AI" },
-  "cat_work": { "message": "工作" },
-  "cat_design": { "message": "设计" },
-  "cat_dev": { "message": "开发" },
-  "cat_search": { "message": "搜索" },
-  "cat_media": { "message": "媒体" },
-  "cat_learn": { "message": "学习" },
-  "cat_tool": { "message": "工具" },
-  "cat_shop": { "message": "购物" },
-  "cat_other": { "message": "其他" },
-  "categoryFor": { "message": "$1 的分类" },
-  "moreFor": { "message": "更多操作：$1" },
-  "editShortcut": { "message": "编辑快捷方式" },
-  "layoutCategory": { "message": "分类" },
-  "dismissToday": { "message": "今天不显示" },
-  "removeAndIgnore": { "message": "删除（不再统计）" },
-  "removedNotice": { "message": "已移除 $1。" },
-  "blockedNotice": { "message": "已删除 $1（不再推荐）。" },
-  "undo": { "message": "撤销" },
-  "undoDone": { "message": "已撤销。" },
-  "ignoredSites": { "message": "已忽略网站" },
-  "ignoredCount": { "message": "$1 个 · 点击展开" },
-  "restoreOne": { "message": "恢复" },
-  "restoreDomain": { "message": "恢复 $1" },
-  "restoredDomain": { "message": "已从忽略名单移除 $1。" }
+  "languageTag": {
+    "message": "zh-CN"
+  },
+  "extName": {
+    "message": "Perch - 简洁高效的新标签页"
+  },
+  "description": {
+    "message": "Perch 是一个简洁的 Chrome 新标签页，让 Chrome 越用越高效。"
+  },
+  "title": {
+    "message": "新标签页"
+  },
+  "searchWeb": {
+    "message": "搜索网页"
+  },
+  "searchPlaceholder": {
+    "message": "搜索网页"
+  },
+  "search": {
+    "message": "搜索"
+  },
+  "engine": {
+    "message": "搜索引擎"
+  },
+  "follow": {
+    "message": "搜索"
+  },
+  "baidu": {
+    "message": "百度"
+  },
+  "popular": {
+    "message": "常用网站"
+  },
+  "shortcuts": {
+    "message": "快捷方式"
+  },
+  "settings": {
+    "message": "管理网站"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "engineHint": {
+    "message": "默认跟随 Chrome，切换仅本次搜索有效。"
+  },
+  "manage": {
+    "message": "管理网站"
+  },
+  "tabSites": {
+    "message": "网站管理"
+  },
+  "tabLayout": {
+    "message": "布局与分类"
+  },
+  "siteName": {
+    "message": "网站名称"
+  },
+  "nameHint": {
+    "message": "选填"
+  },
+  "siteUrl": {
+    "message": "网址"
+  },
+  "add": {
+    "message": "添加"
+  },
+  "privacy": {
+    "message": "数据仅保存在本机 Chrome，不上传。"
+  },
+  "visits": {
+    "message": "$1 次"
+  },
+  "visit": {
+    "message": "$1 次"
+  },
+  "empty": {
+    "message": "还没有网站，可点「设置」添加。"
+  },
+  "emptyCategory": {
+    "message": "该分类下还没有网站，可在「设置」中添加或调整分类。"
+  },
+  "period": {
+    "message": "近 30 天"
+  },
+  "reading": {
+    "message": "正在更新快捷入口…"
+  },
+  "stale": {
+    "message": "暂未更新，显示上次本机统计"
+  },
+  "noHistory": {
+    "message": "暂时无法读取 Chrome 历史"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "deleteSite": {
+    "message": "删除 $1"
+  },
+  "notSaved": {
+    "message": "Chrome 没能保存此次更改。"
+  },
+  "added": {
+    "message": "已添加 $1。"
+  },
+  "invalidUrl": {
+    "message": "请输入有效的 HTTP 或 HTTPS 网址，且不要包含账号或密码。"
+  },
+  "duplicateUrl": {
+    "message": "这个网址已在列表里。"
+  },
+  "duplicateDomain": {
+    "message": "这个域名已有入口。"
+  },
+  "searchError": {
+    "message": "无法开始搜索，请重试或使用 Chrome 地址栏。"
+  },
+  "onboardTitle": {
+    "message": "设置你的新标签页"
+  },
+  "onboardPrivacy": {
+    "message": "Perch 可根据本机近 30 天的 Chrome 访问历史推荐常用公开网站，历史永不上传；也可以从空列表开始手动添加。"
+  },
+  "startAuto": {
+    "message": "按本机历史推荐"
+  },
+  "startManual": {
+    "message": "手动添加"
+  },
+  "autoRecommend": {
+    "message": "自动推荐常用网站"
+  },
+  "autoRecommendDesc": {
+    "message": "按本机近 30 天访问历史自动推荐公开网站，不上传历史"
+  },
+  "autoEnabled": {
+    "message": "已开启按本机历史推荐。"
+  },
+  "autoDisabled": {
+    "message": "已切换为手动管理模式。"
+  },
+  "pin": {
+    "message": "固定"
+  },
+  "pinSite": {
+    "message": "固定 $1"
+  },
+  "pinned": {
+    "message": "已固定 $1。"
+  },
+  "autoEmpty": {
+    "message": "暂时没有可推荐的公开网站，可在「设置」中手动添加。"
+  },
+  "resetOrder": {
+    "message": "恢复排序"
+  },
+  "shownSites": {
+    "message": "当前网站"
+  },
+  "homeDisplay": {
+    "message": "主页显示"
+  },
+  "layoutHeading": {
+    "message": "排列方式"
+  },
+  "layoutDesc": {
+    "message": "选择按分类分行显示，或全部平铺"
+  },
+  "layoutGrouped": {
+    "message": "分类"
+  },
+  "layoutFlat": {
+    "message": "平铺"
+  },
+  "layoutChangedGrouped": {
+    "message": "已切换为按分类显示。"
+  },
+  "layoutChangedFlat": {
+    "message": "已切换为平铺显示。"
+  },
+  "showFilters": {
+    "message": "底部分类栏"
+  },
+  "showFiltersDesc": {
+    "message": "在网格下方显示分类筛选标签"
+  },
+  "filtersShown": {
+    "message": "已显示底部分类栏。"
+  },
+  "filtersHidden": {
+    "message": "已隐藏底部分类栏。"
+  },
+  "searchSection": {
+    "message": "搜索"
+  },
+  "searchEngineTitle": {
+    "message": "本次搜索引擎"
+  },
+  "editCategories": {
+    "message": "分类管理"
+  },
+  "categoryName": {
+    "message": "输入新分类名称"
+  },
+  "categoryTip": {
+    "message": "点击名称可直接重命名，拖动胶囊可调整主页分类顺序；空分类不会在主页显示。"
+  },
+  "categoryExists": {
+    "message": "分类「$1」已存在。"
+  },
+  "categoryAdded": {
+    "message": "已添加分类「$1」。"
+  },
+  "categoryRenamed": {
+    "message": "已重命名分类为「$1」。"
+  },
+  "categoryDeleted": {
+    "message": "已删除分类「$1」。"
+  },
+  "categoryOrderUpdated": {
+    "message": "已更新分类顺序。"
+  },
+  "siteCategoryUpdated": {
+    "message": "已将 $1 归类到「$2」。"
+  },
+  "uncategorized": {
+    "message": "未分类"
+  },
+  "saveCategory": {
+    "message": "保存"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "deleteCategory": {
+    "message": "删除分类 $1"
+  },
+  "editCategory": {
+    "message": "编辑分类 $1"
+  },
+  "cat_all": {
+    "message": "全部"
+  },
+  "cat_ai": {
+    "message": "AI"
+  },
+  "cat_work": {
+    "message": "工作"
+  },
+  "cat_design": {
+    "message": "设计"
+  },
+  "cat_dev": {
+    "message": "开发"
+  },
+  "cat_search": {
+    "message": "搜索"
+  },
+  "cat_media": {
+    "message": "媒体"
+  },
+  "cat_learn": {
+    "message": "学习"
+  },
+  "cat_tool": {
+    "message": "工具"
+  },
+  "cat_shop": {
+    "message": "购物"
+  },
+  "cat_other": {
+    "message": "其他"
+  },
+  "categoryFor": {
+    "message": "$1 的分类"
+  },
+  "moreFor": {
+    "message": "更多操作：$1"
+  },
+  "editShortcut": {
+    "message": "编辑快捷方式"
+  },
+  "layoutCategory": {
+    "message": "分类"
+  },
+  "dismissToday": {
+    "message": "今天不显示"
+  },
+  "removeAndIgnore": {
+    "message": "删除（不再统计）"
+  },
+  "removedNotice": {
+    "message": "已移除 $1。"
+  },
+  "blockedNotice": {
+    "message": "已删除 $1（不再推荐）。"
+  },
+  "undo": {
+    "message": "撤销"
+  },
+  "undoDone": {
+    "message": "已撤销。"
+  },
+  "ignoredSites": {
+    "message": "已忽略网站"
+  },
+  "ignoredCount": {
+    "message": "$1 个 · 点击展开"
+  },
+  "restoreOne": {
+    "message": "恢复"
+  },
+  "restoreDomain": {
+    "message": "恢复 $1"
+  },
+  "restoredDomain": {
+    "message": "已从忽略名单移除 $1。"
+  }
 }

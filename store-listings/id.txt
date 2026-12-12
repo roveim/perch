@@ -1,11 +1,8 @@
-Buka tab baru dan langsung buka situs yang paling sering Anda gunakan. Perch menempatkan kotak pencarian dan pintasan Anda di satu halaman sederhana.
+Tab baru untuk situs yang akrab.
 
-Pilih situs grid atau grup berdasarkan kategori. Seret pintasan untuk mengatur ulang, buat kategori Anda sendiri, dan gunakan bilah filter untuk menemukan situs dengan cepat.
+Perch adalah tab baru Chrome yang sederhana untuk menjaga situs favorit tetap dekat.
 
-Tambahkan situs secara manual atau aktifkan rekomendasi lokal. Perch menggunakan riwayat Chrome 30 hari terakhir di perangkat ini untuk menyarankan situs yang sering dikunjungi. Jumlah kunjungan adalah perkiraan.
-
-Gunakan mesin telusur bawaan Anda atau pilih mesin telusur lain untuk satu penelusuran. Tekan / untuk memfokuskan kotak pencarian.
-
-Tidak ada akun atau pelacakan. Riwayat penjelajahan Anda tetap ada di perangkat ini. Saat Anda mengirimkan penelusuran, kueri Anda diarahkan ke penyedia penelusuran yang dipilih.
-
-Perch mengikuti bahasa dan tema terang atau gelap browser Anda.
+• Atur situs berdasarkan kategori atau tampilkan dalam kisi.
+• Tambahkan situs sendiri atau aktifkan rekomendasi lokal untuk situs yang sering dikunjungi.
+• Seret untuk mengurutkan. Cari dengan satu klik.
+• Tanpa akun, tanpa pelacakan, dan tanpa mengunggah riwayat penjelajahan.
