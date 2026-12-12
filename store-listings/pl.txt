@@ -1,11 +1,8 @@
-Otwórz nową kartę i przejdź bezpośrednio do najczęściej używanych witryn. Perch umieszcza pole wyszukiwania i skróty na jednej prostej stronie.
+Nowa karta dla Twoich ulubionych stron.
 
-Wybierz siatkę lub pogrupuj witryny według kategorii. Przeciągnij skróty, aby zmienić ich kolejność, utwórz własne kategorie i użyj paska filtrów, aby szybko znaleźć witrynę.
+Perch to prosta nowa karta Chrome, która trzyma często używane strony pod ręką.
 
-Dodaj witryny ręcznie lub włącz lokalne rekomendacje. Perch korzysta z ostatnich 30 dni historii Chrome na tym urządzeniu, aby sugerować często odwiedzane witryny. Liczba odwiedzin jest szacunkowa.
-
-Użyj domyślnej wyszukiwarki lub wybierz inną dla jednego zapytania. Naciśnij /, aby przejść do pola wyszukiwania.
-
-Brak konta i śledzenia. Twoja historia przeglądania pozostaje na tym urządzeniu. Po przesłaniu wyszukiwania Twoje zapytanie trafia do wybranego dostawcy wyszukiwania.
-
-Perch dostosowuje się do języka i jasnego lub ciemnego motywu Twojej przeglądarki.
+• Organizuj strony według kategorii lub wyświetlaj je w siatce.
+• Dodawaj strony samodzielnie lub włącz lokalne propozycje często odwiedzanych witryn.
+• Przeciągaj, aby zmienić kolejność. Wyszukuj jednym kliknięciem.
+• Bez konta, śledzenia i przesyłania historii przeglądania.

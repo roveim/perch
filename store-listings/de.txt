@@ -1,11 +1,8 @@
-Öffnen Sie einen neuen Tab und gelangen Sie direkt zu den Websites, die Sie am häufigsten verwenden. Perch vereint ein Suchfeld und Ihre Verknüpfungen auf einer einfachen Seite.
+Ein neuer Tab für vertraute Seiten.
 
-Wählen Sie ein Raster oder gruppieren Sie Websites nach Kategorie. Ziehen Sie Verknüpfungen, um sie neu anzuordnen, erstellen Sie Ihre eigenen Kategorien und verwenden Sie die Filterleiste, um eine Site schnell zu finden.
+Perch ist ein schlichter neuer Chrome-Tab, der häufig genutzte Seiten griffbereit hält.
 
-Fügen Sie Websites manuell hinzu oder aktivieren Sie lokale Empfehlungen. Perch nutzt den Chrome-Verlauf der letzten 30 Tage auf diesem Gerät, um häufig besuchte Websites vorzuschlagen. Bei den Besuchszahlen handelt es sich um Schätzungen.
-
-Nutzen Sie Ihre Standardsuchmaschine oder wählen Sie für eine Suche eine andere aus. Mit / springen Sie zum Suchfeld.
-
-Kein Konto oder Tracking. Ihr Browserverlauf bleibt auf diesem Gerät. Wenn Sie eine Suche absenden, wird Ihre Anfrage an den ausgewählten Suchanbieter weitergeleitet.
-
-Perch folgt der Sprache und dem hellen oder dunklen Thema Ihres Browsers.
+• Seiten nach Kategorien ordnen oder als Raster anzeigen.
+• Seiten selbst hinzufügen oder lokale Empfehlungen für häufig besuchte Seiten aktivieren.
+• Per Drag-and-drop sortieren und mit einem Klick suchen.
+• Kein Konto, kein Tracking und kein Hochladen des Browserverlaufs.

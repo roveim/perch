@@ -1,11 +1,8 @@
-Abra uma nova aba e vá direto para os sites que você mais usa. O Perch coloca uma caixa de pesquisa e seus atalhos em uma página simples.
+Uma nova guia para seus sites de sempre.
 
-Escolha uma grade ou agrupe sites por categoria. Arraste os atalhos para reorganizá-los, crie suas próprias categorias e use a barra de filtros para encontrar um site rapidamente.
+O Perch é uma nova guia simples para Chrome que deixa seus sites favoritos por perto.
 
-Adicione sites manualmente ou ative recomendações locais. O Perch usa os últimos 30 dias do histórico do Chrome neste dispositivo para sugerir sites visitados com frequência. As contagens de visitas são estimativas.
-
-Use seu mecanismo de pesquisa padrão ou escolha outro para uma única pesquisa. Pressione / para focar a caixa de pesquisa.
-
-Nenhuma conta ou rastreamento. Seu histórico de navegação permanece neste dispositivo. Quando você envia uma pesquisa, sua consulta vai para o provedor de pesquisa selecionado.
-
-O Perch segue o idioma e o tema claro ou escuro do seu navegador.
+• Organize sites por categoria ou use uma grade.
+• Adicione sites ou ative recomendações locais dos que você visita com frequência.
+• Arraste para reordenar. Pesquise com um clique.
+• Sem conta, sem rastreamento e sem enviar seu histórico.
