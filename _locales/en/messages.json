@@ -1,6 +1,7 @@
 {
+  "languageTag": { "message": "en" },
   "extName": { "message": "Perch - A new tab for familiar places" },
-  "description": { "message": "A new tab for familiar places." },
+  "description": { "message": "Search the web and organize your favorite sites in groups or a grid. Get optional suggestions from your history on this device." },
   "title": { "message": "New Tab" },
   "searchWeb": { "message": "Search the web" },
   "searchPlaceholder": { "message": "Search the web" },

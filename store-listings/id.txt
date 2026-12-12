@@ -1,0 +1,11 @@
+Buka tab baru dan langsung buka situs yang paling sering Anda gunakan. Perch menempatkan kotak pencarian dan pintasan Anda di satu halaman sederhana.
+
+Pilih situs grid atau grup berdasarkan kategori. Seret pintasan untuk mengatur ulang, buat kategori Anda sendiri, dan gunakan bilah filter untuk menemukan situs dengan cepat.
+
+Tambahkan situs secara manual atau aktifkan rekomendasi lokal. Perch menggunakan riwayat Chrome 30 hari terakhir di perangkat ini untuk menyarankan situs yang sering dikunjungi. Jumlah kunjungan adalah perkiraan.
+
+Gunakan mesin telusur bawaan Anda atau pilih mesin telusur lain untuk satu penelusuran. Tekan / untuk memfokuskan kotak pencarian.
+
+Tidak ada akun atau pelacakan. Riwayat penjelajahan Anda tetap ada di perangkat ini. Saat Anda mengirimkan penelusuran, kueri Anda diarahkan ke penyedia penelusuran yang dipilih.
+
+Perch mengikuti bahasa dan tema terang atau gelap browser Anda.

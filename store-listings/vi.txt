@@ -1,0 +1,11 @@
+Mở một tab mới và truy cập thẳng vào các trang web bạn sử dụng nhiều nhất. Perch đặt hộp tìm kiếm và các phím tắt của bạn trên một trang đơn giản.
+
+Chọn một mạng lưới hoặc nhóm các trang web theo danh mục. Kéo các phím tắt để sắp xếp lại chúng, tạo danh mục của riêng bạn và sử dụng thanh bộ lọc để tìm trang web một cách nhanh chóng.
+
+Thêm trang web theo cách thủ công hoặc bật gợi ý trên thiết bị. Perch sử dụng lịch sử Chrome trong 30 ngày qua trên thiết bị này để đề xuất các trang web được truy cập thường xuyên. Số lượt truy cập là ước tính.
+
+Sử dụng công cụ tìm kiếm mặc định của bạn hoặc chọn một công cụ khác cho một tìm kiếm. Nhấn / để tập trung vào hộp tìm kiếm.
+
+Không có tài khoản hoặc theo dõi. Lịch sử duyệt web của bạn vẫn còn trên thiết bị này. Khi bạn gửi tìm kiếm, truy vấn của bạn sẽ được chuyển đến nhà cung cấp dịch vụ tìm kiếm đã chọn.
+
+Perch tuân theo ngôn ngữ và chủ đề sáng hoặc tối của trình duyệt của bạn.

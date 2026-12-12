@@ -182,7 +182,7 @@ export function restoreCategories(rows, defaults, removed, migrated) {
     const renamed = row.renamed ?? !oldLabels[row.id]?.includes(row.label);
     result.push(renamed || !names.has(id)
       ? { ...row, id, renamed: true }
-      : { id, label: names.get(id) });
+      : { id, label: names.get(id), renamed: false });
   }
   const ids = new Set(result.map(c => c.id));
   const extras = defaults.filter(c => !ids.has(c.id) && !removed.includes(c.id));

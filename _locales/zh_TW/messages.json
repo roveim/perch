@@ -1,6 +1,7 @@
 {
+  "languageTag": { "message": "zh-TW" },
   "extName": { "message": "Perch - 簡潔高效的新分頁" },
-  "description": { "message": "新的一頁，熟悉的去處。" },
+  "description": { "message": "開啟新分頁，搜尋網頁或前往常用網站。支援分類、格狀排列及拖曳排序，也能選擇依本機瀏覽紀錄取得推薦。" },
   "title": { "message": "新分頁" },
   "searchWeb": { "message": "搜尋網頁" },
   "searchPlaceholder": { "message": "搜尋網頁" },
