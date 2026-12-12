@@ -4,9 +4,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-34a853.svg)](./manifest.json)
-[![Version](https://img.shields.io/badge/Version-0.5.1-111111.svg)](https://github.com/roveim/perch/releases)
+[![Version](https://img.shields.io/badge/Version-0.5.2-111111.svg)](https://github.com/roveim/perch/releases)
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Releases](https://github.com/roveim/perch/releases) · [Privacy Policy](https://perch-privacy.pages.dev/) · [中文文档](#中文文档)
+[Chrome Web Store](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Releases](https://github.com/roveim/perch/releases) · [Privacy Policy](./PRIVACY.md) · [中文文档](#中文文档)
 
 ---
 
@@ -21,7 +21,7 @@
 
 ## Features
 
-- **Smart categorization**: 11 built-in on-device categories (`AI`, `Work`, `Design`, `Dev`, `Search`, `Media`, `Video`, `Learn`, `Tools`, `Shop`, `Other`) plus custom categories with inline rename and drag ordering.
+- **Smart categorization**: 10 built-in on-device categories (`AI`, `Work`, `Media`, `Tools`, `Design`, `Dev`, `Search`, `Learn`, `Shop`, `Other`) plus custom categories with inline rename and drag ordering.
 - **Clean home layout**: Grouped mode shows up to 4 rows (overflow merges into `Other`, up to 8 sites per row) with empty categories hidden. Switch to a flat grid or toggle the bottom category bar anytime.
 - **Manual or local recommendations**: Start with an empty list, or opt into rolling 30-day recommendations from Chrome history on this device. Renders instantly from cache and refreshes counts and local favicons when you return to the tab.
 - **Direct controls**: Drag shortcuts to reorder or move across categories, with one-click **Restore order**. Hover any tile for visit counts and the `⋮` menu (edit name/URL, switch category, hide for today, or ignore with Undo).
@@ -52,14 +52,14 @@ Built with a strict CSP (`script-src 'self'; connect-src 'none'`). No account, n
 | `search` | Submits searches using Chrome’s default search engine via `chrome.search.query`. |
 | `favicon` | Reads cached website icons from Chrome’s local `/_favicon/` API with no external requests. |
 
-Privacy Policy: https://perch-privacy.pages.dev/
+[Privacy Policy](./PRIVACY.md)
 
 ## Development
 
 Vanilla HTML, CSS, and ES Modules—no build step or runtime dependencies. Run unit tests (Node.js 18+):
 
 ```bash
-node --test pinned-order.test.mjs
+node --test
 ```
 
 ---
@@ -70,7 +70,7 @@ node --test pinned-order.test.mjs
 
 ### 核心特性
 
-- **自动分类整理**：内置 11 大类本地自动归类（AI / 工作 / 设计 / 开发 / 搜索 / 媒体 / 影音 / 学习 / 工具 / 购物 / 其他），支持自定义分类、行内重命名与拖拽排序。
+- **自动分类整理**：内置 10 大类本地自动归类（AI / 工作 / 媒体 / 工具 / 设计 / 开发 / 搜索 / 学习 / 购物 / 其他），支持自定义分类、行内重命名与拖拽排序。
 - **清爽主页布局**：默认按分类分组展示，空分类自动隐藏；最多 4 组（超出自动汇总为「其他」）、每行最多 8 个不折行，也可在「管理网站」一键切换平铺或开启底部分类栏。
 - **手动或本机实时推荐**：可从空列表手动管理，也可开启「按本机近 30 天访问历史自动推荐」。缓存秒开，切回新标签页时自动刷新访问次数与高清本地 Favicon。
 - **快捷操作与搜索**：支持跨分类拖拽与一键「恢复排序」；悬停卡片查看访问次数，点右上角「⋮」编辑名称/网址、换分类、今日隐藏或删除忽略（支持撤销）；默认跟随 Chrome 搜索（点「搜索」可单次切换其他引擎），自动适配深浅色模式。
@@ -87,7 +87,7 @@ node --test pinned-order.test.mjs
 ### 安装与隐私
 
 - **安装**：前往 [Chrome Web Store](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) 安装，或从 [Releases](https://github.com/roveim/perch/releases) 下载 `Perch-Chrome-*.zip` 解压后在 `chrome://extensions` 中加载。
-- **隐私**：严格遵循 `connect-src 'none'`，所有数据仅保存在本地 Chrome 配置——无账号、无后端、无追踪，浏览历史绝不上传。详情见 [隐私政策](https://perch-privacy.pages.dev/)。
+- **隐私**：严格遵循 `connect-src 'none'`，所有数据仅保存在本地 Chrome 配置——无账号、无后端、无追踪，浏览历史绝不上传。详情见 [隐私政策](./PRIVACY.md)。
 
 ## License
 

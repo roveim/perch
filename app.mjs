@@ -1,5 +1,5 @@
 import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
-import { CATEGORIES, categoryFor } from "./categories.mjs";
+import { CATEGORIES, categoryFor, currentCategory, restoreCategories } from "./categories.mjs";
 import { hostLabel } from "./site-names.mjs";
 import { DAY, bounds, key, normalizeAdded, safeURL } from "./ranking.mjs";
 import { MAX_RECOMMENDED, publicDomain, recommend, excludedHost } from "./recommendations.mjs";
@@ -598,9 +598,7 @@ function show() {
           ? t("reading")
           : !count
             ? t("autoEmpty")
-            : aggregate?.limited
-              ? t("limited")
-              : t("period");
+            : t("period");
 }
 
 async function refresh() {
@@ -705,7 +703,7 @@ function editCats() {
         inp.value = cat.label;
         return;
       }
-      categories = categories.map(c => c.id === cat.id ? { ...c, label: next } : c);
+      categories = categories.map(c => c.id === cat.id ? { ...c, label: next, renamed: next !== t("cat_" + c.id) } : c);
       await save(t("categoryRenamed", next));
     };
     inp.addEventListener("change", commit);
@@ -822,6 +820,7 @@ async function save(msg = "") {
     showFilters: showCats,
     siteOrder,
     categories,
+    categoryOrderV2: true,
     removedCatIds,
     categoryOverrides: [...categoryOverrides],
     siteLabels: [...siteLabels],
@@ -1143,7 +1142,7 @@ gridWrap.addEventListener("dragend", async () => {
 // Hydrate state from chrome.storage.local (with seamless upgrade from 0.3/0.4)
 const init = await store.get([
   "shortcutMode", "pinnedSites", "hiddenDomains", "recommendationCache", "sites",
-  "siteOrder", "categories", "removedCatIds", "categoryOverrides", "customCategories",
+  "siteOrder", "categories", "categoryOrderV2", "removedCatIds", "categoryOverrides", "customCategories",
   "layout", "showFilters", "siteLabels", "fixedLabels", "dismissedSites"
 ]).catch(() => ({}));
 
@@ -1157,14 +1156,7 @@ if (Array.isArray(init.removedCatIds)) {
 
 const defaultsCatList = defaultCategories();
 if (Array.isArray(init.categories)) {
-  const saved = init.categories.filter(c => c?.id && c?.label);
-  const existingIds = new Set(saved.map(c => c.id));
-  const removedSet = new Set(removedCatIds);
-  const extras = defaultsCatList.filter(c => !existingIds.has(c.id) && !removedSet.has(c.id));
-  const otherIdx = saved.findIndex(c => c.id === "other");
-  categories = otherIdx >= 0
-    ? [...saved.slice(0, otherIdx), ...extras, ...saved.slice(otherIdx)]
-    : [...saved, ...extras];
+  categories = restoreCategories(init.categories, defaultsCatList, removedCatIds, init.categoryOrderV2);
 } else if (Array.isArray(init.customCategories)) {
   const legacyCustom = init.customCategories
     .filter(v => Array.isArray(v) && typeof v[0] === "string" && typeof v[1] === "string" && v[1].trim())
@@ -1178,7 +1170,9 @@ if (Array.isArray(init.categories)) {
 const validCatIds = new Set(categories.map(c => c.id));
 categoryOverrides = new Map(
   Array.isArray(init.categoryOverrides)
-    ? init.categoryOverrides.filter(v => Array.isArray(v) && typeof v[0] === "string" && validCatIds.has(v[1])).slice(0, 500)
+    ? init.categoryOverrides.filter(v => Array.isArray(v) && typeof v[0] === "string")
+      .map(([site, id]) => [site, currentCategory(id)])
+      .filter(([, id]) => validCatIds.has(id)).slice(0, 500)
     : []
 );
 
@@ -1188,7 +1182,7 @@ mode = init.shortcutMode === "auto" || init.shortcutMode === "manual"
 
 pinned = (init.pinnedSites ?? init.sites ?? [])
   .filter(s => s?.label && typeof s.id === "string" && Array.isArray(s.aliases) && safeURL(s.url))
-  .map(({ icon, ...s }) => s);
+  .map(({ icon, ...s }) => ({ ...s, category: currentCategory(s.category) }));
 
 hidden = new Set((init.hiddenDomains ?? []).filter(v => typeof v === "string"));
 
