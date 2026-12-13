@@ -27,7 +27,7 @@ const request=async(action,value)=>{
   if(action==='start' && !await chrome.permissions.request({permissions}))return {denied:true};
   return chrome.runtime.sendMessage({type:'perch-stats',action,value});
 };
-export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},demo=false,version}){
+export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},demo=false,version,settingsOnly=false}){
   const panel=document.getElementById('pc-panel');
   const editor=panel.closest('dialog');
   const head=node('header'),body=node('section','pc-body'),foot=node('footer'),err=node('div','pc-error');
@@ -35,7 +35,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
   panel.append(head,err,body,foot);
   let versionLabel;
   const brand=node('div','pc-brand');
-  if(!editor){
+  if(!editor && !settingsOnly){
     const logo=node('img');
     logo.src='./icons/perch.svg';
     logo.alt='';
@@ -149,11 +149,26 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     const list=range===1?[keys[29-offset]]:keys.slice(-range);
     const x=button('×',close,'pc-x');x.setAttribute('aria-label',t('close'));
     const config=button(settings?'‹ '+text('title'):text('config'),()=>{settings=!settings;draw()},'pc-link');
-    if(!s.since)settings=true;
-    if(editor)head.replaceChildren(...(s.since?[config]:[]));
-    else head.replaceChildren(brand,group(...(s.since?[config]:[]),x));
-    foot.replaceChildren(node('span','',demo?'模拟数据 · 未读取浏览记录':text(s.enabled?'local':'paused')));
-    if(versionLabel)foot.append(versionLabel);
+    if(!s.since || settingsOnly)settings=true;
+    const full=node('a','pc-full',t('ac_open'));
+    full.href='./activity.html';
+    full.target='_blank';
+    full.rel='noopener noreferrer';
+    if(settingsOnly)head.replaceChildren(node('h2','',text('config')));
+    else if(editor)head.replaceChildren(...(s.since?[config]:[]));
+    else {
+      if(lang==='zh-CN')full.textContent='完整报告';
+      if(lang==='zh-TW')full.textContent='完整報告';
+      head.replaceChildren(brand,group(full,x));
+    }
+    if(versionLabel){
+      foot.replaceChildren(s.since?config:node('span','pc-muted',text('local')));
+      if(s.since&&!s.enabled)foot.append(node('span','pc-muted',text('paused')));
+      foot.append(versionLabel);
+    }else{
+      foot.replaceChildren(node('span','',demo?'模拟数据 · 未读取浏览记录':text(s.enabled?'local':'paused')));
+      if(editor && !settingsOnly && !settings)foot.append(full);
+    }
     body.replaceChildren();
     if(settings){body.append(controls(s));return}
     const period=segment([[1,text('today')],[7,text('week')],[30,t('period')]],range,n=>{range=n;offset=0;draw()});

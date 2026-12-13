@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch membaca URL aktif, memeriksa fokus, waktu diam dan kunci layar. Setiap menit, hanya nama host publik, waktu di latar depan dan kunjungan per jam disimpan lokal selama 30 hari. Tanpa URL lengkap, judul atau unggahan. Kunjungan berkelanjutan dihitung sekali. Jeda mempertahankan data."
+  },
+  "ac_website": {
+    "message": "Situs resmi"
+  },
+  "ac_open": {
+    "message": "Laporan lengkap"
+  },
+  "ac_csv": {
+    "message": "Ekspor CSV"
+  },
+  "ac_date": {
+    "message": "Tanggal"
+  },
+  "ac_dates": {
+    "message": "Tanggal lain"
+  },
+  "ac_from": {
+    "message": "Mulai"
+  },
+  "ac_to": {
+    "message": "Akhir"
+  },
+  "ac_apply": {
+    "message": "Terapkan"
+  },
+  "ac_trend": {
+    "message": "Tren"
+  },
+  "ac_yesterday": {
+    "message": "Kemarin"
+  },
+  "ac_week": {
+    "message": "Minggu ini"
+  },
+  "ac_last": {
+    "message": "Minggu lalu"
+  },
+  "ac_month": {
+    "message": "Bulan ini"
+  },
+  "ac_all": {
+    "message": "Semua data tersedia"
+  },
+  "ac_custom": {
+    "message": "Pilih tanggal"
+  },
+  "ac_warning": {
+    "message": "Ekspor domain dan aktivitas ke CSV tanpa enkripsi?"
+  },
+  "ac_partial": {
+    "message": "Hanya tanggal tersedia"
+  },
+  "ac_vs": {
+    "message": "vs."
   }
 }

@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch는 활성 탭 URL을 읽고 포커스, 유휴 및 잠금을 감지합니다. 공개 호스트 이름, 활성 시간과 방문 횟수만 시간별로 집계하여 매분 기기에 저장하고 30일간 보관합니다. 전체 URL과 제목은 저장하지 않으며 업로드도 없습니다. 연속 체류는 한 번으로 계산합니다. 중지해도 데이터는 유지됩니다."
+  },
+  "ac_website": {
+    "message": "공식 웹사이트"
+  },
+  "ac_open": {
+    "message": "전체 보고서"
+  },
+  "ac_csv": {
+    "message": "CSV 내보내기"
+  },
+  "ac_date": {
+    "message": "날짜"
+  },
+  "ac_dates": {
+    "message": "기타 기간"
+  },
+  "ac_from": {
+    "message": "시작일"
+  },
+  "ac_to": {
+    "message": "종료일"
+  },
+  "ac_apply": {
+    "message": "적용"
+  },
+  "ac_trend": {
+    "message": "방문 추이"
+  },
+  "ac_yesterday": {
+    "message": "어제"
+  },
+  "ac_week": {
+    "message": "이번 주"
+  },
+  "ac_last": {
+    "message": "지난주"
+  },
+  "ac_month": {
+    "message": "이번 달"
+  },
+  "ac_all": {
+    "message": "사용 가능한 전체 데이터"
+  },
+  "ac_custom": {
+    "message": "기간 선택"
+  },
+  "ac_warning": {
+    "message": "도메인 및 활동을 암호화되지 않은 CSV로 내보낼까요?"
+  },
+  "ac_partial": {
+    "message": "사용 가능한 날짜만"
+  },
+  "ac_vs": {
+    "message": "비교"
   }
 }

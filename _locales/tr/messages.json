@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch etkin URL’yi okur, odağı, boşta kalmayı ve kilidi kontrol eder. Yalnızca genel ana makine adları, ön plan süresi ve saatlik ziyaretler her dakika yerel olarak 30 gün saklanır. Tam URL veya başlık kaydedilmez, veri gönderilmez. Kesintisiz ziyaret bir kez sayılır. Duraklatma verileri korur."
+  },
+  "ac_website": {
+    "message": "Resmî web sitesi"
+  },
+  "ac_open": {
+    "message": "Tam rapor"
+  },
+  "ac_csv": {
+    "message": "CSV dışa aktar"
+  },
+  "ac_date": {
+    "message": "Tarih"
+  },
+  "ac_dates": {
+    "message": "Diğer tarihler"
+  },
+  "ac_from": {
+    "message": "Başlangıç"
+  },
+  "ac_to": {
+    "message": "Bitiş"
+  },
+  "ac_apply": {
+    "message": "Uygula"
+  },
+  "ac_trend": {
+    "message": "Eğilimler"
+  },
+  "ac_yesterday": {
+    "message": "Dün"
+  },
+  "ac_week": {
+    "message": "Bu hafta"
+  },
+  "ac_last": {
+    "message": "Geçen hafta"
+  },
+  "ac_month": {
+    "message": "Bu ay"
+  },
+  "ac_all": {
+    "message": "Tüm mevcut veriler"
+  },
+  "ac_custom": {
+    "message": "Özel tarihler"
+  },
+  "ac_warning": {
+    "message": "Alan adları ve etkinlik şifrelenmemiş CSV olarak dışa aktarılsın mı?"
+  },
+  "ac_partial": {
+    "message": "Sadece mevcut tarihler"
+  },
+  "ac_vs": {
+    "message": "karşılaştırma"
   }
 }

@@ -123,6 +123,10 @@ async function handle({action,value}){
   }else if(action==='read'||action==='today'){
     await checkpoint(now);
   }else throw Error('action');
+  if(['clear','block','pause','start'].includes(action)){
+    // Send no hostnames or totals. There may be no open report.
+    chrome.runtime.sendMessage({type:'perch-report-invalidated',action}).catch(()=>{});
+  }
   if(settings.since)await purge(now);
   const data=settings.since?await loadDays(action==='today'?[dateKey(now)]:keys):{};
   return {settings,data,now};

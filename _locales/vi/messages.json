@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch đọc URL của thẻ đang dùng, kiểm tra tiêu điểm, trạng thái chờ và khóa màn hình. Mỗi phút chỉ lưu tên máy chủ công khai, thời gian sử dụng và lượt truy cập theo giờ trên thiết bị trong 30 ngày. Không lưu URL đầy đủ, tiêu đề hay tải lên. Mỗi lượt liên tục tính một lần. Tạm dừng giữ lại dữ liệu."
+  },
+  "ac_website": {
+    "message": "Trang web chính thức"
+  },
+  "ac_open": {
+    "message": "Báo cáo đầy đủ"
+  },
+  "ac_csv": {
+    "message": "Xuất CSV"
+  },
+  "ac_date": {
+    "message": "Ngày"
+  },
+  "ac_dates": {
+    "message": "Ngày khác"
+  },
+  "ac_from": {
+    "message": "Từ ngày"
+  },
+  "ac_to": {
+    "message": "Đến ngày"
+  },
+  "ac_apply": {
+    "message": "Áp dụng"
+  },
+  "ac_trend": {
+    "message": "Xu hướng"
+  },
+  "ac_yesterday": {
+    "message": "Hôm qua"
+  },
+  "ac_week": {
+    "message": "Tuần này"
+  },
+  "ac_last": {
+    "message": "Tuần trước"
+  },
+  "ac_month": {
+    "message": "Tháng này"
+  },
+  "ac_all": {
+    "message": "Tất cả dữ liệu hiện có"
+  },
+  "ac_custom": {
+    "message": "Chọn ngày"
+  },
+  "ac_warning": {
+    "message": "Xuất tên miền và hoạt động sang CSV không mã hóa?"
+  },
+  "ac_partial": {
+    "message": "Chỉ ngày có dữ liệu"
+  },
+  "ac_vs": {
+    "message": "so với"
   }
 }

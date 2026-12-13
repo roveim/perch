@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "開啟後，Perch 會讀取使用中分頁的網址、偵測視窗焦點、閒置和鎖定，每分鐘儲存進度。僅在本機依小時儲存公開網站主機名稱、前景時間和造訪次數，保留 30 天。不儲存完整網址或標題，不上傳。每次進入前景計一次，站內翻頁不重複計算。暫停保留資料。"
+  },
+  "ac_website": {
+    "message": "官方網站"
+  },
+  "ac_open": {
+    "message": "查看完整統計"
+  },
+  "ac_csv": {
+    "message": "匯出 CSV"
+  },
+  "ac_date": {
+    "message": "日期"
+  },
+  "ac_dates": {
+    "message": "更多日期"
+  },
+  "ac_from": {
+    "message": "開始日期"
+  },
+  "ac_to": {
+    "message": "結束日期"
+  },
+  "ac_apply": {
+    "message": "套用"
+  },
+  "ac_trend": {
+    "message": "瀏覽趨勢"
+  },
+  "ac_yesterday": {
+    "message": "昨天"
+  },
+  "ac_week": {
+    "message": "本週"
+  },
+  "ac_last": {
+    "message": "上週"
+  },
+  "ac_month": {
+    "message": "本月"
+  },
+  "ac_all": {
+    "message": "全部可用資料"
+  },
+  "ac_custom": {
+    "message": "自訂日期"
+  },
+  "ac_warning": {
+    "message": "匯出所選範圍的網域、分類、日期、造訪次數及時間？CSV 未加密，請妥善保管。"
+  },
+  "ac_partial": {
+    "message": "僅顯示可用日期"
+  },
+  "ac_vs": {
+    "message": "比較"
   }
 }

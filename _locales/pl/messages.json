@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch odczytuje aktywny URL, sprawdza aktywność okna, bezczynność i blokadę. Co minutę zapisuje lokalnie na 30 dni tylko publiczne nazwy hostów, czas i wizyty według godzin. Bez pełnych URL, tytułów i wysyłania danych. Ciągła wizyta liczy się raz. Pauza zachowuje dane."
+  },
+  "ac_website": {
+    "message": "Oficjalna strona"
+  },
+  "ac_open": {
+    "message": "Pełny raport"
+  },
+  "ac_csv": {
+    "message": "Eksportuj CSV"
+  },
+  "ac_date": {
+    "message": "Data"
+  },
+  "ac_dates": {
+    "message": "Inne daty"
+  },
+  "ac_from": {
+    "message": "Od"
+  },
+  "ac_to": {
+    "message": "Do"
+  },
+  "ac_apply": {
+    "message": "Zastosuj"
+  },
+  "ac_trend": {
+    "message": "Trendy"
+  },
+  "ac_yesterday": {
+    "message": "Wczoraj"
+  },
+  "ac_week": {
+    "message": "Ten tydzień"
+  },
+  "ac_last": {
+    "message": "Zeszły tydzień"
+  },
+  "ac_month": {
+    "message": "Ten miesiąc"
+  },
+  "ac_all": {
+    "message": "Wszystkie dostępne dane"
+  },
+  "ac_custom": {
+    "message": "Własne daty"
+  },
+  "ac_warning": {
+    "message": "Eksportować domeny i aktywność do niezaszyfrowanego CSV?"
+  },
+  "ac_partial": {
+    "message": "Tylko dostępne daty"
+  },
+  "ac_vs": {
+    "message": "wzgl."
   }
 }
