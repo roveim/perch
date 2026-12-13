@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "복원됨: $1"
+  },
+  "pc_panel_title": {
+    "message": "Perch 사용 통계"
+  },
+  "pc_rules": {
+    "message": "시간 측정 방식"
+  },
+  "pc_title": {
+    "message": "사용 통계"
+  },
+  "pc_config": {
+    "message": "타이머 설정"
+  },
+  "pc_today": {
+    "message": "오늘"
+  },
+  "pc_week": {
+    "message": "최근 7일"
+  },
+  "pc_time": {
+    "message": "시간"
+  },
+  "pc_avg": {
+    "message": "하루 평균"
+  },
+  "pc_visits": {
+    "message": "방문 횟수"
+  },
+  "pc_sites": {
+    "message": "사이트"
+  },
+  "pc_cats": {
+    "message": "카테고리"
+  },
+  "pc_more": {
+    "message": "모두 보기"
+  },
+  "pc_less": {
+    "message": "접기"
+  },
+  "pc_local": {
+    "message": "이 기기에만 저장"
+  },
+  "pc_paused": {
+    "message": "일시 중지됨"
+  },
+  "pc_start": {
+    "message": "시작"
+  },
+  "pc_pause": {
+    "message": "일시 중지"
+  },
+  "pc_idle": {
+    "message": "유휴 시 중지"
+  },
+  "pc_exclude": {
+    "message": "사이트 제외"
+  },
+  "pc_forget": {
+    "message": "도메인과 하위 도메인을 제외하고 해당 기록을 삭제할까요?"
+  },
+  "pc_clear": {
+    "message": "통계 삭제"
+  },
+  "pc_confirm": {
+    "message": "통계를 삭제할까요? 바로가기와 방문 기록은 유지됩니다."
+  },
+  "pc_since": {
+    "message": "시작일"
+  },
+  "pc_empty": {
+    "message": "데이터가 없습니다. 공개 사이트를 활성 창에서 열어 보세요."
+  },
+  "pc_denied": {
+    "message": "권한이 없어 타이머가 꺼졌습니다."
+  },
+  "pc_error": {
+    "message": "새 탭을 다시 열어 주세요."
+  },
+  "pc_info": {
+    "message": "Perch는 활성 탭 URL을 읽고 포커스, 유휴 및 잠금을 감지합니다. 공개 호스트 이름, 활성 시간과 방문 횟수만 시간별로 집계하여 매분 기기에 저장하고 30일간 보관합니다. 전체 URL과 제목은 저장하지 않으며 업로드도 없습니다. 연속 체류는 한 번으로 계산합니다. 중지해도 데이터는 유지됩니다."
   }
 }

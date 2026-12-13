@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "已從忽略名單移除 $1。"
+  },
+  "pc_panel_title": {
+    "message": "Perch 統計"
+  },
+  "pc_rules": {
+    "message": "計時規則"
+  },
+  "pc_title": {
+    "message": "瀏覽統計"
+  },
+  "pc_config": {
+    "message": "計時設定"
+  },
+  "pc_today": {
+    "message": "今天"
+  },
+  "pc_week": {
+    "message": "近 7 天"
+  },
+  "pc_time": {
+    "message": "時長"
+  },
+  "pc_avg": {
+    "message": "日均"
+  },
+  "pc_visits": {
+    "message": "造訪次數"
+  },
+  "pc_sites": {
+    "message": "網站"
+  },
+  "pc_cats": {
+    "message": "分類"
+  },
+  "pc_more": {
+    "message": "顯示全部"
+  },
+  "pc_less": {
+    "message": "收合"
+  },
+  "pc_local": {
+    "message": "僅本機統計"
+  },
+  "pc_paused": {
+    "message": "已暫停計時"
+  },
+  "pc_start": {
+    "message": "開啟計時"
+  },
+  "pc_pause": {
+    "message": "暫停計時"
+  },
+  "pc_idle": {
+    "message": "閒置暫停"
+  },
+  "pc_exclude": {
+    "message": "排除網站"
+  },
+  "pc_forget": {
+    "message": "排除此網域和子網域並刪除既有統計？"
+  },
+  "pc_clear": {
+    "message": "清除統計"
+  },
+  "pc_confirm": {
+    "message": "清除全部統計？保留捷徑和 Chrome 歷史記錄。"
+  },
+  "pc_since": {
+    "message": "開始統計於"
+  },
+  "pc_empty": {
+    "message": "尚無資料。請先在前景瀏覽一般網站。"
+  },
+  "pc_denied": {
+    "message": "未獲得權限，未啟用計時。"
+  },
+  "pc_error": {
+    "message": "無法更新統計，請重新開啟分頁。"
+  },
+  "pc_info": {
+    "message": "開啟後，Perch 會讀取使用中分頁的網址、偵測視窗焦點、閒置和鎖定，每分鐘儲存進度。僅在本機依小時儲存公開網站主機名稱、前景時間和造訪次數，保留 30 天。不儲存完整網址或標題，不上傳。每次進入前景計一次，站內翻頁不重複計算。暫停保留資料。"
   }
 }

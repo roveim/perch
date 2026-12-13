@@ -5,4 +5,4 @@ Perch là trang tab mới gọn gàng cho Chrome, giúp các trang bạn thườ
 • Sắp xếp theo danh mục hoặc chuyển sang dạng lưới.
 • Tự thêm trang web hoặc bật gợi ý trên thiết bị cho các trang thường truy cập.
 • Kéo để sắp xếp. Tìm kiếm chỉ với một lượt nhấp.
-• Không cần tài khoản, không theo dõi, không tải lịch sử duyệt web lên.
+• Thống kê mặc định tắt. Khi bạn bật tính năng này, Perch đọc địa chỉ của thẻ đang mở và phát hiện thời gian không hoạt động để hiển thị thời lượng và lượt truy cập theo trang web hoặc danh mục. Tổng số theo giờ của từng tên miền chỉ được lưu trên thiết bị này trong 30 ngày.

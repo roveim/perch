@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "$1 geri yüklendi."
+  },
+  "pc_panel_title": {
+    "message": "Perch Etkinlik"
+  },
+  "pc_rules": {
+    "message": "Süre nasıl ölçülür?"
+  },
+  "pc_title": {
+    "message": "Etkinlik"
+  },
+  "pc_config": {
+    "message": "Ayarlar"
+  },
+  "pc_today": {
+    "message": "Bugün"
+  },
+  "pc_week": {
+    "message": "7 gün"
+  },
+  "pc_time": {
+    "message": "Süre"
+  },
+  "pc_avg": {
+    "message": "Günlük ortalama"
+  },
+  "pc_visits": {
+    "message": "Ziyaret"
+  },
+  "pc_sites": {
+    "message": "Siteler"
+  },
+  "pc_cats": {
+    "message": "Kategoriler"
+  },
+  "pc_more": {
+    "message": "Tümünü göster"
+  },
+  "pc_less": {
+    "message": "Daralt"
+  },
+  "pc_local": {
+    "message": "Yalnızca yerel"
+  },
+  "pc_paused": {
+    "message": "Duraklatıldı"
+  },
+  "pc_start": {
+    "message": "Başlat"
+  },
+  "pc_pause": {
+    "message": "Duraklat"
+  },
+  "pc_idle": {
+    "message": "Boşta kalma"
+  },
+  "pc_exclude": {
+    "message": "Siteyi hariç tut"
+  },
+  "pc_forget": {
+    "message": "Alan ve alt alanları hariç tutup verilerini silmek istiyor musunuz?"
+  },
+  "pc_clear": {
+    "message": "İstatistikleri temizle"
+  },
+  "pc_confirm": {
+    "message": "İstatistikler silinsin mi? Geçmiş ve kısayollar korunur."
+  },
+  "pc_since": {
+    "message": "Başlangıç"
+  },
+  "pc_empty": {
+    "message": "Veri yok. Ön planda herkese açık bir siteyi ziyaret edin."
+  },
+  "pc_denied": {
+    "message": "İzin verilmedi. Sayaç kapalı."
+  },
+  "pc_error": {
+    "message": "Yeni sekme açın."
+  },
+  "pc_info": {
+    "message": "Perch etkin URL’yi okur, odağı, boşta kalmayı ve kilidi kontrol eder. Yalnızca genel ana makine adları, ön plan süresi ve saatlik ziyaretler her dakika yerel olarak 30 gün saklanır. Tam URL veya başlık kaydedilmez, veri gönderilmez. Kesintisiz ziyaret bir kez sayılır. Duraklatma verileri korur."
   }
 }

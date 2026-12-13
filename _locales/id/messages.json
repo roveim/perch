@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "Memulihkan $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Aktivitas"
+  },
+  "pc_rules": {
+    "message": "Cara penghitungan waktu"
+  },
+  "pc_title": {
+    "message": "Aktivitas"
+  },
+  "pc_config": {
+    "message": "Pengaturan"
+  },
+  "pc_today": {
+    "message": "Hari ini"
+  },
+  "pc_week": {
+    "message": "7 hari"
+  },
+  "pc_time": {
+    "message": "Durasi"
+  },
+  "pc_avg": {
+    "message": "Rata-rata harian"
+  },
+  "pc_visits": {
+    "message": "Kunjungan"
+  },
+  "pc_sites": {
+    "message": "Situs"
+  },
+  "pc_cats": {
+    "message": "Kategori"
+  },
+  "pc_more": {
+    "message": "Lihat semua"
+  },
+  "pc_less": {
+    "message": "Tutup"
+  },
+  "pc_local": {
+    "message": "Hanya lokal"
+  },
+  "pc_paused": {
+    "message": "Dijeda"
+  },
+  "pc_start": {
+    "message": "Aktifkan"
+  },
+  "pc_pause": {
+    "message": "Jeda"
+  },
+  "pc_idle": {
+    "message": "Waktu diam"
+  },
+  "pc_exclude": {
+    "message": "Kecualikan situs"
+  },
+  "pc_forget": {
+    "message": "Kecualikan domain dan subdomain serta hapus statistiknya?"
+  },
+  "pc_clear": {
+    "message": "Hapus statistik"
+  },
+  "pc_confirm": {
+    "message": "Hapus statistik? Pintasan dan histori tetap ada."
+  },
+  "pc_since": {
+    "message": "Sejak"
+  },
+  "pc_empty": {
+    "message": "Belum ada data. Buka situs publik di latar depan."
+  },
+  "pc_denied": {
+    "message": "Izin ditolak. Pengatur waktu mati."
+  },
+  "pc_error": {
+    "message": "Buka tab baru."
+  },
+  "pc_info": {
+    "message": "Perch membaca URL aktif, memeriksa fokus, waktu diam dan kunci layar. Setiap menit, hanya nama host publik, waktu di latar depan dan kunjungan per jam disimpan lokal selama 30 hari. Tanpa URL lengkap, judul atau unggahan. Kunjungan berkelanjutan dihitung sekali. Jeda mempertahankan data."
   }
 }

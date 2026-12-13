@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="./icons/perch.svg">
   <title data-msg="title">New Tab</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./insights.css">
 </head>
 <body>
   <main>
@@ -44,7 +45,7 @@
         <span id="status" aria-live="polite"></span>
         <span class="actions">
           <button id="reset-order" class="quiet" type="button" data-msg="resetOrder" hidden>Restore order</button>
-          <button id="manage" class="quiet" type="button" data-msg="manage">Settings</button>
+          <button id="manage" hidden class="quiet" type="button" data-msg="manage">Settings</button>
         </span>
       </div>
       <div id="sites" data-aria="shortcuts" aria-label="Shortcuts"></div>
@@ -59,8 +60,9 @@
         <button id="close" class="icon-close" data-aria="close" aria-label="Close" type="button">×</button>
       </div>
       <div class="seg" role="tablist">
-        <button type="button" class="seg-btn" data-tab="sites" role="tab" aria-selected="true" data-msg="tabSites">Sites</button>
         <button type="button" class="seg-btn" data-tab="layout" role="tab" aria-selected="false" data-msg="tabLayout">Layout &amp; Categories</button>
+        <button type="button" class="seg-btn" data-tab="sites" role="tab" aria-selected="true" data-msg="tabSites">Sites</button>
+        <button type="button" class="seg-btn" data-tab="stats" role="tab" aria-selected="false" data-msg="pc_title">Activity</button>
       </div>
     </div>
 
@@ -123,6 +125,7 @@
       </div>
     </div>
 
+    <div id="pc-panel" role="tabpanel" data-aria="pc_title" hidden></div>
     <div class="sheet-foot">
       <div class="foot-left">
         <p id="notice" role="status"></p>

@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "$1 hersteld."
+  },
+  "pc_panel_title": {
+    "message": "Perch Activiteit"
+  },
+  "pc_rules": {
+    "message": "Hoe de tijdmeting werkt"
+  },
+  "pc_title": {
+    "message": "Activiteit"
+  },
+  "pc_config": {
+    "message": "Instellingen"
+  },
+  "pc_today": {
+    "message": "Vandaag"
+  },
+  "pc_week": {
+    "message": "7 dagen"
+  },
+  "pc_time": {
+    "message": "Tijd"
+  },
+  "pc_avg": {
+    "message": "Daggemiddelde"
+  },
+  "pc_visits": {
+    "message": "Bezoeken"
+  },
+  "pc_sites": {
+    "message": "Sites"
+  },
+  "pc_cats": {
+    "message": "Categorieën"
+  },
+  "pc_more": {
+    "message": "Alles tonen"
+  },
+  "pc_less": {
+    "message": "Minder"
+  },
+  "pc_local": {
+    "message": "Alleen lokaal"
+  },
+  "pc_paused": {
+    "message": "Gepauzeerd"
+  },
+  "pc_start": {
+    "message": "Starten"
+  },
+  "pc_pause": {
+    "message": "Pauzeren"
+  },
+  "pc_idle": {
+    "message": "Inactiviteit"
+  },
+  "pc_exclude": {
+    "message": "Site uitsluiten"
+  },
+  "pc_forget": {
+    "message": "Domein en subdomeinen uitsluiten en hun gegevens wissen?"
+  },
+  "pc_clear": {
+    "message": "Statistieken wissen"
+  },
+  "pc_confirm": {
+    "message": "Statistieken wissen? Geschiedenis en snelkoppelingen blijven bewaard."
+  },
+  "pc_since": {
+    "message": "Sinds"
+  },
+  "pc_empty": {
+    "message": "Geen gegevens. Bezoek een openbare site op de voorgrond."
+  },
+  "pc_denied": {
+    "message": "Geen toestemming. Timer uit."
+  },
+  "pc_error": {
+    "message": "Open een nieuw tabblad."
+  },
+  "pc_info": {
+    "message": "Perch leest de actieve URL en controleert focus, inactiviteit en vergrendeling. Elke minuut worden alleen openbare hostnamen, tijd op de voorgrond en bezoeken per uur lokaal opgeslagen voor 30 dagen. Geen volledige URL’s, titels of uploads. Elk aaneengesloten bezoek telt één keer. Pauzeren behoudt gegevens."
   }
 }

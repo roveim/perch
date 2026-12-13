@@ -5,4 +5,4 @@ Perch ist ein schlichter neuer Chrome-Tab, der häufig genutzte Seiten griffbere
 • Seiten nach Kategorien ordnen oder als Raster anzeigen.
 • Seiten selbst hinzufügen oder lokale Empfehlungen für häufig besuchte Seiten aktivieren.
 • Per Drag-and-drop sortieren und mit einem Klick suchen.
-• Kein Konto, kein Tracking und kein Hochladen des Browserverlaufs.
+• Die Statistik ist standardmäßig deaktiviert. Wenn Sie sie einschalten, liest Perch die Adresse des aktiven Tabs und erkennt Inaktivität, um Zeit und Besuche nach Website oder Kategorie anzuzeigen. Stündliche Summen pro Domain bleiben bis zu 30 Tage auf diesem Gerät.

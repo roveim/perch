@@ -782,7 +782,7 @@ dialog::backdrop {
 
 .seg {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 3px;
   border-radius: 11px;
   background: var(--seg-track);

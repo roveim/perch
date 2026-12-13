@@ -5,4 +5,4 @@ Perch è una nuova scheda essenziale per Chrome che tiene i tuoi siti a portata 
 • Organizza i siti per categoria o visualizzali in una griglia.
 • Aggiungi siti o attiva i suggerimenti locali per quelli che visiti spesso.
 • Trascina per riordinare. Cerca con un clic.
-• Nessun account, nessun tracciamento e nessun caricamento della cronologia.
+• Le statistiche sono disattivate per impostazione predefinita. Se le attivi, Perch legge l’indirizzo della scheda attiva e rileva l’inattività per mostrare il tempo e le visite per sito o categoria. I totali orari per dominio restano sul dispositivo per 30 giorni.
