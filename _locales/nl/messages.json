@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Toon sites gegroepeerd op categorie of in een plat raster"
   },
+  "maxRows": {
+    "message": "Maximumaantal rijen"
+  },
+  "noRowLimit": {
+    "message": "Onbeperkt"
+  },
   "layoutGrouped": {
     "message": "Groepen"
   },

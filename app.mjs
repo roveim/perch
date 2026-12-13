@@ -25,7 +25,11 @@ for (const [data, attr] of [["aria", "aria-label"], ["title", "title"], ["placeh
 
 const store = chrome.storage.local;
 const fmt = new Intl.NumberFormat(ui || language);
-const MAX_GROUPS = 4;
+const narrowGrid = matchMedia("(max-width: 675px)");
+const maxRows = { flat: 2, grouped: 4 };
+function rowLimit() {
+  return maxRows[groupCats ? "grouped" : "flat"] || Infinity;
+}
 const MAX_PER_ROW = 8;
 
 const defaultCategories = () => CATEGORIES.map(id => ({ id, label: t("cat_" + id), renamed: false }));
@@ -187,10 +191,11 @@ function buildGroups(ordered) {
     if (list?.length) nonEmpty.push({ id: cat.id, label: cat.label, items: list, catIds: new Set([cat.id]) });
   }
   if (uncat.length) nonEmpty.push({ id: "", label: t("cat_other"), items: uncat, catIds: new Set([""]) });
-  if (nonEmpty.length <= MAX_GROUPS) return nonEmpty;
+  const groupLimit = groupCats ? rowLimit() : 4;
+  if (nonEmpty.length <= groupLimit || groupLimit === 1) return nonEmpty;
 
-  const head = nonEmpty.slice(0, MAX_GROUPS - 1);
-  const tail = nonEmpty.slice(MAX_GROUPS - 1);
+  const head = nonEmpty.slice(0, groupLimit - 1);
+  const tail = nonEmpty.slice(groupLimit - 1);
   const mergedItems = tail.flatMap(g => g.items);
   const mergedIds = new Set(tail.flatMap(g => [...g.catIds]));
   const finalItems = siteOrder.length ? mergedItems : [...mergedItems].sort((a, b) => (b.count ?? -1) - (a.count ?? -1));
@@ -481,7 +486,7 @@ function makeTile(item, index) {
   a.href = item.url;
   a.referrerPolicy = "no-referrer";
   const todayTime = todayTotals.get(key(safeURL(item.url)?.hostname));
-  a.title = todayTime ? display + " · " + t("pc_today") + " " + todayTime : display;
+  a.title = display;
   a.draggable = false;
 
   const { initials, img } = makeIconNode(item);
@@ -500,18 +505,24 @@ function makeTile(item, index) {
   label.textContent = display;
   a.append(circ, label);
 
+  const todayLabel = todayTime ? t("pc_today") + " " + todayTime : "";
   if (typeof item.count === "number") {
-    const n = el("span", "count");
-    n.textContent = t(item.count === 1 ? "visit" : "visits", fmt.format(item.count));
-    a.append(n);
+    const visits = t(item.count === 1 ? "visit" : "visits", fmt.format(item.count));
+    const count = el("span", "count");
+    const primary = el("span", "tile-visits");
+    primary.textContent = visits;
+    count.append(primary);
+    if (todayLabel) {
+      const extra = el("span", "tile-time");
+      const compact = language === "zh-CN" ? todayTime.replace("小时", "时").replace("分钟", "分").replaceAll(" ", "") : todayTime;
+      extra.textContent = "· " + compact;
+      count.append(extra);
+    }
+    a.append(count);
+    const verb = language === "zh-CN" ? "访问" : language === "zh-TW" ? "造訪" : "";
+    a.title += " · " + t("period") + verb + " " + visits;
   }
-
-  if(todayTime){
-    let count = a.querySelector(".count");
-    if(!count){ count = el("span","count"); a.append(count); }
-    if(count.textContent)a.title+=" · "+t("period")+" "+count.textContent;
-    count.textContent = t("pc_today") + " " + todayTime;
-  }
+  if (todayLabel) a.title += " · " + todayLabel;
   more.type = "button";
   more.title = t("moreFor", display);
   more.setAttribute("aria-label", t("moreFor", display));
@@ -542,19 +553,20 @@ function show() {
   const groups = buildGroups(ordered);
   renderCats(groups);
 
+  const columns = narrowGrid.matches ? 4 : MAX_PER_ROW;
   const grouped = groupCats && activeCat === "all" && categories.length > 0;
   let count = 0;
 
   if (grouped && groups.length) {
     const wrap = el("div", "groups");
-    for (const g of groups) {
+    for (const g of groups.slice(0, rowLimit())) {
       const row = el("div", "group");
       const name = el("span", "group-name");
       const ul = el("ul", "grid");
       name.textContent = g.label;
       name.title = g.label;
       ul.dataset.cat = g.dropCat ?? g.id;
-      for (const item of g.items.slice(0, MAX_PER_ROW)) {
+      for (const item of g.items.slice(0, columns)) {
         ul.append(makeTile(item, count++));
       }
       row.append(name, ul);
@@ -565,7 +577,7 @@ function show() {
     const activeGroup = activeCat === "all" ? null : groups.find(g => g.id === activeCat);
     const items = activeGroup ? activeGroup.items : ordered;
     const ul = el("ul", "grid");
-    for (const item of items) ul.append(makeTile(item, count++));
+    for (const item of items.slice(0, columns * rowLimit())) ul.append(makeTile(item, count++));
     if (!count && ordered.length) {
       const empty = el("li", "empty");
       empty.textContent = t("emptyCategory");
@@ -625,6 +637,7 @@ async function refresh() {
 function syncLayoutControls() {
   by("mode-group").setAttribute("aria-checked", String(groupCats));
   by("mode-flat").setAttribute("aria-checked", String(!groupCats));
+  by("max-rows").value = String(groupCats ? maxRows.grouped : maxRows.flat);
   by("show-cats").checked = showCats;
   by("auto-mode").checked = mode === "auto";
 }
@@ -806,6 +819,7 @@ async function save(msg = "") {
     pinnedSites: pinned,
     hiddenDomains: [...hidden],
     layout: groupCats ? "grouped" : "flat",
+    maxRows: { ...maxRows },
     showFilters: showCats,
     siteOrder,
     categories,
@@ -873,6 +887,11 @@ async function setGroupMode(grouped) {
 }
 by("mode-group").addEventListener("click", () => setGroupMode(true));
 by("mode-flat").addEventListener("click", () => setGroupMode(false));
+
+by("max-rows").addEventListener("change", async event => {
+  maxRows[groupCats ? "grouped" : "flat"] = Number(event.target.value);
+  await save();
+});
 
 by("show-cats").addEventListener("change", async () => {
   showCats = by("show-cats").checked;
@@ -1140,11 +1159,15 @@ gridWrap.addEventListener("dragend", async () => {
 // Hydrate state from chrome.storage.local (with seamless upgrade from 0.3/0.4)
 const init = await store.get([
   ...siteKeys, "shortcutMode", "hiddenDomains", "recommendationCache",
-  "siteOrder", "layout", "showFilters", "fixedLabels", "dismissedSites"
+  "siteOrder", "layout", "maxRows", "showFilters", "fixedLabels", "dismissedSites"
 ]).catch(() => ({}));
 
 siteOrder = normalizePinnedOrder(init.siteOrder);
 groupCats = init.layout !== "flat";
+for (const layout of Object.keys(maxRows)) {
+  const n = init.maxRows?.[layout];
+  if (Number.isInteger(n) && n >= 0 && n <= 4) maxRows[layout] = n;
+}
 showCats = init.showFilters === true;
 
 ({categories,removedCatIds,categoryOverrides,pinned,siteLabels} = readSites(init,t));
@@ -1196,3 +1219,5 @@ chrome.storage.session.onChanged.addListener(delta=>{
 void updateToday().catch(()=>{});
 if (mode === "auto") aggregate = init.recommendationCache ?? null;
 await refresh();
+
+narrowGrid.addEventListener("change", () => show());

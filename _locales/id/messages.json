@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Tampilkan situs menurut kategori atau dalam kisi"
   },
+  "maxRows": {
+    "message": "Jumlah baris maksimum"
+  },
+  "noRowLimit": {
+    "message": "Tanpa batas"
+  },
   "layoutGrouped": {
     "message": "Grup"
   },

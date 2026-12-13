@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "카테고리별로 또는 평면 그리드로 그룹화된 사이트 표시"
   },
+  "maxRows": {
+    "message": "최대 행 수"
+  },
+  "noRowLimit": {
+    "message": "제한 없음"
+  },
   "layoutGrouped": {
     "message": "그룹"
   },

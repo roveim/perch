@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Zeigen Sie Websites nach Kategorien gruppiert oder in einem flachen Raster an"
   },
+  "maxRows": {
+    "message": "Maximale Zeilenanzahl"
+  },
+  "noRowLimit": {
+    "message": "Unbegrenzt"
+  },
   "layoutGrouped": {
     "message": "Gruppen"
   },

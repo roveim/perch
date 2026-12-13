@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "選擇依分類分行顯示，或全部平鋪"
   },
+  "maxRows": {
+    "message": "最多顯示列數"
+  },
+  "noRowLimit": {
+    "message": "不限"
+  },
   "layoutGrouped": {
     "message": "分類"
   },

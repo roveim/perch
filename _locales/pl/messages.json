@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Pokaż witryny pogrupowane według kategorii lub w płaskiej siatce"
   },
+  "maxRows": {
+    "message": "Maksymalna liczba wierszy"
+  },
+  "noRowLimit": {
+    "message": "Bez limitu"
+  },
   "layoutGrouped": {
     "message": "Grupy"
   },

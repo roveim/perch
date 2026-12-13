@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "श्रेणी के आधार पर या समतल ग्रिड में समूहित साइटें दिखाएँ"
   },
+  "maxRows": {
+    "message": "अधिकतम पंक्तियाँ"
+  },
+  "noRowLimit": {
+    "message": "असीमित"
+  },
   "layoutGrouped": {
     "message": "समूह"
   },

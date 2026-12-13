@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "แสดงไซต์ที่จัดกลุ่มตามหมวดหมู่หรือในตารางแบบเรียบ"
   },
+  "maxRows": {
+    "message": "จำนวนแถวสูงสุด"
+  },
+  "noRowLimit": {
+    "message": "ไม่จำกัด"
+  },
   "layoutGrouped": {
     "message": "จัดกลุ่ม"
   },
