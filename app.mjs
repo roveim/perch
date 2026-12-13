@@ -26,7 +26,7 @@ for (const [data, attr] of [["aria", "aria-label"], ["title", "title"], ["placeh
 const store = chrome.storage.local;
 const fmt = new Intl.NumberFormat(ui || language);
 const narrowGrid = matchMedia("(max-width: 675px)");
-const maxRows = { flat: 2, grouped: 4 };
+const maxRows = { flat: 2, grouped: 3 };
 function rowLimit() {
   return maxRows[groupCats ? "grouped" : "flat"] || Infinity;
 }
@@ -80,8 +80,9 @@ function rows() {
     .filter(domain => publicDomain("https://" + domain + "/") === domain && allowed(domain))
     .map(domain => lookup.get(domain) ?? [domain, undefined, fixedLabels.get("auto-" + domain) || hostLabel(domain)]);
 
+  const capacity = Math.max(MAX_RECOMMENDED, rowLimit() * MAX_PER_ROW);
   const auto = mode === "auto"
-    ? [...fixedRows, ...ranked.filter(([domain]) => !fixed.has("auto-" + domain) && allowed(domain)).slice(0, Math.max(0, MAX_RECOMMENDED - fixedRows.length))]
+    ? [...fixedRows, ...ranked.filter(([domain]) => !fixed.has("auto-" + domain) && allowed(domain)).slice(0, Math.max(0, capacity - fixedRows.length))]
       .map(([domain, count, label]) => ({
         id: "auto-" + domain,
         domain,
@@ -1166,7 +1167,7 @@ siteOrder = normalizePinnedOrder(init.siteOrder);
 groupCats = init.layout !== "flat";
 for (const layout of Object.keys(maxRows)) {
   const n = init.maxRows?.[layout];
-  if (Number.isInteger(n) && n >= 0 && n <= 4) maxRows[layout] = n;
+  if (Number.isInteger(n) && n >= 0 && n <= 6) maxRows[layout] = n;
 }
 showCats = init.showFilters === true;
 
