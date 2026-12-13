@@ -103,8 +103,14 @@ ul.pc-notice li+li{margin-top:6px}
 .pc-brand{display:flex;align-items:center;gap:7px;min-width:0}
 .pc-brand img{width:36px;height:36px;flex:none}
 .pc-brand h2{overflow-wrap:anywhere;line-height:1.2}
-.pc-popup #pc-panel .pc-version{font-size:11px;white-space:nowrap;margin-inline-start:auto}
+.pc-popup #pc-panel .pc-version{font-size:11px;white-space:nowrap;margin-inline-start:0}
 .pc-popup #pc-panel .pc-version a{color:inherit;text-decoration:none}
 .pc-popup #pc-panel .pc-version a:is(:hover,:focus-visible){text-decoration:underline}
 .pc-popup #pc-panel header .pc-line{flex-wrap:nowrap;gap:2px;flex-shrink:0;max-width:46%}
 .pc-popup #pc-panel header button{padding-inline:5px;overflow-wrap:anywhere}
+
+#pc-panel .pc-full{font-size:13px;text-decoration:none;color:var(--blue)}
+#pc-panel .pc-full:hover{text-decoration:underline}
+.pc-popup #pc-panel footer{gap:6px}
+.pc-popup #pc-panel footer .pc-link{font-size:12px;padding:0}
+.pc-popup #pc-panel header .pc-full{padding:6px 5px;overflow-wrap:anywhere}

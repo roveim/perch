@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch lee la URL activa y detecta el foco, la inactividad y el bloqueo. Guarda cada minuto solo datos locales por hora de hosts públicos, tiempo en primer plano y visitas durante 30 días. Sin URL completas, títulos ni envíos. Una estancia continua cuenta una vez. La pausa conserva los datos."
+  },
+  "ac_website": {
+    "message": "Sitio web oficial"
+  },
+  "ac_open": {
+    "message": "Ver informe"
+  },
+  "ac_csv": {
+    "message": "Exportar CSV"
+  },
+  "ac_date": {
+    "message": "Fecha"
+  },
+  "ac_dates": {
+    "message": "Más fechas"
+  },
+  "ac_from": {
+    "message": "Inicio"
+  },
+  "ac_to": {
+    "message": "Fin"
+  },
+  "ac_apply": {
+    "message": "Aplicar"
+  },
+  "ac_trend": {
+    "message": "Tendencias"
+  },
+  "ac_yesterday": {
+    "message": "Ayer"
+  },
+  "ac_week": {
+    "message": "Esta semana"
+  },
+  "ac_last": {
+    "message": "Semana pasada"
+  },
+  "ac_month": {
+    "message": "Este mes"
+  },
+  "ac_all": {
+    "message": "Todos los datos disponibles"
+  },
+  "ac_custom": {
+    "message": "Personalizar fechas"
+  },
+  "ac_warning": {
+    "message": "¿Exportar dominios y actividad a un CSV sin cifrar?"
+  },
+  "ac_partial": {
+    "message": "Solo fechas disponibles"
+  },
+  "ac_vs": {
+    "message": "vs."
   }
 }

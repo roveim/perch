@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "O Perch lê o URL ativo e verifica foco, inatividade e bloqueio. A cada minuto salva localmente por 30 dias apenas hosts públicos, tempo em primeiro plano e visitas por hora. Sem URLs completos, títulos nem envios. Cada permanência contínua conta uma vez. Pausar mantém os dados."
+  },
+  "ac_website": {
+    "message": "Site oficial"
+  },
+  "ac_open": {
+    "message": "Relatório completo"
+  },
+  "ac_csv": {
+    "message": "Exportar CSV"
+  },
+  "ac_date": {
+    "message": "Data"
+  },
+  "ac_dates": {
+    "message": "Mais datas"
+  },
+  "ac_from": {
+    "message": "Início"
+  },
+  "ac_to": {
+    "message": "Fim"
+  },
+  "ac_apply": {
+    "message": "Aplicar"
+  },
+  "ac_trend": {
+    "message": "Tendências"
+  },
+  "ac_yesterday": {
+    "message": "Ontem"
+  },
+  "ac_week": {
+    "message": "Esta semana"
+  },
+  "ac_last": {
+    "message": "Semana passada"
+  },
+  "ac_month": {
+    "message": "Este mês"
+  },
+  "ac_all": {
+    "message": "Todos os dados disponíveis"
+  },
+  "ac_custom": {
+    "message": "Datas personalizadas"
+  },
+  "ac_warning": {
+    "message": "Exportar domínios e atividade em CSV sem criptografia?"
+  },
+  "ac_partial": {
+    "message": "Apenas datas disponíveis"
+  },
+  "ac_vs": {
+    "message": "vs."
   }
 }

@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch liest die aktive Tab-URL und prüft Fokus, Inaktivität und Sperre. Minütliche lokale Speicherung für 30 Tage. Pro Stunde nur öffentliche Hostnamen, Vordergrunddauer und Besuche. Keine vollständigen URLs, Titel oder Uploads. Ein Aufenthalt zählt einmal. Pausieren behält die Daten."
+  },
+  "ac_website": {
+    "message": "Offizielle Website"
+  },
+  "ac_open": {
+    "message": "Zum Bericht"
+  },
+  "ac_csv": {
+    "message": "CSV exportieren"
+  },
+  "ac_date": {
+    "message": "Datum"
+  },
+  "ac_dates": {
+    "message": "Weitere Zeiträume"
+  },
+  "ac_from": {
+    "message": "Von"
+  },
+  "ac_to": {
+    "message": "Bis"
+  },
+  "ac_apply": {
+    "message": "Anwenden"
+  },
+  "ac_trend": {
+    "message": "Verlauf"
+  },
+  "ac_yesterday": {
+    "message": "Gestern"
+  },
+  "ac_week": {
+    "message": "Diese Woche"
+  },
+  "ac_last": {
+    "message": "Letzte Woche"
+  },
+  "ac_month": {
+    "message": "Dieser Monat"
+  },
+  "ac_all": {
+    "message": "Alle verfügbaren Daten"
+  },
+  "ac_custom": {
+    "message": "Eigener Zeitraum"
+  },
+  "ac_warning": {
+    "message": "Domains und Aktivitätsdaten als unverschlüsselte CSV exportieren?"
+  },
+  "ac_partial": {
+    "message": "Nur verfügbare Tage"
+  },
+  "ac_vs": {
+    "message": "ggü."
   }
 }

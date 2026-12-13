@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch lit l’URL active et détecte le focus, l’inactivité et le verrouillage. Sauvegarde locale chaque minute pendant 30 jours. Seuls les hôtes publics, la durée au premier plan et les visites par heure sont conservés. Aucune URL complète, aucun titre ni envoi. Une présence continue compte une fois. La pause conserve les données."
+  },
+  "ac_website": {
+    "message": "Site officiel"
+  },
+  "ac_open": {
+    "message": "Rapport complet"
+  },
+  "ac_csv": {
+    "message": "Exporter en CSV"
+  },
+  "ac_date": {
+    "message": "Date"
+  },
+  "ac_dates": {
+    "message": "Autres dates"
+  },
+  "ac_from": {
+    "message": "Début"
+  },
+  "ac_to": {
+    "message": "Fin"
+  },
+  "ac_apply": {
+    "message": "Appliquer"
+  },
+  "ac_trend": {
+    "message": "Tendances"
+  },
+  "ac_yesterday": {
+    "message": "Hier"
+  },
+  "ac_week": {
+    "message": "Cette semaine"
+  },
+  "ac_last": {
+    "message": "Semaine dernière"
+  },
+  "ac_month": {
+    "message": "Ce mois"
+  },
+  "ac_all": {
+    "message": "Toutes les données disponibles"
+  },
+  "ac_custom": {
+    "message": "Dates personnalisées"
+  },
+  "ac_warning": {
+    "message": "Exporter les domaines et l’activité dans un fichier CSV non chiffré ?"
+  },
+  "ac_partial": {
+    "message": "Dates disponibles uniquement"
+  },
+  "ac_vs": {
+    "message": "vs"
   }
 }

@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch はアクティブなタブの URL を読み取り、フォーカス、無操作、ロックを検出します。毎分保存し、公開ホスト名と前面での滞在時間、訪問数のみを時間別に端末内で30日間保持します。完全な URL やタイトルは保存せず、送信もしません。連続した滞在は1回です。一時停止してもデータは残ります。"
+  },
+  "ac_website": {
+    "message": "公式サイト"
+  },
+  "ac_open": {
+    "message": "詳細を表示"
+  },
+  "ac_csv": {
+    "message": "CSV を出力"
+  },
+  "ac_date": {
+    "message": "日付"
+  },
+  "ac_dates": {
+    "message": "その他の期間"
+  },
+  "ac_from": {
+    "message": "開始日"
+  },
+  "ac_to": {
+    "message": "終了日"
+  },
+  "ac_apply": {
+    "message": "適用"
+  },
+  "ac_trend": {
+    "message": "閲覧の推移"
+  },
+  "ac_yesterday": {
+    "message": "昨日"
+  },
+  "ac_week": {
+    "message": "今週"
+  },
+  "ac_last": {
+    "message": "先週"
+  },
+  "ac_month": {
+    "message": "今月"
+  },
+  "ac_all": {
+    "message": "利用可能な全データ"
+  },
+  "ac_custom": {
+    "message": "期間を指定"
+  },
+  "ac_warning": {
+    "message": "ドメインと閲覧統計を暗号化されていない CSV に出力しますか？"
+  },
+  "ac_partial": {
+    "message": "利用可能な期間のみ"
+  },
+  "ac_vs": {
+    "message": "比較"
   }
 }

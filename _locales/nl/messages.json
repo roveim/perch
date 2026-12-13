@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch leest de actieve URL en controleert focus, inactiviteit en vergrendeling. Elke minuut worden alleen openbare hostnamen, tijd op de voorgrond en bezoeken per uur lokaal opgeslagen voor 30 dagen. Geen volledige URL’s, titels of uploads. Elk aaneengesloten bezoek telt één keer. Pauzeren behoudt gegevens."
+  },
+  "ac_website": {
+    "message": "Officiële website"
+  },
+  "ac_open": {
+    "message": "Volledig rapport"
+  },
+  "ac_csv": {
+    "message": "CSV exporteren"
+  },
+  "ac_date": {
+    "message": "Datum"
+  },
+  "ac_dates": {
+    "message": "Meer datums"
+  },
+  "ac_from": {
+    "message": "Begindatum"
+  },
+  "ac_to": {
+    "message": "Einddatum"
+  },
+  "ac_apply": {
+    "message": "Toepassen"
+  },
+  "ac_trend": {
+    "message": "Trends"
+  },
+  "ac_yesterday": {
+    "message": "Gisteren"
+  },
+  "ac_week": {
+    "message": "Deze week"
+  },
+  "ac_last": {
+    "message": "Vorige week"
+  },
+  "ac_month": {
+    "message": "Deze maand"
+  },
+  "ac_all": {
+    "message": "Alle beschikbare gegevens"
+  },
+  "ac_custom": {
+    "message": "Aangepaste datums"
+  },
+  "ac_warning": {
+    "message": "Domeinen en activiteit exporteren naar een onversleuteld CSV-bestand?"
+  },
+  "ac_partial": {
+    "message": "Alleen beschikbare dagen"
+  },
+  "ac_vs": {
+    "message": "t.o.v."
   }
 }

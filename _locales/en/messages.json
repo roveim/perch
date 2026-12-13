@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Only the site you’re viewing is tracked. Tracking pauses when you switch apps, go idle, or lock your screen.\nBrowsing multiple pages on the same site counts as one visit.\nAll data is processed locally. Only domain-level statistics from the last 30 days are kept. Individual pages are not recorded."
+  },
+  "ac_website": {
+    "message": "Official website"
+  },
+  "ac_open": {
+    "message": "Full report"
+  },
+  "ac_csv": {
+    "message": "Export CSV"
+  },
+  "ac_date": {
+    "message": "Date"
+  },
+  "ac_dates": {
+    "message": "More dates"
+  },
+  "ac_from": {
+    "message": "Start date"
+  },
+  "ac_to": {
+    "message": "End date"
+  },
+  "ac_apply": {
+    "message": "Apply"
+  },
+  "ac_trend": {
+    "message": "Browsing trends"
+  },
+  "ac_yesterday": {
+    "message": "Yesterday"
+  },
+  "ac_week": {
+    "message": "This week"
+  },
+  "ac_last": {
+    "message": "Last week"
+  },
+  "ac_month": {
+    "message": "This month"
+  },
+  "ac_all": {
+    "message": "All available data"
+  },
+  "ac_custom": {
+    "message": "Custom dates"
+  },
+  "ac_warning": {
+    "message": "Export domains, categories, dates, visits and time in this selection? The CSV file is not encrypted. Keep it private."
+  },
+  "ac_partial": {
+    "message": "Available dates only"
+  },
+  "ac_vs": {
+    "message": "vs."
   }
 }

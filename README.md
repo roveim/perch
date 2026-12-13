@@ -14,6 +14,10 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach.
 - Turn on Activity to see time and visits by site or category for up to 30 days. Open it from the toolbar or Manage sites.
 - No account required. History and Activity stay on this device.
 
+### [1.1 preview](https://github.com/roveim/perch/releases/tag/v1.1)
+
+Choose **Full report** in the toolbar popup or **Manage sites → Activity**. Filter by date, compare periods and select a domain to see daily totals. CSV exports follow the current filters and may contain sensitive domains. They are unencrypted and stay on disk until you delete them.
+
 ## 中文介绍
 
 常用网站，随手可达。
@@ -30,11 +34,15 @@ Perch 是一个简洁的 Chrome 新标签页，让 Chrome 越用越高效。
 - 在「管理网站」或工具栏中开启浏览统计，按网站或分类查看近 30 天的浏览时长与访问次数。
 - 无需账号，浏览历史与统计数据仅在本机处理。
 
+### [1.1 预发布版](https://github.com/roveim/perch/releases/tag/v1.1)
+
+从工具栏右上角的「完整报告」或「管理网站 → 浏览统计」进入。可按日期筛选、对比前一时段、点击域名查看每天的访问次数和时长。导出的 CSV 仅包含当前筛选范围，可能包含敏感域名。文件未加密，需要自行删除。
+
 ## Development
 
 The development version supports 18 languages. The [Chrome Web Store version](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) may differ while an update is under review.
 
-To try it locally, download and unzip the source. In Chrome 115 or later, open `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**. Select the folder containing `manifest.json`.
+To try it locally, download and unzip the extension package from [Releases](https://github.com/roveim/perch/releases). In Chrome 115 or later, open `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**. Select the folder containing `manifest.json`.
 
 Run tests with Node.js 18 or later using `node --test`.
 

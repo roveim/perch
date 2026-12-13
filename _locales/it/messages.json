@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "Perch legge l’URL attivo e verifica focus, inattività e blocco. Salva ogni minuto in locale per 30 giorni solo host pubblici, tempo in primo piano e visite per ora. Nessun URL completo, titolo o invio. Una permanenza continua vale una visita. La pausa conserva i dati."
+  },
+  "ac_website": {
+    "message": "Sito ufficiale"
+  },
+  "ac_open": {
+    "message": "Apri report"
+  },
+  "ac_csv": {
+    "message": "Esporta CSV"
+  },
+  "ac_date": {
+    "message": "Data"
+  },
+  "ac_dates": {
+    "message": "Altre date"
+  },
+  "ac_from": {
+    "message": "Inizio"
+  },
+  "ac_to": {
+    "message": "Fine"
+  },
+  "ac_apply": {
+    "message": "Applica"
+  },
+  "ac_trend": {
+    "message": "Andamento"
+  },
+  "ac_yesterday": {
+    "message": "Ieri"
+  },
+  "ac_week": {
+    "message": "Questa settimana"
+  },
+  "ac_last": {
+    "message": "Settimana scorsa"
+  },
+  "ac_month": {
+    "message": "Questo mese"
+  },
+  "ac_all": {
+    "message": "Tutti i dati disponibili"
+  },
+  "ac_custom": {
+    "message": "Date personalizzate"
+  },
+  "ac_warning": {
+    "message": "Esportare domini e attività in un CSV non cifrato?"
+  },
+  "ac_partial": {
+    "message": "Solo date disponibili"
+  },
+  "ac_vs": {
+    "message": "vs"
   }
 }

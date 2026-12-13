@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Perch Activity</title>
+<link rel="icon" href="icons/perch.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="insights.css">
+<link rel="stylesheet" href="activity.css">
+</head>
+<body class="activity">
+<div class="report">
+  <header class="top line">
+    <div class="pair"><img src="icons/perch.svg" width="44" height="44" alt=""><h1 data-t="pc_panel_title">Perch Activity</h1></div>
+    <div class="pair"><button id="settings" data-t="pc_config"></button><button id="download" disabled data-t="ac_csv"></button></div>
+  </header>
+  <p id="error" role="alert"></p>
+  <section class="line period">
+    <div id="presets" class="pair"></div>
+    <div class="pair"><select id="more" data-label="ac_dates"></select><span id="range"></span></div>
+  </section>
+  <div class="pair" id="custom" hidden>
+    <input type="date" id="from" data-label="ac_from"><span>–</span><input type="date" id="to" data-label="ac_to">
+    <button id="apply" data-t="ac_apply"></button>
+  </div>
+  <div class="line" id="scope" hidden></div>
+  <p id="notice" role="status"></p>
+  <div id="content" hidden>
+    <div id="totals"></div>
+    <section class="box">
+      <div class="line"><h2 data-t="ac_trend"></h2><div class="pair"><div class="segmented" id="group"></div><div class="segmented" id="metric"></div></div></div>
+      <div id="plot"></div>
+      <div class="line legend"><div id="key" class="pair"></div><output id="hint"></output></div>
+    </section>
+    <section class="box ranking">
+      <div id="rows"></div>
+    </section>
+  </div>
+  <footer class="line"><span id="status"></span><span class="report-links"><span id="version"></span> · <a href="https://perch-tab.pages.dev/" target="_blank" rel="noopener noreferrer" data-t="ac_website">Official website</a></span></footer>
+</div>
+<dialog id="options"><button id="dismiss" aria-label="Close">×</button><div id="pc-panel"></div></dialog>
+<script type="module" src="./activity.mjs"></script>
+</body></html>

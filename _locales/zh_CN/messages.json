@@ -403,5 +403,59 @@
   },
   "pc_info": {
     "message": "仅统计你正在浏览的网站。切换应用、长时间无操作或锁屏时，自动暂停计时。\n连续浏览同一网站的多个页面，只算一次访问。\n数据均在本地处理，仅保留最近 30 天的域名统计，不记录具体页面。"
+  },
+  "ac_website": {
+    "message": "官方网站"
+  },
+  "ac_open": {
+    "message": "查看完整统计"
+  },
+  "ac_csv": {
+    "message": "导出 CSV"
+  },
+  "ac_date": {
+    "message": "日期"
+  },
+  "ac_dates": {
+    "message": "更多日期"
+  },
+  "ac_from": {
+    "message": "开始日期"
+  },
+  "ac_to": {
+    "message": "结束日期"
+  },
+  "ac_apply": {
+    "message": "应用"
+  },
+  "ac_trend": {
+    "message": "浏览趋势"
+  },
+  "ac_yesterday": {
+    "message": "昨天"
+  },
+  "ac_week": {
+    "message": "本周"
+  },
+  "ac_last": {
+    "message": "上周"
+  },
+  "ac_month": {
+    "message": "本月"
+  },
+  "ac_all": {
+    "message": "全部可用数据"
+  },
+  "ac_custom": {
+    "message": "自定义日期"
+  },
+  "ac_warning": {
+    "message": "导出当前范围内的域名、分类、日期、访问次数和时长？CSV 文件未加密，请妥善保管。"
+  },
+  "ac_partial": {
+    "message": "仅显示有记录的日期范围"
+  },
+  "ac_vs": {
+    "message": "对比"
   }
 }
