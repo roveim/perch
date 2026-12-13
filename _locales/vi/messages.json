@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "Đã khôi phục $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Hoạt động"
+  },
+  "pc_rules": {
+    "message": "Cách tính thời gian"
+  },
+  "pc_title": {
+    "message": "Hoạt động"
+  },
+  "pc_config": {
+    "message": "Cài đặt"
+  },
+  "pc_today": {
+    "message": "Hôm nay"
+  },
+  "pc_week": {
+    "message": "7 ngày"
+  },
+  "pc_time": {
+    "message": "Thời gian"
+  },
+  "pc_avg": {
+    "message": "Trung bình ngày"
+  },
+  "pc_visits": {
+    "message": "Lượt truy cập"
+  },
+  "pc_sites": {
+    "message": "Trang web"
+  },
+  "pc_cats": {
+    "message": "Danh mục"
+  },
+  "pc_more": {
+    "message": "Xem tất cả"
+  },
+  "pc_less": {
+    "message": "Thu gọn"
+  },
+  "pc_local": {
+    "message": "Chỉ lưu cục bộ"
+  },
+  "pc_paused": {
+    "message": "Đã tạm dừng"
+  },
+  "pc_start": {
+    "message": "Bật"
+  },
+  "pc_pause": {
+    "message": "Tạm dừng"
+  },
+  "pc_idle": {
+    "message": "Không hoạt động"
+  },
+  "pc_exclude": {
+    "message": "Loại trừ trang"
+  },
+  "pc_forget": {
+    "message": "Loại trừ tên miền và miền phụ, xóa dữ liệu của chúng?"
+  },
+  "pc_clear": {
+    "message": "Xóa thống kê"
+  },
+  "pc_confirm": {
+    "message": "Xóa thống kê? Giữ lại phím tắt và lịch sử."
+  },
+  "pc_since": {
+    "message": "Từ"
+  },
+  "pc_empty": {
+    "message": "Chưa có dữ liệu. Hãy mở trang công khai ở cửa sổ đang dùng."
+  },
+  "pc_denied": {
+    "message": "Chưa cấp quyền. Bộ đếm tắt."
+  },
+  "pc_error": {
+    "message": "Hãy mở thẻ mới."
+  },
+  "pc_info": {
+    "message": "Perch đọc URL của thẻ đang dùng, kiểm tra tiêu điểm, trạng thái chờ và khóa màn hình. Mỗi phút chỉ lưu tên máy chủ công khai, thời gian sử dụng và lượt truy cập theo giờ trên thiết bị trong 30 ngày. Không lưu URL đầy đủ, tiêu đề hay tải lên. Mỗi lượt liên tục tính một lần. Tạm dừng giữ lại dữ liệu."
   }
 }

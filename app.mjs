@@ -1,5 +1,8 @@
+import {readSites, siteKeys, hostsOf, classify, resolveHost, faviconURL} from "./site-model.mjs";
+import {mount} from "./insights.mjs";
+import {dateKey} from "./clock.mjs";
 import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
-import { CATEGORIES, categoryFor, currentCategory, restoreCategories } from "./categories.mjs";
+import { CATEGORIES } from "./categories.mjs";
 import { hostLabel } from "./site-names.mjs";
 import { DAY, bounds, key, normalizeAdded, safeURL } from "./ranking.mjs";
 import { MAX_RECOMMENDED, publicDomain, recommend, excludedHost } from "./recommendations.mjs";
@@ -55,21 +58,8 @@ function labelFor(item) {
   return siteLabels.get(item.id) || item.customLabel || item.label;
 }
 
-function hostsOf(item) {
-  const set = new Set((item.aliases ?? []).map(key));
-  const u = safeURL(item.url);
-  if (u) set.add(key(u.hostname));
-  const pub = publicDomain(item.url);
-  if (pub) set.add(pub);
-  return [...set].filter(Boolean);
-}
-
 function siteCategory(item) {
-  const valid = new Set(categories.map(c => c.id));
-  const over = categoryOverrides.get(item.id);
-  if (over && valid.has(over)) return over;
-  if (item.category && valid.has(item.category)) return item.category;
-  return categoryFor(item.url, labelFor(item), categories);
+  return classify(item, categories, categoryOverrides, labelFor(item));
 }
 
 function rows() {
@@ -118,17 +108,7 @@ function rows() {
   return applyPinnedOrder(natural, siteOrder);
 }
 
-function faviconURL(page) {
-  if (!chrome?.runtime?.getURL) return "";
-  try {
-    const u = new URL(chrome.runtime.getURL("/_favicon/"));
-    u.searchParams.set("pageUrl", page);
-    u.searchParams.set("size", "64");
-    return u.href;
-  } catch {
-    return "";
-  }
-}
+
 
 function readIcon(src) {
   return new Promise(resolve => {
@@ -500,7 +480,8 @@ function makeTile(item, index) {
 
   a.href = item.url;
   a.referrerPolicy = "no-referrer";
-  a.title = display;
+  const todayTime = todayTotals.get(key(safeURL(item.url)?.hostname));
+  a.title = todayTime ? display + " · " + t("pc_today") + " " + todayTime : display;
   a.draggable = false;
 
   const { initials, img } = makeIconNode(item);
@@ -525,6 +506,12 @@ function makeTile(item, index) {
     a.append(n);
   }
 
+  if(todayTime){
+    let count = a.querySelector(".count");
+    if(!count){ count = el("span","count"); a.append(count); }
+    if(count.textContent)a.title+=" · "+t("period")+" "+count.textContent;
+    count.textContent = t("pc_today") + " " + todayTime;
+  }
   more.type = "button";
   more.title = t("moreFor", display);
   more.setAttribute("aria-label", t("moreFor", display));
@@ -588,6 +575,7 @@ function show() {
   }
 
   by("onboard").hidden = mode !== null;
+  by("manage").hidden = mode === null;
   by("reset-order").hidden = !siteOrder.length;
   by("status").textContent = mode === null
     ? ""
@@ -848,7 +836,7 @@ async function setMode(next, openDialog = false) {
   }
   await save(mode === "auto" ? t("autoEnabled") : t("autoDisabled"));
   const scanning = refresh();
-  if (openDialog) by("editor").showModal();
+  if (openDialog) openEditor();
   await scanning;
 }
 
@@ -858,12 +846,21 @@ by("start-manual").addEventListener("click", () => setMode("manual", true));
 by("auto-mode").addEventListener("change", () => setMode(by("auto-mode").checked ? "auto" : "manual"));
 
 // Settings tabs & controls
+function openEditor() {
+  setEditorTab("sites");
+  by("editor").showModal();
+}
+const statsVisible = () => by("editor").open && !by("pc-panel").hidden;
 function setEditorTab(tab) {
   for (const b of document.querySelectorAll(".seg-btn")) {
     b.setAttribute("aria-selected", String(b.dataset.tab === tab));
   }
+  by("editor-title").textContent = t(tab === "stats" ? "pc_panel_title" : "settings");
   by("panel-sites").hidden = tab !== "sites";
   by("panel-layout").hidden = tab !== "layout";
+  by("editor").classList.toggle("is-stats", tab === "stats");
+  by("pc-panel").hidden = tab !== "stats";
+  if (tab === "stats") insights.openStats();
 }
 for (const b of document.querySelectorAll(".seg-btn")) {
   b.addEventListener("click", () => setEditorTab(b.dataset.tab));
@@ -886,7 +883,7 @@ by("show-cats").addEventListener("change", async () => {
 by("manage").addEventListener("click", () => {
   edit();
   by("notice").textContent = "";
-  by("editor").showModal();
+  openEditor();
 });
 by("close").addEventListener("click", () => by("editor").close());
 by("editor").addEventListener("click", ev => { if (ev.target === by("editor")) by("editor").close(); });
@@ -1142,56 +1139,21 @@ gridWrap.addEventListener("dragend", async () => {
 
 // Hydrate state from chrome.storage.local (with seamless upgrade from 0.3/0.4)
 const init = await store.get([
-  "shortcutMode", "pinnedSites", "hiddenDomains", "recommendationCache", "sites",
-  "siteOrder", "categories", "categoryOrderV2", "removedCatIds", "categoryOverrides", "customCategories",
-  "layout", "showFilters", "siteLabels", "fixedLabels", "dismissedSites"
+  ...siteKeys, "shortcutMode", "hiddenDomains", "recommendationCache",
+  "siteOrder", "layout", "showFilters", "fixedLabels", "dismissedSites"
 ]).catch(() => ({}));
 
 siteOrder = normalizePinnedOrder(init.siteOrder);
 groupCats = init.layout !== "flat";
 showCats = init.showFilters === true;
 
-if (Array.isArray(init.removedCatIds)) {
-  removedCatIds = init.removedCatIds.filter(id => typeof id === "string" && id);
-}
-
-const defaultsCatList = defaultCategories();
-if (Array.isArray(init.categories)) {
-  categories = restoreCategories(init.categories, defaultsCatList, removedCatIds, init.categoryOrderV2);
-} else if (Array.isArray(init.customCategories)) {
-  const legacyCustom = init.customCategories
-    .filter(v => Array.isArray(v) && typeof v[0] === "string" && typeof v[1] === "string" && v[1].trim())
-    .map(([id, label]) => ({ id, label: label.trim().slice(0, 20) }));
-  const otherIdx = defaultsCatList.findIndex(c => c.id === "other");
-  categories = otherIdx >= 0
-    ? [...defaultsCatList.slice(0, otherIdx), ...legacyCustom, ...defaultsCatList.slice(otherIdx)]
-    : [...defaultsCatList, ...legacyCustom];
-}
-
-const validCatIds = new Set(categories.map(c => c.id));
-categoryOverrides = new Map(
-  Array.isArray(init.categoryOverrides)
-    ? init.categoryOverrides.filter(v => Array.isArray(v) && typeof v[0] === "string")
-      .map(([site, id]) => [site, currentCategory(id)])
-      .filter(([, id]) => validCatIds.has(id)).slice(0, 500)
-    : []
-);
+({categories,removedCatIds,categoryOverrides,pinned,siteLabels} = readSites(init,t));
 
 mode = init.shortcutMode === "auto" || init.shortcutMode === "manual"
   ? init.shortcutMode
   : Array.isArray(init.sites) ? "manual" : null;
 
-pinned = (init.pinnedSites ?? init.sites ?? [])
-  .filter(s => s?.label && typeof s.id === "string" && Array.isArray(s.aliases) && safeURL(s.url))
-  .map(({ icon, ...s }) => ({ ...s, category: currentCategory(s.category) }));
-
 hidden = new Set((init.hiddenDomains ?? []).filter(v => typeof v === "string"));
-
-siteLabels = new Map(
-  Array.isArray(init.siteLabels)
-    ? init.siteLabels.filter(v => Array.isArray(v) && typeof v[0] === "string" && typeof v[1] === "string" && v[1].trim()).slice(0, 500).map(([k, v]) => [k, v.trim().slice(0, 40)])
-    : []
-);
 
 fixedLabels = new Map(
   Array.isArray(init.fixedLabels)
@@ -1205,5 +1167,32 @@ dismissed = new Map(
     : []
 );
 
+const todayTotals = new Map();
+function updateTime(result,format){
+  todayTotals.clear();
+  if (result?.settings?.enabled) {
+    for(const [host,hours] of Object.entries(result.data[dateKey(result.now)]||{})){
+      todayTotals.set(host,format(Object.values(hours).reduce((n,row)=>n+row[0],0)));
+    }
+  }
+  if(!draggedEl && !menuTileEl)show();
+}
+const insights=mount({
+  t,lang:language,resolve:host=>resolveHost(host,{pinned,categoryOverrides,categories,siteLabels}),category:id=>categories.find(c=>c.id===id)?.label||t("cat_other"),
+  icon:host=>faviconURL("https://"+host+"/"), onUpdate:updateTime
+});
+async function updateToday(){
+  if((await store.get("insights")).insights?.enabled) {
+    const r=await chrome.runtime.sendMessage({type:"perch-stats",action:"today"});
+    if(!r?.error)updateTime(r,insights.duration);
+  }else if(todayTotals.size)updateTime(null);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden && !statsVisible())void updateToday().catch(()=>{})});
+chrome.storage.session.onChanged.addListener(delta=>{
+  if(!delta.perchCurrent?.oldValue || delta.perchCurrent.newValue || document.hidden)return;
+  if(statsVisible())insights.refresh();
+  else void updateToday().catch(()=>{});
+});
+void updateToday().catch(()=>{});
 if (mode === "auto") aggregate = init.recommendationCache ?? null;
 await refresh();

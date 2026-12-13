@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "$1 wiederhergestellt."
+  },
+  "pc_panel_title": {
+    "message": "Perch Aktivität"
+  },
+  "pc_rules": {
+    "message": "So funktioniert die Zeitmessung"
+  },
+  "pc_title": {
+    "message": "Aktivität"
+  },
+  "pc_config": {
+    "message": "Zeiteinstellungen"
+  },
+  "pc_today": {
+    "message": "Heute"
+  },
+  "pc_week": {
+    "message": "7 Tage"
+  },
+  "pc_time": {
+    "message": "Dauer"
+  },
+  "pc_avg": {
+    "message": "Tagesmittel"
+  },
+  "pc_visits": {
+    "message": "Besuche"
+  },
+  "pc_sites": {
+    "message": "Websites"
+  },
+  "pc_cats": {
+    "message": "Kategorien"
+  },
+  "pc_more": {
+    "message": "Alle anzeigen"
+  },
+  "pc_less": {
+    "message": "Weniger"
+  },
+  "pc_local": {
+    "message": "Nur lokal"
+  },
+  "pc_paused": {
+    "message": "Pausiert"
+  },
+  "pc_start": {
+    "message": "Zeit erfassen"
+  },
+  "pc_pause": {
+    "message": "Pausieren"
+  },
+  "pc_idle": {
+    "message": "Inaktivität"
+  },
+  "pc_exclude": {
+    "message": "Website ausschließen"
+  },
+  "pc_forget": {
+    "message": "Domain und Subdomains ausschließen und deren Statistik löschen?"
+  },
+  "pc_clear": {
+    "message": "Statistik löschen"
+  },
+  "pc_confirm": {
+    "message": "Statistik löschen? Verknüpfungen und Verlauf bleiben erhalten."
+  },
+  "pc_since": {
+    "message": "Seit"
+  },
+  "pc_empty": {
+    "message": "Noch keine Daten. Besuche eine öffentliche Website im Vordergrund."
+  },
+  "pc_denied": {
+    "message": "Keine Berechtigung. Erfassung aus."
+  },
+  "pc_error": {
+    "message": "Neuen Tab erneut öffnen."
+  },
+  "pc_info": {
+    "message": "Perch liest die aktive Tab-URL und prüft Fokus, Inaktivität und Sperre. Minütliche lokale Speicherung für 30 Tage. Pro Stunde nur öffentliche Hostnamen, Vordergrunddauer und Besuche. Keine vollständigen URLs, Titel oder Uploads. Ein Aufenthalt zählt einmal. Pausieren behält die Daten."
   }
 }

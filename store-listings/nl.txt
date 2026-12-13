@@ -5,4 +5,4 @@ Perch is een rustig nieuw tabblad voor Chrome dat je favoriete sites binnen hand
 • Orden sites per categorie of toon ze in een raster.
 • Voeg zelf sites toe of schakel lokale suggesties voor veelbezochte sites in.
 • Sleep om te ordenen. Zoek met één klik.
-• Geen account, geen tracking en geen upload van je browsegeschiedenis.
+• Statistieken staan standaard uit. Als je ze inschakelt, leest Perch het adres van het actieve tabblad en detecteert het inactiviteit om tijd en bezoeken per site of categorie te tonen. De uurtotalen per domein blijven 30 dagen op dit apparaat.

@@ -5,4 +5,4 @@ Perch to prosta nowa karta Chrome, która trzyma często używane strony pod rę
 • Organizuj strony według kategorii lub wyświetlaj je w siatce.
 • Dodawaj strony samodzielnie lub włącz lokalne propozycje często odwiedzanych witryn.
 • Przeciągaj, aby zmienić kolejność. Wyszukuj jednym kliknięciem.
-• Bez konta, śledzenia i przesyłania historii przeglądania.
+• Statystyki są domyślnie wyłączone. Po włączeniu Perch odczytuje adres aktywnej karty i wykrywa bezczynność, aby pokazać czas i wizyty według witryn lub kategorii. Godzinowe podsumowania dla domen są przechowywane tylko na tym urządzeniu przez 30 dni.

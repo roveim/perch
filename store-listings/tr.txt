@@ -5,4 +5,4 @@ Perch, sık kullandığınız siteleri elinizin altında tutan sade bir Chrome y
 • Siteleri kategorilere ayırın veya ızgarada görüntüleyin.
 • Siteleri kendiniz ekleyin ya da sık ziyaret ettikleriniz için yerel önerileri açın.
 • Sürükleyerek sıralayın. Tek tıkla arayın.
-• Hesap yok, takip yok, tarama geçmişi yüklenmez.
+• İstatistikler varsayılan olarak kapalıdır. Açarsanız Perch etkin sekmenin adresini okur ve boşta kalma sürelerini algılayarak site veya kategoriye göre süreyi ve ziyaret sayısını gösterir. Alan adına göre saatlik toplamlar yalnızca bu cihazda 30 gün saklanır.

@@ -66,7 +66,7 @@
     "message": "添加"
   },
   "privacy": {
-    "message": "数据仅保存在本机 Chrome，不上传。"
+    "message": "数据仅保存在本机。"
   },
   "visits": {
     "message": "$1 次"
@@ -120,7 +120,7 @@
     "message": "设置你的新标签页"
   },
   "onboardPrivacy": {
-    "message": "Perch 可根据本机近 30 天的 Chrome 访问历史推荐常用公开网站，历史永不上传；也可以从空列表开始手动添加。"
+    "message": "Perch 根据近 30 天的 Chrome 浏览历史推荐网站，所有数据均在本机处理。"
   },
   "startAuto": {
     "message": "按本机历史推荐"
@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "已从忽略名单移除 $1。"
+  },
+  "pc_panel_title": {
+    "message": "Perch 统计"
+  },
+  "pc_rules": {
+    "message": "计时规则"
+  },
+  "pc_title": {
+    "message": "浏览统计"
+  },
+  "pc_config": {
+    "message": "计时设置"
+  },
+  "pc_today": {
+    "message": "今天"
+  },
+  "pc_week": {
+    "message": "近 7 天"
+  },
+  "pc_time": {
+    "message": "时长"
+  },
+  "pc_avg": {
+    "message": "日均"
+  },
+  "pc_visits": {
+    "message": "访问次数"
+  },
+  "pc_sites": {
+    "message": "网站"
+  },
+  "pc_cats": {
+    "message": "分类"
+  },
+  "pc_more": {
+    "message": "查看全部"
+  },
+  "pc_less": {
+    "message": "收起"
+  },
+  "pc_local": {
+    "message": "仅本机统计"
+  },
+  "pc_paused": {
+    "message": "计时已暂停"
+  },
+  "pc_start": {
+    "message": "开启计时"
+  },
+  "pc_pause": {
+    "message": "暂停计时"
+  },
+  "pc_idle": {
+    "message": "无操作 {minutes} 后暂停"
+  },
+  "pc_exclude": {
+    "message": "排除网站"
+  },
+  "pc_forget": {
+    "message": "排除此域名及其子域名，同时删除已有统计？"
+  },
+  "pc_clear": {
+    "message": "清空统计"
+  },
+  "pc_confirm": {
+    "message": "清空所有浏览统计？快捷方式和 Chrome 历史记录将保留。"
+  },
+  "pc_since": {
+    "message": "开始统计于"
+  },
+  "pc_empty": {
+    "message": "暂无数据。请在前台浏览普通网站后回来查看。"
+  },
+  "pc_denied": {
+    "message": "未获得权限，计时未开启。"
+  },
+  "pc_error": {
+    "message": "暂时无法更新统计，请重新打开新标签页。"
+  },
+  "pc_info": {
+    "message": "仅统计你正在浏览的网站。切换应用、长时间无操作或锁屏时，自动暂停计时。\n连续浏览同一网站的多个页面，只算一次访问。\n数据均在本地处理，仅保留最近 30 天的域名统计，不记录具体页面。"
   }
 }

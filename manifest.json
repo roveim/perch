@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "0.5.4",
+  "version": "0.6.0",
   "description": "__MSG_description__",
   "minimum_chrome_version": "115",
   "chrome_url_overrides": {
@@ -22,5 +22,25 @@
     "48": "icons/perch-48.png",
     "128": "icons/perch-128.png"
   },
-  "default_locale": "en"
+  "default_locale": "en",
+  "optional_permissions": [
+    "tabs",
+    "idle",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "worker.mjs",
+    "type": "module"
+  },
+  "incognito": "not_allowed",
+  "action": {
+    "default_icon": {
+      "16": "icons/perch-16.png",
+      "32": "icons/perch-32.png",
+      "48": "icons/perch-48.png",
+      "128": "icons/perch-128.png"
+    },
+    "default_title": "__MSG_pc_title__",
+    "default_popup": "popup.html"
+  }
 }

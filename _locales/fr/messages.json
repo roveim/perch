@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "Restauré $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Activité"
+  },
+  "pc_rules": {
+    "message": "Fonctionnement du chronométrage"
+  },
+  "pc_title": {
+    "message": "Activité"
+  },
+  "pc_config": {
+    "message": "Réglages"
+  },
+  "pc_today": {
+    "message": "Aujourd’hui"
+  },
+  "pc_week": {
+    "message": "7 jours"
+  },
+  "pc_time": {
+    "message": "Durée"
+  },
+  "pc_avg": {
+    "message": "Moyenne/jour"
+  },
+  "pc_visits": {
+    "message": "Visites"
+  },
+  "pc_sites": {
+    "message": "Sites"
+  },
+  "pc_cats": {
+    "message": "Catégories"
+  },
+  "pc_more": {
+    "message": "Tout afficher"
+  },
+  "pc_less": {
+    "message": "Réduire"
+  },
+  "pc_local": {
+    "message": "Sur cet appareil"
+  },
+  "pc_paused": {
+    "message": "En pause"
+  },
+  "pc_start": {
+    "message": "Activer"
+  },
+  "pc_pause": {
+    "message": "Suspendre"
+  },
+  "pc_idle": {
+    "message": "Inactivité"
+  },
+  "pc_exclude": {
+    "message": "Exclure un site"
+  },
+  "pc_forget": {
+    "message": "Exclure le domaine et ses sous-domaines et effacer leurs données ?"
+  },
+  "pc_clear": {
+    "message": "Effacer les statistiques"
+  },
+  "pc_confirm": {
+    "message": "Effacer les statistiques ? Les raccourcis et l’historique sont conservés."
+  },
+  "pc_since": {
+    "message": "Depuis"
+  },
+  "pc_empty": {
+    "message": "Aucune donnée. Consultez un site public au premier plan."
+  },
+  "pc_denied": {
+    "message": "Autorisation refusée. Suivi désactivé."
+  },
+  "pc_error": {
+    "message": "Ouvrez un nouvel onglet."
+  },
+  "pc_info": {
+    "message": "Perch lit l’URL active et détecte le focus, l’inactivité et le verrouillage. Sauvegarde locale chaque minute pendant 30 jours. Seuls les hôtes publics, la durée au premier plan et les visites par heure sont conservés. Aucune URL complète, aucun titre ni envoi. Une présence continue compte une fois. La pause conserve les données."
   }
 }

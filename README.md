@@ -11,7 +11,8 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach.
 - Organize sites by category, or switch to a clean grid.
 - Add sites yourself, or turn on local recommendations for sites you visit often.
 - Drag to reorder. Search is always one click away.
-- No account, no tracking, and no browsing history uploaded.
+- Turn on Activity to see time and visits by site or category for up to 30 days. Open it from the toolbar or Manage sites.
+- No account required. History and Activity stay on this device.
 
 ## 中文介绍
 
@@ -26,7 +27,8 @@ Perch 是一个简洁的 Chrome 新标签页，让 Chrome 越用越高效。
 - 按分类整理网站，也可以切换为平铺布局。
 - 手动添加网站，或开启本机推荐，发现最近常用的网站。
 - 拖拽调整顺序，搜索一触即达。
-- 无需账号，不做追踪，浏览记录不会上传。
+- 在「管理网站」或工具栏中开启浏览统计，按网站或分类查看近 30 天的浏览时长与访问次数。
+- 无需账号，浏览历史与统计数据仅在本机处理。
 
 ## Development
 

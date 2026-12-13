@@ -5,4 +5,4 @@ Perch est un nouvel onglet Chrome épuré qui garde vos sites habituels à port�
 • Organisez vos sites par catégorie ou affichez-les en grille.
 • Ajoutez vos sites ou activez les suggestions locales des sites souvent visités.
 • Faites glisser pour réorganiser. Lancez une recherche en un clic.
-• Sans compte, sans suivi et sans envoi de votre historique.
+• Les statistiques sont désactivées par défaut. Si vous les activez, Perch lit l’adresse de l’onglet actif et détecte les périodes d’inactivité pour afficher le temps passé et les visites par site ou catégorie. Les totaux horaires par domaine restent sur cet appareil pendant 30 jours.

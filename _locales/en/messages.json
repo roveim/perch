@@ -66,7 +66,7 @@
     "message": "Add"
   },
   "privacy": {
-    "message": "Data stays in this Chrome profile. Nothing is uploaded."
+    "message": "Data stays on this device."
   },
   "visits": {
     "message": "$1 visits"
@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "Restored $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Activity"
+  },
+  "pc_rules": {
+    "message": "How timing works"
+  },
+  "pc_title": {
+    "message": "Activity"
+  },
+  "pc_config": {
+    "message": "Timer settings"
+  },
+  "pc_today": {
+    "message": "Today"
+  },
+  "pc_week": {
+    "message": "Last 7 days"
+  },
+  "pc_time": {
+    "message": "Time"
+  },
+  "pc_avg": {
+    "message": "Daily average"
+  },
+  "pc_visits": {
+    "message": "Visits"
+  },
+  "pc_sites": {
+    "message": "Sites"
+  },
+  "pc_cats": {
+    "message": "Categories"
+  },
+  "pc_more": {
+    "message": "Show all"
+  },
+  "pc_less": {
+    "message": "Less"
+  },
+  "pc_local": {
+    "message": "On this device only"
+  },
+  "pc_paused": {
+    "message": "Timer paused"
+  },
+  "pc_start": {
+    "message": "Enable timer"
+  },
+  "pc_pause": {
+    "message": "Pause timer"
+  },
+  "pc_idle": {
+    "message": "Pause after {minutes} of inactivity"
+  },
+  "pc_exclude": {
+    "message": "Exclude site"
+  },
+  "pc_forget": {
+    "message": "Exclude this domain and its subdomains and delete their statistics?"
+  },
+  "pc_clear": {
+    "message": "Clear statistics"
+  },
+  "pc_confirm": {
+    "message": "Clear all statistics? Shortcuts and Chrome history will stay intact."
+  },
+  "pc_since": {
+    "message": "Tracking since"
+  },
+  "pc_empty": {
+    "message": "No data. Visit a public site in the foreground and come back."
+  },
+  "pc_denied": {
+    "message": "Permissions not granted. Timer is off."
+  },
+  "pc_error": {
+    "message": "Could not update statistics. Reopen the new tab."
+  },
+  "pc_info": {
+    "message": "Only the site you’re viewing is tracked. Tracking pauses when you switch apps, go idle, or lock your screen.\nBrowsing multiple pages on the same site counts as one visit.\nAll data is processed locally. Only domain-level statistics from the last 30 days are kept. Individual pages are not recorded."
   }
 }

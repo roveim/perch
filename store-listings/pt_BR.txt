@@ -5,4 +5,4 @@ O Perch é uma nova guia simples para Chrome que deixa seus sites favoritos por 
 • Organize sites por categoria ou use uma grade.
 • Adicione sites ou ative recomendações locais dos que você visita com frequência.
 • Arraste para reordenar. Pesquise com um clique.
-• Sem conta, sem rastreamento e sem enviar seu histórico.
+• As estatísticas ficam desativadas por padrão. Ao ativá-las, o Perch lê o endereço da guia ativa e detecta períodos de inatividade para mostrar o tempo e as visitas por site ou categoria. Os totais por hora e domínio ficam apenas neste dispositivo por 30 dias.

@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "Przywrócono $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Aktywność"
+  },
+  "pc_rules": {
+    "message": "Jak działa pomiar czasu"
+  },
+  "pc_title": {
+    "message": "Aktywność"
+  },
+  "pc_config": {
+    "message": "Ustawienia"
+  },
+  "pc_today": {
+    "message": "Dzisiaj"
+  },
+  "pc_week": {
+    "message": "7 dni"
+  },
+  "pc_time": {
+    "message": "Czas"
+  },
+  "pc_avg": {
+    "message": "Średnia dzienna"
+  },
+  "pc_visits": {
+    "message": "Wizyty"
+  },
+  "pc_sites": {
+    "message": "Strony"
+  },
+  "pc_cats": {
+    "message": "Kategorie"
+  },
+  "pc_more": {
+    "message": "Pokaż wszystko"
+  },
+  "pc_less": {
+    "message": "Zwiń"
+  },
+  "pc_local": {
+    "message": "Tylko lokalnie"
+  },
+  "pc_paused": {
+    "message": "Wstrzymano"
+  },
+  "pc_start": {
+    "message": "Włącz"
+  },
+  "pc_pause": {
+    "message": "Wstrzymaj"
+  },
+  "pc_idle": {
+    "message": "Bezczynność"
+  },
+  "pc_exclude": {
+    "message": "Wyklucz stronę"
+  },
+  "pc_forget": {
+    "message": "Wykluczyć domenę i subdomeny oraz usunąć ich statystyki?"
+  },
+  "pc_clear": {
+    "message": "Wyczyść statystyki"
+  },
+  "pc_confirm": {
+    "message": "Usunąć statystyki? Skróty i historia pozostaną."
+  },
+  "pc_since": {
+    "message": "Od"
+  },
+  "pc_empty": {
+    "message": "Brak danych. Odwiedź publiczną stronę w aktywnym oknie."
+  },
+  "pc_denied": {
+    "message": "Brak zgody. Licznik wyłączony."
+  },
+  "pc_error": {
+    "message": "Otwórz nową kartę."
+  },
+  "pc_info": {
+    "message": "Perch odczytuje aktywny URL, sprawdza aktywność okna, bezczynność i blokadę. Co minutę zapisuje lokalnie na 30 dni tylko publiczne nazwy hostów, czas i wizyty według godzin. Bez pełnych URL, tytułów i wysyłania danych. Ciągła wizyta liczy się raz. Pauza zachowuje dane."
   }
 }

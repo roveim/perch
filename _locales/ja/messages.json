@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "$1 を復元しました。"
+  },
+  "pc_panel_title": {
+    "message": "Perch 閲覧統計"
+  },
+  "pc_rules": {
+    "message": "計測のしくみ"
+  },
+  "pc_title": {
+    "message": "閲覧統計"
+  },
+  "pc_config": {
+    "message": "計測設定"
+  },
+  "pc_today": {
+    "message": "今日"
+  },
+  "pc_week": {
+    "message": "過去7日"
+  },
+  "pc_time": {
+    "message": "時間"
+  },
+  "pc_avg": {
+    "message": "1日平均"
+  },
+  "pc_visits": {
+    "message": "訪問数"
+  },
+  "pc_sites": {
+    "message": "サイト"
+  },
+  "pc_cats": {
+    "message": "カテゴリ"
+  },
+  "pc_more": {
+    "message": "すべて表示"
+  },
+  "pc_less": {
+    "message": "閉じる"
+  },
+  "pc_local": {
+    "message": "端末内のみ"
+  },
+  "pc_paused": {
+    "message": "一時停止中"
+  },
+  "pc_start": {
+    "message": "計測を開始"
+  },
+  "pc_pause": {
+    "message": "一時停止"
+  },
+  "pc_idle": {
+    "message": "無操作で停止"
+  },
+  "pc_exclude": {
+    "message": "サイトを除外"
+  },
+  "pc_forget": {
+    "message": "このドメインとサブドメインを除外し、統計を削除しますか？"
+  },
+  "pc_clear": {
+    "message": "統計を消去"
+  },
+  "pc_confirm": {
+    "message": "統計を消去しますか？ショートカットと履歴は残ります。"
+  },
+  "pc_since": {
+    "message": "計測開始日"
+  },
+  "pc_empty": {
+    "message": "データがありません。公開サイトを前面で開いてください。"
+  },
+  "pc_denied": {
+    "message": "権限がないため計測できません。"
+  },
+  "pc_error": {
+    "message": "新しいタブを開き直してください。"
+  },
+  "pc_info": {
+    "message": "Perch はアクティブなタブの URL を読み取り、フォーカス、無操作、ロックを検出します。毎分保存し、公開ホスト名と前面での滞在時間、訪問数のみを時間別に端末内で30日間保持します。完全な URL やタイトルは保存せず、送信もしません。連続した滞在は1回です。一時停止してもデータは残ります。"
   }
 }

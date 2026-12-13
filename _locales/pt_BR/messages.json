@@ -316,5 +316,86 @@
   },
   "restoredDomain": {
     "message": "$1 restaurado."
+  },
+  "pc_panel_title": {
+    "message": "Perch Atividade"
+  },
+  "pc_rules": {
+    "message": "Como o tempo é medido"
+  },
+  "pc_title": {
+    "message": "Atividade"
+  },
+  "pc_config": {
+    "message": "Ajustes"
+  },
+  "pc_today": {
+    "message": "Hoje"
+  },
+  "pc_week": {
+    "message": "7 dias"
+  },
+  "pc_time": {
+    "message": "Tempo"
+  },
+  "pc_avg": {
+    "message": "Média diária"
+  },
+  "pc_visits": {
+    "message": "Visitas"
+  },
+  "pc_sites": {
+    "message": "Sites"
+  },
+  "pc_cats": {
+    "message": "Categorias"
+  },
+  "pc_more": {
+    "message": "Mostrar tudo"
+  },
+  "pc_less": {
+    "message": "Menos"
+  },
+  "pc_local": {
+    "message": "Somente local"
+  },
+  "pc_paused": {
+    "message": "Em pausa"
+  },
+  "pc_start": {
+    "message": "Ativar"
+  },
+  "pc_pause": {
+    "message": "Pausar"
+  },
+  "pc_idle": {
+    "message": "Inatividade"
+  },
+  "pc_exclude": {
+    "message": "Excluir site"
+  },
+  "pc_forget": {
+    "message": "Ignorar domínio e subdomínios e apagar as estatísticas deles?"
+  },
+  "pc_clear": {
+    "message": "Limpar estatísticas"
+  },
+  "pc_confirm": {
+    "message": "Apagar estatísticas? Atalhos e histórico serão mantidos."
+  },
+  "pc_since": {
+    "message": "Desde"
+  },
+  "pc_empty": {
+    "message": "Sem dados. Visite um site público em primeiro plano."
+  },
+  "pc_denied": {
+    "message": "Sem permissão. Timer desligado."
+  },
+  "pc_error": {
+    "message": "Abra uma nova guia."
+  },
+  "pc_info": {
+    "message": "O Perch lê o URL ativo e verifica foco, inatividade e bloqueio. A cada minuto salva localmente por 30 dias apenas hosts públicos, tempo em primeiro plano e visitas por hora. Sem URLs completos, títulos nem envios. Cada permanência contínua conta uma vez. Pausar mantém os dados."
   }
 }
