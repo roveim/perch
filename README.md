@@ -39,3 +39,11 @@ To try it locally, download and unzip the source. In Chrome 115 or later, open `
 Run tests with Node.js 18 or later using `node --test`.
 
 [Privacy policy](./PRIVACY.md) · [MIT license](./LICENSE)
+
+## Trademark Notice
+
+All third-party names, trademarks, and logos displayed on this website belong to their respective owners and are used solely for product demonstrations. Perch is not affiliated with, endorsed by, or sponsored by these brands. If you have any concerns regarding your rights, please [contact us](mailto:rove@outlook.com). We will promptly review your request and remove the relevant content where appropriate.
+
+## 商标声明
+
+本站展示的第三方名称、商标及标志均归各自权利人所有，仅用于产品功能演示。Perch 与相关品牌不存在隶属、合作或赞助关系。如涉及您的权益，请[联系我们](mailto:rove@outlook.com)，我们将及时核实并处理，必要时移除相关内容。

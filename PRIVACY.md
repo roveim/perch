@@ -17,6 +17,10 @@ Perch replaces Chrome’s new tab with a search box and site shortcuts. It does 
 Perch does not sell your information or share browsing history. Its use of data obtained through Chrome APIs is limited to the features described here and follows the [Chrome Web Store Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use).
 
 
+## Trademark Notice
+
+All third-party names, trademarks, and logos displayed on this website belong to their respective owners and are used solely for product demonstrations. Perch is not affiliated with, endorsed by, or sponsored by these brands. If you have any concerns regarding your rights, please [contact us](mailto:rove@outlook.com). We will promptly review your request and remove the relevant content where appropriate.
+
 ## Perch 隐私政策
 
 Perch 将 Chrome 新标签页替换为搜索框和常用网站入口。无需注册账号，不使用第三方分析服务，不向开发者发送浏览记录。
@@ -30,3 +34,7 @@ Perch 将 Chrome 新标签页替换为搜索框和常用网站入口。无需注
 - **搜索：** 只有提交搜索时，搜索词才会发送给你选的搜索引擎，或 Chrome 默认搜索引擎，并适用该提供方的隐私政策。
 
 Perch 不出售个人信息，不分享浏览记录。通过 Chrome API 获取的数据仅用于上述功能，遵循 [Chrome 应用商店有限使用政策](https://developer.chrome.com/docs/webstore/program-policies/limited-use)。
+
+## 商标声明
+
+本站展示的第三方名称、商标及标志均归各自权利人所有，仅用于产品功能演示。Perch 与相关品牌不存在隶属、合作或赞助关系。如涉及您的权益，请[联系我们](mailto:rove@outlook.com)，我们将及时核实并处理，必要时移除相关内容。
