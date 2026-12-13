@@ -7,7 +7,7 @@ Perch for Chrome · Effective December 13, 2026 · [简体中文](#perch-隐私�
 Perch replaces Chrome’s new tab with a search box and site shortcuts. It does not require an account, use third-party analytics, or send browsing history to the developer.
 
 - **History:** Only if you enable local recommendations, Perch reads and samples Chrome history to recommend sites. It counts local visits over the previous 30 days; the displayed counts are estimates. Page URLs and titles are processed locally to match site icons and choose short site names. The original URL and title lists are not saved by Perch.
-- **Optional Activity reports (0.6.0 and later)** are off by default. Enable the timer to see visits and time spent on sites by category or domain. Perch requests optional tabs, idle and alarms permissions to read the active tab address, check window focus, inactivity and screen lock, and periodically save progress. The timer excludes incognito windows, filters hostnames locally and does not read page content or backfill from history.
+- **Optional Activity reports (1.0 and later)** are off by default. Enable the timer to see visits and time spent on sites by category or domain. Perch requests optional tabs, idle and alarms permissions to read the active tab address, check window focus, inactivity and screen lock, and periodically save progress. The timer excludes incognito windows, filters hostnames locally and does not read page content or backfill from history.
 - **Activity storage** keeps hourly totals by hostname in encrypted IndexedDB for the last 30 local calendar days. The key is in the same profile, so anyone with access to it may see reports. Hostnames can contain sensitive information. The timer does not store paths, query strings, fragments or titles. The current hostname, tab ID and timing state are held in session storage. Preferences and excluded domains remain in local storage.
 - **Your controls** let you pause without losing data or revoking permissions. Old days are removed at the next active checkpoint, startup or report access. Excluding a domain removes its statistics and those of its subdomains. Clearing Chrome history does not erase Activity. Clear statistics in Timer settings to remove totals while keeping preferences, exclusions and shortcuts. Uninstalling Perch removes its local data.
 - **Site icons:** Perch reads matching website icons from Chrome’s local favicon cache. It does not send your list of sites or page addresses to an external icon service. If no matching icon is available, a letter may be shown.
@@ -22,7 +22,7 @@ Perch does not sell your information or share browsing history. Its use of data 
 Perch 将 Chrome 新标签页替换为搜索框和常用网站入口。无需注册账号，不使用第三方分析服务，不向开发者发送浏览记录。
 
 - **浏览记录：** 仅在你开启本机推荐时，Perch 才读取并抽样处理近 30 天的本机访问记录。页面地址和标题在本机用于匹配网站图标及提取简称，不保存原始地址与标题列表。访问次数为估算。
-- **浏览统计（0.6.0 起）** 默认关闭。开启后可按域名或分类查看访问次数和前台时长。Perch 申请 tabs、idle、alarms 可选权限，读取当前标签页地址，判断窗口焦点、闲置和锁屏状态，定期保存进度。计时仅在普通窗口运行，按本地规则过滤域名，不读取网页内容，也不从历史记录补算。
+- **浏览统计（1.0 起）** 默认关闭。开启后可按域名或分类查看访问次数和前台时长。Perch 申请 tabs、idle、alarms 可选权限，读取当前标签页地址，判断窗口焦点、闲置和锁屏状态，定期保存进度。计时仅在普通窗口运行，按本地规则过滤域名，不读取网页内容，也不从历史记录补算。
 - **统计存储** 按域名和小时汇总，保留最近 30 个本地自然日的数据，使用 IndexedDB 加密保存。密钥在同一 Chrome 配置中，能访问该配置的人也可能看到报表。域名本身可能包含敏感信息。计时不保存网址路径、参数、片段或页面标题。当前域名、标签标识和计时状态暂存在浏览器会话中，偏好设置和排除列表保存在本机。
 - **管理统计** 暂停后保留数据和已授予的权限。过期数据会在下次计时检查、启动或读取报表时清理。排除域名会删除它及其子域名的统计。清除 Chrome 历史记录不会清除浏览统计。在计时设置中清空统计会保留偏好设置、排除列表和快捷入口。卸载扩展会移除其本地数据。
 - **网站图标：** 从 Chrome 本机图标缓存读取，不向外部图标服务发送站点列表或页面地址。没有匹配图标时可能显示字母。
