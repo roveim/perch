@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Show sites grouped by category or in a flat grid"
   },
+  "maxRows": {
+    "message": "Maximum rows"
+  },
+  "noRowLimit": {
+    "message": "Unlimited"
+  },
   "layoutGrouped": {
     "message": "Grouped"
   },

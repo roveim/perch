@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Hiển thị các trang web được nhóm theo danh mục hoặc trong một lưới phẳng"
   },
+  "maxRows": {
+    "message": "Số hàng tối đa"
+  },
+  "noRowLimit": {
+    "message": "Không giới hạn"
+  },
   "layoutGrouped": {
     "message": "Nhóm"
   },

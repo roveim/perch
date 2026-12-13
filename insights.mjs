@@ -33,13 +33,22 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
   const head=node('header'),body=node('section','pc-body'),foot=node('footer'),err=node('div','pc-error');
   err.setAttribute('role','alert');
   panel.append(head,err,body,foot);
+  let versionLabel;
   const brand=node('div','pc-brand');
   if(!editor){
     const logo=node('img');
     logo.src='./icons/perch.svg';
     logo.alt='';
     brand.append(logo,node('h2','',t('pc_panel_title')));
-    if(version)brand.append(node('small','pc-version','v'+version));
+    if(version){
+      const home=node('a','','Perch');
+      home.href='https://perch-tab.pages.dev/';
+      home.target='_blank';
+      home.rel='noopener noreferrer';
+      versionLabel=node('small','pc-version');
+      versionLabel.dir='ltr';
+      versionLabel.append(home,' v'+version);
+    }
     head.append(brand);
   }
   const unit=Object.fromEntries(['hour','minute','second'].map(u=>[u,new Intl.NumberFormat(lang,{style:'unit',unit:u,unitDisplay:'narrow'})]));
@@ -144,6 +153,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     if(editor)head.replaceChildren(...(s.since?[config]:[]));
     else head.replaceChildren(brand,group(...(s.since?[config]:[]),x));
     foot.replaceChildren(node('span','',demo?'模拟数据 · 未读取浏览记录':text(s.enabled?'local':'paused')));
+    if(versionLabel)foot.append(versionLabel);
     body.replaceChildren();
     if(settings){body.append(controls(s));return}
     const period=segment([[1,text('today')],[7,text('week')],[30,t('period')]],range,n=>{range=n;offset=0;draw()});

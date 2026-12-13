@@ -165,7 +165,13 @@
     "message": "排列方式"
   },
   "layoutDesc": {
-    "message": "选择按分类分行显示，或全部平铺"
+    "message": "按分类分行显示，或平铺网站"
+  },
+  "maxRows": {
+    "message": "最多显示行数"
+  },
+  "noRowLimit": {
+    "message": "不限"
   },
   "layoutGrouped": {
     "message": "分类"

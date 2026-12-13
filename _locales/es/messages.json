@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Mostrar sitios agrupados por categoría o en una cuadrícula plana"
   },
+  "maxRows": {
+    "message": "Máximo de filas"
+  },
+  "noRowLimit": {
+    "message": "Sin límite"
+  },
   "layoutGrouped": {
     "message": "Por grupos"
   },

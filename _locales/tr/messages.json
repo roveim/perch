@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Siteleri kategoriye göre veya düz bir ızgarada gruplanmış olarak göster"
   },
+  "maxRows": {
+    "message": "En fazla satır sayısı"
+  },
+  "noRowLimit": {
+    "message": "Sınırsız"
+  },
   "layoutGrouped": {
     "message": "Gruplar"
   },

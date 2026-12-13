@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "Mostra i siti raggruppati per categoria o in una griglia piatta"
   },
+  "maxRows": {
+    "message": "Numero massimo di righe"
+  },
+  "noRowLimit": {
+    "message": "Nessun limite"
+  },
   "layoutGrouped": {
     "message": "Gruppi"
   },

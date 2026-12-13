@@ -167,6 +167,12 @@
   "layoutDesc": {
     "message": "サイトをカテゴリ別にグループ化するか、フラット グリッドで表示します"
   },
+  "maxRows": {
+    "message": "最大表示行数"
+  },
+  "noRowLimit": {
+    "message": "制限なし"
+  },
   "layoutGrouped": {
     "message": "カテゴリ別"
   },
