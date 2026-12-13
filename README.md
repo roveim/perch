@@ -2,11 +2,9 @@
 
 **A new tab for familiar places.**
 
-[中文介绍](#perch-中文介绍)
-
 Perch is a quiet Chrome new tab that keeps the sites you use within reach. No account, no tracking, and your data stays on this device.
 
-[Add to Chrome](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://perch-tab.pages.dev/) · [Watch the video](https://youtu.be/XLtx7Snn5T4) · [Privacy policy](./PRIVACY.md)
+[Add to Chrome](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://perch-tab.pages.dev/) · [Watch the video](https://youtu.be/XLtx7Snn5T4) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
 
 ![Perch in English with a grid of shortcuts and category filters](./docs/preview-grid.png)
 
