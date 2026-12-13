@@ -43,7 +43,7 @@ The Chrome Web Store version may lag behind GitHub while an update is under revi
 
 ## Trademark notice
 
-All third-party names, trademarks, and logos shown in Perch's screenshots and videos belong to their respective owners and are used only to demonstrate the product. Perch is not affiliated with, endorsed by, or sponsored by these brands. If you have concerns about your rights, please [contact us](mailto:rove@outlook.com). We will review your request promptly and remove the content where appropriate.
+All third-party names, trademarks, and logos shown in Perch's screenshots and videos belong to their respective owners and are used only to demonstrate the product. Perch is not affiliated with, endorsed by, or sponsored by these brands.
 
 ---
 
@@ -90,4 +90,4 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。无
 
 ## 商标声明
 
-Perch 截图和视频中展示的第三方名称、商标及标志均归各自权利人所有，仅用于产品功能演示。Perch 与相关品牌不存在隶属、合作或赞助关系。如涉及您的权益，请[联系我们](mailto:rove@outlook.com)，我们将及时核实并处理，必要时移除相关内容。
+Perch 截图和视频中展示的第三方名称、商标及标志均归各自权利人所有，仅用于产品功能演示。Perch 与相关品牌不存在隶属、合作或赞助关系。
