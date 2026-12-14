@@ -4,7 +4,7 @@
 
 Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activity is optional and your browsing data stays on this device.
 
-[Add to Chrome](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://perch-tab.pages.dev/) · [Watch the video](https://youtu.be/XLtx7Snn5T4) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
+[Add to Chrome (Store: 1.0.2)](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://perch-tab.pages.dev/) · [Watch the video](https://youtu.be/mNp4WTY7ulw) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
 
 ![Perch in English with a grid of shortcuts and category filters](./docs/preview-grid.png)
 
@@ -27,7 +27,7 @@ Read the full [privacy policy](./PRIVACY.md).
 
 ## Install the GitHub package
 
-1. Download the latest package from [Releases](https://github.com/roveim/perch/releases) and unzip it.
+1. Download [Perch 1.1 for Chrome](https://github.com/roveim/perch/releases/download/v1.1-release/Perch-Chrome-1.1.zip) and unzip it.
 2. In Chrome 115 or later, open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the folder that contains `manifest.json`.
 
@@ -51,7 +51,7 @@ All third-party names, trademarks, and logos shown in Perch's screenshots and vi
 
 Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏览统计默认关闭，浏览数据只留在本机。
 
-[在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://perch-tab.pages.dev/) · [观看宣传视频](https://youtu.be/XLtx7Snn5T4) · [隐私政策](./PRIVACY.md)
+[在 Chrome 商店安装（1.0.2）](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://perch-tab.pages.dev/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
 
 ![中文平铺界面，鼠标悬停在 Notion 上时显示访问次数和操作菜单](./docs/preview-zh.png)
 
@@ -74,7 +74,7 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏
 
 ## 安装 GitHub 下载包
 
-1. 在 [Releases](https://github.com/roveim/perch/releases) 下载最新安装包并解压。
+1. 下载 [Perch 1.1 安装包](https://github.com/roveim/perch/releases/download/v1.1-release/Perch-Chrome-1.1.zip)并解压。
 2. 在 Chrome 115 或更高版本中打开 `chrome://extensions`，开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择包含 `manifest.json` 的文件夹。
 
