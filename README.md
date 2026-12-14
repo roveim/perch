@@ -2,7 +2,7 @@
 
 **A new tab for familiar places.**
 
-Perch is a quiet Chrome new tab that keeps the sites you use within reach. No account, no tracking, and your data stays on this device.
+Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activity is optional and your browsing data stays on this device.
 
 [Add to Chrome](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://perch-tab.pages.dev/) · [Watch the video](https://youtu.be/XLtx7Snn5T4) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
 
@@ -25,7 +25,7 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. No ac
 
 Read the full [privacy policy](./PRIVACY.md).
 
-## Install from source
+## Install the GitHub package
 
 1. Download the latest package from [Releases](https://github.com/roveim/perch/releases) and unzip it.
 2. In Chrome 115 or later, open `chrome://extensions` and turn on **Developer mode**.
@@ -49,7 +49,7 @@ All third-party names, trademarks, and logos shown in Perch's screenshots and vi
 
 **常用网站，随手可达。**
 
-Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。无需账号、不做追踪，数据只留在本机。
+Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏览统计默认关闭，浏览数据只留在本机。
 
 [在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://perch-tab.pages.dev/) · [观看宣传视频](https://youtu.be/XLtx7Snn5T4) · [隐私政策](./PRIVACY.md)
 
@@ -72,7 +72,7 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。无
 
 完整内容见[隐私政策](./PRIVACY.md)。
 
-## 从源码安装
+## 安装 GitHub 下载包
 
 1. 在 [Releases](https://github.com/roveim/perch/releases) 下载最新安装包并解压。
 2. 在 Chrome 115 或更高版本中打开 `chrome://extensions`，开启「开发者模式」。
