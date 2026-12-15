@@ -29,7 +29,7 @@ test('suspend, backwards clock and long event gaps never backfill',()=>{
  assert.ok(nextAnchor(init,at+90001,1,host).fresh);
 });
 test('retention follows local dates',()=>{
- const d=dates(at);assert.equal(d[0],'2026-11-13');assert.equal(d.at(-1),'2026-12-12');assert.equal(d.length,30);
+ const d=dates(at);assert.equal(d[0],'2025-12-13');assert.equal(d.at(-1),'2026-12-12');assert.equal(d.length,365);
 });
 test('totals agree at site, category and chart levels; no page identifiers',()=>{
  const day={};const rows=[[host,3000],['linear.app',2000],['notion.so',1200]];

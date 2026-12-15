@@ -43,9 +43,9 @@ async function checkpoint(now,stop=false){
   let host=null,tab=null;
   if(!stop && chrome.idle && await allowed()){
     const [w,state]=await Promise.all([chrome.windows.getLastFocused().catch(()=>null),chrome.idle.queryState(settings.seconds).catch(()=>null)]);
-    if(w?.focused && w.type==='normal' && !w.incognito && state==='active'){
+    if(w?.focused && w.type==='normal' && !w.incognito && state && state!=='locked'){
       const [active]=await chrome.tabs.query({windowId:w.id,active:true}).catch(()=>[]);
-      if(active && !active.incognito && !active.discarded){
+      if(active && !active.incognito && !active.discarded && (state==='active' || active.audible)){
         tab=active.id;
         host=trackedHost(active.url,settings.blocked);
       }
@@ -60,7 +60,7 @@ function tick(stop=false){
 }
 function bind(){
   if(chrome.idle && !idleListening){
-    chrome.idle.onStateChanged.addListener(state=>tick(state!=='active'));
+    chrome.idle.onStateChanged.addListener(state=>tick(state==='locked'));
     idleListening=true;
   }
   if(chrome.alarms && !alarmListening){
@@ -147,7 +147,7 @@ chrome.permissions.onRemoved.addListener(({permissions:lost=[]})=>{
 });
 chrome.tabs.onActivated.addListener(()=>tick());
 chrome.tabs.onUpdated.addListener((id,change)=>{
-  if('url' in change || change.status==='complete' || change.discarded)tick();
+  if('url' in change || 'audible' in change || change.status==='complete' || change.discarded)tick();
 });
 chrome.tabs.onRemoved.addListener(()=>tick());
 chrome.tabs.onReplaced.addListener(()=>tick());

@@ -6,7 +6,7 @@
     "message": "Perch - 簡潔高效的新分頁"
   },
   "description": {
-    "message": "Perch 是簡潔的 Chrome 新分頁，讓 Chrome 越用越有效率。"
+    "message": "常用網站，隨手可達。"
   },
   "title": {
     "message": "新分頁"
@@ -66,7 +66,7 @@
     "message": "新增"
   },
   "privacy": {
-    "message": "資料僅儲存在本機 Chrome，不會上傳。"
+    "message": "資料僅儲存在本機"
   },
   "visits": {
     "message": "$1 次"
@@ -75,10 +75,10 @@
     "message": "$1 次"
   },
   "empty": {
-    "message": "還沒有網站，可點「設定」新增。"
+    "message": "還沒有網站，可點「管理網站」新增。"
   },
   "emptyCategory": {
-    "message": "此分類下還沒有網站，可在「設定」中新增或調整分類。"
+    "message": "此分類下還沒有網站，可在「管理網站」中新增或調整分類。"
   },
   "period": {
     "message": "近 30 天"
@@ -120,7 +120,7 @@
     "message": "設定你的新分頁"
   },
   "onboardPrivacy": {
-    "message": "Perch 可依據本機近 30 天的 Chrome 瀏覽紀錄推薦常用公開網站，紀錄永不上傳；也可以從空白清單手動新增。"
+    "message": "Perch 根據近 30 天的 Chrome 瀏覽記錄推薦網站，所有資料均在本機處理。"
   },
   "startAuto": {
     "message": "依本機紀錄推薦"
@@ -150,7 +150,7 @@
     "message": "已釘選 $1。"
   },
   "autoEmpty": {
-    "message": "暫時沒有可推薦的公開網站，可在「設定」中手動新增。"
+    "message": "暫時沒有可推薦的公開網站，可在「管理網站」中手動新增。"
   },
   "resetOrder": {
     "message": "恢復排序"
@@ -327,13 +327,13 @@
     "message": "Perch 統計"
   },
   "pc_rules": {
-    "message": "計時規則"
+    "message": "統計規則"
   },
   "pc_title": {
     "message": "瀏覽統計"
   },
   "pc_config": {
-    "message": "計時設定"
+    "message": "統計設定"
   },
   "pc_today": {
     "message": "今天"
@@ -369,13 +369,13 @@
     "message": "已暫停計時"
   },
   "pc_start": {
-    "message": "開啟計時"
+    "message": "開啟統計"
   },
   "pc_pause": {
-    "message": "暫停計時"
+    "message": "暫停統計"
   },
   "pc_idle": {
-    "message": "閒置暫停"
+    "message": "閒置 {minutes} 後暫停"
   },
   "pc_exclude": {
     "message": "排除網站"
@@ -396,13 +396,13 @@
     "message": "尚無資料。請先在前景瀏覽一般網站。"
   },
   "pc_denied": {
-    "message": "未獲得權限，未啟用計時。"
+    "message": "未獲得權限，統計未開啟。"
   },
   "pc_error": {
     "message": "無法更新統計，請重新開啟分頁。"
   },
   "pc_info": {
-    "message": "開啟後，Perch 會讀取使用中分頁的網址、偵測視窗焦點、閒置和鎖定，每分鐘儲存進度。僅在本機依小時儲存公開網站主機名稱、前景時間和造訪次數，保留 30 天。不儲存完整網址或標題，不上傳。每次進入前景計一次，站內翻頁不重複計算。暫停保留資料。"
+    "message": "僅統計正在瀏覽的網站。切換應用程式、長時間無操作或鎖定螢幕時，自動暫停計時。\n連續瀏覽同一網站的多個頁面，只算一次造訪。\n資料均在本機處理，僅保留最近 1 年的網域統計，不記錄具體頁面。"
   },
   "ac_website": {
     "message": "官方網站"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "比較"
+  },
+  "ac_hours": {
+    "message": "一天中的時段分佈"
+  },
+  "pc_onboard_title": {
+    "message": "了解你在哪些網站花了時間"
+  },
+  "pc_onboard_desc": {
+    "message": "依網站與分類記錄造訪次數和停留時間。"
+  },
+  "pc_onboard_note": {
+    "message": "本機保留 1 年 · 隨時可暫停或清除"
+  },
+  "backupHeading": {
+    "message": "備份與還原"
+  },
+  "backupTitle": {
+    "message": "設定備份"
+  },
+  "backupDesc": {
+    "message": "將捷徑、分類與配置匯出或匯入為 JSON，不包含瀏覽記錄與統計資料。"
+  },
+  "exportSettings": {
+    "message": "匯出"
+  },
+  "importSettings": {
+    "message": "匯入"
+  },
+  "exportDone": {
+    "message": "設定已匯出。"
+  },
+  "importDone": {
+    "message": "設定已匯入。"
+  },
+  "importInvalid": {
+    "message": "無效的 Perch 備份檔案。"
+  },
+  "themeHeading": {
+    "message": "外觀主題"
+  },
+  "themeSystem": {
+    "message": "跟隨系統"
+  },
+  "themeLight": {
+    "message": "淺色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "ac_ins_cat": {
+    "message": "{cat} 佔去 {share} 的時光"
+  },
+  "ac_ins_split": {
+    "message": "停得最久的是 {site1}（{time}），最常點開 {site2}（{visits}）"
+  },
+  "ac_ins_same": {
+    "message": "最常去的是 {site}（{time} · {visits}）"
+  },
+  "ac_ins_peak": {
+    "message": "{hour} 最活躍。"
+  },
+  "ac_ana_1": {
+    "message": "這 {total}，夠一杯耶加雪菲手沖慢慢轉溫。\n這 {total}，夠西湖明前龍井在杯中緩緩舒展。\n這 {total}，夠巴黎清晨的可頌慢慢散去餘溫。"
+  },
+  "ac_ana_2": {
+    "message": "這 {total}，夠在雷克雅維克雪夜看完一場極光。\n這 {total}，夠搭天星小輪在維港晚風裡往返兩趟。\n這 {total}，夠乘烏篷船在烏鎮水巷裡搖過一程。"
+  },
+  "ac_ana_3": {
+    "message": "這 {total}，夠在聖托里尼看日落沉入愛琴海。\n這 {total}，夠國際太空站繞著地球飛完一整圈。\n這 {total}，夠在蘇州拙政園廊下聽完一場細雨。"
+  },
+  "ac_ana_4": {
+    "message": "這 {total}，恰好是一朵月下曇花悄然綻放的時間。\n這 {total}，夠在維也納金色大廳聽完一場交響樂。\n這 {total}，夠沿著雲南洱海騎行半圈，看蒼山雲影。"
+  },
+  "ac_ana_5": {
+    "message": "這 {total}，夠乘高鐵從北京一路向南抵達上海。\n這 {total}，夠搭飛機橫跨北美，從紐約飛抵舊金山。\n這 {total}，夠在夏威夷海灣看潮水從低谷漲至滿潮。"
+  },
+  "ac_ana_6": {
+    "message": "這 {total}，夠從倫敦跨越大西洋飛抵紐約。\n這 {total}，夠等西湖一池白蓮在晨露裡緩緩全開。\n這 {total}，夠在黃山之巔守完一場日出與雲海。"
+  },
+  "ac_ana_7": {
+    "message": "這 {total}，夠陪國際太空站看地球走過十餘次日出。\n這 {total}，夠從新加坡直飛紐約，跨越半個地球。\n這 {total}，夠乘青藏列車穿過可可西里抵達拉薩。"
+  },
+  "ac_ana_8": {
+    "message": "這 {total}，夠等京都吉野櫻在春風裡從初綻到滿開。\n這 {total}，夠搭復古夜車從巴黎搖曳至威尼斯。\n這 {total}，夠一陣春風吹綠江南岸，吹開滿城海棠。"
+  },
+  "ac_ana_9": {
+    "message": "這 {total}，夠乘 SpaceX 太空船穿過星海抵達月球。\n這 {total}，夠自敦煌鳴沙山出發，走過百里河西走廊。\n這 {total}，夠一輪新月在太平洋上空蓄滿清輝。"
+  },
+  "ac_ins_host": {
+    "message": "在 {site} 停留了 {time}（{visits}）"
+  },
+  "ac_180d": {
+    "message": "近半年"
+  },
+  "ac_1y": {
+    "message": "近一年"
+  },
+  "ac_90d": {
+    "message": "近 3 個月"
+  },
+  "ac_ana_10": {
+    "message": "這 {total}，夠一輪新月從細眉慢慢蓄滿成滿月。\n這 {total}，夠一艘帆船乘著信風，橫渡大西洋抵達加勒比海。\n這 {total}，夠一場江南梅雨從初落淅瀝走到放晴。"
+  },
+  "ac_ana_11": {
+    "message": "這 {total}，夠一艘遠洋帆船乘著信風，繞著地球完成一整圈航行。\n這 {total}，夠北極燕鷗順著季風，從冰原飛抵溫暖的南半球。\n這 {total}，夠從立春走到春分再逢穀雨，看一整段春天舒展。"
+  },
+  "importConfirm": {
+    "message": "將以此備份取代目前的捷徑、分類、主題與配置設定，是否繼續？"
   }
 }

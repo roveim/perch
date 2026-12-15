@@ -66,7 +66,7 @@
     "message": "Add"
   },
   "privacy": {
-    "message": "Data stays on this device."
+    "message": "Data stays on this device"
   },
   "visits": {
     "message": "$1 visits"
@@ -75,10 +75,10 @@
     "message": "$1 visit"
   },
   "empty": {
-    "message": "No shortcuts yet. Open Settings to add a site."
+    "message": "No shortcuts yet. Open Manage sites to add a site."
   },
   "emptyCategory": {
-    "message": "No sites in this category yet. Adjust categories in Settings."
+    "message": "No sites in this category yet. Adjust categories in Manage sites."
   },
   "period": {
     "message": "Last 30 days"
@@ -120,7 +120,7 @@
     "message": "Make this new tab yours"
   },
   "onboardPrivacy": {
-    "message": "Perch can suggest sites from your last 30 days of Chrome history on this device. History is never uploaded. Or start with a blank list and add your own."
+    "message": "Perch suggests sites from your last 30 days of Chrome history. All data stays on this device."
   },
   "startAuto": {
     "message": "Recommend from this device"
@@ -150,7 +150,7 @@
     "message": "Pinned $1."
   },
   "autoEmpty": {
-    "message": "No public site suggestions yet. You can add a site in Settings."
+    "message": "No public site suggestions yet. You can add a site in Manage sites."
   },
   "resetOrder": {
     "message": "Restore order"
@@ -327,13 +327,13 @@
     "message": "Perch Activity"
   },
   "pc_rules": {
-    "message": "How timing works"
+    "message": "How it works"
   },
   "pc_title": {
     "message": "Activity"
   },
   "pc_config": {
-    "message": "Timer settings"
+    "message": "Activity settings"
   },
   "pc_today": {
     "message": "Today"
@@ -369,10 +369,10 @@
     "message": "Timer paused"
   },
   "pc_start": {
-    "message": "Enable timer"
+    "message": "Turn on Activity"
   },
   "pc_pause": {
-    "message": "Pause timer"
+    "message": "Pause Activity"
   },
   "pc_idle": {
     "message": "Pause after {minutes} of inactivity"
@@ -396,13 +396,13 @@
     "message": "No data. Visit a public site in the foreground and come back."
   },
   "pc_denied": {
-    "message": "Permissions not granted. Timer is off."
+    "message": "Permissions not granted. Activity is off."
   },
   "pc_error": {
     "message": "Could not update statistics. Reopen the new tab."
   },
   "pc_info": {
-    "message": "Only the site you’re viewing is tracked. Tracking pauses when you switch apps, go idle, or lock your screen.\nBrowsing multiple pages on the same site counts as one visit.\nAll data is processed locally. Only domain-level statistics from the last 30 days are kept. Individual pages are not recorded."
+    "message": "Only the site you’re viewing is tracked. Tracking pauses when you switch apps, go idle, or lock your screen.\nBrowsing multiple pages on the same site counts as one visit.\nAll data is processed locally. Only domain-level statistics from the last 1 year are kept. Individual pages are not recorded."
   },
   "ac_website": {
     "message": "Official website"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "vs."
+  },
+  "ac_hours": {
+    "message": "By hour of day"
+  },
+  "pc_onboard_title": {
+    "message": "See where your time goes"
+  },
+  "pc_onboard_desc": {
+    "message": "Visits and browsing time by site or category."
+  },
+  "pc_onboard_note": {
+    "message": "Saved locally for 1 year · Pause or clear anytime"
+  },
+  "backupHeading": {
+    "message": "Backup & restore"
+  },
+  "backupTitle": {
+    "message": "Settings backup"
+  },
+  "backupDesc": {
+    "message": "Export or import shortcuts, categories, and layout as JSON. Browsing history and stats are not included."
+  },
+  "exportSettings": {
+    "message": "Export"
+  },
+  "importSettings": {
+    "message": "Import"
+  },
+  "exportDone": {
+    "message": "Settings exported."
+  },
+  "importDone": {
+    "message": "Settings imported."
+  },
+  "importInvalid": {
+    "message": "Invalid Perch backup file."
+  },
+  "themeHeading": {
+    "message": "Appearance"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "ac_ins_cat": {
+    "message": "{share} of your time went to {cat}"
+  },
+  "ac_ins_split": {
+    "message": "longest on {site1} ({time}) and most often opening {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "mostly on {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "busiest at {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — enough for an Ethiopian Yirgacheffe pour-over to turn warm.\n{total} — enough for freshly whisked Kyoto matcha to gather its foam.\n{total} — enough for a warm Paris morning croissant to gently cool."
+  },
+  "ac_ana_2": {
+    "message": "{total} — long enough to watch an aurora dance over Reykjavík.\n{total} — two unhurried crossings of Victoria Harbour on the Star Ferry.\n{total} — enough for a quiet piano piece as clouds drift past."
+  },
+  "ac_ana_3": {
+    "message": "{total} — long enough for a Santorini sunset to melt into the Aegean.\n{total} — one silent orbit of the space station around Earth.\n{total} — a slow stroll past Seine bookstalls as streetlamps glow."
+  },
+  "ac_ana_4": {
+    "message": "{total} — the fleeting bloom of a night-flowering cereus under the moon.\n{total} — a full symphony inside Vienna’s Musikverein.\n{total} — gliding under the Channel from London to Paris on Eurostar."
+  },
+  "ac_ana_5": {
+    "message": "{total} — a flight across the continent from New York to San Francisco.\n{total} — a high-speed train gliding south from Beijing to Shanghai.\n{total} — watching a Maui bay rise quietly from low tide to high."
+  },
+  "ac_ana_6": {
+    "message": "{total} — a flight above the clouds from London to New York.\n{total} — a pond of white lotuses opening in the morning dew.\n{total} — watching northern lights drift through a Tromsø polar night."
+  },
+  "ac_ana_7": {
+    "message": "{total} — ten quiet sunrises over Earth aboard the space station.\n{total} — the nonstop flight from Singapore to New York.\n{total} — standing on the equator as Earth turns through most of a day."
+  },
+  "ac_ana_8": {
+    "message": "{total} — Kyoto’s Yoshino cherry blossoms opening full in the spring breeze.\n{total} — a classic night train swaying from Paris to Venice.\n{total} — an Atlantic breeze carrying sea mist from Lisbon to Ireland."
+  },
+  "ac_ana_9": {
+    "message": "{total} — a SpaceX spacecraft crossing starlight from Earth to the Moon.\n{total} — a train gliding past Siberian birches and Lake Baikal.\n{total} — a crescent moon gathering soft light over the Pacific."
+  },
+  "ac_ins_host": {
+    "message": "Spent {time} on {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Last 6 months"
+  },
+  "ac_1y": {
+    "message": "Last year"
+  },
+  "ac_90d": {
+    "message": "Last 3 months"
+  },
+  "ac_ana_10": {
+    "message": "{total} — long enough for a new moon to wax quietly into a full moon.\n{total} — a sailboat crossing the Atlantic from the Canaries to the Caribbean.\n{total} — walking half the ancient Camino de Santiago across northern Spain."
+  },
+  "ac_ana_11": {
+    "message": "{total} — an ocean yacht racing the trade winds all the way around Earth.\n{total} — Arctic terns riding the wind from pole to warmer southern seas.\n{total} — a full turning of the season, from first green buds to deep shade."
+  },
+  "importConfirm": {
+    "message": "Replace your current shortcuts, categories, theme, and layout with this backup?"
   }
 }

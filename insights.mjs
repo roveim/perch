@@ -18,9 +18,25 @@ function group(...nodes){
   n.append(...nodes);
   return n;
 }
+const SVG_NS='http://www.w3.org/2000/svg';
+const SEG_ICONS={
+  cats:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
+  sites:'<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>',
+  n:'<path d="M5 18v-5M12 18V6M19 18v-8"/>',
+  ms:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+};
 function segment(options,selected,select) {
   const wrap=node('div','pc-seg');
-  for(const [id,label] of options)wrap.append(button(label,()=>select(id),'',selected===id));
+  for(const [id,label] of options){
+    const b=button(label,()=>select(id),'',selected===id);
+    if(SEG_ICONS[id]){
+      const s=document.createElementNS(SVG_NS,'svg');
+      s.setAttribute('class','pc-seg-ico');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
+      s.innerHTML=SEG_ICONS[id];
+      b.prepend(s);
+    }
+    wrap.append(b);
+  }
   return wrap;
 }
 const request=async(action,value)=>{
@@ -57,8 +73,8 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
   const short=d=>md.format(new Date(d+'T12:00:00'));
   function duration(ms){
     const m=Math.floor(ms/60000),h=Math.floor(m/60);
-    if(!m)return unit.second.format(ms?Math.max(1,Math.floor(ms/1000)):0);
-    return [h?unit.hour.format(h):'',m%60?unit.minute.format(m%60):''].filter(Boolean).join(' ');
+    if(!m)return (ms?Math.max(1,Math.floor(ms/1000)):0)+'s';
+    return [h?h+'h':'',m%60?(m%60)+'m':''].filter(Boolean).join(' ');
   }
   let snap,range=7,offset=0,mode,metric,filter=null,parent=null,all=false,settings=false,busy=false;
   const text=k=>t('pc_'+k);
@@ -104,6 +120,39 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
   const idleSummary=seconds=>idleAfter===undefined
     ? idleLabel+' · '+idleMinutes(seconds)
     : idleBefore+idleMinutes(seconds)+idleAfter;
+  function onboard(){
+    const wrap=node('div','pc-onboard');
+    // Subtle purely decorative mini bar chart preview (no real data)
+    const preview=node('div','pc-preview');
+    preview.setAttribute('aria-hidden','true');
+    const heights=[
+      [26,18,12],[34,20,14],[22,16,10],[42,24,14],[30,22,12],[38,18,16],[28,16,10]
+    ];
+    for(const segs of heights){
+      const col=node('span','pc-preview-col');
+      segs.forEach((h,i)=>{
+        const bit=node('i');
+        bit.style.height=h+'px';
+        bit.style.background=palette[i];
+        col.append(bit);
+      });
+      preview.append(col);
+    }
+    wrap.append(preview);
+    wrap.append(node('h3','pc-onboard-title',text('onboard_title')));
+    wrap.append(node('p','pc-onboard-desc',text('onboard_desc')));
+    const cta=button(text('start'),()=>send('start'),'pc-primary pc-onboard-cta');
+    wrap.append(cta);
+    wrap.append(node('small','pc-onboard-note',text('onboard_note')));
+    const details=node('details','pc-onboard-more');
+    const sum=node('summary','',text('rules'));
+    const rules=text('info').split('\n');
+    const ul=node('ul','pc-notice');
+    for(const rule of rules)ul.append(node('li','',rule));
+    details.append(sum,ul);
+    wrap.append(details);
+    return wrap;
+  }
   function controls(s){
     const p=node('div','pc-controls');
     const rules=text('info').split('\n');
@@ -144,9 +193,13 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
   }
   function draw(){
     const {settings:s,data,now}=snap;
-    const keys=dates(now);
+    const keys=dates(now,30);
     const today=keys.at(-1);
-    const list=range===1?[keys[29-offset]]:keys.slice(-range);
+    const list=range===1
+      ? [keys[29-offset]]
+      : range===7
+        ? keys.slice(Math.max(0,30-offset-7),30-offset)
+        : keys.slice(-range);
     const x=button('×',close,'pc-x');x.setAttribute('aria-label',t('close'));
     const config=button(settings?'‹ '+text('title'):text('config'),()=>{settings=!settings;draw()},'pc-link');
     if(!s.since || settingsOnly)settings=true;
@@ -155,21 +208,25 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     full.target='_blank';
     full.rel='noopener noreferrer';
     if(settingsOnly)head.replaceChildren(node('h2','',text('config')));
-    else if(editor)head.replaceChildren(...(s.since?[config]:[]));
+    else if(editor)head.replaceChildren();
     else {
       if(lang==='zh-CN')full.textContent='完整报告';
       if(lang==='zh-TW')full.textContent='完整報告';
-      head.replaceChildren(brand,group(full,x));
+      head.replaceChildren(brand,s.since?group(full,x):x);
     }
     if(versionLabel){
       foot.replaceChildren(s.since?config:node('span','pc-muted',text('local')));
       if(s.since&&!s.enabled)foot.append(node('span','pc-muted',text('paused')));
       foot.append(versionLabel);
+    }else if(editor && !settingsOnly){
+      foot.replaceChildren(...(s.since?[config]:[node('span','',text('local'))]));
+      if(s.since && !s.enabled)foot.append(node('span','pc-muted',text('paused')));
+      if(s.since && !settings)foot.append(full);
     }else{
       foot.replaceChildren(node('span','',demo?'模拟数据 · 未读取浏览记录':text(s.enabled?'local':'paused')));
-      if(editor && !settingsOnly && !settings)foot.append(full);
     }
     body.replaceChildren();
+    if(!s.since && !settingsOnly){body.append(onboard());return}
     if(settings){body.append(controls(s));return}
     const period=segment([[1,text('today')],[7,text('week')],[30,t('period')]],range,n=>{range=n;offset=0;draw()});
     const nav=group();
@@ -178,6 +235,13 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
       prev.disabled=offset===29;next.disabled=!offset;
       nav.append(prev,node('span','',short(list[0])),next);
       if(offset)period.firstChild.setAttribute('aria-pressed','false');
+    }else if(range===7){
+      const maxWeekOffset=23;
+      const prev=button('‹',()=>{offset=Math.min(maxWeekOffset,offset+7);draw()});
+      const next=button('›',()=>{offset=Math.max(0,offset-7);draw()});
+      prev.disabled=offset>=maxWeekOffset;next.disabled=!offset;
+      nav.append(prev,node('span','pc-muted',short(list[0])+' – '+short(list.at(-1))),next);
+      if(offset)period.children[1].setAttribute('aria-pressed','false');
     }else nav.append(node('span','pc-muted',short(list[0])+' – '+short(today)));
     body.append(group(period,nav));
     if(!s.enabled)body.append(group(node('small','',text('paused')),button(text('start'),()=>send('start'),'pc-link')));
@@ -207,10 +271,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     const totals=node('div','pc-totals');
     const span=list.filter(d=>d>=s.since).length;
     for(const [k,val] of [['time',duration(a.ms)],['visits',num.format(a.n)],['sites',num.format(a.sites.length)]]){
-      const wrap=node('div'),number=node('strong');
-      if(k==='time' && lang.startsWith('zh')){
-        for(const part of val.split(/(\d+)/))if(part)number.append(/^\d/.test(part)?document.createTextNode(part):node('span','',part.trim()));
-      }else number.textContent=val;
+      const wrap=node('div'),number=node('strong','',val);
       wrap.append(node('small','',text(k)),number);totals.append(wrap);
     }
     body.append(totals);
@@ -239,7 +300,18 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     body.append(tools);
     const chart=node('div','pc-chart'),axis=node('div','pc-axis');
     const values=a.chart.map(bar=>[...bar.values()].reduce((x,y)=>x+y,0));
-    const peak=Math.max(1,...values);
+    const rawPeak=Math.max(0,...values);
+    const step=metric==='ms'?60000:1;
+    const scale=metric==='ms'&&rawPeak<180000?1000:step;
+    const tickStep=Math.max(1,Math.ceil(rawPeak/2/scale))*scale;
+    const peak=rawPeak?2*tickStep:1;
+    const tickLabel=v=>metric==='ms'?duration(v):num.format(v);
+    for(let i=0;i<=2;i++){
+      const tk=node('div','pc-tick');
+      tk.style.bottom=(i*50)+'%';
+      tk.append(node('span','',rawPeak?tickLabel(tickStep*i):'0'));
+      chart.append(tk);
+    }
     const summary=caption.textContent;
     const average=node('div','pc-average');
     average.style.bottom=Math.min(100,avg/peak*100)+'%';
@@ -247,7 +319,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     a.chart.forEach((b,i)=>{
       const label=range===1?i+':00':short(list[i]);
       const headline=label+' · '+formatValue(values[i]);
-      const bar=button('',()=>{if(range>1){offset=list.length-1-i;range=1;draw()}else caption.textContent=headline},'pc-bar');
+      const bar=button('',()=>{if(range>1){const idx=keys.indexOf(list[i]);offset=idx>=0?29-idx:list.length-1-i;range=1;draw()}else caption.textContent=headline},'pc-bar');
       const showValue=hover=>{
         caption.textContent=hover?headline:summary;
         caption.classList.toggle('pc-avg-label',!hover&&range>1);
@@ -321,6 +393,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     body.append(table);
     if(rows.length>5)body.append(button(all?'⌃ '+text('less'):text('more')+' ('+rows.length+')',()=>{all=!all;draw()},'pc-more'));
     if(filter?.host)body.append(button(text('exclude'),()=>{if(confirm(filter.host+' · '+text('forget')))void send('block',filter.host)},'pc-danger'));
+    if(editor && !settingsOnly)body.append(node('p','pc-local-note',demo?'模拟数据 · 未读取浏览记录':text('local')));
   }
   return {duration,openStats,refresh};
 }

@@ -1,0 +1,569 @@
+{
+  "languageTag": {
+    "message": "no"
+  },
+  "extName": {
+    "message": "Perch - Favorittsidene dine i en ny fane"
+  },
+  "description": {
+    "message": "En ny fane for velkjente steder."
+  },
+  "title": {
+    "message": "Ny fane"
+  },
+  "searchWeb": {
+    "message": "Søk på nettet"
+  },
+  "searchPlaceholder": {
+    "message": "Søk på nettet"
+  },
+  "search": {
+    "message": "Søk"
+  },
+  "engine": {
+    "message": "Søkemotor"
+  },
+  "follow": {
+    "message": "Søk"
+  },
+  "baidu": {
+    "message": "Baidu"
+  },
+  "popular": {
+    "message": "Ofte besøkte sider"
+  },
+  "shortcuts": {
+    "message": "Snarveier"
+  },
+  "settings": {
+    "message": "Administrer sider"
+  },
+  "close": {
+    "message": "Lukk"
+  },
+  "engineHint": {
+    "message": "Bruker Chromes standard med mindre du velger en annen for dette søket."
+  },
+  "manage": {
+    "message": "Administrer sider"
+  },
+  "tabSites": {
+    "message": "Sider"
+  },
+  "tabLayout": {
+    "message": "Oppsett og kategorier"
+  },
+  "siteName": {
+    "message": "Navn"
+  },
+  "nameHint": {
+    "message": "Valgfritt"
+  },
+  "siteUrl": {
+    "message": "URL"
+  },
+  "add": {
+    "message": "Legg til"
+  },
+  "privacy": {
+    "message": "Data blir på denne enheten"
+  },
+  "visits": {
+    "message": "$1 besøk"
+  },
+  "visit": {
+    "message": "$1 besøk"
+  },
+  "empty": {
+    "message": "Ingen snarveier ennå. Åpne Administrer nettsteder for å legge til et nettsted."
+  },
+  "emptyCategory": {
+    "message": "Ingen nettsteder i denne kategorien ennå. Juster kategorier i Administrer nettsteder."
+  },
+  "period": {
+    "message": "Siste 30 dager"
+  },
+  "reading": {
+    "message": "Oppdaterer snarveier…"
+  },
+  "stale": {
+    "message": "Viser tidligere resultater"
+  },
+  "noHistory": {
+    "message": "Snarveier kunne ikke oppdateres"
+  },
+  "delete": {
+    "message": "Fjern"
+  },
+  "deleteSite": {
+    "message": "Fjern $1"
+  },
+  "notSaved": {
+    "message": "Kunne ikke lagre endringer."
+  },
+  "added": {
+    "message": "La til $1."
+  },
+  "invalidUrl": {
+    "message": "Skriv inn en gyldig HTTP- eller HTTPS-URL uten brukernavn eller passord."
+  },
+  "duplicateUrl": {
+    "message": "Denne URL-en er allerede på listen din."
+  },
+  "duplicateDomain": {
+    "message": "Dette domenet har allerede en snarvei."
+  },
+  "searchError": {
+    "message": "Kunne ikke starte søket. Prøv igjen, eller bruk Chromes adresselinje."
+  },
+  "onboardTitle": {
+    "message": "Gjør denne nye fanen til din egen"
+  },
+  "onboardPrivacy": {
+    "message": "Perch foreslår sider fra de siste 30 dagenes Chrome-logg. Alle data forblir på denne enheten."
+  },
+  "startAuto": {
+    "message": "Anbefal fra denne enheten"
+  },
+  "startManual": {
+    "message": "Start manuelt"
+  },
+  "autoRecommend": {
+    "message": "Lokale anbefalinger"
+  },
+  "autoRecommendDesc": {
+    "message": "Foreslå ofte besøkte offentlige sider fra den lokale historikken din fra de siste 30 dagene"
+  },
+  "autoEnabled": {
+    "message": "Lokale anbefalinger slått på."
+  },
+  "autoDisabled": {
+    "message": "Byttet til manuell modus."
+  },
+  "pin": {
+    "message": "Fest"
+  },
+  "pinSite": {
+    "message": "Fest $1"
+  },
+  "pinned": {
+    "message": "Festet $1."
+  },
+  "autoEmpty": {
+    "message": "Ingen forslag ennå. Du kan legge til et nettsted i Administrer nettsteder."
+  },
+  "resetOrder": {
+    "message": "Gjenopprett rekkefølge"
+  },
+  "shownSites": {
+    "message": "Lagrede og synlige sider"
+  },
+  "homeDisplay": {
+    "message": "Hjemvisning"
+  },
+  "layoutHeading": {
+    "message": "Oppsett"
+  },
+  "layoutDesc": {
+    "message": "Vis sider gruppert etter kategori eller i et flatt rutenett"
+  },
+  "maxRows": {
+    "message": "Maksimalt antall rader"
+  },
+  "noRowLimit": {
+    "message": "Ubegrenset"
+  },
+  "layoutGrouped": {
+    "message": "Gruppert"
+  },
+  "layoutFlat": {
+    "message": "Rutenett"
+  },
+  "layoutChangedGrouped": {
+    "message": "Byttet til gruppert oppsett."
+  },
+  "layoutChangedFlat": {
+    "message": "Byttet til flatt rutenett."
+  },
+  "showFilters": {
+    "message": "Kategorilinje nederst"
+  },
+  "showFiltersDesc": {
+    "message": "Vis kategorifiltre under snarveiene"
+  },
+  "filtersShown": {
+    "message": "Kategorilinje vist."
+  },
+  "filtersHidden": {
+    "message": "Kategorilinje skjult."
+  },
+  "searchSection": {
+    "message": "Søk"
+  },
+  "searchEngineTitle": {
+    "message": "Motor for neste søk"
+  },
+  "editCategories": {
+    "message": "Kategorier"
+  },
+  "categoryName": {
+    "message": "Nytt kategorinavn"
+  },
+  "categoryTip": {
+    "message": "Klikk på et navn for å gi nytt navn, dra for å endre rekkefølge. Tomme kategorier forblir skjulte."
+  },
+  "categoryExists": {
+    "message": "Kategorien «$1» finnes allerede."
+  },
+  "categoryAdded": {
+    "message": "La til kategorien «$1»."
+  },
+  "categoryRenamed": {
+    "message": "Ga kategorien nytt navn: «$1»."
+  },
+  "categoryDeleted": {
+    "message": "Slettet kategorien «$1»."
+  },
+  "categoryOrderUpdated": {
+    "message": "Kategorirekkefølge oppdatert."
+  },
+  "siteCategoryUpdated": {
+    "message": "Flyttet $1 til «$2»."
+  },
+  "uncategorized": {
+    "message": "Uten kategori"
+  },
+  "saveCategory": {
+    "message": "Lagre"
+  },
+  "cancel": {
+    "message": "Avbryt"
+  },
+  "deleteCategory": {
+    "message": "Slett kategorien $1"
+  },
+  "editCategory": {
+    "message": "Gi kategorien $1 nytt navn"
+  },
+  "cat_all": {
+    "message": "Alle"
+  },
+  "cat_ai": {
+    "message": "AI"
+  },
+  "cat_work": {
+    "message": "Arbeid"
+  },
+  "cat_design": {
+    "message": "Design"
+  },
+  "cat_dev": {
+    "message": "Utvikling"
+  },
+  "cat_search": {
+    "message": "Søk"
+  },
+  "cat_media": {
+    "message": "Medier"
+  },
+  "cat_learn": {
+    "message": "Lær"
+  },
+  "cat_tool": {
+    "message": "Verktøy"
+  },
+  "cat_shop": {
+    "message": "Shopping"
+  },
+  "cat_other": {
+    "message": "Annet"
+  },
+  "categoryFor": {
+    "message": "Kategori for $1"
+  },
+  "moreFor": {
+    "message": "Flere handlinger for $1"
+  },
+  "editShortcut": {
+    "message": "Rediger snarvei"
+  },
+  "layoutCategory": {
+    "message": "Kategori"
+  },
+  "dismissToday": {
+    "message": "Skjul i dag"
+  },
+  "removeAndIgnore": {
+    "message": "Fjern (ikke foreslå igjen)"
+  },
+  "removedNotice": {
+    "message": "Fjernet $1."
+  },
+  "blockedNotice": {
+    "message": "$1 foreslås ikke igjen."
+  },
+  "undo": {
+    "message": "Angre"
+  },
+  "undoDone": {
+    "message": "Endring angret."
+  },
+  "ignoredSites": {
+    "message": "Ignorerte sider"
+  },
+  "ignoredCount": {
+    "message": "$1 · Klikk for å utvide"
+  },
+  "restoreOne": {
+    "message": "Gjenopprett"
+  },
+  "restoreDomain": {
+    "message": "Gjenopprett $1"
+  },
+  "restoredDomain": {
+    "message": "Gjenopprettet $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Aktivitet"
+  },
+  "pc_rules": {
+    "message": "Slik fungerer det"
+  },
+  "pc_title": {
+    "message": "Aktivitet"
+  },
+  "pc_config": {
+    "message": "Aktivitetsinnstillinger"
+  },
+  "pc_today": {
+    "message": "I dag"
+  },
+  "pc_week": {
+    "message": "Siste 7 dager"
+  },
+  "pc_time": {
+    "message": "Tid"
+  },
+  "pc_avg": {
+    "message": "Daglig gjennomsnitt"
+  },
+  "pc_visits": {
+    "message": "Besøk"
+  },
+  "pc_sites": {
+    "message": "Sider"
+  },
+  "pc_cats": {
+    "message": "Kategorier"
+  },
+  "pc_more": {
+    "message": "Vis alle"
+  },
+  "pc_less": {
+    "message": "Mindre"
+  },
+  "pc_local": {
+    "message": "Bare på denne enheten"
+  },
+  "pc_paused": {
+    "message": "Tidtaker satt på pause"
+  },
+  "pc_start": {
+    "message": "Slå på Aktivitet"
+  },
+  "pc_pause": {
+    "message": "Sett Aktivitet på pause"
+  },
+  "pc_idle": {
+    "message": "Sett på pause etter {minutes} uten aktivitet"
+  },
+  "pc_exclude": {
+    "message": "Utelukk side"
+  },
+  "pc_forget": {
+    "message": "Utelukke dette domenet og underdomenene og slette statistikken deres?"
+  },
+  "pc_clear": {
+    "message": "Tøm statistikk"
+  },
+  "pc_confirm": {
+    "message": "Tømme all statistikk? Snarveier og Chrome-historikk forblir intakte."
+  },
+  "pc_since": {
+    "message": "Registrerer siden"
+  },
+  "pc_empty": {
+    "message": "Ingen data. Besøk en offentlig side i forgrunnen, og kom tilbake."
+  },
+  "pc_denied": {
+    "message": "Tillatelser ikke gitt. Aktivitet er av."
+  },
+  "pc_error": {
+    "message": "Kunne ikke oppdatere statistikken. Åpne den nye fanen på nytt."
+  },
+  "pc_info": {
+    "message": "Bare siden du ser på, registreres. Registreringen settes på pause når du bytter app, er inaktiv eller låser skjermen.\nFlere sider på samme nettsted teller som ett besøk.\nAlle data behandles lokalt. Bare statistikk på domenenivå fra de siste året beholdes. Enkeltsider registreres ikke."
+  },
+  "ac_website": {
+    "message": "Offisiell nettside"
+  },
+  "ac_open": {
+    "message": "Full rapport"
+  },
+  "ac_csv": {
+    "message": "Eksporter CSV"
+  },
+  "ac_date": {
+    "message": "Dato"
+  },
+  "ac_dates": {
+    "message": "Flere datoer"
+  },
+  "ac_from": {
+    "message": "Startdato"
+  },
+  "ac_to": {
+    "message": "Sluttdato"
+  },
+  "ac_apply": {
+    "message": "Bruk"
+  },
+  "ac_trend": {
+    "message": "Nettlesertrender"
+  },
+  "ac_yesterday": {
+    "message": "I går"
+  },
+  "ac_week": {
+    "message": "Denne uken"
+  },
+  "ac_last": {
+    "message": "Forrige uke"
+  },
+  "ac_month": {
+    "message": "Denne måneden"
+  },
+  "ac_all": {
+    "message": "Alle tilgjengelige data"
+  },
+  "ac_custom": {
+    "message": "Tilpassede datoer"
+  },
+  "ac_warning": {
+    "message": "Eksportere domener, kategorier, datoer, besøk og tid i dette utvalget? CSV-filen er ikke kryptert. Oppbevar den privat."
+  },
+  "ac_partial": {
+    "message": "Bare tilgjengelige datoer"
+  },
+  "ac_vs": {
+    "message": "vs."
+  },
+  "ac_hours": {
+    "message": "Etter time på døgnet"
+  },
+  "pc_onboard_title": {
+    "message": "Se hvor tiden din går"
+  },
+  "pc_onboard_desc": {
+    "message": "Besøk og tid per nettsted eller kategori."
+  },
+  "pc_onboard_note": {
+    "message": "Lagres lokalt i 1 år · Sett på pause eller tøm når som helst"
+  },
+  "backupHeading": {
+    "message": "Sikkerhetskopi"
+  },
+  "backupTitle": {
+    "message": "Sikkerhetskopi av innstillinger"
+  },
+  "backupDesc": {
+    "message": "Eksporter eller importer snarveier, kategorier og oppsett som JSON. Logg og statistikk inkluderes ikke."
+  },
+  "exportSettings": {
+    "message": "Eksporter"
+  },
+  "importSettings": {
+    "message": "Importer"
+  },
+  "exportDone": {
+    "message": "Innstillinger eksportert."
+  },
+  "importDone": {
+    "message": "Innstillinger importert."
+  },
+  "importInvalid": {
+    "message": "Ugyldig Perch-sikkerhetskopi."
+  },
+  "themeHeading": {
+    "message": "Utseende"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Lys"
+  },
+  "themeDark": {
+    "message": "Mørk"
+  },
+  "ac_ins_cat": {
+    "message": "{share} av tiden din gikk til {cat}"
+  },
+  "ac_ins_split": {
+    "message": "lengst på {site1} ({time}) og oftest på {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "mest på {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "mest aktiv rundt {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — akkurat lenge nok til at en etiopisk Yirgacheffe-filterkaffe blir mild og lun.\n{total} — akkurat lenge nok til at nyvispet matcha i Kyoto får sitt myke skum.\n{total} — omtrent tiden en fersk morgencroissant i Paris bruker på å bli mild og lun."
+  },
+  "ac_ana_2": {
+    "message": "{total} — lenge nok til å se et nordlys flamme opp og svinne hen over en snørik natt i Reykjavík.\n{total} — lenge nok til to rolige kryssinger med Star Ferry over Victoria Harbour.\n{total} — akkurat nok til å høre en stille pianosuite mens skyene driver forbi."
+  },
+  "ac_ana_3": {
+    "message": "{total} — lenge nok til å se solnedgangen på Santorini synke sakte ned i Egeerhavet.\n{total} — nøyaktig tiden romstasjonen bruker på én stille runde rundt jorda.\n{total} — lenge nok til å spasere langs Seinen idet gatelyktene tennes."
+  },
+  "ac_ana_4": {
+    "message": "{total} — akkurat den stille stunden en nattens dronning blomstrer og lukker seg i måneskinnet.\n{total} — lenge nok til en hel symfoni i Wiens Musikverein.\n{total} — lenge nok til å gli med Eurostar under Den engelske kanal fra London til Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — lenge nok til en morgenflygning sørover, fra Tokyo til Singapore.\n{total} — lenge nok til at Glacier Express snor seg gjennom de sveitsiske Alpene.\n{total} — lenge nok til å se tidevannet stige rolig i en bukt på Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — lenge nok til å krysse Atlanteren over skyene, fra London til New York.\n{total} — lenge nok til at hvite lotusblomster åpner seg helt i morgenduggen.\n{total} — lenge nok til å våke over nordlyset gjennom en polarnatt i Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — lenge nok til å følge romstasjonen gjennom ti stille soloppganger over jorda.\n{total} — lenge nok til direkteflyet fra Singapore til New York over halve kloden.\n{total} — lenge nok til å stå ved ekvator og følge jordas stille rotasjon."
+  },
+  "ac_ana_8": {
+    "message": "{total} — lenge nok til å se Kyotos Yoshino-kirsebærblomster springe helt ut i vårbrisen.\n{total} — lenge nok til et klassisk nattog gjennom Europa, fra Paris til Venezia.\n{total} — lenge nok til at atlanterhavsvinden bærer havtåke fra Lisboa til Irland."
+  },
+  "ac_ana_9": {
+    "message": "{total} — lenge nok til at et SpaceX-romskip krysser 384 000 km stjernelys mot månen.\n{total} — lenge nok til en togreise langs Bajkalsjøen gjennom endeløse bjørkeskoger.\n{total} — lenge nok til at en nymåne samler lys over det stille Stillehavet."
+  },
+  "ac_ins_host": {
+    "message": "Tilbrakte {time} på {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Siste 6 måneder"
+  },
+  "ac_1y": {
+    "message": "Siste år"
+  },
+  "ac_90d": {
+    "message": "Siste 3 måneder"
+  },
+  "ac_ana_10": {
+    "message": "{total} — lenge nok til at en nymåne rolig vokser til fullmåne.\n{total} — en seilbåt over Atlanteren fra Kanariøyene til Karibia.\n{total} — å gå halve den gamle pilegrimsleden Camino de Santiago."
+  },
+  "ac_ana_11": {
+    "message": "{total} — en havseiler som seiler hele jorda rundt med passatvindene.\n{total} — rødnebbterner som flyr med vinden mot varmere sørlige hav.\n{total} — et helt årstidsskifte, fra første knopp til dyp sommergrønn skygge."
+  },
+  "importConfirm": {
+    "message": "Erstatte dine nåværende snarveier, kategorier, tema og oppsett med denne sikkerhetskopien?"
+  }
+}

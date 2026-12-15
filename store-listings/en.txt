@@ -1,9 +1,8 @@
 A new tab for familiar places.
 
 Perch is a quiet Chrome new tab that keeps the sites you use within reach.
-
-• Organize sites by category, or switch to a clean grid.
-• Add sites yourself, or turn on local recommendations for sites you visit often.
-• Drag to reorder. Search is always one click away.
-• Activity is off by default. If you enable it, Perch reads the active tab address and checks for inactivity to show time and visits by site or category. Only hourly totals by domain are kept on your device for up to 30 days.
-• No account required. Perch never uploads your browsing history.
+- Organize sites by category, or switch to a clean grid.
+- Add sites yourself, or turn on local recommendations for sites you visit often.
+- Drag to reorder. Search is always one click away.
+- Turn on Activity to see how often you visit each site and how much time you spend there.
+- No account, no tracking, and no browsing history uploaded.

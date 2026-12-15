@@ -3,10 +3,10 @@
     "message": "fr"
   },
   "extName": {
-    "message": "Perch - Vos sites préférés dans un nouvel onglet"
+    "message": "Perch - Nouvel onglet pour vos sites"
   },
   "description": {
-    "message": "Perch est un nouvel onglet Chrome épuré qui garde vos sites habituels à portée de main."
+    "message": "Vos sites habituels, toujours à portée."
   },
   "title": {
     "message": "Nouvel onglet"
@@ -66,7 +66,7 @@
     "message": "Ajouter"
   },
   "privacy": {
-    "message": "Vos raccourcis et paramètres restent dans ce profil Chrome."
+    "message": "Les données restent sur cet appareil"
   },
   "visits": {
     "message": "$1 visites"
@@ -120,7 +120,7 @@
     "message": "Personnalisez votre nouvel onglet"
   },
   "onboardPrivacy": {
-    "message": "Perch peut suggérer des sites de vos 30 derniers jours d'historique Chrome sur cet appareil. L'historique n'est jamais téléchargé. Ou commencez avec une liste vierge et ajoutez la vôtre."
+    "message": "Perch suggère des sites d’après votre historique Chrome des 30 derniers jours. Toutes les données restent sur cet appareil."
   },
   "startAuto": {
     "message": "Utiliser mon historique"
@@ -327,13 +327,13 @@
     "message": "Perch Activité"
   },
   "pc_rules": {
-    "message": "Fonctionnement du chronométrage"
+    "message": "Fonctionnement"
   },
   "pc_title": {
     "message": "Activité"
   },
   "pc_config": {
-    "message": "Réglages"
+    "message": "Réglages d’Activité"
   },
   "pc_today": {
     "message": "Aujourd’hui"
@@ -369,13 +369,13 @@
     "message": "En pause"
   },
   "pc_start": {
-    "message": "Activer"
+    "message": "Activer l’Activité"
   },
   "pc_pause": {
-    "message": "Suspendre"
+    "message": "Mettre en pause"
   },
   "pc_idle": {
-    "message": "Inactivité"
+    "message": "Pause après {minutes} sans activité"
   },
   "pc_exclude": {
     "message": "Exclure un site"
@@ -396,13 +396,13 @@
     "message": "Aucune donnée. Consultez un site public au premier plan."
   },
   "pc_denied": {
-    "message": "Autorisation refusée. Suivi désactivé."
+    "message": "Autorisations refusées. Activité désactivée."
   },
   "pc_error": {
     "message": "Ouvrez un nouvel onglet."
   },
   "pc_info": {
-    "message": "Perch lit l’URL active et détecte le focus, l’inactivité et le verrouillage. Sauvegarde locale chaque minute pendant 30 jours. Seuls les hôtes publics, la durée au premier plan et les visites par heure sont conservés. Aucune URL complète, aucun titre ni envoi. Une présence continue compte une fois. La pause conserve les données."
+    "message": "Compte uniquement le site consulté. Se met en pause au changement d’app, en cas d’inactivité ou d’écran verrouillé.\nConsulter plusieurs pages d’un même site compte pour une visite.\nTout reste local : seules les statistiques par domaine des 30 derniers jours sont conservées."
   },
   "ac_website": {
     "message": "Site officiel"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "vs"
+  },
+  "ac_hours": {
+    "message": "Par heure de la journée"
+  },
+  "pc_onboard_title": {
+    "message": "Voyez où passe votre temps"
+  },
+  "pc_onboard_desc": {
+    "message": "Visites et durée par site ou catégorie."
+  },
+  "pc_onboard_note": {
+    "message": "Conservé 1 an en local · Pause ou effacement à tout moment"
+  },
+  "backupHeading": {
+    "message": "Sauvegarde et restauration"
+  },
+  "backupTitle": {
+    "message": "Sauvegarde des réglages"
+  },
+  "backupDesc": {
+    "message": "Exportez ou importez raccourcis, catégories et disposition en JSON. Sans historique ni statistiques."
+  },
+  "exportSettings": {
+    "message": "Exporter"
+  },
+  "importSettings": {
+    "message": "Importer"
+  },
+  "exportDone": {
+    "message": "Réglages exportés."
+  },
+  "importDone": {
+    "message": "Réglages importés."
+  },
+  "importInvalid": {
+    "message": "Fichier de sauvegarde Perch invalide."
+  },
+  "themeHeading": {
+    "message": "Apparence"
+  },
+  "themeSystem": {
+    "message": "Système"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "ac_ins_cat": {
+    "message": "{share} de votre temps est allé à {cat}"
+  },
+  "ac_ins_split": {
+    "message": "plus long sur {site1} ({time}) et plus fréquent sur {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "surtout sur {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "au plus vif vers {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — juste le temps qu’un café filtre Yirgacheffe d’Éthiopie devienne doucement tiède.\n{total} — juste le temps qu’un bol de matcha fouetté à Kyoto se couvre d’une mousse fine.\n{total} — le temps qu’un croissant tout chaud, au coin d’une rue à Paris, devienne tiède."
+  },
+  "ac_ana_2": {
+    "message": "{total} — assez pour voir une aurore boréale s’illuminer puis s’effacer dans la nuit de Reykjavík.\n{total} — assez pour deux traversées paisibles de Victoria Harbour sur le Star Ferry.\n{total} — juste assez pour écouter une suite au piano pendant que les nuages glissent."
+  },
+  "ac_ana_3": {
+    "message": "{total} — assez pour regarder le soleil de Santorin glisser lentement dans le bleu de la mer Égée.\n{total} — le temps exact d’une orbite silencieuse de la station spatiale autour de la Terre.\n{total} — assez pour flâner devant les bouquinistes de la Seine à l’heure où s’allument les réverbères."
+  },
+  "ac_ana_4": {
+    "message": "{total} — juste l’instant où une reine-de-la-nuit s’ouvre en silence sous la lune.\n{total} — assez pour écouter une symphonie entière au Musikverein de Vienne.\n{total} — assez pour filer en Eurostar sous la Manche, de Londres jusqu’à Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — assez pour un vol matinal glissant vers le sud, de Tokyo jusqu’à Singapour.\n{total} — assez pour que le Glacier Express serpente parmi les sommets enneigés des Alpes.\n{total} — assez pour regarder la marée monter doucement dans une baie de Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — assez pour traverser l’Atlantique au-dessus des nuages, de Londres à New York.\n{total} — assez pour qu’un bassin de lotus blancs s’ouvre dans la rosée du matin.\n{total} — assez pour veiller les rubans d’aurores dans la nuit polaire de Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — assez pour suivre la station spatiale au fil de dix levers de soleil silencieux sur la Terre.\n{total} — assez pour le vol direct de Singapour à New York, à travers la moitié du globe.\n{total} — assez pour accompagner en silence la rotation de la Terre sur l’équateur."
+  },
+  "ac_ana_8": {
+    "message": "{total} — assez pour voir les cerisiers Yoshino de Kyoto éclore pleinement dans la brise de printemps.\n{total} — assez pour un voyage en train de nuit classique, de Paris jusqu’à Venise.\n{total} — assez pour qu’une brise atlantique porte la brume de Lisbonne aux côtes d’Irlande."
+  },
+  "ac_ana_9": {
+    "message": "{total} — assez pour qu’un vaisseau SpaceX traverse 384 000 km d’étoiles jusqu’à la Lune.\n{total} — assez pour longer le lac Baïkal en train à travers les bouleaux de Sibérie.\n{total} — assez pour qu’un croissant de lune rassemble sa lueur sur le Pacifique."
+  },
+  "ac_ins_host": {
+    "message": "{time} passés sur {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "6 derniers mois"
+  },
+  "ac_1y": {
+    "message": "Dernière année"
+  },
+  "ac_90d": {
+    "message": "3 derniers mois"
+  },
+  "ac_ana_10": {
+    "message": "{total} — le temps qu’une nouvelle lune s’arrondisse doucement en pleine lune.\n{total} — un voilier traversant l’Atlantique des Canaries jusqu’aux Caraïbes.\n{total} — marcher sur la moitié du chemin de Compostelle au nord de l’Espagne."
+  },
+  "ac_ana_11": {
+    "message": "{total} — un voilier au long cours bouclant un tour complet de la Terre.\n{total} — des sternes arctiques glissant avec le vent vers les mers australes.\n{total} — tout un basculement de saison, des premiers bourgeons au plein feuillage."
+  },
+  "importConfirm": {
+    "message": "Remplacer vos raccourcis, catégories, thème et disposition actuels par cette sauvegarde ?"
   }
 }

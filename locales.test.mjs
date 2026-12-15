@@ -10,7 +10,7 @@ const english = messages("en");
 const args = s => s.match(/\$\d/g)?.sort() ?? [];
 
 test("the store has one description for every supported locale", () => {
-  assert.equal(locales.length, 18);
+  assert.equal(locales.length, 27);
   assert.equal(JSON.parse(read("manifest.json")).default_locale, "en");
   for (const locale of locales) {
     const description = read(`store-listings/${locale}.txt`);

@@ -6,7 +6,7 @@
     "message": "Perch - Situs favorit di tab baru"
   },
   "description": {
-    "message": "Perch adalah tab baru Chrome yang sederhana untuk menjaga situs favorit tetap dekat."
+    "message": "Situs yang sering dikunjungi, selalu dekat."
   },
   "title": {
     "message": "Tab Baru"
@@ -66,7 +66,7 @@
     "message": "Tambah"
   },
   "privacy": {
-    "message": "Pintasan dan setelan Anda tetap ada di profil Chrome ini."
+    "message": "Data tetap tersimpan di perangkat ini"
   },
   "visits": {
     "message": "$1 kunjungan"
@@ -120,7 +120,7 @@
     "message": "Sesuaikan tab baru Anda"
   },
   "onboardPrivacy": {
-    "message": "Perch dapat menyarankan situs dari riwayat Chrome 30 hari terakhir Anda di perangkat ini. Sejarah tidak pernah diunggah. Atau mulailah dengan daftar kosong dan tambahkan daftar Anda sendiri."
+    "message": "Perch menyarankan situs dari riwayat Chrome 30 hari terakhir. Semua data diproses di perangkat ini."
   },
   "startAuto": {
     "message": "Gunakan histori"
@@ -327,13 +327,13 @@
     "message": "Perch Aktivitas"
   },
   "pc_rules": {
-    "message": "Cara penghitungan waktu"
+    "message": "Cara kerjanya"
   },
   "pc_title": {
     "message": "Aktivitas"
   },
   "pc_config": {
-    "message": "Pengaturan"
+    "message": "Pengaturan Aktivitas"
   },
   "pc_today": {
     "message": "Hari ini"
@@ -369,13 +369,13 @@
     "message": "Dijeda"
   },
   "pc_start": {
-    "message": "Aktifkan"
+    "message": "Aktifkan Aktivitas"
   },
   "pc_pause": {
-    "message": "Jeda"
+    "message": "Jeda Aktivitas"
   },
   "pc_idle": {
-    "message": "Waktu diam"
+    "message": "Jeda setelah {minutes} tidak aktif"
   },
   "pc_exclude": {
     "message": "Kecualikan situs"
@@ -396,13 +396,13 @@
     "message": "Belum ada data. Buka situs publik di latar depan."
   },
   "pc_denied": {
-    "message": "Izin ditolak. Pengatur waktu mati."
+    "message": "Izin tidak diberikan. Aktivitas nonaktif."
   },
   "pc_error": {
     "message": "Buka tab baru."
   },
   "pc_info": {
-    "message": "Perch membaca URL aktif, memeriksa fokus, waktu diam dan kunci layar. Setiap menit, hanya nama host publik, waktu di latar depan dan kunjungan per jam disimpan lokal selama 30 hari. Tanpa URL lengkap, judul atau unggahan. Kunjungan berkelanjutan dihitung sekali. Jeda mempertahankan data."
+    "message": "Hanya mencatat situs yang sedang dibuka. Dijeda otomatis saat pindah aplikasi, diam, atau layar terkunci.\nMembuka beberapa halaman di situs yang sama dihitung satu kunjungan.\nSemua data diproses lokal: hanya menyimpan statistik domain selama 1 tahun terakhir."
   },
   "ac_website": {
     "message": "Situs resmi"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "vs."
+  },
+  "ac_hours": {
+    "message": "Menurut jam dalam sehari"
+  },
+  "pc_onboard_title": {
+    "message": "Lihat ke mana waktu jelajahmu pergi"
+  },
+  "pc_onboard_desc": {
+    "message": "Kunjungan dan durasi per situs atau kategori."
+  },
+  "pc_onboard_note": {
+    "message": "Disimpan lokal 1 tahun · Jeda atau hapus kapan saja"
+  },
+  "backupHeading": {
+    "message": "Cadangkan & pulihkan"
+  },
+  "backupTitle": {
+    "message": "Cadangan pengaturan"
+  },
+  "backupDesc": {
+    "message": "Ekspor atau impor pintasan, kategori, dan tata letak sebagai JSON. Riwayat dan statistik tidak disertakan."
+  },
+  "exportSettings": {
+    "message": "Ekspor"
+  },
+  "importSettings": {
+    "message": "Impor"
+  },
+  "exportDone": {
+    "message": "Pengaturan diekspor."
+  },
+  "importDone": {
+    "message": "Pengaturan diimpor."
+  },
+  "importInvalid": {
+    "message": "File cadangan Perch tidak valid."
+  },
+  "themeHeading": {
+    "message": "Tampilan"
+  },
+  "themeSystem": {
+    "message": "Sistem"
+  },
+  "themeLight": {
+    "message": "Terang"
+  },
+  "themeDark": {
+    "message": "Gelap"
+  },
+  "ac_ins_cat": {
+    "message": "{share} waktumu mengalir ke {cat}"
+  },
+  "ac_ins_split": {
+    "message": "terlama di {site1} ({time}) dan paling sering membuka {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "terutama di {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "paling ramai sekitar {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — cukup bagi secangkir kopi seduh Ethiopia Yirgacheffe untuk menghangat lembut.\n{total} — pas selama semangkuk matcha segar di Kyoto membentuk buih halusnya.\n{total} — kira-kira selama croissant hangat pagi di Paris perlahan mendingin."
+  },
+  "ac_ana_2": {
+    "message": "{total} — cukup untuk menyaksikan aurora menyala lalu memudar di malam bersalju Reykjavík.\n{total} — cukup untuk dua kali menyeberangi Victoria Harbour dengan santai naik Star Ferry.\n{total} — cukup untuk mendengarkan satu rangkaian piano lembut sambil memandang awan berlalu."
+  },
+  "ac_ana_3": {
+    "message": "{total} — cukup untuk melihat senja Santorini perlahan tenggelam ke birunya Laut Aegea.\n{total} — tepat selama stasiun luar angkasa menyelesaikan satu orbit sunyi mengelilingi Bumi.\n{total} — cukup untuk berjalan santai di tepi Sungai Seine saat lampu jalan mulai menyala."
+  },
+  "ac_ana_4": {
+    "message": "{total} — pas selama bunga wijayakusuma mekar diam-diam lalu menguncup di bawah sinar bulan.\n{total} — cukup untuk menikmati satu simfoni penuh di Musikverein Wina.\n{total} — cukup untuk meluncur naik Eurostar di bawah Selat Inggris, dari London ke Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — cukup untuk penerbangan pagi meluncur ke selatan dari Tokyo menuju Singapura.\n{total} — cukup bagi Glacier Express melintasi puncak bersalju Pegunungan Alpen Swiss.\n{total} — cukup untuk melihat air pasang naik perlahan di sebuah teluk tenang di Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — cukup untuk menyeberangi Atlantik di atas awan, dari London menuju New York.\n{total} — cukup bagi kolam teratai putih untuk mekar penuh di embun pagi.\n{total} — cukup untuk menatap pita aurora hijau sepanjang malam kutub di Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — cukup untuk menemani stasiun luar angkasa melewati sepuluh matahari terbit di atas Bumi.\n{total} — cukup untuk penerbangan langsung Singapura ke New York melintasi separuh bumi.\n{total} — cukup untuk berdiri di khatulistiwa menemani rotasi sunyi Bumi."
+  },
+  "ac_ana_8": {
+    "message": "{total} — cukup untuk menanti sakura Yoshino di Kyoto mekar penuh diterpa angin musim semi.\n{total} — cukup untuk perjalanan kereta malam klasik melintasi Eropa dari Paris ke Venesia.\n{total} — cukup bagi angin Atlantik membawa kabut laut dari Lisbon ke pantai Irlandia."
+  },
+  "ac_ana_9": {
+    "message": "{total} — cukup bagi wahana SpaceX melintasi 384.000 km lautan bintang menuju Bulan.\n{total} — cukup untuk perjalanan kereta menyusuri hutan birch Siberia dan Danau Baikal.\n{total} — cukup bagi bulan sabit mengumpulkan cahaya di atas Samudra Pasifik."
+  },
+  "ac_ins_host": {
+    "message": "Menghabiskan {time} di {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "6 bulan terakhir"
+  },
+  "ac_1y": {
+    "message": "1 tahun terakhir"
+  },
+  "ac_90d": {
+    "message": "3 bulan terakhir"
+  },
+  "ac_ana_10": {
+    "message": "{total} — cukup bagi bulan baru tumbuh perlahan menjadi purnama.\n{total} — perahu layar menyeberangi Atlantik dari Canaria ke Karibia.\n{total} — berjalan kaki menempuh separuh rute kuno Camino de Santiago."
+  },
+  "ac_ana_11": {
+    "message": "{total} — kapal layar samudra mengitari seluruh Bumi mengikuti angin pasat.\n{total} — burung dara laut Arktik terbang bersama angin menuju laut selatan.\n{total} — satu pergantian musim utuh, dari tunas pertama hingga rimbun."
+  },
+  "importConfirm": {
+    "message": "Ganti pintasan, kategori, tema, dan tata letak saat ini dengan cadangan ini?"
   }
 }

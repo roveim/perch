@@ -1,0 +1,569 @@
+{
+  "languageTag": {
+    "message": "ms"
+  },
+  "extName": {
+    "message": "Perch - Tapak kegemaran di tab baharu"
+  },
+  "description": {
+    "message": "Tab baharu untuk tempat yang biasa anda kunjungi."
+  },
+  "title": {
+    "message": "Tab Baharu"
+  },
+  "searchWeb": {
+    "message": "Cari di web"
+  },
+  "searchPlaceholder": {
+    "message": "Cari di web"
+  },
+  "search": {
+    "message": "Cari"
+  },
+  "engine": {
+    "message": "Enjin carian"
+  },
+  "follow": {
+    "message": "Cari"
+  },
+  "baidu": {
+    "message": "Baidu"
+  },
+  "popular": {
+    "message": "Tapak yang kerap dikunjungi"
+  },
+  "shortcuts": {
+    "message": "Pintasan"
+  },
+  "settings": {
+    "message": "Urus tapak"
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "engineHint": {
+    "message": "Menggunakan tetapan lalai Chrome melainkan anda memilih yang lain untuk carian ini."
+  },
+  "manage": {
+    "message": "Urus tapak"
+  },
+  "tabSites": {
+    "message": "Tapak"
+  },
+  "tabLayout": {
+    "message": "Susun Atur & Kategori"
+  },
+  "siteName": {
+    "message": "Nama"
+  },
+  "nameHint": {
+    "message": "Pilihan"
+  },
+  "siteUrl": {
+    "message": "URL"
+  },
+  "add": {
+    "message": "Tambah"
+  },
+  "privacy": {
+    "message": "Data kekal pada peranti ini"
+  },
+  "visits": {
+    "message": "$1 lawatan"
+  },
+  "visit": {
+    "message": "$1 lawatan"
+  },
+  "empty": {
+    "message": "Belum ada pintasan. Buka Urus laman untuk menambah laman."
+  },
+  "emptyCategory": {
+    "message": "Belum ada laman dalam kategori ini. Laraskan kategori di Urus laman."
+  },
+  "period": {
+    "message": "30 hari lepas"
+  },
+  "reading": {
+    "message": "Mengemas kini pintasan…"
+  },
+  "stale": {
+    "message": "Menunjukkan hasil sebelumnya"
+  },
+  "noHistory": {
+    "message": "Pintasan tidak dapat dikemas kini"
+  },
+  "delete": {
+    "message": "Alih keluar"
+  },
+  "deleteSite": {
+    "message": "Alih keluar $1"
+  },
+  "notSaved": {
+    "message": "Perubahan tidak dapat disimpan."
+  },
+  "added": {
+    "message": "$1 ditambah."
+  },
+  "invalidUrl": {
+    "message": "Masukkan URL HTTP atau HTTPS yang sah tanpa nama pengguna atau kata laluan."
+  },
+  "duplicateUrl": {
+    "message": "URL ini sudah ada dalam senarai anda."
+  },
+  "duplicateDomain": {
+    "message": "Domain ini sudah mempunyai pintasan."
+  },
+  "searchError": {
+    "message": "Carian tidak dapat dimulakan. Cuba lagi atau gunakan bar alamat Chrome."
+  },
+  "onboardTitle": {
+    "message": "Jadikan tab baharu ini milik anda"
+  },
+  "onboardPrivacy": {
+    "message": "Perch mencadangkan laman daripada sejarah Chrome 30 hari lepas. Semua data kekal pada peranti ini."
+  },
+  "startAuto": {
+    "message": "Cadangkan dari peranti ini"
+  },
+  "startManual": {
+    "message": "Mulakan secara manual"
+  },
+  "autoRecommend": {
+    "message": "Cadangan setempat"
+  },
+  "autoRecommendDesc": {
+    "message": "Cadangkan tapak awam yang kerap dikunjungi daripada sejarah setempat 30 hari lepas"
+  },
+  "autoEnabled": {
+    "message": "Cadangan setempat diaktifkan."
+  },
+  "autoDisabled": {
+    "message": "Bertukar kepada mod manual."
+  },
+  "pin": {
+    "message": "Semat"
+  },
+  "pinSite": {
+    "message": "Semat $1"
+  },
+  "pinned": {
+    "message": "$1 disemat."
+  },
+  "autoEmpty": {
+    "message": "Belum ada cadangan laman. Anda boleh menambah laman di Urus laman."
+  },
+  "resetOrder": {
+    "message": "Pulihkan susunan"
+  },
+  "shownSites": {
+    "message": "Tapak disimpan & dipaparkan"
+  },
+  "homeDisplay": {
+    "message": "Paparan utama"
+  },
+  "layoutHeading": {
+    "message": "Susun atur"
+  },
+  "layoutDesc": {
+    "message": "Tunjukkan tapak mengikut kategori atau dalam grid rata"
+  },
+  "maxRows": {
+    "message": "Baris maksimum"
+  },
+  "noRowLimit": {
+    "message": "Tanpa had"
+  },
+  "layoutGrouped": {
+    "message": "Berkumpulan"
+  },
+  "layoutFlat": {
+    "message": "Grid"
+  },
+  "layoutChangedGrouped": {
+    "message": "Bertukar kepada susun atur berkumpulan."
+  },
+  "layoutChangedFlat": {
+    "message": "Bertukar kepada grid rata."
+  },
+  "showFilters": {
+    "message": "Bar kategori bawah"
+  },
+  "showFiltersDesc": {
+    "message": "Tunjukkan pil penapis kategori di bawah pintasan"
+  },
+  "filtersShown": {
+    "message": "Bar kategori ditunjukkan."
+  },
+  "filtersHidden": {
+    "message": "Bar kategori disembunyikan."
+  },
+  "searchSection": {
+    "message": "Carian"
+  },
+  "searchEngineTitle": {
+    "message": "Enjin untuk carian seterusnya"
+  },
+  "editCategories": {
+    "message": "Kategori"
+  },
+  "categoryName": {
+    "message": "Nama kategori baharu"
+  },
+  "categoryTip": {
+    "message": "Klik nama untuk menamakan semula, seret pil untuk menyusun semula baris. Kategori kosong kekal tersembunyi."
+  },
+  "categoryExists": {
+    "message": "Kategori “$1” sudah wujud."
+  },
+  "categoryAdded": {
+    "message": "Kategori “$1” ditambah."
+  },
+  "categoryRenamed": {
+    "message": "Kategori dinamakan semula kepada “$1”."
+  },
+  "categoryDeleted": {
+    "message": "Kategori “$1” dipadamkan."
+  },
+  "categoryOrderUpdated": {
+    "message": "Susunan kategori dikemas kini."
+  },
+  "siteCategoryUpdated": {
+    "message": "$1 dipindahkan ke “$2”."
+  },
+  "uncategorized": {
+    "message": "Tanpa kategori"
+  },
+  "saveCategory": {
+    "message": "Simpan"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "deleteCategory": {
+    "message": "Padam kategori $1"
+  },
+  "editCategory": {
+    "message": "Namakan semula kategori $1"
+  },
+  "cat_all": {
+    "message": "Semua"
+  },
+  "cat_ai": {
+    "message": "AI"
+  },
+  "cat_work": {
+    "message": "Kerja"
+  },
+  "cat_design": {
+    "message": "Reka Bentuk"
+  },
+  "cat_dev": {
+    "message": "Dev"
+  },
+  "cat_search": {
+    "message": "Carian"
+  },
+  "cat_media": {
+    "message": "Media"
+  },
+  "cat_learn": {
+    "message": "Belajar"
+  },
+  "cat_tool": {
+    "message": "Alat"
+  },
+  "cat_shop": {
+    "message": "Beli-belah"
+  },
+  "cat_other": {
+    "message": "Lain-lain"
+  },
+  "categoryFor": {
+    "message": "Kategori untuk $1"
+  },
+  "moreFor": {
+    "message": "Lagi tindakan untuk $1"
+  },
+  "editShortcut": {
+    "message": "Edit pintasan"
+  },
+  "layoutCategory": {
+    "message": "Kategori"
+  },
+  "dismissToday": {
+    "message": "Sembunyikan hari ini"
+  },
+  "removeAndIgnore": {
+    "message": "Alih keluar (jangan cadangkan lagi)"
+  },
+  "removedNotice": {
+    "message": "$1 dialih keluar."
+  },
+  "blockedNotice": {
+    "message": "$1 tidak akan dicadangkan lagi."
+  },
+  "undo": {
+    "message": "Buat asal"
+  },
+  "undoDone": {
+    "message": "Perubahan dibatalkan."
+  },
+  "ignoredSites": {
+    "message": "Tapak diabaikan"
+  },
+  "ignoredCount": {
+    "message": "$1 · Klik untuk kembangkan"
+  },
+  "restoreOne": {
+    "message": "Pulihkan"
+  },
+  "restoreDomain": {
+    "message": "Pulihkan $1"
+  },
+  "restoredDomain": {
+    "message": "$1 dipulihkan."
+  },
+  "pc_panel_title": {
+    "message": "Aktiviti Perch"
+  },
+  "pc_rules": {
+    "message": "Cara ia berfungsi"
+  },
+  "pc_title": {
+    "message": "Aktiviti"
+  },
+  "pc_config": {
+    "message": "Tetapan Aktiviti"
+  },
+  "pc_today": {
+    "message": "Hari ini"
+  },
+  "pc_week": {
+    "message": "7 hari lepas"
+  },
+  "pc_time": {
+    "message": "Masa"
+  },
+  "pc_avg": {
+    "message": "Purata harian"
+  },
+  "pc_visits": {
+    "message": "Lawatan"
+  },
+  "pc_sites": {
+    "message": "Tapak"
+  },
+  "pc_cats": {
+    "message": "Kategori"
+  },
+  "pc_more": {
+    "message": "Tunjuk semua"
+  },
+  "pc_less": {
+    "message": "Kurang"
+  },
+  "pc_local": {
+    "message": "Pada peranti ini sahaja"
+  },
+  "pc_paused": {
+    "message": "Pemasa dijeda"
+  },
+  "pc_start": {
+    "message": "Hidupkan Aktiviti"
+  },
+  "pc_pause": {
+    "message": "Jeda Aktiviti"
+  },
+  "pc_idle": {
+    "message": "Jeda selepas {minutes} tidak aktif"
+  },
+  "pc_exclude": {
+    "message": "Kecualikan tapak"
+  },
+  "pc_forget": {
+    "message": "Kecualikan domain ini dan subdomainnya serta padamkan statistiknya?"
+  },
+  "pc_clear": {
+    "message": "Kosongkan statistik"
+  },
+  "pc_confirm": {
+    "message": "Kosongkan semua statistik? Pintasan dan sejarah Chrome akan kekal."
+  },
+  "pc_since": {
+    "message": "Menjejak sejak"
+  },
+  "pc_empty": {
+    "message": "Tiada data. Lawati tapak awam di latar depan dan kembali."
+  },
+  "pc_denied": {
+    "message": "Kebenaran tidak diberikan. Aktiviti dimatikan."
+  },
+  "pc_error": {
+    "message": "Statistik tidak dapat dikemas kini. Buka semula tab baharu."
+  },
+  "pc_info": {
+    "message": "Hanya tapak yang anda lihat dijejak. Penjejakan dijeda apabila anda bertukar aplikasi, tidak aktif, atau mengunci skrin.\nMelawati beberapa halaman pada tapak yang sama dikira sebagai satu lawatan.\nSemua data diproses secara setempat. Hanya statistik peringkat domain 1 tahun lepas disimpan. Halaman individu tidak direkodkan."
+  },
+  "ac_website": {
+    "message": "Laman web rasmi"
+  },
+  "ac_open": {
+    "message": "Laporan penuh"
+  },
+  "ac_csv": {
+    "message": "Eksport CSV"
+  },
+  "ac_date": {
+    "message": "Tarikh"
+  },
+  "ac_dates": {
+    "message": "Tarikh lain"
+  },
+  "ac_from": {
+    "message": "Tarikh mula"
+  },
+  "ac_to": {
+    "message": "Tarikh tamat"
+  },
+  "ac_apply": {
+    "message": "Guna"
+  },
+  "ac_trend": {
+    "message": "Trend pelayaran"
+  },
+  "ac_yesterday": {
+    "message": "Semalam"
+  },
+  "ac_week": {
+    "message": "Minggu ini"
+  },
+  "ac_last": {
+    "message": "Minggu lepas"
+  },
+  "ac_month": {
+    "message": "Bulan ini"
+  },
+  "ac_all": {
+    "message": "Semua data tersedia"
+  },
+  "ac_custom": {
+    "message": "Tarikh tersuai"
+  },
+  "ac_warning": {
+    "message": "Eksport domain, kategori, tarikh, lawatan dan masa dalam pilihan ini? Fail CSV tidak disulitkan. Simpan secara peribadi."
+  },
+  "ac_partial": {
+    "message": "Tarikh tersedia sahaja"
+  },
+  "ac_vs": {
+    "message": "lwn."
+  },
+  "ac_hours": {
+    "message": "Mengikut jam dalam sehari"
+  },
+  "pc_onboard_title": {
+    "message": "Lihat ke mana masa anda pergi"
+  },
+  "pc_onboard_desc": {
+    "message": "Lawatan dan masa mengikut laman atau kategori."
+  },
+  "pc_onboard_note": {
+    "message": "Disimpan setempat 1 tahun · Jeda atau kosongkan bila-bila masa"
+  },
+  "backupHeading": {
+    "message": "Sandaran & pulih"
+  },
+  "backupTitle": {
+    "message": "Sandaran tetapan"
+  },
+  "backupDesc": {
+    "message": "Eksport atau import pintasan, kategori dan susun atur sebagai JSON. Sejarah dan statistik tidak disertakan."
+  },
+  "exportSettings": {
+    "message": "Eksport"
+  },
+  "importSettings": {
+    "message": "Import"
+  },
+  "exportDone": {
+    "message": "Tetapan dieksport."
+  },
+  "importDone": {
+    "message": "Tetapan diimport."
+  },
+  "importInvalid": {
+    "message": "Fail sandaran Perch tidak sah."
+  },
+  "themeHeading": {
+    "message": "Penampilan"
+  },
+  "themeSystem": {
+    "message": "Sistem"
+  },
+  "themeLight": {
+    "message": "Cerah"
+  },
+  "themeDark": {
+    "message": "Gelap"
+  },
+  "ac_ins_cat": {
+    "message": "{share} masa anda tertumpu pada {cat}"
+  },
+  "ac_ins_split": {
+    "message": "paling lama di {site1} ({time}) dan paling kerap di {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "kebanyakannya di {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "paling aktif sekitar {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — cukup lama untuk secawan kopi seduh Ethiopia Yirgacheffe menjadi hangat lembut.\n{total} — cukup lama untuk semangkuk matcha segar di Kyoto menghasilkan buih halusnya.\n{total} — kira-kira masa croissant panas pagi di Paris perlahan menjadi suam."
+  },
+  "ac_ana_2": {
+    "message": "{total} — cukup untuk menyaksikan aurora menyala lalu pudar di langit malam bersalji Reykjavík.\n{total} — cukup untuk dua perjalanan tenang menaiki Star Ferry merentas Pelabuhan Victoria.\n{total} — cukup untuk mendengar satu rangkaian piano lembut sambil melihat awan berlalu."
+  },
+  "ac_ana_3": {
+    "message": "{total} — cukup untuk melihat senja Santorini perlahan tenggelam ke birunya Laut Aegean.\n{total} — tepat selama stesen angkasa melengkapkan satu orbit sunyi mengelilingi Bumi.\n{total} — cukup untuk bersiar di tepi Sungai Seine ketika lampu jalan mula menyala."
+  },
+  "ac_ana_4": {
+    "message": "{total} — tepat selama sekuntum bunga bakawali mekar tenang lalu kuncup di bawah cahaya bulan.\n{total} — cukup untuk menikmati satu simfoni penuh di Musikverein Vienna.\n{total} — cukup untuk meluncur menaiki Eurostar di bawah Selat Inggeris, dari London ke Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — cukup untuk penerbangan pagi meluncur ke selatan dari Tokyo ke Singapura.\n{total} — cukup bagi Glacier Express menyusuri puncak bersalji Pergunungan Alps.\n{total} — cukup untuk melihat air pasang naik perlahan di teluk tenang Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — cukup untuk merentas Atlantik di atas awan, dari London ke New York.\n{total} — cukup untuk kolam teratai putih mekar sepenuhnya dalam embun pagi.\n{total} — cukup untuk menyaksikan jalur aurora hijau sepanjang malam kutub di Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — cukup untuk mengiringi stesen angkasa menyaksikan sepuluh matahari terbit di atas Bumi.\n{total} — cukup untuk penerbangan terus Singapura ke New York merentas separuh dunia.\n{total} — cukup untuk berdiri di garisan khatulistiwa mengiringi putaran sunyi Bumi."
+  },
+  "ac_ana_8": {
+    "message": "{total} — cukup untuk menanti sakura Yoshino di Kyoto kembang mekar ditiup angin musim bunga.\n{total} — cukup untuk perjalanan kereta api malam klasik dari Paris ke Venice.\n{total} — cukup bagi bayu Atlantik membawa kabus laut dari Lisbon ke pantai Ireland."
+  },
+  "ac_ana_9": {
+    "message": "{total} — cukup untuk kapal angkasa SpaceX merentas 384,000 km lautan bintang menuju Bulan.\n{total} — cukup untuk perjalanan kereta api menyusuri hutan birch Siberia dan Tasik Baikal.\n{total} — cukup untuk bulan sabit mengumpul cahaya lembut di atas Lautan Pasifik."
+  },
+  "ac_ins_host": {
+    "message": "Meluangkan {time} di {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "6 bulan lepas"
+  },
+  "ac_1y": {
+    "message": "Tahun lepas"
+  },
+  "ac_90d": {
+    "message": "3 bulan lepas"
+  },
+  "ac_ana_10": {
+    "message": "{total} — cukup untuk bulan baharu membesar perlahan menjadi purnama.\n{total} — kapal layar merentas Atlantik dari Canary ke Caribbean.\n{total} — berjalan kaki menempuh separuh laluan purba Camino de Santiago."
+  },
+  "ac_ana_11": {
+    "message": "{total} — kapal layar lautan mengelilingi seluruh Bumi mengikut angin pasat.\n{total} — burung camar Artik terbang bersama angin ke lautan selatan yang hangat.\n{total} — satu peralihan musim penuh, daripada pucuk pertama hingga rimbun."
+  },
+  "importConfirm": {
+    "message": "Gantikan pintasan, kategori, tema dan susun atur semasa dengan sandaran ini?"
+  }
+}

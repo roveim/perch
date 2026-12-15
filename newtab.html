@@ -7,6 +7,7 @@
   <link rel="icon" type="image/png" href="./icons/perch-32.png">
   <link rel="icon" type="image/svg+xml" href="./icons/perch.svg">
   <title data-msg="title">New Tab</title>
+  <script src="./theme.js"></script>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./insights.css">
 </head>
@@ -28,6 +29,7 @@
           <option value="baidu" data-msg="baidu">Baidu</option>
         </select>
       </div>
+      <ul id="quick-results" class="quick-results" role="listbox" hidden></ul>
     </form>
     <p id="search-status" role="status"></p>
 
@@ -84,6 +86,16 @@
         <div class="card">
           <div class="setting-row">
             <div class="setting-info">
+              <strong data-msg="themeHeading">Appearance</strong>
+            </div>
+            <div class="mini-seg" role="radiogroup" data-aria="themeHeading">
+              <button type="button" id="theme-system" role="radio" aria-checked="true" data-msg="themeSystem">System</button>
+              <button type="button" id="theme-light" role="radio" aria-checked="false" data-msg="themeLight">Light</button>
+              <button type="button" id="theme-dark" role="radio" aria-checked="false" data-msg="themeDark">Dark</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
               <strong data-msg="layoutHeading">Layout</strong>
               <span data-msg="layoutDesc">Show sites grouped by category or in a flat grid</span>
             </div>
@@ -134,6 +146,21 @@
           <summary><span data-msg="ignoredSites">Ignored sites</span><span id="ignored-count" class="badge"></span></summary>
           <div class="card"><ul id="ignored-list"></ul></div>
         </details>
+
+        <div class="sec-label" data-msg="backupHeading">Backup &amp; restore</div>
+        <div class="card">
+          <div class="setting-row backup-row">
+            <div class="setting-info">
+              <strong data-msg="backupTitle">Settings backup</strong>
+              <span data-msg="backupDesc">Export or import shortcuts, categories, and layout as JSON. Browsing history and stats are not included.</span>
+            </div>
+            <div class="backup-actions">
+              <button type="button" id="export-settings" class="quiet" data-msg="exportSettings">Export</button>
+              <button type="button" id="import-settings" class="quiet" data-msg="importSettings">Import</button>
+              <input type="file" id="import-file" accept=".json,application/json" hidden>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

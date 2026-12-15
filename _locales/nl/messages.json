@@ -3,10 +3,10 @@
     "message": "nl"
   },
   "extName": {
-    "message": "Perch - Je favoriete sites op een nieuw tabblad"
+    "message": "Perch - Nieuw tabblad voor je sites"
   },
   "description": {
-    "message": "Perch is een rustig nieuw tabblad voor Chrome dat je favoriete sites binnen handbereik houdt."
+    "message": "Een nieuw tabblad voor vertrouwde sites."
   },
   "title": {
     "message": "Nieuw tabblad"
@@ -66,7 +66,7 @@
     "message": "Toevoegen"
   },
   "privacy": {
-    "message": "Uw snelkoppelingen en instellingen blijven in dit Chrome-profiel staan."
+    "message": "Gegevens blijven op dit apparaat"
   },
   "visits": {
     "message": "$1 bezoeken"
@@ -120,7 +120,7 @@
     "message": "Pas uw nieuwe tabblad aan"
   },
   "onboardPrivacy": {
-    "message": "Perch kan sites uit uw Chrome-geschiedenis van de afgelopen 30 dagen op dit apparaat voorstellen. De geschiedenis wordt nooit geüpload. Of begin met een lege lijst en voeg uw eigen lijst toe."
+    "message": "Perch stelt sites voor op basis van je Chrome-geschiedenis van de afgelopen 30 dagen. Alle gegevens blijven op dit apparaat."
   },
   "startAuto": {
     "message": "Geschiedenis gebruiken"
@@ -327,13 +327,13 @@
     "message": "Perch Activiteit"
   },
   "pc_rules": {
-    "message": "Hoe de tijdmeting werkt"
+    "message": "Zo werkt het"
   },
   "pc_title": {
     "message": "Activiteit"
   },
   "pc_config": {
-    "message": "Instellingen"
+    "message": "Activiteitsinstellingen"
   },
   "pc_today": {
     "message": "Vandaag"
@@ -369,13 +369,13 @@
     "message": "Gepauzeerd"
   },
   "pc_start": {
-    "message": "Starten"
+    "message": "Activiteit aanzetten"
   },
   "pc_pause": {
-    "message": "Pauzeren"
+    "message": "Activiteit pauzeren"
   },
   "pc_idle": {
-    "message": "Inactiviteit"
+    "message": "Pauzeren na {minutes} inactiviteit"
   },
   "pc_exclude": {
     "message": "Site uitsluiten"
@@ -396,13 +396,13 @@
     "message": "Geen gegevens. Bezoek een openbare site op de voorgrond."
   },
   "pc_denied": {
-    "message": "Geen toestemming. Timer uit."
+    "message": "Geen toestemming. Activiteit staat uit."
   },
   "pc_error": {
     "message": "Open een nieuw tabblad."
   },
   "pc_info": {
-    "message": "Perch leest de actieve URL en controleert focus, inactiviteit en vergrendeling. Elke minuut worden alleen openbare hostnamen, tijd op de voorgrond en bezoeken per uur lokaal opgeslagen voor 30 dagen. Geen volledige URL’s, titels of uploads. Elk aaneengesloten bezoek telt één keer. Pauzeren behoudt gegevens."
+    "message": "Telt alleen de site die je bekijkt. Pauzeert bij wisselen van app, inactiviteit of schermvergrendeling.\nMeerdere pagina’s op dezelfde site tellen als één bezoek.\nAlles blijft lokaal: alleen domeinstatistieken van de laatste 1 jaar worden bewaard."
   },
   "ac_website": {
     "message": "Officiële website"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "t.o.v."
+  },
+  "ac_hours": {
+    "message": "Per uur van de dag"
+  },
+  "pc_onboard_title": {
+    "message": "Zie waar je tijd naartoe gaat"
+  },
+  "pc_onboard_desc": {
+    "message": "Bezoeken en tijd per site of categorie."
+  },
+  "pc_onboard_note": {
+    "message": "1 jaar lokaal bewaard · Altijd te pauzeren of wissen"
+  },
+  "backupHeading": {
+    "message": "Back-up en herstel"
+  },
+  "backupTitle": {
+    "message": "Instellingen back-uppen"
+  },
+  "backupDesc": {
+    "message": "Exporteer of importeer snelkoppelingen, categorieën en indeling als JSON. Zonder geschiedenis of statistieken."
+  },
+  "exportSettings": {
+    "message": "Exporteren"
+  },
+  "importSettings": {
+    "message": "Importeren"
+  },
+  "exportDone": {
+    "message": "Instellingen geëxporteerd."
+  },
+  "importDone": {
+    "message": "Instellingen geïmporteerd."
+  },
+  "importInvalid": {
+    "message": "Ongeldig Perch-back-upbestand."
+  },
+  "themeHeading": {
+    "message": "Weergave"
+  },
+  "themeSystem": {
+    "message": "Systeem"
+  },
+  "themeLight": {
+    "message": "Licht"
+  },
+  "themeDark": {
+    "message": "Donker"
+  },
+  "ac_ins_cat": {
+    "message": "{share} van je tijd ging naar {cat}"
+  },
+  "ac_ins_split": {
+    "message": "het langst op {site1} ({time}) en het vaakst op {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "vooral op {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "het drukst rond {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — net lang genoeg voor een Ethiopische Yirgacheffe-filterkoffie om zacht warm te worden.\n{total} — net lang genoeg voor een vers geklopte kom Kyoto-matcha om zacht schuim te vormen.\n{total} — ongeveer de tijd waarin een warme Parijse ochtendcroissant zachtjes afkoelt."
+  },
+  "ac_ana_2": {
+    "message": "{total} — lang genoeg om in een sneeuwnacht boven Reykjavík een noorderlicht te zien vervagen.\n{total} — lang genoeg voor twee rustige overtochten met de Star Ferry over Victoria Harbour.\n{total} — precies genoeg voor een kalme pianosuite terwijl wolken voorbij het raam drijven."
+  },
+  "ac_ana_3": {
+    "message": "{total} — lang genoeg om op Santorini de zon langzaam in de Egeïsche Zee te zien zakken.\n{total} — precies lang genoeg voor één stille omwenteling van het ruimtestation om de aarde.\n{total} — lang genoeg om langs de boekenstalletjes aan de Seine te slenteren bij schemering."
+  },
+  "ac_ana_4": {
+    "message": "{total} — precies de tijd waarin een koningin-van-de-nacht stil bloeit onder het maanlicht.\n{total} — lang genoeg voor een volledige symfonie in de Musikverein van Wenen.\n{total} — lang genoeg om met de Eurostar onder het Kanaal door van Londen naar Parijs te reizen."
+  },
+  "ac_ana_5": {
+    "message": "{total} — lang genoeg voor een ochtendvlucht zuidwaarts, van Tokio naar Singapore.\n{total} — lang genoeg voor de Glacier Express langs de besneeuwde toppen van de Zwitserse Alpen.\n{total} — lang genoeg om in een baai op Maui het tij rustig te zien opkomen."
+  },
+  "ac_ana_6": {
+    "message": "{total} — lang genoeg om boven de wolken de Atlantische Oceaan over te steken, van Londen naar New York.\n{total} — lang genoeg voor een vijver witte lotussen om in de ochtenddauw open te bloeien.\n{total} — lang genoeg om een poolnacht lang noorderlicht te zien dansen boven Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — lang genoeg om met het ruimtestation tien stille zonsopgangen boven de aarde te zien.\n{total} — lang genoeg voor de directe vlucht van Singapore naar New York over de halve wereld.\n{total} — lang genoeg om op de evenaar de stille draaiing van de aarde te volgen."
+  },
+  "ac_ana_8": {
+    "message": "{total} — lang genoeg om de Yoshino-kersenbloesem in Kyoto volledig te zien opengaan in de lentebries.\n{total} — lang genoeg voor een klassieke nachttrein door Europa, van Parijs naar Venetië.\n{total} — lang genoeg voor de Atlantische wind om zeemist van Lissabon naar Ierland te brengen."
+  },
+  "ac_ana_9": {
+    "message": "{total} — lang genoeg voor een SpaceX-ruimtevaartuig over 384.000 km sterrenlicht naar de maan.\n{total} — lang genoeg voor een treinreis langs het Baikalmeer door Siberische berkenbossen.\n{total} — lang genoeg voor een maansikkel om zacht licht te verzamelen boven de Stille Oceaan."
+  },
+  "ac_ins_host": {
+    "message": "{time} doorgebracht op {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Laatste 6 maanden"
+  },
+  "ac_1y": {
+    "message": "Afgelopen jaar"
+  },
+  "ac_90d": {
+    "message": "Laatste 3 maanden"
+  },
+  "ac_ana_10": {
+    "message": "{total} — lang genoeg voor een nieuwe maan om rustig vol te worden.\n{total} — een zeilboot die de Atlantische Oceaan oversteekt naar de Caraïben.\n{total} — de helft van de eeuwenoude Camino de Santiago te voet afleggen."
+  },
+  "ac_ana_11": {
+    "message": "{total} — een oceaanjacht dat met de passaatwind de hele aarde rondzeilt.\n{total} — noordse sternen die met de wind naar warmere zuidelijke zeeën trekken.\n{total} — een volledige seizoenswissel, van eerste knop tot diep groen."
+  },
+  "importConfirm": {
+    "message": "Huidige snelkoppelingen, categorieën, thema en indeling vervangen door deze back-up?"
   }
 }

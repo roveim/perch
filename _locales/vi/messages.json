@@ -6,7 +6,7 @@
     "message": "Perch - Trang web quen thuộc trong thẻ mới"
   },
   "description": {
-    "message": "Perch là trang tab mới gọn gàng cho Chrome, giúp các trang bạn thường dùng luôn trong tầm tay."
+    "message": "Các trang quen thuộc, luôn trong tầm tay."
   },
   "title": {
     "message": "Tab mới"
@@ -66,7 +66,7 @@
     "message": "Thêm"
   },
   "privacy": {
-    "message": "Các phím tắt và cài đặt của bạn vẫn ở trong hồ sơ Chrome này."
+    "message": "Dữ liệu chỉ lưu trên thiết bị này"
   },
   "visits": {
     "message": "$1 lượt"
@@ -120,7 +120,7 @@
     "message": "Tùy chỉnh tab mới của bạn"
   },
   "onboardPrivacy": {
-    "message": "Perch có thể đề xuất các trang web trong lịch sử Chrome trong 30 ngày qua của bạn trên thiết bị này. Lịch sử không bao giờ được tải lên. Hoặc bắt đầu với một danh sách trống và thêm danh sách của riêng bạn."
+    "message": "Perch gợi ý trang web từ lịch sử Chrome 30 ngày qua. Mọi dữ liệu đều được xử lý trên thiết bị này."
   },
   "startAuto": {
     "message": "Dùng lịch sử duyệt web"
@@ -327,13 +327,13 @@
     "message": "Perch Hoạt động"
   },
   "pc_rules": {
-    "message": "Cách tính thời gian"
+    "message": "Cách hoạt động"
   },
   "pc_title": {
     "message": "Hoạt động"
   },
   "pc_config": {
-    "message": "Cài đặt"
+    "message": "Cài đặt Hoạt động"
   },
   "pc_today": {
     "message": "Hôm nay"
@@ -369,13 +369,13 @@
     "message": "Đã tạm dừng"
   },
   "pc_start": {
-    "message": "Bật"
+    "message": "Bật Hoạt động"
   },
   "pc_pause": {
-    "message": "Tạm dừng"
+    "message": "Tạm dừng Hoạt động"
   },
   "pc_idle": {
-    "message": "Không hoạt động"
+    "message": "Tạm dừng sau {minutes} không hoạt động"
   },
   "pc_exclude": {
     "message": "Loại trừ trang"
@@ -396,13 +396,13 @@
     "message": "Chưa có dữ liệu. Hãy mở trang công khai ở cửa sổ đang dùng."
   },
   "pc_denied": {
-    "message": "Chưa cấp quyền. Bộ đếm tắt."
+    "message": "Chưa cấp quyền. Hoạt động đang tắt."
   },
   "pc_error": {
     "message": "Hãy mở thẻ mới."
   },
   "pc_info": {
-    "message": "Perch đọc URL của thẻ đang dùng, kiểm tra tiêu điểm, trạng thái chờ và khóa màn hình. Mỗi phút chỉ lưu tên máy chủ công khai, thời gian sử dụng và lượt truy cập theo giờ trên thiết bị trong 30 ngày. Không lưu URL đầy đủ, tiêu đề hay tải lên. Mỗi lượt liên tục tính một lần. Tạm dừng giữ lại dữ liệu."
+    "message": "Chỉ tính trang bạn đang xem. Tự tạm dừng khi chuyển ứng dụng, không thao tác hoặc khóa màn hình.\nXem nhiều trang trên cùng một website chỉ tính là một lượt truy cập.\nMọi dữ liệu xử lý cục bộ: chỉ lưu thống kê theo tên miền trong 1 năm gần nhất."
   },
   "ac_website": {
     "message": "Trang web chính thức"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "so với"
+  },
+  "ac_hours": {
+    "message": "Theo giờ trong ngày"
+  },
+  "pc_onboard_title": {
+    "message": "Xem bạn dành thời gian cho trang nào"
+  },
+  "pc_onboard_desc": {
+    "message": "Lượt truy cập và thời gian theo trang hoặc danh mục."
+  },
+  "pc_onboard_note": {
+    "message": "Lưu cục bộ 1 năm · Tạm dừng hoặc xóa bất cứ lúc nào"
+  },
+  "backupHeading": {
+    "message": "Sao lưu & khôi phục"
+  },
+  "backupTitle": {
+    "message": "Sao lưu cài đặt"
+  },
+  "backupDesc": {
+    "message": "Xuất hoặc nhập lối tắt, danh mục và bố cục dạng JSON. Không bao gồm lịch sử duyệt web và thống kê."
+  },
+  "exportSettings": {
+    "message": "Xuất"
+  },
+  "importSettings": {
+    "message": "Nhập"
+  },
+  "exportDone": {
+    "message": "Đã xuất cài đặt."
+  },
+  "importDone": {
+    "message": "Đã nhập cài đặt."
+  },
+  "importInvalid": {
+    "message": "Tệp sao lưu Perch không hợp lệ."
+  },
+  "themeHeading": {
+    "message": "Giao diện"
+  },
+  "themeSystem": {
+    "message": "Hệ thống"
+  },
+  "themeLight": {
+    "message": "Sáng"
+  },
+  "themeDark": {
+    "message": "Tối"
+  },
+  "ac_ins_cat": {
+    "message": "{share} thời gian dành cho {cat}"
+  },
+  "ac_ins_split": {
+    "message": "lâu nhất ở {site1} ({time}) và mở nhiều nhất {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "chủ yếu tại {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "sôi nổi nhất khoảng {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — vừa đủ để một tách cà phê Ethiopia Yirgacheffe dịu từ nóng bỏng sang ấm nhẹ.\n{total} — vừa đủ để một bát matcha mới đánh ở Kyoto dậy lên lớp bọt mịn.\n{total} — khoảng thời gian một chiếc bánh sừng bò nóng hổi ở góc phố Paris dịu ấm."
+  },
+  "ac_ana_2": {
+    "message": "{total} — đủ để ngắm một dải cực quang bừng sáng rồi tan dần giữa đêm tuyết Reykjavík.\n{total} — đủ cho hai chuyến phà Star Ferry thong thả qua cảng Victoria trong gió tối.\n{total} — vừa đủ nghe trọn một bản độc tấu piano khi bóng mây lững lờ trôi qua ô cửa."
+  },
+  "ac_ana_3": {
+    "message": "{total} — đủ để ngồi bên vách đá Santorini ngắm hoàng hôn chìm vào biển Aegean xanh thẳm.\n{total} — vừa tròn một vòng quay lặng lẽ của trạm vũ trụ quanh Trái Đất xanh.\n{total} — đủ để dạo bước bên quầy sách cũ sông Seine khi từng ngọn đèn đường bật sáng."
+  },
+  "ac_ana_4": {
+    "message": "{total} — vừa trọn khoảnh khắc một đóa hoa quỳnh lặng lẽ nở rồi khép lại dưới ánh trăng.\n{total} — đủ để lắng nghe trọn vẹn một buổi hòa nhạc giao hưởng tại Vienna.\n{total} — đủ để đi tàu Eurostar xuyên hầm eo biển Manche, từ London tới Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — đủ cho một chuyến bay sáng xuôi về phương nam, từ Tokyo tới Singapore.\n{total} — đủ để chuyến tàu Glacier Express uốn lượn qua những đỉnh tuyết dãy Alps.\n{total} — đủ để ngồi bên vịnh Maui ngắm thủy triều chậm rãi dâng đầy."
+  },
+  "ac_ana_6": {
+    "message": "{total} — đủ để băng qua Đại Tây Dương trên tầng mây, từ London đến New York.\n{total} — đủ để cả đầm sen trắng hé mở hết cánh hoa trong sương sớm.\n{total} — đủ để thức trọn đêm cực ở Tromsø ngắm dải cực quang xanh trôi."
+  },
+  "ac_ana_7": {
+    "message": "{total} — đủ để đồng hành cùng trạm vũ trụ ngắm Trái Đất đi qua hơn mười buổi bình minh.\n{total} — đủ cho chuyến bay thẳng từ Singapore đến New York băng qua nửa địa cầu.\n{total} — đủ để đứng bên đường xích đạo, lặng lẽ cùng Trái Đất xoay gần trọn một ngày."
+  },
+  "ac_ana_8": {
+    "message": "{total} — đủ để chờ một tán anh đào Yoshino ở Kyoto bung nở trọn vẹn trong gió xuân.\n{total} — đủ cho chuyến tàu đêm cổ điển băng qua đồng cỏ châu Âu, từ Paris tới Venice.\n{total} — đủ để gió Đại Tây Dương mang sương biển từ Lisbon thổi tới bờ biển Ireland."
+  },
+  "ac_ana_9": {
+    "message": "{total} — đủ để tàu vũ trụ SpaceX rời Trái Đất, vượt 384.000 km biển sao chạm tới Mặt Trăng.\n{total} — đủ cho chuyến tàu xuyên rừng bạch dương Siberia men theo hồ Baikal.\n{total} — đủ để vầng trăng non gom đầy ánh sáng trên mặt biển Thái Bình Dương."
+  },
+  "ac_ins_host": {
+    "message": "Đã ở {site} {time} ({visits})"
+  },
+  "ac_180d": {
+    "message": "6 tháng qua"
+  },
+  "ac_1y": {
+    "message": "1 năm qua"
+  },
+  "ac_90d": {
+    "message": "3 tháng qua"
+  },
+  "ac_ana_10": {
+    "message": "{total} — đủ để vầng trăng non chậm rãi tròn đầy thành trăng rằm.\n{total} — một con thuyền buồm vượt Đại Tây Dương từ Canary tới Caribe.\n{total} — đi bộ nửa chặng đường cổ Camino de Santiago phía bắc Tây Ban Nha."
+  },
+  "ac_ana_11": {
+    "message": "{total} — du thuyền đại dương nương gió mậu dịch đi trọn một vòng Trái Đất.\n{total} — đàn nhạn biển Bắc Cực theo gió bay tới vùng biển ấm phương nam.\n{total} — trọn một nhịp chuyển mùa, từ chồi non đầu tiên đến tán lá rậm."
+  },
+  "importConfirm": {
+    "message": "Thay thế lối tắt, danh mục, giao diện và bố cục hiện tại bằng bản sao lưu này?"
   }
 }

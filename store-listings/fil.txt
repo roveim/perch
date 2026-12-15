@@ -1,0 +1,8 @@
+Mga paborito mong site, laging malapit.
+
+Ang Perch ay simpleng bagong tab ng Chrome. Ang mga site na pinakamadalas mong gamitin ay laging malapit.
+- Ayusin ang mga site ayon sa kategorya, o tingnan bilang grid.
+- Magdagdag ng site mismo, o i-on ang mga rekomendasyon ng mga madalas mong bisitahing site sa device na ito.
+- I-drag para ayusin ang pagkakasunod. Isang click lang ang paghahanap.
+- I-on ang Aktibidad para makita ang mga pagbisita at oras sa bawat site.
+- Walang account na kailangan. Nananatili sa device na ito ang history at stats mo at hindi kailanman ina-upload.

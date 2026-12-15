@@ -6,7 +6,7 @@
     "message": "Perch - Ulubione strony na nowej karcie"
   },
   "description": {
-    "message": "Perch to prosta nowa karta Chrome, która trzyma często używane strony pod ręką."
+    "message": "Znajome strony zawsze pod ręką."
   },
   "title": {
     "message": "Nowa karta"
@@ -66,7 +66,7 @@
     "message": "Dodaj"
   },
   "privacy": {
-    "message": "Twoje skróty i ustawienia pozostaną w tym profilu Chrome."
+    "message": "Dane pozostają na tym urządzeniu"
   },
   "visits": {
     "message": "Wizyty: $1"
@@ -120,7 +120,7 @@
     "message": "Dostosuj swoją nową kartę"
   },
   "onboardPrivacy": {
-    "message": "Perch może sugerować witryny z ostatnich 30 dni historii Chrome na tym urządzeniu. Historia nigdy nie jest przesyłana. Możesz też zacząć od pustej listy i dodać własną."
+    "message": "Perch proponuje strony z historii Chrome z ostatnich 30 dni. Wszystkie dane są przetwarzane na tym urządzeniu."
   },
   "startAuto": {
     "message": "Użyj historii"
@@ -327,13 +327,13 @@
     "message": "Perch Aktywność"
   },
   "pc_rules": {
-    "message": "Jak działa pomiar czasu"
+    "message": "Jak to działa"
   },
   "pc_title": {
     "message": "Aktywność"
   },
   "pc_config": {
-    "message": "Ustawienia"
+    "message": "Ustawienia Aktywności"
   },
   "pc_today": {
     "message": "Dzisiaj"
@@ -369,13 +369,13 @@
     "message": "Wstrzymano"
   },
   "pc_start": {
-    "message": "Włącz"
+    "message": "Włącz Aktywność"
   },
   "pc_pause": {
-    "message": "Wstrzymaj"
+    "message": "Wstrzymaj Aktywność"
   },
   "pc_idle": {
-    "message": "Bezczynność"
+    "message": "Pauza po {minutes} bezczynności"
   },
   "pc_exclude": {
     "message": "Wyklucz stronę"
@@ -396,13 +396,13 @@
     "message": "Brak danych. Odwiedź publiczną stronę w aktywnym oknie."
   },
   "pc_denied": {
-    "message": "Brak zgody. Licznik wyłączony."
+    "message": "Brak uprawnień. Aktywność wyłączona."
   },
   "pc_error": {
     "message": "Otwórz nową kartę."
   },
   "pc_info": {
-    "message": "Perch odczytuje aktywny URL, sprawdza aktywność okna, bezczynność i blokadę. Co minutę zapisuje lokalnie na 30 dni tylko publiczne nazwy hostów, czas i wizyty według godzin. Bez pełnych URL, tytułów i wysyłania danych. Ciągła wizyta liczy się raz. Pauza zachowuje dane."
+    "message": "Liczy tylko aktualnie przeglądany serwis. Pauzuje przy zmianie okna, bezczynności lub blokadzie ekranu.\nKilka stron w tej samej witrynie liczy się jako jedna wizyta.\nWszystko działa lokalnie: zapisywane są tylko statystyki domen z ostatnich 1 rok."
   },
   "ac_website": {
     "message": "Oficjalna strona"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "wzgl."
+  },
+  "ac_hours": {
+    "message": "Według godzin dnia"
+  },
+  "pc_onboard_title": {
+    "message": "Zobacz, na jakie strony poświęcasz czas"
+  },
+  "pc_onboard_desc": {
+    "message": "Wizyty i czas według stron lub kategorii."
+  },
+  "pc_onboard_note": {
+    "message": "Przechowywane lokalnie przez 1 rok · Wstrzymaj lub wyczyść w dowolnym momencie"
+  },
+  "backupHeading": {
+    "message": "Kopia i przywracanie"
+  },
+  "backupTitle": {
+    "message": "Kopia ustawień"
+  },
+  "backupDesc": {
+    "message": "Eksportuj lub importuj skróty, kategorie i układ jako JSON. Historia i statystyki nie są dołączane."
+  },
+  "exportSettings": {
+    "message": "Eksportuj"
+  },
+  "importSettings": {
+    "message": "Importuj"
+  },
+  "exportDone": {
+    "message": "Ustawienia wyeksportowane."
+  },
+  "importDone": {
+    "message": "Ustawienia zaimportowane."
+  },
+  "importInvalid": {
+    "message": "Nieprawidłowy plik kopii Perch."
+  },
+  "themeHeading": {
+    "message": "Wygląd"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Jasny"
+  },
+  "themeDark": {
+    "message": "Ciemny"
+  },
+  "ac_ins_cat": {
+    "message": "{share} czasu pochłonęło {cat}"
+  },
+  "ac_ins_split": {
+    "message": "najdłużej na {site1} ({time}) i najczęściej na {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "głównie na {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "najbardziej aktywnie około {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — w sam raz, by etiopska kawa przelewowa Yirgacheffe ostygła do przyjemnego ciepła.\n{total} — w sam raz, by w Kioto na świeżo ubitej matchy pojawiła się delikatna piana.\n{total} — tyle, ile na paryskim rogu stygnie ciepły poranny croissant."
+  },
+  "ac_ana_2": {
+    "message": "{total} — wystarczy, by w śnieżną noc nad Reykjavíkiem obejrzeć zorzę od rozbłysku aż po ciszę.\n{total} — wystarczy na dwa spokojne rejsy promem Star Ferry przez zatokę Wiktorii.\n{total} — w sam raz na wysłuchanie fortepianowej suity, gdy za oknem płyną chmury."
+  },
+  "ac_ana_3": {
+    "message": "{total} — wystarczy, by ze klifów Santorini patrzeć, jak zachód słońca tonie w błękicie Morza Egejskiego.\n{total} — dokładnie tyle, ile stacja kosmiczna potrzebuje na jedno ciche okrążenie Ziemi.\n{total} — wystarczy na spacer wzdłuż bukinistów nad Sekwaną, gdy zapalają się latarnie."
+  },
+  "ac_ana_4": {
+    "message": "{total} — dokładnie tyle, ile w cichej nocy pod księżycem kwitnie i zamyka się królowa jednej nocy.\n{total} — wystarczy na wysłuchanie całej symfonii w wiedeńskim Musikverein.\n{total} — wystarczy, by pociągiem Eurostar pod kanałem La Manche dotrzeć z Londynu do Paryża."
+  },
+  "ac_ana_5": {
+    "message": "{total} — wystarczy na poranny lot na południe, z Tokio prosto do Singapuru.\n{total} — wystarczy, by Ekspres Lodowcowy przemierzył ośnieżone szczyty szwajcarskich Alp.\n{total} — wystarczy, by w zatoce na Maui patrzeć, jak spokojnie podnosi się przypływ."
+  },
+  "ac_ana_6": {
+    "message": "{total} — wystarczy, by przelecieć ponad chmurami przez Atlantyk — z Londynu do Nowego Jorku.\n{total} — wystarczy, by w porannej rosie w pełni rozkwitły białe lotosy.\n{total} — wystarczy, by przez noc polarną w Tromsø podziwiać falującą zorzę."
+  },
+  "ac_ana_7": {
+    "message": "{total} — wystarczy, by wraz ze stacją kosmiczną obejrzeć dziesięć cichych wschodów słońca nad Ziemią.\n{total} — wystarczy na bezpośredni lot z Singapuru do Nowego Jorku przez pół globu.\n{total} — wystarczy, by na równiku w ciszy towarzyszyć obrotowi Ziemi."
+  },
+  "ac_ana_8": {
+    "message": "{total} — wystarczy, by wiśnie Yoshino w Kioto zdążyły w pełni rozkwitnąć na wiosennym wietrze.\n{total} — wystarczy na podróż klasycznym nocnym pociągiem z Paryża aż do Wenecji.\n{total} — wystarczy, by atlantycki wiatr zaniósł morską mgłę z Lizbony ku wybrzeżom Irlandii."
+  },
+  "ac_ana_9": {
+    "message": "{total} — wystarczy, by statek SpaceX przemierzył 384 000 km gwiezdnej przestrzeni aż na Księżyc.\n{total} — wystarczy na podróż pociągiem wzdłuż jeziora Bajkał przez syberyjskie brzozy.\n{total} — wystarczy, by cienki sierp księżyca nabrał blasku nad cichym Pacyfikiem."
+  },
+  "ac_ins_host": {
+    "message": "Spędzono {time} na {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Ostatnie 6 miesięcy"
+  },
+  "ac_1y": {
+    "message": "Ostatni rok"
+  },
+  "ac_90d": {
+    "message": "Ostatnie 3 miesiące"
+  },
+  "ac_ana_10": {
+    "message": "{total} — wystarczy, by nów spokojnie urósł aż do pełni księżyca.\n{total} — żaglowiec przemierzający Atlantyk z Wysp Kanaryjskich na Karaiby.\n{total} — przejście pieszo połowy szlaku Camino de Santiago w północnej Hiszpanii."
+  },
+  "ac_ana_11": {
+    "message": "{total} — jacht oceaniczny opływający cały glob z pasatami.\n{total} — rybitwy popielate lecące z wiatrem ku ciepłym morzom południa.\n{total} — cała zmiana pory roku, od pierwszych pąków po gęsty cień."
+  },
+  "importConfirm": {
+    "message": "Zastąpić obecne skróty, kategorie, motyw i układ tą kopią zapasową?"
   }
 }

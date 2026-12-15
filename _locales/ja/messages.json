@@ -6,7 +6,7 @@
     "message": "Perch - よく使うサイトを新しいタブに"
   },
   "description": {
-    "message": "Perch は、よく使うサイトをすぐ開けるシンプルな Chrome の新しいタブです。"
+    "message": "よく使うサイトを、すぐ手元に。"
   },
   "title": {
     "message": "新しいタブ"
@@ -66,7 +66,7 @@
     "message": "追加"
   },
   "privacy": {
-    "message": "ショートカットと設定はこの Chrome プロファイルに残ります。"
+    "message": "データはこの端末にのみ保存されます"
   },
   "visits": {
     "message": "$1 回"
@@ -120,7 +120,7 @@
     "message": "新しいタブをカスタマイズする"
   },
   "onboardPrivacy": {
-    "message": "Perch は、このデバイスでの過去 30 日間の Chrome 履歴からサイトを提案できます。履歴は決してアップロードされません。または、空のリストから始めて独自のリストを追加します。"
+    "message": "過去 30 日間の Chrome 閲覧履歴からサイトをおすすめします。データはすべて端末内で処理されます。"
   },
   "startAuto": {
     "message": "履歴からおすすめを表示"
@@ -327,13 +327,13 @@
     "message": "Perch 閲覧統計"
   },
   "pc_rules": {
-    "message": "計測のしくみ"
+    "message": "記録の仕組み"
   },
   "pc_title": {
     "message": "閲覧統計"
   },
   "pc_config": {
-    "message": "計測設定"
+    "message": "アクティビティ設定"
   },
   "pc_today": {
     "message": "今日"
@@ -369,13 +369,13 @@
     "message": "一時停止中"
   },
   "pc_start": {
-    "message": "計測を開始"
+    "message": "アクティビティをオン"
   },
   "pc_pause": {
-    "message": "一時停止"
+    "message": "アクティビティを一時停止"
   },
   "pc_idle": {
-    "message": "無操作で停止"
+    "message": "無操作 {minutes} で停止"
   },
   "pc_exclude": {
     "message": "サイトを除外"
@@ -396,13 +396,13 @@
     "message": "データがありません。公開サイトを前面で開いてください。"
   },
   "pc_denied": {
-    "message": "権限がないため計測できません。"
+    "message": "権限が許可されませんでした。記録はオフです。"
   },
   "pc_error": {
     "message": "新しいタブを開き直してください。"
   },
   "pc_info": {
-    "message": "Perch はアクティブなタブの URL を読み取り、フォーカス、無操作、ロックを検出します。毎分保存し、公開ホスト名と前面での滞在時間、訪問数のみを時間別に端末内で30日間保持します。完全な URL やタイトルは保存せず、送信もしません。連続した滞在は1回です。一時停止してもデータは残ります。"
+    "message": "閲覧中のサイトのみ記録します。アプリ切り替え・無操作・画面ロック時は自動で一時停止します。\n同じサイト内の連続移動は 1 回の訪問として数えます。\nデータはすべて端末内で処理され、過去 1 年間のドメイン統計のみ保存します。"
   },
   "ac_website": {
     "message": "公式サイト"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "比較"
+  },
+  "ac_hours": {
+    "message": "時間帯別の分布"
+  },
+  "pc_onboard_title": {
+    "message": "どのサイトに時間を使っているか一目で"
+  },
+  "pc_onboard_desc": {
+    "message": "サイト別・カテゴリ別の訪問回数と滞在時間を記録します。"
+  },
+  "pc_onboard_note": {
+    "message": "端末に 1 年間保存 · いつでも一時停止・消去可能"
+  },
+  "backupHeading": {
+    "message": "バックアップと復元"
+  },
+  "backupTitle": {
+    "message": "設定のバックアップ"
+  },
+  "backupDesc": {
+    "message": "ショートカット、カテゴリ、レイアウトを JSON で書き出し・読み込みできます。閲覧履歴や統計は含まれません。"
+  },
+  "exportSettings": {
+    "message": "書き出し"
+  },
+  "importSettings": {
+    "message": "読み込み"
+  },
+  "exportDone": {
+    "message": "設定を書き出しました。"
+  },
+  "importDone": {
+    "message": "設定を読み込みました。"
+  },
+  "importInvalid": {
+    "message": "無効な Perch バックアップファイルです。"
+  },
+  "themeHeading": {
+    "message": "外観"
+  },
+  "themeSystem": {
+    "message": "システム"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "ac_ins_cat": {
+    "message": "{cat}が時間の {share} を占め"
+  },
+  "ac_ins_split": {
+    "message": "最も長く過ごしたのは {site1}（{time}）、最もよく開いたのは {site2}（{visits}）"
+  },
+  "ac_ins_same": {
+    "message": "中心は {site}（{time}・{visits}）"
+  },
+  "ac_ins_peak": {
+    "message": "{hour} ごろがもっとも活発です。"
+  },
+  "ac_ana_1": {
+    "message": "{total} — イルガチェフェの手淹れコーヒーが飲み頃に冷めるほど。\n{total} — 京都の路地で点てた抹茶に細かな泡が立つほど。\n{total} — パリの朝のクロワッサンがほんのり冷めるほど。"
+  },
+  "ac_ana_2": {
+    "message": "{total} — レイキャビクの雪夜にオーロラを見届けるほど。\n{total} — スターフェリーで維港の夜風をゆったり往復するほど。\n{total} — 窓辺の雲影を眺めながらピアノ曲を一枚聴くほど。"
+  },
+  "ac_ana_3": {
+    "message": "{total} — サントリーニの夕陽がエーゲ海に溶けるほど。\n{total} — 国際宇宙ステーションが地球を一周するほど。\n{total} — セーヌ川沿いを歩き、街灯が灯るのを待つほど。"
+  },
+  "ac_ana_4": {
+    "message": "{total} — 月下美人が深夜にそっと咲いて閉じるひととき。\n{total} — ウィーン楽友協会で交響曲を一公演聴くほど。\n{total} — ユーロスターで海峡を抜けロンドンからパリへ着くほど。"
+  },
+  "ac_ana_5": {
+    "message": "{total} — 東京からシンガポールへ朝の便で南へ飛ぶほど。\n{total} — スイスの氷河急行でアルプスの雪山を越えるほど。\n{total} — マウイ島の入り江で潮がゆっくり満ちるのを眺めるほど。"
+  },
+  "ac_ana_6": {
+    "message": "{total} — ロンドンから大西洋を越えニューヨークへ飛ぶほど。\n{total} — 朝露の白蓮が花びらをすべて開くほど。\n{total} — トロムソの極夜に揺らめくオーロラを見上げるほど。"
+  },
+  "ac_ana_7": {
+    "message": "{total} — 宇宙ステーションから地球の日の出を十回見るほど。\n{total} — シンガポールからニューヨークへの直行便ほど。\n{total} — 赤道の上に立ち、地球の静かな自転に寄り添うほど。"
+  },
+  "ac_ana_8": {
+    "message": "{total} — 京都のソメイヨシノが春風に満開になるほど。\n{total} — 夜行列車でパリからヴェネツィアへ揺られるほど。\n{total} — 大西洋の風がリスボンからアイルランドへ海霧を運ぶほど。"
+  },
+  "ac_ana_9": {
+    "message": "{total} — SpaceXの宇宙船が星海を越えて月へ届くほど。\n{total} — シベリア鉄道で白樺林とバイカル湖畔を走るほど。\n{total} — 静かな太平洋の上で三日月が光を湛えるほど。"
+  },
+  "ac_ins_host": {
+    "message": "{site} で {time}（{visits}）を過ごし"
+  },
+  "ac_180d": {
+    "message": "過去 6 か月"
+  },
+  "ac_1y": {
+    "message": "過去 1 年"
+  },
+  "ac_90d": {
+    "message": "過去 3 か月"
+  },
+  "ac_ana_10": {
+    "message": "{total} — 新月がゆっくりと満月に満ちてゆくほどの時間。\n{total} — 帆船が貿易風に乗り、大西洋を渡り切るほどの時間。\n{total} — スペイン北部の巡礼路を半ばまで歩き抜くほどの時間。"
+  },
+  "ac_ana_11": {
+    "message": "{total} — 外洋ヨットが貿易風に乗り、地球を一周し終えるほどの時間。\n{total} — キョクアジサシが風に乗って南の海へ渡り切るほどの時間。\n{total} — 季節がひとめぐりし、新芽が深い緑に変わるほどの時間。"
+  },
+  "importConfirm": {
+    "message": "現在のショートカット、カテゴリ、テーマ、レイアウトをこのバックアップで置き換えますか？"
   }
 }

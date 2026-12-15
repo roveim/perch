@@ -3,10 +3,10 @@
     "message": "it"
   },
   "extName": {
-    "message": "Perch - I tuoi siti preferiti in una nuova scheda"
+    "message": "Perch - Nuova scheda per i tuoi siti"
   },
   "description": {
-    "message": "Perch è una nuova scheda essenziale per Chrome che tiene i tuoi siti a portata di mano."
+    "message": "I tuoi siti abituali, sempre a portata."
   },
   "title": {
     "message": "Nuova scheda"
@@ -66,7 +66,7 @@
     "message": "Aggiungi"
   },
   "privacy": {
-    "message": "Le scorciatoie e le impostazioni rimangono in questo profilo Chrome."
+    "message": "I dati restano su questo dispositivo"
   },
   "visits": {
     "message": "$1 visite"
@@ -120,7 +120,7 @@
     "message": "Personalizza la tua nuova scheda"
   },
   "onboardPrivacy": {
-    "message": "Perch può suggerirti i siti degli ultimi 30 giorni di cronologia di Chrome su questo dispositivo. La cronologia non viene mai caricata. Oppure inizia con un elenco vuoto e aggiungi il tuo."
+    "message": "Perch suggerisce siti dalla cronologia di Chrome degli ultimi 30 giorni. Tutti i dati restano su questo dispositivo."
   },
   "startAuto": {
     "message": "Usa la cronologia"
@@ -327,13 +327,13 @@
     "message": "Perch Attività"
   },
   "pc_rules": {
-    "message": "Come viene misurato il tempo"
+    "message": "Come funziona"
   },
   "pc_title": {
     "message": "Attività"
   },
   "pc_config": {
-    "message": "Impostazioni"
+    "message": "Impostazioni Attività"
   },
   "pc_today": {
     "message": "Oggi"
@@ -369,13 +369,13 @@
     "message": "In pausa"
   },
   "pc_start": {
-    "message": "Attiva"
+    "message": "Attiva Attività"
   },
   "pc_pause": {
-    "message": "Pausa"
+    "message": "Metti in pausa"
   },
   "pc_idle": {
-    "message": "Inattività"
+    "message": "Pausa dopo {minutes} di inattività"
   },
   "pc_exclude": {
     "message": "Escludi sito"
@@ -396,13 +396,13 @@
     "message": "Nessun dato. Visita un sito pubblico in primo piano."
   },
   "pc_denied": {
-    "message": "Permessi negati. Timer spento."
+    "message": "Permessi non concessi. Attività disattivata."
   },
   "pc_error": {
     "message": "Apri una nuova scheda."
   },
   "pc_info": {
-    "message": "Perch legge l’URL attivo e verifica focus, inattività e blocco. Salva ogni minuto in locale per 30 giorni solo host pubblici, tempo in primo piano e visite per ora. Nessun URL completo, titolo o invio. Una permanenza continua vale una visita. La pausa conserva i dati."
+    "message": "Conta solo il sito che stai guardando. Si mette in pausa cambiando app, inattivo o a schermo bloccato.\nPiù pagine sullo stesso sito contano come una sola visita.\nTutto resta in locale: conserva solo statistiche per dominio degli ultimi 1 anno."
   },
   "ac_website": {
     "message": "Sito ufficiale"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "vs"
+  },
+  "ac_hours": {
+    "message": "Per ora del giorno"
+  },
+  "pc_onboard_title": {
+    "message": "Scopri dove passi il tuo tempo"
+  },
+  "pc_onboard_desc": {
+    "message": "Visite e tempo per sito o categoria."
+  },
+  "pc_onboard_note": {
+    "message": "Salvato in locale per 1 anno · Metti in pausa o cancella quando vuoi"
+  },
+  "backupHeading": {
+    "message": "Backup e ripristino"
+  },
+  "backupTitle": {
+    "message": "Backup impostazioni"
+  },
+  "backupDesc": {
+    "message": "Esporta o importa scorciatoie, categorie e layout in JSON. Cronologia e statistiche non sono incluse."
+  },
+  "exportSettings": {
+    "message": "Esporta"
+  },
+  "importSettings": {
+    "message": "Importa"
+  },
+  "exportDone": {
+    "message": "Impostazioni esportate."
+  },
+  "importDone": {
+    "message": "Impostazioni importate."
+  },
+  "importInvalid": {
+    "message": "File di backup Perch non valido."
+  },
+  "themeHeading": {
+    "message": "Aspetto"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Chiaro"
+  },
+  "themeDark": {
+    "message": "Scuro"
+  },
+  "ac_ins_cat": {
+    "message": "Il {share} del tuo tempo è andato a {cat}"
+  },
+  "ac_ins_split": {
+    "message": "più a lungo su {site1} ({time}) e più spesso su {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "soprattutto su {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "più attivo intorno alle {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — giusto il tempo che un caffè filtro Yirgacheffe etiope si intiepidisca piano.\n{total} — giusto il tempo che una tazza di matcha a Kyoto si copra di schiuma sottile.\n{total} — il tempo che un croissant appena sfornato a Parigi si intiepidisca piano."
+  },
+  "ac_ana_2": {
+    "message": "{total} — abbastanza per guardare un’aurora accendersi e svanire nella notte di Reykjavík.\n{total} — abbastanza per due calme traversate di Victoria Harbour sullo Star Ferry.\n{total} — abbastanza per ascoltare una suite al pianoforte mentre le nuvole scorrono fuori."
+  },
+  "ac_ana_3": {
+    "message": "{total} — abbastanza per vedere un tramonto di Santorini sciogliersi lento nel blu dell’Egeo.\n{total} — il tempo esatto di un’orbita silenziosa della stazione spaziale attorno alla Terra.\n{total} — abbastanza per passeggiare lungo la Senna mentre si accendono i lampioni."
+  },
+  "ac_ana_4": {
+    "message": "{total} — lo spazio silenzioso in cui una regina della notte sboccia e si richiude sotto la luna.\n{total} — abbastanza per una sinfonia intera al Musikverein di Vienna.\n{total} — abbastanza per scivolare sull’Eurostar sotto la Manica, da Londra a Parigi."
+  },
+  "ac_ana_5": {
+    "message": "{total} — abbastanza per un volo mattutino da Tokyo verso sud, fino a Singapore.\n{total} — abbastanza perché il Glacier Express attraversi le vette innevate delle Alpi.\n{total} — abbastanza per vedere la marea salire piano in una baia di Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — abbastanza per attraversare l’Atlantico sopra le nuvole, da Londra a New York.\n{total} — abbastanza perché uno stagno di loti bianchi si schiuda nella rugiada del mattino.\n{total} — abbastanza per vegliare un’intera notte polare di aurore a Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — abbastanza per seguire la stazione spaziale attraverso dieci albe silenziose sulla Terra.\n{total} — abbastanza per il volo diretto Singapore–New York, attraverso mezzo mondo.\n{total} — abbastanza per sostare sull’equatore seguendo la quieta rotazione della Terra."
+  },
+  "ac_ana_8": {
+    "message": "{total} — abbastanza per veder sbocciare del tutto i ciliegi Yoshino di Kyoto nella brezza di primavera.\n{total} — abbastanza per un classico treno notturno dall’alba di Parigi fino a Venezia.\n{total} — abbastanza perché il vento atlantico porti la brezza da Lisbona all’Irlanda."
+  },
+  "ac_ana_9": {
+    "message": "{total} — abbastanza perché una navicella SpaceX attraversi 384.000 km di stelle fino alla Luna.\n{total} — abbastanza per costeggiare in treno le betulle siberiane e il lago Bajkal.\n{total} — abbastanza perché una falce di luna raccolga luce sul Pacifico silenzioso."
+  },
+  "ac_ins_host": {
+    "message": "Hai trascorso {time} su {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Ultimi 6 mesi"
+  },
+  "ac_1y": {
+    "message": "Ultimo anno"
+  },
+  "ac_90d": {
+    "message": "Ultimi 3 mesi"
+  },
+  "ac_ana_10": {
+    "message": "{total} — abbastanza perché una luna nuova cresca piano fino a farsi piena.\n{total} — una barca a vela che attraversa l’Atlantico dalle Canarie ai Caraibi.\n{total} — percorrere a piedi metà del Cammino di Santiago nel nord della Spagna."
+  },
+  "ac_ana_11": {
+    "message": "{total} — uno yacht oceanico che compie un giro completo del mondo con gli alisei.\n{total} — sterne artiche che volano col vento verso i mari caldi del sud.\n{total} — un intero cambio di stagione, dai primi germogli all’ombra piena."
+  },
+  "importConfirm": {
+    "message": "Sostituire scorciatoie, categorie, tema e layout attuali con questo backup?"
   }
 }

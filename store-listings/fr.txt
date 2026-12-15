@@ -1,8 +1,8 @@
-Un nouvel onglet pour vos sites familiers.
+Tes sites habituels, toujours à portée de main.
 
-Perch est un nouvel onglet Chrome épuré qui garde vos sites habituels à portée de main.
-
-• Organisez vos sites par catégorie ou affichez-les en grille.
-• Ajoutez vos sites ou activez les suggestions locales des sites souvent visités.
-• Faites glisser pour réorganiser. Lancez une recherche en un clic.
-• Les statistiques sont désactivées par défaut. Si vous les activez, Perch lit l’adresse de l’onglet actif et détecte les périodes d’inactivité pour afficher le temps passé et les visites par site ou catégorie. Les totaux horaires par domaine restent sur cet appareil pendant 30 jours.
+Perch est un nouvel onglet Chrome simple qui garde tes sites préférés tout près.
+- Range tes sites par catégorie, ou affiche-les en grille.
+- Ajoute tes sites toi-même, ou active les suggestions de tes sites fréquents sur cet appareil.
+- Glisse pour changer l'ordre. La recherche est à un clic.
+- Active Activité pour voir tes visites et le temps passé sur chaque site.
+- Sans compte. Votre historique et vos statistiques restent sur cet appareil et ne sont jamais envoyés.

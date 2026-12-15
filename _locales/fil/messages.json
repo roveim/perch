@@ -1,0 +1,569 @@
+{
+  "languageTag": {
+    "message": "fil"
+  },
+  "extName": {
+    "message": "Perch - Mga paboritong site sa bagong tab"
+  },
+  "description": {
+    "message": "Bagong tab para sa mga pamilyar na lugar."
+  },
+  "title": {
+    "message": "Bagong Tab"
+  },
+  "searchWeb": {
+    "message": "Maghanap sa web"
+  },
+  "searchPlaceholder": {
+    "message": "Maghanap sa web"
+  },
+  "search": {
+    "message": "Maghanap"
+  },
+  "engine": {
+    "message": "Search engine"
+  },
+  "follow": {
+    "message": "Maghanap"
+  },
+  "baidu": {
+    "message": "Baidu"
+  },
+  "popular": {
+    "message": "Mga madalas bisitahing site"
+  },
+  "shortcuts": {
+    "message": "Mga shortcut"
+  },
+  "settings": {
+    "message": "Pamahalaan ang mga site"
+  },
+  "close": {
+    "message": "Isara"
+  },
+  "engineHint": {
+    "message": "Gagamitin ang default ng Chrome maliban kung pumili ka ng iba para sa paghahanap na ito."
+  },
+  "manage": {
+    "message": "Pamahalaan ang mga site"
+  },
+  "tabSites": {
+    "message": "Mga Site"
+  },
+  "tabLayout": {
+    "message": "Layout at Mga Kategorya"
+  },
+  "siteName": {
+    "message": "Pangalan"
+  },
+  "nameHint": {
+    "message": "Opsyonal"
+  },
+  "siteUrl": {
+    "message": "URL"
+  },
+  "add": {
+    "message": "Idagdag"
+  },
+  "privacy": {
+    "message": "Nananatili ang data sa device na ito"
+  },
+  "visits": {
+    "message": "$1 pagbisita"
+  },
+  "visit": {
+    "message": "$1 pagbisita"
+  },
+  "empty": {
+    "message": "Wala pang shortcut. Buksan ang Pamahalaan ang mga site para magdagdag."
+  },
+  "emptyCategory": {
+    "message": "Wala pang site sa kategoryang ito. Ayusin ang mga kategorya sa Pamahalaan ang mga site."
+  },
+  "period": {
+    "message": "Huling 30 araw"
+  },
+  "reading": {
+    "message": "Ina-update ang mga shortcut…"
+  },
+  "stale": {
+    "message": "Ipinapakita ang nakaraang resulta"
+  },
+  "noHistory": {
+    "message": "Hindi ma-update ang mga shortcut"
+  },
+  "delete": {
+    "message": "Alisin"
+  },
+  "deleteSite": {
+    "message": "Alisin ang $1"
+  },
+  "notSaved": {
+    "message": "Hindi ma-save ang mga pagbabago."
+  },
+  "added": {
+    "message": "Naidagdag ang $1."
+  },
+  "invalidUrl": {
+    "message": "Maglagay ng wastong HTTP o HTTPS URL na walang username o password."
+  },
+  "duplicateUrl": {
+    "message": "Nasa listahan mo na ang URL na ito."
+  },
+  "duplicateDomain": {
+    "message": "May shortcut na ang domain na ito."
+  },
+  "searchError": {
+    "message": "Hindi masimulan ang paghahanap. Subukan ulit o gamitin ang address bar ng Chrome."
+  },
+  "onboardTitle": {
+    "message": "Gawing iyo ang bagong tab na ito"
+  },
+  "onboardPrivacy": {
+    "message": "Nagmumungkahi ang Perch ng mga site mula sa huling 30 araw ng Chrome history. Nananatili sa device na ito ang lahat ng data."
+  },
+  "startAuto": {
+    "message": "Magrekomenda mula sa device na ito"
+  },
+  "startManual": {
+    "message": "Magsimula nang mano-mano"
+  },
+  "autoRecommend": {
+    "message": "Mga lokal na rekomendasyon"
+  },
+  "autoRecommendDesc": {
+    "message": "Magmungkahi ng mga pampublikong site na madalas bisitahin mula sa lokal na history mo sa huling 30 araw"
+  },
+  "autoEnabled": {
+    "message": "Na-enable ang mga lokal na rekomendasyon."
+  },
+  "autoDisabled": {
+    "message": "Lumipat sa manual na mode."
+  },
+  "pin": {
+    "message": "I-pin"
+  },
+  "pinSite": {
+    "message": "I-pin ang $1"
+  },
+  "pinned": {
+    "message": "Na-pin ang $1."
+  },
+  "autoEmpty": {
+    "message": "Wala pang mungkahi. Maaari kang magdagdag ng site sa Pamahalaan ang mga site."
+  },
+  "resetOrder": {
+    "message": "Ibalik ang ayos"
+  },
+  "shownSites": {
+    "message": "Mga na-save at nakikitang site"
+  },
+  "homeDisplay": {
+    "message": "Display sa home"
+  },
+  "layoutHeading": {
+    "message": "Layout"
+  },
+  "layoutDesc": {
+    "message": "Ipakita ang mga site na naka-grupo ayon sa kategorya o sa flat na grid"
+  },
+  "maxRows": {
+    "message": "Pinakamaraming row"
+  },
+  "noRowLimit": {
+    "message": "Walang limitasyon"
+  },
+  "layoutGrouped": {
+    "message": "Naka-grupo"
+  },
+  "layoutFlat": {
+    "message": "Grid"
+  },
+  "layoutChangedGrouped": {
+    "message": "Lumipat sa naka-grupong layout."
+  },
+  "layoutChangedFlat": {
+    "message": "Lumipat sa flat na grid."
+  },
+  "showFilters": {
+    "message": "Category bar sa ibaba"
+  },
+  "showFiltersDesc": {
+    "message": "Ipakita ang mga pill ng filter ng kategorya sa ilalim ng mga shortcut"
+  },
+  "filtersShown": {
+    "message": "Ipinakita ang category bar."
+  },
+  "filtersHidden": {
+    "message": "Itinago ang category bar."
+  },
+  "searchSection": {
+    "message": "Paghahanap"
+  },
+  "searchEngineTitle": {
+    "message": "Engine para sa susunod na paghahanap"
+  },
+  "editCategories": {
+    "message": "Mga Kategorya"
+  },
+  "categoryName": {
+    "message": "Pangalan ng bagong kategorya"
+  },
+  "categoryTip": {
+    "message": "I-click ang pangalan para palitan, i-drag ang mga pill para ayusin ang mga row. Nananatiling nakatago ang mga walang lamang kategorya."
+  },
+  "categoryExists": {
+    "message": "Mayroon nang kategoryang “$1”."
+  },
+  "categoryAdded": {
+    "message": "Naidagdag ang kategoryang “$1”."
+  },
+  "categoryRenamed": {
+    "message": "Pinalitan ang pangalan ng kategorya sa “$1”."
+  },
+  "categoryDeleted": {
+    "message": "Nabura ang kategoryang “$1”."
+  },
+  "categoryOrderUpdated": {
+    "message": "Na-update ang ayos ng mga kategorya."
+  },
+  "siteCategoryUpdated": {
+    "message": "Inilipat ang $1 sa “$2”."
+  },
+  "uncategorized": {
+    "message": "Walang kategorya"
+  },
+  "saveCategory": {
+    "message": "I-save"
+  },
+  "cancel": {
+    "message": "Kanselahin"
+  },
+  "deleteCategory": {
+    "message": "Burahin ang kategoryang $1"
+  },
+  "editCategory": {
+    "message": "Palitan ang pangalan ng kategoryang $1"
+  },
+  "cat_all": {
+    "message": "Lahat"
+  },
+  "cat_ai": {
+    "message": "AI"
+  },
+  "cat_work": {
+    "message": "Trabaho"
+  },
+  "cat_design": {
+    "message": "Disenyo"
+  },
+  "cat_dev": {
+    "message": "Dev"
+  },
+  "cat_search": {
+    "message": "Paghahanap"
+  },
+  "cat_media": {
+    "message": "Media"
+  },
+  "cat_learn": {
+    "message": "Pag-aaral"
+  },
+  "cat_tool": {
+    "message": "Mga Tool"
+  },
+  "cat_shop": {
+    "message": "Pamimili"
+  },
+  "cat_other": {
+    "message": "Iba pa"
+  },
+  "categoryFor": {
+    "message": "Kategorya para sa $1"
+  },
+  "moreFor": {
+    "message": "Higit pang aksyon para sa $1"
+  },
+  "editShortcut": {
+    "message": "I-edit ang shortcut"
+  },
+  "layoutCategory": {
+    "message": "Kategorya"
+  },
+  "dismissToday": {
+    "message": "Itago ngayong araw"
+  },
+  "removeAndIgnore": {
+    "message": "Alisin (huwag nang imungkahi)"
+  },
+  "removedNotice": {
+    "message": "Naalis ang $1."
+  },
+  "blockedNotice": {
+    "message": "Hindi na imumungkahi ang $1."
+  },
+  "undo": {
+    "message": "I-undo"
+  },
+  "undoDone": {
+    "message": "Na-undo ang pagbabago."
+  },
+  "ignoredSites": {
+    "message": "Mga binalewalang site"
+  },
+  "ignoredCount": {
+    "message": "$1 · I-click para palawakin"
+  },
+  "restoreOne": {
+    "message": "Ibalik"
+  },
+  "restoreDomain": {
+    "message": "Ibalik ang $1"
+  },
+  "restoredDomain": {
+    "message": "Naibalik ang $1."
+  },
+  "pc_panel_title": {
+    "message": "Aktibidad ng Perch"
+  },
+  "pc_rules": {
+    "message": "Paano ito gumagana"
+  },
+  "pc_title": {
+    "message": "Aktibidad"
+  },
+  "pc_config": {
+    "message": "Mga setting ng Aktibidad"
+  },
+  "pc_today": {
+    "message": "Ngayon"
+  },
+  "pc_week": {
+    "message": "Huling 7 araw"
+  },
+  "pc_time": {
+    "message": "Oras"
+  },
+  "pc_avg": {
+    "message": "Average bawat araw"
+  },
+  "pc_visits": {
+    "message": "Mga pagbisita"
+  },
+  "pc_sites": {
+    "message": "Mga Site"
+  },
+  "pc_cats": {
+    "message": "Mga Kategorya"
+  },
+  "pc_more": {
+    "message": "Ipakita lahat"
+  },
+  "pc_less": {
+    "message": "Mas kaunti"
+  },
+  "pc_local": {
+    "message": "Sa device na ito lang"
+  },
+  "pc_paused": {
+    "message": "Naka-pause ang timer"
+  },
+  "pc_start": {
+    "message": "I-on ang Aktibidad"
+  },
+  "pc_pause": {
+    "message": "I-pause ang Aktibidad"
+  },
+  "pc_idle": {
+    "message": "I-pause pagkatapos ng {minutes} na walang aktibidad"
+  },
+  "pc_exclude": {
+    "message": "Ibukod ang site"
+  },
+  "pc_forget": {
+    "message": "Ibukod ang domain na ito at ang mga subdomain nito at burahin ang kanilang statistics?"
+  },
+  "pc_clear": {
+    "message": "Burahin ang statistics"
+  },
+  "pc_confirm": {
+    "message": "Burahin lahat ng statistics? Mananatili ang mga shortcut at history ng Chrome."
+  },
+  "pc_since": {
+    "message": "Nagta-track mula"
+  },
+  "pc_empty": {
+    "message": "Walang data. Bumisita sa pampublikong site sa foreground at bumalik."
+  },
+  "pc_denied": {
+    "message": "Hindi ibinigay ang pahintulot. Naka-off ang Aktibidad."
+  },
+  "pc_error": {
+    "message": "Hindi ma-update ang statistics. Buksan ulit ang bagong tab."
+  },
+  "pc_info": {
+    "message": "Ang site lang na tinitingnan mo ang tina-track. Humihinto ang pag-track kapag lumipat ka ng app, naging idle, o ni-lock ang screen.\nAng pagbisita sa maraming page sa parehong site ay binibilang bilang isang pagbisita.\nLahat ng data ay pinoproseso nang lokal. Statistics lang sa antas ng domain mula sa huling 1 taon ang itinatago. Hindi nire-record ang mga indibidwal na page."
+  },
+  "ac_website": {
+    "message": "Opisyal na website"
+  },
+  "ac_open": {
+    "message": "Buong ulat"
+  },
+  "ac_csv": {
+    "message": "I-export ang CSV"
+  },
+  "ac_date": {
+    "message": "Petsa"
+  },
+  "ac_dates": {
+    "message": "Higit pang petsa"
+  },
+  "ac_from": {
+    "message": "Petsa ng simula"
+  },
+  "ac_to": {
+    "message": "Petsa ng pagtatapos"
+  },
+  "ac_apply": {
+    "message": "Ilapat"
+  },
+  "ac_trend": {
+    "message": "Mga trend ng pag-browse"
+  },
+  "ac_yesterday": {
+    "message": "Kahapon"
+  },
+  "ac_week": {
+    "message": "Ngayong linggo"
+  },
+  "ac_last": {
+    "message": "Nakaraang linggo"
+  },
+  "ac_month": {
+    "message": "Ngayong buwan"
+  },
+  "ac_all": {
+    "message": "Lahat ng available na data"
+  },
+  "ac_custom": {
+    "message": "Mga custom na petsa"
+  },
+  "ac_warning": {
+    "message": "I-export ang mga domain, kategorya, petsa, pagbisita at oras sa seleksyong ito? Hindi naka-encrypt ang CSV file. Panatilihin itong pribado."
+  },
+  "ac_partial": {
+    "message": "Mga available na petsa lang"
+  },
+  "ac_vs": {
+    "message": "vs."
+  },
+  "ac_hours": {
+    "message": "Ayon sa oras ng araw"
+  },
+  "pc_onboard_title": {
+    "message": "Tingnan kung saan napupunta ang oras mo"
+  },
+  "pc_onboard_desc": {
+    "message": "Mga bisita at oras ayon sa site o kategorya."
+  },
+  "pc_onboard_note": {
+    "message": "Naka-save nang lokal sa loob ng 1 taon · I-pause o burahin anumang oras"
+  },
+  "backupHeading": {
+    "message": "Backup at ibalik"
+  },
+  "backupTitle": {
+    "message": "Backup ng mga setting"
+  },
+  "backupDesc": {
+    "message": "I-export o i-import ang mga shortcut, kategorya, at layout bilang JSON. Hindi kasama ang history at stats."
+  },
+  "exportSettings": {
+    "message": "I-export"
+  },
+  "importSettings": {
+    "message": "I-import"
+  },
+  "exportDone": {
+    "message": "Na-export na ang mga setting."
+  },
+  "importDone": {
+    "message": "Na-import na ang mga setting."
+  },
+  "importInvalid": {
+    "message": "Hindi wastong Perch backup file."
+  },
+  "themeHeading": {
+    "message": "Hitsura"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Maliwanag"
+  },
+  "themeDark": {
+    "message": "Madilim"
+  },
+  "ac_ins_cat": {
+    "message": "{share} ng oras mo ay napunta sa {cat}"
+  },
+  "ac_ins_split": {
+    "message": "pinakamatagal sa {site1} ({time}) at pinakamadalas sa {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "madalas sa {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "pinakaabala bandang {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — sapat lang para unti-unting maging maligamgam ang isang tasang Ethiopian Yirgacheffe pour-over.\n{total} — sapat lang para magkabula nang pino ang bagong bating matcha sa Kyoto.\n{total} — halos katumbas ng marahang paglamig ng mainit na croissant sa umaga sa Paris."
+  },
+  "ac_ana_2": {
+    "message": "{total} — sapat para mapanood ang aurora na sumayaw at maglaho sa gabing may niyebe sa Reykjavík.\n{total} — sapat para sa dalawang banayad na tawid sa Victoria Harbour sakay ng Star Ferry.\n{total} — sapat para pakinggan ang isang tahimik na piyesa sa piyano habang dumaraan ang ulap."
+  },
+  "ac_ana_3": {
+    "message": "{total} — sapat para pagmasdan ang paglubog ng araw sa Santorini patungo sa asul na Dagat Aegean.\n{total} — eksaktong oras para makagawa ng isang tahimik na ikot ang space station sa Daigdig.\n{total} — sapat para maglakad sa tabi ng Seine habang isa-isang sumisindi ang mga ilaw."
+  },
+  "ac_ana_4": {
+    "message": "{total} — eksaktong oras ng tahimik na pamumukadkad at pagsasara ng dama de noche sa ilalim ng buwan.\n{total} — sapat para mapakinggan ang isang buong simponya sa Musikverein ng Vienna.\n{total} — sapat para sumakay ng Eurostar sa ilalim ng English Channel, mula London hanggang Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — sapat para sa isang pang-umagang lipad patimog, mula Tokyo patungong Singapore.\n{total} — sapat para dumaan ang Glacier Express sa mga bundok na may niyebe sa Swiss Alps.\n{total} — sapat para panoorin ang marahang pagtaas ng tubig sa isang tahimik na look sa Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — sapat para tawirin ang Atlantiko sa ibabaw ng mga ulap, mula London patungong New York.\n{total} — sapat para bumukadkad nang buo ang mga puting lotus sa hamog ng umaga.\n{total} — sapat para panoorin ang berdeng aurora sa buong polar night ng Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — sapat para sabayan ang space station sa sampung tahimik na pagsikat ng araw sa Daigdig.\n{total} — sapat para sa direktang lipad mula Singapore patungong New York sa kabilang panig ng mundo.\n{total} — sapat para samahan ang tahimik na pag-ikot ng Daigdig sa ekwador."
+  },
+  "ac_ana_8": {
+    "message": "{total} — sapat para masaksihan ang buong pamumukadkad ng Yoshino cherry blossoms sa Kyoto.\n{total} — sapat para sa klasikong biyahe ng tren sa gabi mula Paris patungong Venice.\n{total} — sapat para dalhin ng hangin ng Atlantiko ang hamog mula Lisbon hanggang Ireland."
+  },
+  "ac_ana_9": {
+    "message": "{total} — sapat para tahakin ng SpaceX spacecraft ang 384,000 km ng mga bituin patungong Buwan.\n{total} — sapat para sa biyahe ng tren sa tabi ng Lake Baikal sa gitna ng kagubatan ng Siberia.\n{total} — sapat para makaipon ng liwanag ang bagong buwan sa ibabaw ng tahimik na Pasipiko."
+  },
+  "ac_ins_host": {
+    "message": "Naglaan ng {time} sa {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Huling 6 na buwan"
+  },
+  "ac_1y": {
+    "message": "Nakaraang taon"
+  },
+  "ac_90d": {
+    "message": "Huling 3 buwan"
+  },
+  "ac_ana_10": {
+    "message": "{total} — sapat para unti-unting maging kabilugan ang bagong buwan.\n{total} — isang bangkang may layag na tumatawid ng Atlantiko patungong Caribbean.\n{total} — paglalakad sa kalahati ng sinaunang Camino de Santiago sa Espanya."
+  },
+  "ac_ana_11": {
+    "message": "{total} — isang yate sa karagatan na umiikot sa buong Daigdig kasama ng hangin.\n{total} — mga Arctic tern na sumasabay sa hangin patungong mainit na katimugan.\n{total} — isang buong pagpapalit ng panahon, mula unang usbong hanggang malabay na lilim."
+  },
+  "importConfirm": {
+    "message": "Palitan ang kasalukuyang mga shortcut, kategorya, tema, at layout gamit ang backup na ito?"
+  }
+}

@@ -1,5 +1,6 @@
 import {readSites, siteKeys, hostsOf, classify, resolveHost, faviconURL} from "./site-model.mjs";
 import {mount} from "./insights.mjs";
+import { backupSchemaVersion, readBackup } from "./backup.mjs";
 import {dateKey} from "./clock.mjs";
 import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
 import { CATEGORIES } from "./categories.mjs";
@@ -42,6 +43,7 @@ let pinned = [];
 let hidden = new Set();
 let mode = null; // null | "auto" | "manual"
 let groupCats = true;
+let themeMode = "system"; // "system" | "light" | "dark"
 let showCats = false;
 let activeCat = "all";
 let aggregate = null;
@@ -820,6 +822,7 @@ async function save(msg = "") {
     pinnedSites: pinned,
     hiddenDomains: [...hidden],
     layout: groupCats ? "grouped" : "flat",
+    theme: themeMode,
     maxRows: { ...maxRows },
     showFilters: showCats,
     siteOrder,
@@ -889,6 +892,23 @@ async function setGroupMode(grouped) {
 by("mode-group").addEventListener("click", () => setGroupMode(true));
 by("mode-flat").addEventListener("click", () => setGroupMode(false));
 
+function applyTheme(next) {
+  themeMode = next === "light" || next === "dark" ? next : "system";
+  if (themeMode === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = themeMode;
+  try { localStorage.setItem("perchTheme", themeMode); } catch {}
+  for (const id of ["system", "light", "dark"]) {
+    by("theme-" + id)?.setAttribute("aria-checked", String(themeMode === id));
+  }
+}
+for (const id of ["system", "light", "dark"]) {
+  by("theme-" + id)?.addEventListener("click", async () => {
+    if (themeMode === id) return;
+    applyTheme(id);
+    await save();
+  });
+}
+
 by("max-rows").addEventListener("change", async event => {
   maxRows[groupCats ? "grouped" : "flat"] = Number(event.target.value);
   await save();
@@ -898,6 +918,100 @@ by("show-cats").addEventListener("change", async () => {
   showCats = by("show-cats").checked;
   if (!showCats) activeCat = "all";
   await save(showCats ? t("filtersShown") : t("filtersHidden"));
+});
+
+// Backup & restore settings (JSON, local configuration only — never browsing history or stats)
+by("export-settings")?.addEventListener("click", () => {
+  const payload = {
+    app: "Perch",
+    schemaVersion: backupSchemaVersion,
+    exportedAt: new Date().toISOString(),
+    settings: {
+      shortcutMode: mode,
+      pinnedSites: pinned,
+      hiddenDomains: [...hidden],
+      layout: groupCats ? "grouped" : "flat",
+      theme: themeMode,
+      maxRows: { ...maxRows },
+      showFilters: showCats,
+      siteOrder,
+      categories,
+      categoryOrderV2: true,
+      removedCatIds,
+      categoryOverrides: [...categoryOverrides],
+      siteLabels: [...siteLabels],
+      fixedLabels: [...fixedLabels].filter(([id]) => siteOrder.some(e => e.id === id))
+    }
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `Perch-settings-${dateKey(Date.now())}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  by("notice").textContent = t("exportDone");
+});
+
+const importFile = by("import-file");
+by("import-settings")?.addEventListener("click", () => {
+  if (importFile) {
+    importFile.value = "";
+    importFile.click();
+  }
+});
+importFile?.addEventListener("change", async () => {
+  const file = importFile.files?.[0];
+  importFile.value = "";
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    by("notice").textContent = t("importInvalid");
+    return;
+  }
+  try {
+    const s = readBackup(JSON.parse(await file.text()));
+    const sites = readSites(s, t);
+    const nextOrder = normalizePinnedOrder(s.siteOrder);
+    const orderIds = new Set(nextOrder.map(({ id }) => id));
+    const nextLabels = s.fixedLabels.filter(([id]) => orderIds.has(id)).slice(0, 500)
+      .map(([id, label]) => [id, label.slice(0, 40)]);
+    if (!confirm(t("importConfirm"))) return;
+    const snapshot = {
+      ...s,
+      pinnedSites: sites.pinned,
+      hiddenDomains: [...new Set(s.hiddenDomains)].slice(0, 500),
+      siteOrder: nextOrder,
+      categories: sites.categories,
+      removedCatIds: sites.removedCatIds,
+      categoryOverrides: [...sites.categoryOverrides],
+      siteLabels: [...sites.siteLabels],
+      fixedLabels: nextLabels
+    };
+    try {
+      await store.set(snapshot);
+    } catch {
+      by("notice").textContent = t("notSaved");
+      return;
+    }
+    siteOrder = snapshot.siteOrder;
+    groupCats = snapshot.layout === "grouped";
+    applyTheme(snapshot.theme);
+    Object.assign(maxRows, snapshot.maxRows);
+    showCats = snapshot.showFilters;
+    activeCat = "all";
+    ({ categories, removedCatIds, categoryOverrides, pinned, siteLabels } = sites);
+    mode = snapshot.shortcutMode;
+    hidden = new Set(snapshot.hiddenDomains);
+    fixedLabels = new Map(snapshot.fixedLabels);
+    by("notice").textContent = t("importDone");
+    show();
+    edit();
+    if (mode === "auto") void refresh();
+  } catch {
+    by("notice").textContent = t("importInvalid");
+  }
 });
 
 by("manage").addEventListener("click", () => {
@@ -987,6 +1101,129 @@ const searchEngines = new Map([
 const engine = by("engine");
 const query = by("query");
 const searchStatus = by("search-status");
+const quickList = by("quick-results");
+let quickMatches = [];
+let quickIndex = -1;
+
+function closeQuick() {
+  quickMatches = [];
+  quickIndex = -1;
+  if (quickList) {
+    quickList.hidden = true;
+    quickList.replaceChildren();
+  }
+}
+
+function matchQuickSites(raw) {
+  const needle = raw.trim().toLowerCase();
+  if (!needle || mode === null) return [];
+  const scored = [];
+  for (const item of rows()) {
+    const label = labelFor(item);
+    const lowLabel = label.toLowerCase();
+    const host = (safeURL(item.url)?.hostname || "").replace(/^www\./, "").toLowerCase();
+    let score = 0;
+    if (lowLabel === needle || host === needle) score = 100;
+    else if (lowLabel.startsWith(needle)) score = 80;
+    else if (host.startsWith(needle)) score = 70;
+    else if (lowLabel.includes(needle)) score = 50;
+    else if (host.includes(needle)) score = 40;
+    else if (needle.length >= 2) {
+      // Lightweight subsequence match (e.g. "gh" -> "GitHub")
+      let pos = 0;
+      for (const ch of lowLabel) {
+        if (ch === needle[pos]) pos++;
+        if (pos === needle.length) break;
+      }
+      if (pos === needle.length) score = 20;
+    }
+    if (score > 0) scored.push({ item, label, host, score });
+  }
+  scored.sort((a, b) => b.score - a.score || (b.item.count || 0) - (a.item.count || 0));
+  return scored.slice(0, 5);
+}
+
+function renderQuick() {
+  if (!quickList) return;
+  quickMatches = matchQuickSites(query.value);
+  quickIndex = -1;
+  if (!quickMatches.length) {
+    closeQuick();
+    return;
+  }
+  quickList.replaceChildren();
+  quickMatches.forEach((m, i) => {
+    const li = document.createElement("li");
+    li.setAttribute("role", "option");
+    const a = document.createElement("a");
+    a.className = "quick-item";
+    a.href = m.item.url;
+    const ico = document.createElement("span");
+    ico.className = "quick-ico";
+    ico.textContent = (m.label[0] || "?").toUpperCase();
+    const src = faviconURL(iconPages.get(m.item.id) || m.item.url);
+    if (src) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.src = src;
+      img.onload = () => { if (img.naturalWidth > 0) ico.replaceChildren(img); };
+    }
+    const meta = document.createElement("span");
+    meta.className = "quick-meta";
+    const strong = document.createElement("strong");
+    strong.textContent = m.label;
+    const small = document.createElement("small");
+    small.textContent = m.host;
+    meta.append(strong, small);
+    const hint = document.createElement("span");
+    hint.className = "quick-hint";
+    hint.textContent = "↵";
+    a.append(ico, meta, hint);
+    a.addEventListener("mouseenter", () => setQuickActive(i));
+    a.addEventListener("mousedown", ev => {
+      if (ev.button !== 0) return;
+      ev.preventDefault();
+      openQuickItem(m.item, ev.metaKey || ev.ctrlKey || ev.shiftKey);
+    });
+    li.append(a);
+    quickList.append(li);
+  });
+  quickList.hidden = false;
+}
+
+function setQuickActive(idx) {
+  quickIndex = idx;
+  if (!quickList) return;
+  const items = quickList.querySelectorAll(".quick-item");
+  items.forEach((el, i) => el.classList.toggle("active", i === quickIndex));
+}
+
+function openQuickItem(item, newTab = false) {
+  closeQuick();
+  if (newTab) window.open(item.url, "_blank", "noopener");
+  else window.location.assign(item.url);
+}
+
+query.addEventListener("input", () => renderQuick());
+query.addEventListener("keydown", ev => {
+  if (!quickMatches.length || quickList?.hidden) return;
+  if (ev.key === "ArrowDown") {
+    ev.preventDefault();
+    setQuickActive((quickIndex + 1) % quickMatches.length);
+  } else if (ev.key === "ArrowUp") {
+    ev.preventDefault();
+    setQuickActive(quickIndex <= 0 ? -1 : quickIndex - 1);
+  } else if (ev.key === "Escape") {
+    ev.preventDefault();
+    closeQuick();
+  } else if (ev.key === "Enter" && quickIndex >= 0 && quickMatches[quickIndex]) {
+    ev.preventDefault();
+    openQuickItem(quickMatches[quickIndex].item, ev.metaKey || ev.ctrlKey || ev.shiftKey);
+  }
+});
+document.addEventListener("click", ev => {
+  if (!by("search").contains(ev.target)) closeQuick();
+});
 
 function chooseEngine(value) {
   engine.value = searchEngines.has(value) ? value : "";
@@ -994,6 +1231,7 @@ function chooseEngine(value) {
 }
 
 async function runSearch(engineKey = engine.value) {
+  closeQuick();
   const text = query.value.trim();
   if (!text) {
     query.focus();
@@ -1160,11 +1398,12 @@ gridWrap.addEventListener("dragend", async () => {
 // Hydrate state from chrome.storage.local (with seamless upgrade from 0.3/0.4)
 const init = await store.get([
   ...siteKeys, "shortcutMode", "hiddenDomains", "recommendationCache",
-  "siteOrder", "layout", "maxRows", "showFilters", "fixedLabels", "dismissedSites"
+  "siteOrder", "layout", "theme", "maxRows", "showFilters", "fixedLabels", "dismissedSites"
 ]).catch(() => ({}));
 
 siteOrder = normalizePinnedOrder(init.siteOrder);
 groupCats = init.layout !== "flat";
+applyTheme(init.theme);
 for (const layout of Object.keys(maxRows)) {
   const n = init.maxRows?.[layout];
   if (Number.isInteger(n) && n >= 0 && n <= 6) maxRows[layout] = n;

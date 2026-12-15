@@ -53,6 +53,7 @@ h1 .brand {
 }
 
 form#search {
+  position: relative;
   margin: 0 auto;
   max-width: 660px;
   display: flex;
@@ -1305,8 +1306,36 @@ button.primary:active { transform: scale(.96); }
   #add { grid-template-columns: 1fr; }
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #202124;
+  --ink: #e9eaed;
+  --muted: #b8bec8;
+  --subtle: #80868b;
+  --border: #45474d;
+  --tile: #303642;
+  --hover: #353b46;
+  --tile-hover: rgba(255, 255, 255, .08);
+  --tile-shadow: 0 2px 10px rgba(0, 0, 0, .28);
+  --blue: #a9c7ff;
+  --shadow: #0006;
+  --btn-bg: #303134;
+  --btn-hover-bg: #3c4043;
+  --btn-border: #5f6368;
+  --btn-shadow: 0 1px 3px #0006;
+  --glass: rgba(36, 37, 40, .82);
+  --glass-card: rgba(255, 255, 255, .06);
+  --glass-edge: rgba(255, 255, 255, .12);
+  --glass-line: rgba(255, 255, 255, .1);
+  --seg-track: rgba(255, 255, 255, .1);
+  --danger: #ff6961;
+  --switch-on: #30d158;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #202124;
     --ink: #e9eaed;
     --muted: #b8bec8;
@@ -1399,4 +1428,106 @@ body:has(> main #sites .grid li a) > main {
     padding-block: clamp(4px, 6dvh - 32px, 9px);
     gap: clamp(2px, 6dvh - 34px, 5px);
   }
+}
+
+/* Lightweight quick-jump site suggestions under search bar */
+.quick-results {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+}
+.quick-results[hidden] { display: none; }
+.quick-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .12s;
+}
+.quick-item:hover,
+.quick-item.active {
+  background: var(--hover);
+}
+.quick-ico {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--tile);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  overflow: hidden;
+}
+.quick-ico img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.quick-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.quick-meta strong {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quick-meta small {
+  color: var(--muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quick-hint {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--subtle);
+}
+
+/* Backup & restore row in Layout & Categories settings */
+.backup-row {
+  gap: 12px;
+}
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.backup-actions button {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--ink);
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.backup-actions button:hover {
+  background: var(--btn-hover-bg);
 }

@@ -1,0 +1,8 @@
+Dine yndlingssider, altid inden for rækkevidde.
+
+Perch er en enkel ny fane til Chrome. Dine mest brugte sider er altid i nærheden.
+- Arranger sider efter kategori, eller vis dem som gitter.
+- Tilføj selv sider, eller slå anbefalinger til for dine ofte besøgte sider på denne enhed.
+- Træk for at sortere. Søgning er kun ét klik væk.
+- Slå Aktivitet til og se, hvor ofte du besøger hver side, og hvor længe du bliver.
+- Ingen konto kræves. Din historik og statistik bliver på denne enhed og uploades aldrig.

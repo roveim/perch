@@ -1,0 +1,569 @@
+{
+  "languageTag": {
+    "message": "fi"
+  },
+  "extName": {
+    "message": "Perch - Uusi välilehti tutuille sivuille"
+  },
+  "description": {
+    "message": "Uusi välilehti tutuille paikoille."
+  },
+  "title": {
+    "message": "Uusi välilehti"
+  },
+  "searchWeb": {
+    "message": "Hae verkosta"
+  },
+  "searchPlaceholder": {
+    "message": "Hae verkosta"
+  },
+  "search": {
+    "message": "Hae"
+  },
+  "engine": {
+    "message": "Hakukone"
+  },
+  "follow": {
+    "message": "Hae"
+  },
+  "baidu": {
+    "message": "Baidu"
+  },
+  "popular": {
+    "message": "Usein vieraillut sivustot"
+  },
+  "shortcuts": {
+    "message": "Pikakuvakkeet"
+  },
+  "settings": {
+    "message": "Hallitse sivustoja"
+  },
+  "close": {
+    "message": "Sulje"
+  },
+  "engineHint": {
+    "message": "Käyttää Chromen oletusta, ellet valitse toista tähän hakuun."
+  },
+  "manage": {
+    "message": "Hallitse sivustoja"
+  },
+  "tabSites": {
+    "message": "Sivustot"
+  },
+  "tabLayout": {
+    "message": "Asettelu ja luokat"
+  },
+  "siteName": {
+    "message": "Nimi"
+  },
+  "nameHint": {
+    "message": "Valinnainen"
+  },
+  "siteUrl": {
+    "message": "URL"
+  },
+  "add": {
+    "message": "Lisää"
+  },
+  "privacy": {
+    "message": "Tiedot pysyvät tällä laitteella"
+  },
+  "visits": {
+    "message": "$1 käyntiä"
+  },
+  "visit": {
+    "message": "$1 käynti"
+  },
+  "empty": {
+    "message": "Ei pikakuvakkeita vielä. Lisää sivusto kohdasta Hallitse sivustoja."
+  },
+  "emptyCategory": {
+    "message": "Tässä luokassa ei ole vielä sivustoja. Muokkaa luokkia kohdassa Hallitse sivustoja."
+  },
+  "period": {
+    "message": "Viimeiset 30 päivää"
+  },
+  "reading": {
+    "message": "Päivitetään pikakuvakkeita…"
+  },
+  "stale": {
+    "message": "Näytetään aiemmat tulokset"
+  },
+  "noHistory": {
+    "message": "Pikakuvakkeita ei voitu päivittää"
+  },
+  "delete": {
+    "message": "Poista"
+  },
+  "deleteSite": {
+    "message": "Poista $1"
+  },
+  "notSaved": {
+    "message": "Muutoksia ei voitu tallentaa."
+  },
+  "added": {
+    "message": "Lisättiin $1."
+  },
+  "invalidUrl": {
+    "message": "Anna kelvollinen HTTP- tai HTTPS-URL ilman käyttäjätunnusta tai salasanaa."
+  },
+  "duplicateUrl": {
+    "message": "Tämä URL on jo listallasi."
+  },
+  "duplicateDomain": {
+    "message": "Tällä verkkotunnuksella on jo pikakuvake."
+  },
+  "searchError": {
+    "message": "Hakua ei voitu aloittaa. Yritä uudelleen tai käytä Chromen osoiteriviä."
+  },
+  "onboardTitle": {
+    "message": "Tee tästä uudesta välilehdestä omasi"
+  },
+  "onboardPrivacy": {
+    "message": "Perch ehdottaa sivustoja viimeisen 30 päivän Chrome-historiasta. Kaikki tiedot pysyvät tällä laitteella."
+  },
+  "startAuto": {
+    "message": "Suosittele tältä laitteelta"
+  },
+  "startManual": {
+    "message": "Aloita manuaalisesti"
+  },
+  "autoRecommend": {
+    "message": "Paikalliset suositukset"
+  },
+  "autoRecommendDesc": {
+    "message": "Ehdota usein vierailtuja julkisia sivustoja viimeisten 30 päivän paikallisesta historiasta"
+  },
+  "autoEnabled": {
+    "message": "Paikalliset suositukset käytössä."
+  },
+  "autoDisabled": {
+    "message": "Vaihdettu manuaaliseen tilaan."
+  },
+  "pin": {
+    "message": "Kiinnitä"
+  },
+  "pinSite": {
+    "message": "Kiinnitä $1"
+  },
+  "pinned": {
+    "message": "Kiinnitettiin $1."
+  },
+  "autoEmpty": {
+    "message": "Ei sivustoehdotuksia vielä. Voit lisätä sivuston kohdassa Hallitse sivustoja."
+  },
+  "resetOrder": {
+    "message": "Palauta järjestys"
+  },
+  "shownSites": {
+    "message": "Tallennetut ja näkyvät sivustot"
+  },
+  "homeDisplay": {
+    "message": "Aloitusnäkymä"
+  },
+  "layoutHeading": {
+    "message": "Asettelu"
+  },
+  "layoutDesc": {
+    "message": "Näytä sivustot luokittain ryhmiteltyinä tai tasaisena ruudukkona"
+  },
+  "maxRows": {
+    "message": "Rivien enimmäismäärä"
+  },
+  "noRowLimit": {
+    "message": "Ei rajaa"
+  },
+  "layoutGrouped": {
+    "message": "Ryhmitelty"
+  },
+  "layoutFlat": {
+    "message": "Ruudukko"
+  },
+  "layoutChangedGrouped": {
+    "message": "Vaihdettu ryhmiteltyyn asetteluun."
+  },
+  "layoutChangedFlat": {
+    "message": "Vaihdettu tasaiseen ruudukkoon."
+  },
+  "showFilters": {
+    "message": "Alareunan luokkapalkki"
+  },
+  "showFiltersDesc": {
+    "message": "Näytä luokkasuodattimet pikakuvakkeiden alla"
+  },
+  "filtersShown": {
+    "message": "Luokkapalkki näkyvissä."
+  },
+  "filtersHidden": {
+    "message": "Luokkapalkki piilotettu."
+  },
+  "searchSection": {
+    "message": "Haku"
+  },
+  "searchEngineTitle": {
+    "message": "Seuraavan haun hakukone"
+  },
+  "editCategories": {
+    "message": "Luokat"
+  },
+  "categoryName": {
+    "message": "Uuden luokan nimi"
+  },
+  "categoryTip": {
+    "message": "Napsauta nimeä nimetäksesi uudelleen, vedä järjestyksen muuttamiseksi. Tyhjät luokat pysyvät piilossa."
+  },
+  "categoryExists": {
+    "message": "Luokka “$1” on jo olemassa."
+  },
+  "categoryAdded": {
+    "message": "Lisättiin luokka “$1”."
+  },
+  "categoryRenamed": {
+    "message": "Luokka nimettiin uudelleen: “$1”."
+  },
+  "categoryDeleted": {
+    "message": "Poistettiin luokka “$1”."
+  },
+  "categoryOrderUpdated": {
+    "message": "Luokkien järjestys päivitetty."
+  },
+  "siteCategoryUpdated": {
+    "message": "Siirrettiin $1 luokkaan “$2”."
+  },
+  "uncategorized": {
+    "message": "Luokittelematon"
+  },
+  "saveCategory": {
+    "message": "Tallenna"
+  },
+  "cancel": {
+    "message": "Peruuta"
+  },
+  "deleteCategory": {
+    "message": "Poista luokka $1"
+  },
+  "editCategory": {
+    "message": "Nimeä luokka $1 uudelleen"
+  },
+  "cat_all": {
+    "message": "Kaikki"
+  },
+  "cat_ai": {
+    "message": "AI"
+  },
+  "cat_work": {
+    "message": "Työ"
+  },
+  "cat_design": {
+    "message": "Suunnittelu"
+  },
+  "cat_dev": {
+    "message": "Kehitys"
+  },
+  "cat_search": {
+    "message": "Haku"
+  },
+  "cat_media": {
+    "message": "Media"
+  },
+  "cat_learn": {
+    "message": "Oppiminen"
+  },
+  "cat_tool": {
+    "message": "Työkalut"
+  },
+  "cat_shop": {
+    "message": "Ostokset"
+  },
+  "cat_other": {
+    "message": "Muut"
+  },
+  "categoryFor": {
+    "message": "Kohteen $1 luokka"
+  },
+  "moreFor": {
+    "message": "Lisää toimintoja: $1"
+  },
+  "editShortcut": {
+    "message": "Muokkaa pikakuvaketta"
+  },
+  "layoutCategory": {
+    "message": "Luokka"
+  },
+  "dismissToday": {
+    "message": "Piilota tältä päivältä"
+  },
+  "removeAndIgnore": {
+    "message": "Poista (älä ehdota uudelleen)"
+  },
+  "removedNotice": {
+    "message": "Poistettiin $1."
+  },
+  "blockedNotice": {
+    "message": "Kohdetta $1 ei ehdoteta uudelleen."
+  },
+  "undo": {
+    "message": "Kumoa"
+  },
+  "undoDone": {
+    "message": "Muutos kumottu."
+  },
+  "ignoredSites": {
+    "message": "Ohitetut sivustot"
+  },
+  "ignoredCount": {
+    "message": "$1 · Napsauta laajentaaksesi"
+  },
+  "restoreOne": {
+    "message": "Palauta"
+  },
+  "restoreDomain": {
+    "message": "Palauta $1"
+  },
+  "restoredDomain": {
+    "message": "Palautettiin $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Aktiviteetti"
+  },
+  "pc_rules": {
+    "message": "Näin se toimii"
+  },
+  "pc_title": {
+    "message": "Aktiviteetti"
+  },
+  "pc_config": {
+    "message": "Aktiviteettiasetukset"
+  },
+  "pc_today": {
+    "message": "Tänään"
+  },
+  "pc_week": {
+    "message": "Viimeiset 7 päivää"
+  },
+  "pc_time": {
+    "message": "Aika"
+  },
+  "pc_avg": {
+    "message": "Päivittäinen keskiarvo"
+  },
+  "pc_visits": {
+    "message": "Käynnit"
+  },
+  "pc_sites": {
+    "message": "Sivustot"
+  },
+  "pc_cats": {
+    "message": "Luokat"
+  },
+  "pc_more": {
+    "message": "Näytä kaikki"
+  },
+  "pc_less": {
+    "message": "Vähemmän"
+  },
+  "pc_local": {
+    "message": "Vain tällä laitteella"
+  },
+  "pc_paused": {
+    "message": "Ajastin tauotettu"
+  },
+  "pc_start": {
+    "message": "Ota Aktiviteetti käyttöön"
+  },
+  "pc_pause": {
+    "message": "Keskeytä Aktiviteetti"
+  },
+  "pc_idle": {
+    "message": "Keskeytä {minutes} toimettomuuden jälkeen"
+  },
+  "pc_exclude": {
+    "message": "Sulje sivusto pois"
+  },
+  "pc_forget": {
+    "message": "Suljetaanko tämä verkkotunnus ja sen aliverkkotunnukset pois ja poistetaanko niiden tilastot?"
+  },
+  "pc_clear": {
+    "message": "Tyhjennä tilastot"
+  },
+  "pc_confirm": {
+    "message": "Tyhjennetäänkö kaikki tilastot? Pikakuvakkeet ja Chrome-historia säilyvät."
+  },
+  "pc_since": {
+    "message": "Seuranta aloitettu"
+  },
+  "pc_empty": {
+    "message": "Ei tietoja. Vieraile julkisella sivustolla etualalla ja palaa takaisin."
+  },
+  "pc_denied": {
+    "message": "Lupia ei myönnetty. Aktiviteetti on pois päältä."
+  },
+  "pc_error": {
+    "message": "Tilastoja ei voitu päivittää. Avaa uusi välilehti uudelleen."
+  },
+  "pc_info": {
+    "message": "Vain katsomaasi sivustoa seurataan. Seuranta keskeytyy, kun vaihdat sovellusta, olet toimettomana tai lukitset näytön.\nUseat sivut samalla sivustolla lasketaan yhdeksi käynniksi.\nKaikki tiedot käsitellään paikallisesti. Vain viimeisten 1 vuoden verkkotunnustason tilastot säilytetään. Yksittäisiä sivuja ei tallenneta."
+  },
+  "ac_website": {
+    "message": "Virallinen verkkosivusto"
+  },
+  "ac_open": {
+    "message": "Täysi raportti"
+  },
+  "ac_csv": {
+    "message": "Vie CSV"
+  },
+  "ac_date": {
+    "message": "Päivämäärä"
+  },
+  "ac_dates": {
+    "message": "Lisää päivämääriä"
+  },
+  "ac_from": {
+    "message": "Alkupäivä"
+  },
+  "ac_to": {
+    "message": "Loppupäivä"
+  },
+  "ac_apply": {
+    "message": "Käytä"
+  },
+  "ac_trend": {
+    "message": "Selaustrendit"
+  },
+  "ac_yesterday": {
+    "message": "Eilen"
+  },
+  "ac_week": {
+    "message": "Tällä viikolla"
+  },
+  "ac_last": {
+    "message": "Viime viikolla"
+  },
+  "ac_month": {
+    "message": "Tässä kuussa"
+  },
+  "ac_all": {
+    "message": "Kaikki saatavilla olevat tiedot"
+  },
+  "ac_custom": {
+    "message": "Mukautetut päivämäärät"
+  },
+  "ac_warning": {
+    "message": "Viedäänkö tämän valinnan verkkotunnukset, luokat, päivämäärät, käynnit ja aika? CSV-tiedostoa ei ole salattu. Pidä se yksityisenä."
+  },
+  "ac_partial": {
+    "message": "Vain saatavilla olevat päivämäärät"
+  },
+  "ac_vs": {
+    "message": "vs."
+  },
+  "ac_hours": {
+    "message": "Vuorokauden tunneittain"
+  },
+  "pc_onboard_title": {
+    "message": "Näe, mihin aikasi kuluu"
+  },
+  "pc_onboard_desc": {
+    "message": "Käynnit ja aika sivustoittain tai luokittain."
+  },
+  "pc_onboard_note": {
+    "message": "Tallennetaan paikallisesti 1 vuosi · Keskeytä tai tyhjennä milloin vain"
+  },
+  "backupHeading": {
+    "message": "Varmuuskopiointi"
+  },
+  "backupTitle": {
+    "message": "Asetusten varmuuskopio"
+  },
+  "backupDesc": {
+    "message": "Vie tai tuo pikakuvakkeet, luokat ja asettelu JSON-muodossa. Historia ja tilastot eivät sisälly."
+  },
+  "exportSettings": {
+    "message": "Vie"
+  },
+  "importSettings": {
+    "message": "Tuo"
+  },
+  "exportDone": {
+    "message": "Asetukset viety."
+  },
+  "importDone": {
+    "message": "Asetukset tuotu."
+  },
+  "importInvalid": {
+    "message": "Virheellinen Perch-varmuuskopiotiedosto."
+  },
+  "themeHeading": {
+    "message": "Ulkoasu"
+  },
+  "themeSystem": {
+    "message": "Järjestelmä"
+  },
+  "themeLight": {
+    "message": "Vaalea"
+  },
+  "themeDark": {
+    "message": "Tumma"
+  },
+  "ac_ins_cat": {
+    "message": "{share} ajastasi kului luokkaan {cat}"
+  },
+  "ac_ins_split": {
+    "message": "pisimpään sivustolla {site1} ({time}) ja useimmin sivustolla {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "eniten sivustolla {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "vilkkainta noin klo {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — juuri sen verran, että etiopialainen Yirgacheffe-suodatinkahvi jäähtyy lempeän lämpimäksi.\n{total} — juuri sen verran, että Kiotossa vastavatkattu matcha saa pehmeän vaahtonsa.\n{total} — suunnilleen aika, jossa pariisilainen aamucroissant jäähtyy lempeästi."
+  },
+  "ac_ana_2": {
+    "message": "{total} — tarpeeksi kauan nähdäksesi revontulten syttyvän ja hiipuvan lumisen Reykjavíkin yllä.\n{total} — tarpeeksi kauan kahteen rauhalliseen Star Ferry -ylitykseen Victoria Harbourilla.\n{total} — juuri tarpeeksi hiljaisen pianosarjan kuunteluun pilvien lipuessa ohi."
+  },
+  "ac_ana_3": {
+    "message": "{total} — tarpeeksi kauan nähdäksesi Santorinin auringonlaskun vajoavan hitaasti Egeanmereen.\n{total} — täsmälleen avaruusaseman yhden hiljaisen Maan-kierroksen verran.\n{total} — tarpeeksi kauan kävelylle Seinen kirjakojuilla katulamppujen syttyessä."
+  },
+  "ac_ana_4": {
+    "message": "{total} — juuri sen hiljaisen hetken, jonka yön kuningatar kukkii ja sulkeutuu kuutamossa.\n{total} — tarpeeksi kauan koko sinfoniaan Wienin Musikvereinissa.\n{total} — tarpeeksi kauan Eurostar-matkaan Englannin kanaalin ali Lontoosta Pariisiin."
+  },
+  "ac_ana_5": {
+    "message": "{total} — tarpeeksi kauan aamulennolle etelään, Tokiosta Singaporeen.\n{total} — tarpeeksi kauan Glacier Expressille kiemurrella Sveitsin Alppien halki.\n{total} — tarpeeksi kauan nähdäksesi vuoroveden nousevan tyynesti Mauin lahdella."
+  },
+  "ac_ana_6": {
+    "message": "{total} — tarpeeksi kauan Atlantin ylittämiseen pilvien yllä, Lontoosta New Yorkiin.\n{total} — tarpeeksi kauan valkoisten lootusten avautua aamukasteessa.\n{total} — tarpeeksi kauan ihailla revontulia läpi Tromssan kaamosyön."
+  },
+  "ac_ana_7": {
+    "message": "{total} — tarpeeksi kauan seurataksesi avaruusaseman mukana kymmentä hiljaista auringonnousua Maan yllä.\n{total} — tarpeeksi kauan suoralle lennolle Singaporesta New Yorkiin puolen maailman halki.\n{total} — tarpeeksi kauan seurata päiväntasaajalla Maan hiljaista pyörimistä."
+  },
+  "ac_ana_8": {
+    "message": "{total} — tarpeeksi kauan nähdäksesi Kioton Yoshino-kirsikankukkien puhkeavan täyteen kevättuulessa.\n{total} — tarpeeksi kauan klassiselle yöjunalle halki Euroopan, Pariisista Venetsiaan.\n{total} — tarpeeksi kauan Atlantin tuulelle kuljettaa merisumua Lissabonista Irlantiin."
+  },
+  "ac_ana_9": {
+    "message": "{total} — tarpeeksi kauan SpaceX-alukselle kulkea 384 000 km tähtivalon halki Kuuhun.\n{total} — tarpeeksi kauan junamatkalle Baikaljärven rantaa pitkin Siperian koivumetsissä.\n{total} — tarpeeksi kauan kuunsirpille kerätä loistoaan tyynen Tyynenmeren yllä."
+  },
+  "ac_ins_host": {
+    "message": "Vietetty {time} sivustolla {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Viimeiset 6 kk"
+  },
+  "ac_1y": {
+    "message": "Viimeinen vuosi"
+  },
+  "ac_90d": {
+    "message": "Viimeiset 3 kk"
+  },
+  "ac_ana_10": {
+    "message": "{total} — tarpeeksi kauan uudenkuun kasvaa hiljaa täysikuuksi.\n{total} — purjevene ylittämässä Atlantin Kanarialta Karibialle.\n{total} — kävellä puolet Pohjois-Espanjan vanhasta Camino de Santiagosta."
+  },
+  "ac_ana_11": {
+    "message": "{total} — valtamerijahti kiertämässä koko maapallon pasaatituulissa.\n{total} — lapintiirojen muuttomatka tuulen mukana eteläisille merille.\n{total} — kokonainen vuodenajan vaihdos ensisilmuista syvään vihreyteen."
+  },
+  "importConfirm": {
+    "message": "Korvataanko nykyiset pikakuvakkeet, luokat, teema ja asettelu tällä varmuuskopiolla?"
+  }
+}

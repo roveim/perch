@@ -7,10 +7,12 @@ test('local week starts Monday; previous week crosses year',()=>{
  assert.equal(windowFor(now,'2026-12-23','last').keys[0],'2026-12-28');
  assert.deepEqual(windowFor(now,'2027-01-03','today').previous,['2027-01-03']);
 });
-test('month and comparison stay within 30 days and tracking start',()=>{
+test('month and comparison stay within 365 days and tracking start',()=>{
  const now=new Date(2026,11,31,16);
  const m=windowFor(now,'2026-10-01','month');
- assert.equal(m.keys.length,30);assert(m.partial);assert.equal(m.previous.length,0);
+ assert.equal(m.keys.length,31);assert(!m.partial);assert.equal(m.previous.length,31);
+ const limited=windowFor(now,"2026-12-02","month");
+ assert.equal(limited.keys.length,30);assert(limited.partial);assert.equal(limited.previous.length,0);
  assert.equal(windowFor(now,'2026-12-29','seven').keys.length,3);
  assert.equal(windowFor(now,'2026-12-31','yesterday').keys.length,0);
  assert.equal(windowFor(now,null,'all').keys.length,0);

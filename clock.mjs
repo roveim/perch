@@ -9,7 +9,7 @@ export function dateKey(date) {
   const d = new Date(date);
   return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
 }
-export function dates(end, length=30) {
+export function dates(end, length=365) {
   const d = new Date(end);
   d.setHours(12,0,0,0);
   return Array.from({length}, (_,i)=>{

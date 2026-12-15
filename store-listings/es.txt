@@ -1,8 +1,8 @@
-Una nueva pestaña para tus sitios de siempre.
+Tus sitios de siempre, siempre a mano.
 
-Perch es una página sencilla para Chrome que mantiene tus sitios habituales a mano.
-
-• Organiza sitios por categorías o usa una cuadrícula.
-• Añade sitios o activa recomendaciones locales de los que visitas con frecuencia.
-• Arrastra para ordenar. Busca con un clic.
-• Las estadísticas están desactivadas por defecto. Al activarlas, Perch lee la dirección de la pestaña activa y detecta la inactividad para mostrar el tiempo y las visitas por sitio o categoría. Los totales por hora y dominio se guardan solo en este dispositivo durante 30 días.
+Perch es una pestaña nueva de Chrome, simple y clara. Tus sitios habituales, siempre cerca.
+- Ordena tus sitios por categoría o míralos en cuadrícula.
+- Añade sitios tú mismo o activa las sugerencias de tus sitios frecuentes en este equipo.
+- Arrastra para cambiar el orden. La búsqueda está a un clic.
+- Activa Actividad para ver tus visitas y el tiempo en cada sitio.
+- Sin cuenta. Tu historial y estadísticas permanecen en este dispositivo y nunca se suben.

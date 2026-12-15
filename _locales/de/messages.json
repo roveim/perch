@@ -6,7 +6,7 @@
     "message": "Perch - Lieblingsseiten im neuen Tab"
   },
   "description": {
-    "message": "Perch ist ein schlichter neuer Chrome-Tab, der häufig genutzte Seiten griffbereit hält."
+    "message": "Ein neuer Tab für vertraute Seiten."
   },
   "title": {
     "message": "Neuer Tab"
@@ -66,7 +66,7 @@
     "message": "Hinzufügen"
   },
   "privacy": {
-    "message": "Ihre Verknüpfungen und Einstellungen bleiben in diesem Chrome-Profil."
+    "message": "Daten bleiben auf diesem Gerät"
   },
   "visits": {
     "message": "$1 Besuche"
@@ -120,7 +120,7 @@
     "message": "Neuen Tab einrichten"
   },
   "onboardPrivacy": {
-    "message": "Perch kann Websites aus Ihrem Chrome-Verlauf der letzten 30 Tage auf diesem Gerät vorschlagen. Der Verlauf wird nie hochgeladen. Oder beginnen Sie mit einer leeren Liste und fügen Sie Ihre eigene hinzu."
+    "message": "Perch schlägt Websites aus Ihrem Chrome-Verlauf der letzten 30 Tage vor. Alle Daten bleiben lokal auf diesem Gerät."
   },
   "startAuto": {
     "message": "Verlauf nutzen"
@@ -327,13 +327,13 @@
     "message": "Perch Aktivität"
   },
   "pc_rules": {
-    "message": "So funktioniert die Zeitmessung"
+    "message": "So funktioniert’s"
   },
   "pc_title": {
     "message": "Aktivität"
   },
   "pc_config": {
-    "message": "Zeiteinstellungen"
+    "message": "Aktivitätseinstellungen"
   },
   "pc_today": {
     "message": "Heute"
@@ -369,13 +369,13 @@
     "message": "Pausiert"
   },
   "pc_start": {
-    "message": "Zeit erfassen"
+    "message": "Aktivität aktivieren"
   },
   "pc_pause": {
-    "message": "Pausieren"
+    "message": "Aktivität pausieren"
   },
   "pc_idle": {
-    "message": "Inaktivität"
+    "message": "Pause nach {minutes} ohne Aktivität"
   },
   "pc_exclude": {
     "message": "Website ausschließen"
@@ -396,13 +396,13 @@
     "message": "Noch keine Daten. Besuche eine öffentliche Website im Vordergrund."
   },
   "pc_denied": {
-    "message": "Keine Berechtigung. Erfassung aus."
+    "message": "Keine Berechtigung. Aktivität ist aus."
   },
   "pc_error": {
     "message": "Neuen Tab erneut öffnen."
   },
   "pc_info": {
-    "message": "Perch liest die aktive Tab-URL und prüft Fokus, Inaktivität und Sperre. Minütliche lokale Speicherung für 30 Tage. Pro Stunde nur öffentliche Hostnamen, Vordergrunddauer und Besuche. Keine vollständigen URLs, Titel oder Uploads. Ein Aufenthalt zählt einmal. Pausieren behält die Daten."
+    "message": "Erfasst nur die aktuell geöffnete Website. Pausiert beim App-Wechsel, bei Inaktivität oder gesperrtem Bildschirm.\nMehrere Seiten derselben Website zählen als ein Besuch.\nAlles bleibt lokal: Gespeichert werden nur Domain-Statistiken der letzten 1 Jahr."
   },
   "ac_website": {
     "message": "Offizielle Website"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "ggü."
+  },
+  "ac_hours": {
+    "message": "Nach Tageszeit"
+  },
+  "pc_onboard_title": {
+    "message": "Sieh, wofür deine Zeit draufgeht"
+  },
+  "pc_onboard_desc": {
+    "message": "Besuche und Zeit nach Website oder Kategorie."
+  },
+  "pc_onboard_note": {
+    "message": "1 Jahr lokal gespeichert · Jederzeit pausier- oder löschbar"
+  },
+  "backupHeading": {
+    "message": "Sichern & Wiederherstellen"
+  },
+  "backupTitle": {
+    "message": "Einstellungen sichern"
+  },
+  "backupDesc": {
+    "message": "Verknüpfungen, Kategorien und Layout als JSON exportieren oder importieren. Ohne Verlauf und Statistik."
+  },
+  "exportSettings": {
+    "message": "Exportieren"
+  },
+  "importSettings": {
+    "message": "Importieren"
+  },
+  "exportDone": {
+    "message": "Einstellungen exportiert."
+  },
+  "importDone": {
+    "message": "Einstellungen importiert."
+  },
+  "importInvalid": {
+    "message": "Ungültige Perch-Sicherungsdatei."
+  },
+  "themeHeading": {
+    "message": "Erscheinungsbild"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Hell"
+  },
+  "themeDark": {
+    "message": "Dunkel"
+  },
+  "ac_ins_cat": {
+    "message": "{share} deiner Zeit ging an {cat}"
+  },
+  "ac_ins_split": {
+    "message": "am längsten auf {site1} ({time}) und am öftesten auf {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "vor allem auf {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "am aktivsten gegen {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — gerade lang genug, bis ein äthiopischer Yirgacheffe-Filterkaffee sanft warm wird.\n{total} – gerade lang genug, bis frisch geschlagener Matcha in Kyoto feinen Schaum bildet.\n{total} – etwa die Zeit, in der ein Pariser Morgen-Croissant sanft abkühlt."
+  },
+  "ac_ana_2": {
+    "message": "{total} — lang genug, um über einer verschneiten Nacht in Reykjavík ein Polarlicht verblassen zu sehen.\n{total} – lang genug für zwei ruhige Fahrten mit der Star Ferry über den Victoria Harbour.\n{total} – lang genug für eine stille Klaviersuite, während Wolken am Fenster vorüberziehen."
+  },
+  "ac_ana_3": {
+    "message": "{total} — lang genug, um einen Sonnenuntergang auf Santorin langsam in die Ägäis sinken zu sehen.\n{total} – genau die Zeit für eine lautlose Erdumrundung der Raumstation.\n{total} – lang genug für einen Spaziergang an der Seine, während die Laternen angehen."
+  },
+  "ac_ana_4": {
+    "message": "{total} — genau die Spanne, in der eine Königin der Nacht still im Mondlicht erblüht.\n{total} – lang genug für eine ganze Sinfonie im Wiener Musikverein.\n{total} – lang genug für die Fahrt mit dem Eurostar unter dem Ärmelkanal von London nach Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — lang genug für einen Morgenflug von Tokio südwärts bis nach Singapur.\n{total} – lang genug für den Glacier Express durch die verschneiten Schweizer Alpen.\n{total} – lang genug, um in einer Bucht auf Maui die Flut leise steigen zu sehen."
+  },
+  "ac_ana_6": {
+    "message": "{total} — lang genug, um über den Wolken den Atlantik von London nach New York zu überqueren.\n{total} – lang genug, bis weiße Lotusblüten im Morgentau ihre Blätter vollständig öffnen.\n{total} – lang genug, um in Tromsøs Polarnacht stundenlang Polarlichter zu beobachten."
+  },
+  "ac_ana_7": {
+    "message": "{total} — lang genug, um mit der Raumstation zehn stille Sonnenaufgänge über der Erde zu erleben.\n{total} – lang genug für den Direktflug von Singapur nach New York um die halbe Welt.\n{total} – lang genug, um am Äquator die stille Drehung der Erde mitzuerleben."
+  },
+  "ac_ana_8": {
+    "message": "{total} — lang genug, bis Kyotos Yoshino-Kirschblüten im Frühlingswind in voller Blüte stehen.\n{total} – lang genug für eine klassische Nachtzugreise von Paris bis nach Venedig.\n{total} – lang genug, bis der Atlantikwind Seenebel von Lissabon nach Irland trägt."
+  },
+  "ac_ana_9": {
+    "message": "{total} — lang genug für ein SpaceX-Raumschiff durch 384.000 km Sternenlicht bis zum Mond.\n{total} – lang genug für eine Zugfahrt entlang des Baikalsees durch sibirische Birkenwälder.\n{total} – lang genug, bis eine Mondsichel ihr stilles Licht über dem Pazifik sammelt."
+  },
+  "ac_ins_host": {
+    "message": "{time} auf {site} verbracht ({visits})"
+  },
+  "ac_180d": {
+    "message": "Letzte 6 Monate"
+  },
+  "ac_1y": {
+    "message": "Letztes Jahr"
+  },
+  "ac_90d": {
+    "message": "Letzte 3 Monate"
+  },
+  "ac_ana_10": {
+    "message": "{total} – lang genug, bis ein Neumond langsam zum Vollmond heranwächst.\n{total} – ein Segelboot über den Atlantik von den Kanaren in die Karibik.\n{total} – den halben Jakobsweg quer durch Nordspanien zu Fuß zu gehen."
+  },
+  "ac_ana_11": {
+    "message": "{total} – eine Hochseeyacht mit dem Passatwind einmal rund um die Erde.\n{total} – Küstenseeschwalben auf dem Zug vom Pol in wärmere Südmeere.\n{total} – ein ganzer Jahreszeitenwechsel vom ersten Grün bis zum tiefen Schatten."
+  },
+  "importConfirm": {
+    "message": "Aktuelle Verknüpfungen, Kategorien, Theme und Layout durch diese Sicherung ersetzen?"
   }
 }

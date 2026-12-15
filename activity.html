@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Perch Activity</title>
+<script src="./theme.js"></script>
 <link rel="icon" href="icons/perch.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="insights.css">
@@ -27,12 +28,20 @@
   </div>
   <div class="line" id="scope" hidden></div>
   <p id="notice" role="status"></p>
+  <section id="empty-onboard" class="box empty-onboard" hidden></section>
   <div id="content" hidden>
-    <div id="totals"></div>
+    <section class="hero">
+      <p id="insight"></p>
+      <div id="totals"></div>
+    </section>
     <section class="box">
       <div class="line"><h2 data-t="ac_trend"></h2><div class="pair"><div class="segmented" id="group"></div><div class="segmented" id="metric"></div></div></div>
       <div id="plot"></div>
       <div class="line legend"><div id="key" class="pair"></div><output id="hint"></output></div>
+    </section>
+    <section class="box" id="hoursbox">
+      <div class="line"><h2 data-t="ac_hours"></h2><output id="hourhint" class="sub"></output></div>
+      <div id="hours"></div>
     </section>
     <section class="box ranking">
       <div id="rows"></div>

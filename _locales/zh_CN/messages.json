@@ -66,7 +66,7 @@
     "message": "添加"
   },
   "privacy": {
-    "message": "数据仅保存在本机。"
+    "message": "数据仅保存在本机"
   },
   "visits": {
     "message": "$1 次"
@@ -75,10 +75,10 @@
     "message": "$1 次"
   },
   "empty": {
-    "message": "还没有网站，可点「设置」添加。"
+    "message": "还没有网站，可点「管理网站」添加。"
   },
   "emptyCategory": {
-    "message": "该分类下还没有网站，可在「设置」中添加或调整分类。"
+    "message": "该分类下还没有网站，可在「管理网站」中添加或调整分类。"
   },
   "period": {
     "message": "近 30 天"
@@ -150,7 +150,7 @@
     "message": "已固定 $1。"
   },
   "autoEmpty": {
-    "message": "暂时没有可推荐的公开网站，可在「设置」中手动添加。"
+    "message": "暂时没有可推荐的公开网站，可在「管理网站」中手动添加。"
   },
   "resetOrder": {
     "message": "恢复排序"
@@ -327,13 +327,13 @@
     "message": "Perch 统计"
   },
   "pc_rules": {
-    "message": "计时规则"
+    "message": "统计规则"
   },
   "pc_title": {
     "message": "浏览统计"
   },
   "pc_config": {
-    "message": "计时设置"
+    "message": "统计设置"
   },
   "pc_today": {
     "message": "今天"
@@ -369,10 +369,10 @@
     "message": "计时已暂停"
   },
   "pc_start": {
-    "message": "开启计时"
+    "message": "开启统计"
   },
   "pc_pause": {
-    "message": "暂停计时"
+    "message": "暂停统计"
   },
   "pc_idle": {
     "message": "无操作 {minutes} 后暂停"
@@ -396,13 +396,13 @@
     "message": "暂无数据。请在前台浏览普通网站后回来查看。"
   },
   "pc_denied": {
-    "message": "未获得权限，计时未开启。"
+    "message": "未获得权限，统计未开启。"
   },
   "pc_error": {
     "message": "暂时无法更新统计，请重新打开新标签页。"
   },
   "pc_info": {
-    "message": "仅统计你正在浏览的网站。切换应用、长时间无操作或锁屏时，自动暂停计时。\n连续浏览同一网站的多个页面，只算一次访问。\n数据均在本地处理，仅保留最近 30 天的域名统计，不记录具体页面。"
+    "message": "仅统计正在浏览的网站。切换应用、长时间无操作或锁屏时，自动暂停计时。\n连续浏览同一网站的多个页面，只算一次访问。\n数据均在本地处理，仅保留最近 1 年的域名统计，不记录具体页面。"
   },
   "ac_website": {
     "message": "官方网站"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "对比"
+  },
+  "ac_hours": {
+    "message": "一天中的时段分布"
+  },
+  "pc_onboard_title": {
+    "message": "了解你在哪些网站花了时间"
+  },
+  "pc_onboard_desc": {
+    "message": "按网站与分类记录访问次数和停留时长。"
+  },
+  "pc_onboard_note": {
+    "message": "本机保留 1 年 · 随时可暂停或清空"
+  },
+  "backupHeading": {
+    "message": "备份与恢复"
+  },
+  "backupTitle": {
+    "message": "设置备份"
+  },
+  "backupDesc": {
+    "message": "将快捷方式、分类与布局导出或导入为 JSON，不包含浏览历史与统计数据。"
+  },
+  "exportSettings": {
+    "message": "导出"
+  },
+  "importSettings": {
+    "message": "导入"
+  },
+  "exportDone": {
+    "message": "设置已导出。"
+  },
+  "importDone": {
+    "message": "设置已导入。"
+  },
+  "importInvalid": {
+    "message": "无效的 Perch 备份文件。"
+  },
+  "themeHeading": {
+    "message": "外观主题"
+  },
+  "themeSystem": {
+    "message": "跟随系统"
+  },
+  "themeLight": {
+    "message": "浅色"
+  },
+  "themeDark": {
+    "message": "深色"
+  },
+  "ac_ins_cat": {
+    "message": "{cat} 占去 {share} 的时光"
+  },
+  "ac_ins_split": {
+    "message": "停得最久的是 {site1}（{time}），最常点开 {site2}（{visits}）"
+  },
+  "ac_ins_same": {
+    "message": "最常去的是 {site}（{time} · {visits}）"
+  },
+  "ac_ins_peak": {
+    "message": "{hour} 最活跃。"
+  },
+  "ac_ana_1": {
+    "message": "这 {total}，够一杯耶加雪菲手冲慢慢转温。\n这 {total}，够西湖明前龙井在杯中缓缓舒展。\n这 {total}，够巴黎清晨的可颂慢慢散去余温。"
+  },
+  "ac_ana_2": {
+    "message": "这 {total}，够在雷克雅未克雪夜看完一场极光。\n这 {total}，够乘天星小轮在维港晚风里往返两趟。\n这 {total}，够乘乌篷船在乌镇水巷里摇过一程。"
+  },
+  "ac_ana_3": {
+    "message": "这 {total}，够在圣托里尼看日落沉入爱琴海。\n这 {total}，够国际空间站绕着地球飞完一整圈。\n这 {total}，够在苏州拙政园廊下听完一场细雨。"
+  },
+  "ac_ana_4": {
+    "message": "这 {total}，恰好是一朵月下昙花悄然绽放的时间。\n这 {total}，够在维也纳金色大厅听完一场交响乐。\n这 {total}，够沿着云南洱海骑行半圈，看苍山云影。"
+  },
+  "ac_ana_5": {
+    "message": "这 {total}，够乘复兴号从北京一路向南抵达上海。\n这 {total}，够乘飞机横跨北美，从纽约飞抵旧金山。\n这 {total}，够在夏威夷海湾看潮水从低谷涨至满潮。"
+  },
+  "ac_ana_6": {
+    "message": "这 {total}，够从伦敦跨越大西洋飞抵纽约。\n这 {total}，够等西湖一池白莲在晨露里缓缓全开。\n这 {total}，够在黄山之巅守完一场日出与云海。"
+  },
+  "ac_ana_7": {
+    "message": "这 {total}，够陪国际空间站看地球走过十余次日出。\n这 {total}，够从新加坡直飞纽约，跨越半个地球。\n这 {total}，够乘青藏列车穿过可可西里抵达拉萨。"
+  },
+  "ac_ana_8": {
+    "message": "这 {total}，够等京都吉野樱在春风里从初绽到满开。\n这 {total}，够乘复古夜车从巴黎摇曳至威尼斯。\n这 {total}，够一阵春风吹绿江南岸，吹开满城海棠。"
+  },
+  "ac_ana_9": {
+    "message": "这 {total}，够乘 SpaceX 飞船穿过星海抵达月球。\n这 {total}，够自敦煌鸣沙山出发，走过百里河西走廊。\n这 {total}，够一轮新月在太平洋上空蓄满清辉。"
+  },
+  "ac_ins_host": {
+    "message": "在 {site} 停留了 {time}（{visits}）"
+  },
+  "ac_180d": {
+    "message": "近半年"
+  },
+  "ac_1y": {
+    "message": "近一年"
+  },
+  "ac_90d": {
+    "message": "近 3 个月"
+  },
+  "ac_ana_10": {
+    "message": "这 {total}，够一轮新月从细眉慢慢蓄满成满月。\n这 {total}，够一艘帆船乘着信风，横渡大西洋抵达加勒比海。\n这 {total}，够一场江南梅雨从初落淅沥走到放晴。"
+  },
+  "ac_ana_11": {
+    "message": "这 {total}，够一艘远洋帆船乘着信风，绕着地球完成一整圈航行。\n这 {total}，够北极燕鸥顺着季风，从冰原飞抵温暖的南半球。\n这 {total}，够从立春走到春分再逢谷雨，看一整段春天舒展。"
+  },
+  "importConfirm": {
+    "message": "将用此备份替换当前的快捷方式、分类、主题与布局设置，是否继续？"
   }
 }

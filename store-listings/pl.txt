@@ -1,8 +1,8 @@
-Nowa karta dla Twoich ulubionych stron.
+Twoje ulubione strony, zawsze pod ręką.
 
-Perch to prosta nowa karta Chrome, która trzyma często używane strony pod ręką.
-
-• Organizuj strony według kategorii lub wyświetlaj je w siatce.
-• Dodawaj strony samodzielnie lub włącz lokalne propozycje często odwiedzanych witryn.
-• Przeciągaj, aby zmienić kolejność. Wyszukuj jednym kliknięciem.
-• Statystyki są domyślnie wyłączone. Po włączeniu Perch odczytuje adres aktywnej karty i wykrywa bezczynność, aby pokazać czas i wizyty według witryn lub kategorii. Godzinowe podsumowania dla domen są przechowywane tylko na tym urządzeniu przez 30 dni.
+Perch to prosta nowa karta Chrome. Strony, których używasz najczęściej, są zawsze blisko.
+- Porządkuj strony według kategorii lub oglądaj je w siatce.
+- Dodawaj strony sam lub włącz podpowiedzi dla często odwiedzanych stron na tym urządzeniu.
+- Przeciągaj, aby zmienić kolejność. Wyszukiwarka jest o jedno kliknięcie.
+- Włącz Aktywność, aby zobaczyć wizyty i czas na każdej stronie.
+- Bez konta. Historia i statystyki pozostają na tym urządzeniu i nigdy nie są wysyłane.

@@ -13,7 +13,9 @@ export function windowFor(now,since,preset,custom=[]){
     today:[today,today], yesterday:[shift(today,-1),shift(today,-1)],
     week:[monday,today], last:[shift(monday,-7),shift(monday,-1)],
     month:[today.slice(0,8)+'01',today], seven:[shift(today,-6),today],
-    thirty:[shift(today,-29),today], all:[available[0],today], custom
+    thirty:[shift(today,-29),today], ninety:[shift(today,-89),today],
+    half:[shift(today,-179),today], year:[shift(today,-364),today],
+    all:[available[0],today], custom
   })[preset];
   const keys=available.filter(k=>k>=from && k<=to);
   const partial=keys[0]!==from || keys.at(-1)!==to;

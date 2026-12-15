@@ -6,7 +6,7 @@
     "message": "Perch - Seus sites favoritos em uma nova guia"
   },
   "description": {
-    "message": "O Perch é uma nova guia simples para Chrome que deixa seus sites favoritos por perto."
+    "message": "Seus sites frequentes, sempre à mão."
   },
   "title": {
     "message": "Nova guia"
@@ -66,7 +66,7 @@
     "message": "Adicionar"
   },
   "privacy": {
-    "message": "Seus atalhos e configurações permanecem neste perfil do Chrome."
+    "message": "Os dados ficam neste dispositivo"
   },
   "visits": {
     "message": "$1 visitas"
@@ -120,7 +120,7 @@
     "message": "Personalize sua nova guia"
   },
   "onboardPrivacy": {
-    "message": "O Perch pode sugerir sites dos seus últimos 30 dias de histórico do Chrome neste dispositivo. O histórico nunca é carregado. Ou comece com uma lista em branco e adicione a sua própria."
+    "message": "O Perch sugere sites com base no seu histórico do Chrome dos últimos 30 dias. Tudo é processado neste dispositivo."
   },
   "startAuto": {
     "message": "Usar meu histórico"
@@ -327,13 +327,13 @@
     "message": "Perch Atividade"
   },
   "pc_rules": {
-    "message": "Como o tempo é medido"
+    "message": "Como funciona"
   },
   "pc_title": {
     "message": "Atividade"
   },
   "pc_config": {
-    "message": "Ajustes"
+    "message": "Ajustes de Atividade"
   },
   "pc_today": {
     "message": "Hoje"
@@ -369,13 +369,13 @@
     "message": "Em pausa"
   },
   "pc_start": {
-    "message": "Ativar"
+    "message": "Ativar Atividade"
   },
   "pc_pause": {
-    "message": "Pausar"
+    "message": "Pausar Atividade"
   },
   "pc_idle": {
-    "message": "Inatividade"
+    "message": "Pausar após {minutes} de inatividade"
   },
   "pc_exclude": {
     "message": "Excluir site"
@@ -396,13 +396,13 @@
     "message": "Sem dados. Visite um site público em primeiro plano."
   },
   "pc_denied": {
-    "message": "Sem permissão. Timer desligado."
+    "message": "Permissões não concedidas. Atividade desativada."
   },
   "pc_error": {
     "message": "Abra uma nova guia."
   },
   "pc_info": {
-    "message": "O Perch lê o URL ativo e verifica foco, inatividade e bloqueio. A cada minuto salva localmente por 30 dias apenas hosts públicos, tempo em primeiro plano e visitas por hora. Sem URLs completos, títulos nem envios. Cada permanência contínua conta uma vez. Pausar mantém os dados."
+    "message": "Conta apenas o site que você está vendo. Pausa ao trocar de app, ficar inativo ou bloquear a tela.\nAbrir várias páginas no mesmo site conta como uma única visita.\nTudo é processado localmente: guarda apenas estatísticas por domínio dos últimos 1 ano."
   },
   "ac_website": {
     "message": "Site oficial"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "vs."
+  },
+  "ac_hours": {
+    "message": "Por hora do dia"
+  },
+  "pc_onboard_title": {
+    "message": "Veja onde você passa seu tempo"
+  },
+  "pc_onboard_desc": {
+    "message": "Visitas e tempo por site ou categoria."
+  },
+  "pc_onboard_note": {
+    "message": "Salvo por 1 ano localmente · Pause ou limpe quando quiser"
+  },
+  "backupHeading": {
+    "message": "Backup e restauração"
+  },
+  "backupTitle": {
+    "message": "Backup das configurações"
+  },
+  "backupDesc": {
+    "message": "Exporte ou importe atalhos, categorias e layout em JSON. Histórico e estatísticas não são incluídos."
+  },
+  "exportSettings": {
+    "message": "Exportar"
+  },
+  "importSettings": {
+    "message": "Importar"
+  },
+  "exportDone": {
+    "message": "Configurações exportadas."
+  },
+  "importDone": {
+    "message": "Configurações importadas."
+  },
+  "importInvalid": {
+    "message": "Arquivo de backup do Perch inválido."
+  },
+  "themeHeading": {
+    "message": "Aparência"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Escuro"
+  },
+  "ac_ins_cat": {
+    "message": "{share} do seu tempo foi para {cat}"
+  },
+  "ac_ins_split": {
+    "message": "mais tempo em {site1} ({time}) e mais visitas em {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "sobretudo em {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "com pico por volta das {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — o instante exato em que um café Yirgacheffe da Etiópia fica suavemente morno.\n{total} — o instante em que uma tigela de matcha em Quioto ganha sua espuma macia.\n{total} — o tempo de um croissant recém-saído do forno em Paris ficar morninho."
+  },
+  "ac_ana_2": {
+    "message": "{total} — tempo de ver uma aurora boreal acender e se desfazer na noite nevada de Reykjavík.\n{total} — tempo para cruzar duas vezes sem pressa a baía de Victoria no Star Ferry.\n{total} — tempo de ouvir uma suíte de piano enquanto as nuvens deslizam pela janela."
+  },
+  "ac_ana_3": {
+    "message": "{total} — tempo de ver o pôr do sol em Santorini mergulhar devagar no azul do mar Egeu.\n{total} — o tempo exato para a estação espacial dar uma volta silenciosa na Terra.\n{total} — tempo de caminhar pelos sebos do Sena enquanto os postes se acendem."
+  },
+  "ac_ana_4": {
+    "message": "{total} — o breve compasso em que uma flor-da-noite desabrocha em silêncio sob o luar.\n{total} — tempo de ouvir uma sinfonia inteira no Musikverein de Viena.\n{total} — tempo de deslizar no Eurostar sob o Canal da Mancha, de Londres a Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — tempo de embarcar num voo matinal de Tóquio rumo ao sul até Singapura.\n{total} — tempo de o Glacier Express serpentear pelos picos nevados dos Alpes Suíços.\n{total} — tempo de ver a maré subir devagar numa baía tranquila de Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — tempo de cruzar o Atlântico acima das nuvens, de Londres a Nova York.\n{total} — tempo de um lago de lótus brancos se abrir no orvalho da manhã.\n{total} — tempo de acompanhar auroras verdes dançando na noite polar de Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — tempo de acompanhar a estação espacial por dez amanheceres silenciosos sobre a Terra.\n{total} — tempo do voo direto de Singapura a Nova York, cruzando meio planeta.\n{total} — tempo de ficar sobre o equador acompanhando a rotação silenciosa da Terra."
+  },
+  "ac_ana_8": {
+    "message": "{total} — tempo de ver as cerejeiras Yoshino de Quioto florescerem por completo na brisa da primavera.\n{total} — tempo de viajar num trem noturno clássico de Paris até Veneza.\n{total} — tempo de o vento do Atlântico levar a névoa de Lisboa à costa da Irlanda."
+  },
+  "ac_ana_9": {
+    "message": "{total} — tempo de uma nave da SpaceX atravessar 384.000 km de estrelas até alcançar a Lua.\n{total} — tempo de cruzar de trem as florestas de bétulas da Sibéria e o lago Baikal.\n{total} — tempo de uma lua crescente reunir luz sobre o Pacífico silencioso."
+  },
+  "ac_ins_host": {
+    "message": "Passou {time} em {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Últimos 6 meses"
+  },
+  "ac_1y": {
+    "message": "Último ano"
+  },
+  "ac_90d": {
+    "message": "Últimos 3 meses"
+  },
+  "ac_ana_10": {
+    "message": "{total} — tempo para a lua nova crescer devagar até virar lua cheia.\n{total} — um veleiro cruzando o Atlântico das Canárias ao Caribe.\n{total} — caminhar metade do Caminho de Santiago pelo norte da Espanha."
+  },
+  "ac_ana_11": {
+    "message": "{total} — um veleiro oceânico dando a volta completa na Terra com os ventos alísios.\n{total} — andorinhas-do-mar voando do Ártico até os mares quentes do sul.\n{total} — a virada inteira de uma estação, do primeiro broto à sombra densa."
+  },
+  "importConfirm": {
+    "message": "Substituir seus atalhos, categorias, tema e layout atuais por este backup?"
   }
 }

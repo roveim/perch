@@ -1,8 +1,8 @@
-Tab baru untuk situs yang akrab.
+Situs favoritmu, selalu dekat.
 
-Perch adalah tab baru Chrome yang sederhana untuk menjaga situs favorit tetap dekat.
-
-• Atur situs berdasarkan kategori atau tampilkan dalam kisi.
-• Tambahkan situs sendiri atau aktifkan rekomendasi lokal untuk situs yang sering dikunjungi.
-• Seret untuk mengurutkan. Cari dengan satu klik.
-• Statistik dinonaktifkan secara default. Jika diaktifkan, Perch membaca alamat tab aktif dan mendeteksi waktu tidak aktif untuk menampilkan durasi dan kunjungan per situs atau kategori. Total per jam untuk setiap domain hanya disimpan di perangkat ini selama 30 hari.
+Perch adalah tab baru Chrome yang sederhana. Situs yang paling sering kamu pakai selalu dekat.
+- Atur situs per kategori, atau lihat dalam bentuk grid.
+- Tambahkan situs sendiri, atau aktifkan saran situs yang sering kamu kunjungi di perangkat ini.
+- Seret untuk mengubah urutan. Pencarian cukup satu klik.
+- Aktifkan Aktivitas untuk melihat kunjungan dan waktu di setiap situs.
+- Tanpa akun. Riwayat dan statistik Anda tetap di perangkat ini dan tidak pernah diunggah.

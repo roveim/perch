@@ -1,0 +1,569 @@
+{
+  "languageTag": {
+    "message": "cs"
+  },
+  "extName": {
+    "message": "Perch - Oblíbené stránky na nové kartě"
+  },
+  "description": {
+    "message": "Nová karta pro známá místa."
+  },
+  "title": {
+    "message": "Nová karta"
+  },
+  "searchWeb": {
+    "message": "Hledat na webu"
+  },
+  "searchPlaceholder": {
+    "message": "Hledat na webu"
+  },
+  "search": {
+    "message": "Hledat"
+  },
+  "engine": {
+    "message": "Vyhledávač"
+  },
+  "follow": {
+    "message": "Hledat"
+  },
+  "baidu": {
+    "message": "Baidu"
+  },
+  "popular": {
+    "message": "Často navštěvované stránky"
+  },
+  "shortcuts": {
+    "message": "Zkratky"
+  },
+  "settings": {
+    "message": "Spravovat stránky"
+  },
+  "close": {
+    "message": "Zavřít"
+  },
+  "engineHint": {
+    "message": "Použije se výchozí vyhledávač Chromu, pokud pro toto hledání nevyberete jiný."
+  },
+  "manage": {
+    "message": "Spravovat stránky"
+  },
+  "tabSites": {
+    "message": "Stránky"
+  },
+  "tabLayout": {
+    "message": "Vzhled a kategorie"
+  },
+  "siteName": {
+    "message": "Název"
+  },
+  "nameHint": {
+    "message": "Nepovinné"
+  },
+  "siteUrl": {
+    "message": "URL"
+  },
+  "add": {
+    "message": "Přidat"
+  },
+  "privacy": {
+    "message": "Data zůstávají v tomto zařízení"
+  },
+  "visits": {
+    "message": "$1 návštěv"
+  },
+  "visit": {
+    "message": "$1 návštěva"
+  },
+  "empty": {
+    "message": "Zatím žádné zkratky. Přidejte web přes Spravovat stránky."
+  },
+  "emptyCategory": {
+    "message": "V této kategorii zatím nejsou žádné stránky. Upravte kategorie ve Spravovat stránky."
+  },
+  "period": {
+    "message": "Posledních 30 dní"
+  },
+  "reading": {
+    "message": "Aktualizace zkratek…"
+  },
+  "stale": {
+    "message": "Zobrazeny předchozí výsledky"
+  },
+  "noHistory": {
+    "message": "Zkratky se nepodařilo aktualizovat"
+  },
+  "delete": {
+    "message": "Odebrat"
+  },
+  "deleteSite": {
+    "message": "Odebrat $1"
+  },
+  "notSaved": {
+    "message": "Změny se nepodařilo uložit."
+  },
+  "added": {
+    "message": "Přidáno: $1."
+  },
+  "invalidUrl": {
+    "message": "Zadejte platnou adresu HTTP nebo HTTPS bez uživatelského jména a hesla."
+  },
+  "duplicateUrl": {
+    "message": "Tato adresa už je ve vašem seznamu."
+  },
+  "duplicateDomain": {
+    "message": "Tato doména už zkratku má."
+  },
+  "searchError": {
+    "message": "Hledání se nepodařilo spustit. Zkuste to znovu, nebo použijte adresní řádek Chromu."
+  },
+  "onboardTitle": {
+    "message": "Udělejte si tuto kartu podle svého"
+  },
+  "onboardPrivacy": {
+    "message": "Perch doporučuje stránky z historie Chromu za posledních 30 dní. Všechna data zůstávají v tomto zařízení."
+  },
+  "startAuto": {
+    "message": "Doporučení z tohoto zařízení"
+  },
+  "startManual": {
+    "message": "Začít ručně"
+  },
+  "autoRecommend": {
+    "message": "Místní doporučení"
+  },
+  "autoRecommendDesc": {
+    "message": "Navrhovat často navštěvované veřejné stránky z místní historie za posledních 30 dní"
+  },
+  "autoEnabled": {
+    "message": "Místní doporučení zapnuta."
+  },
+  "autoDisabled": {
+    "message": "Přepnuto na ruční režim."
+  },
+  "pin": {
+    "message": "Připnout"
+  },
+  "pinSite": {
+    "message": "Připnout $1"
+  },
+  "pinned": {
+    "message": "Připnuto: $1."
+  },
+  "autoEmpty": {
+    "message": "Zatím žádná doporučení. Přidejte stránku ručně ve Spravovat stránky."
+  },
+  "resetOrder": {
+    "message": "Obnovit pořadí"
+  },
+  "shownSites": {
+    "message": "Uložené a viditelné stránky"
+  },
+  "homeDisplay": {
+    "message": "Vzhled domovské stránky"
+  },
+  "layoutHeading": {
+    "message": "Vzhled"
+  },
+  "layoutDesc": {
+    "message": "Zobrazit stránky podle kategorií, nebo v jedné mřížce"
+  },
+  "maxRows": {
+    "message": "Maximální počet řádků"
+  },
+  "noRowLimit": {
+    "message": "Bez omezení"
+  },
+  "layoutGrouped": {
+    "message": "Podle kategorií"
+  },
+  "layoutFlat": {
+    "message": "Mřížka"
+  },
+  "layoutChangedGrouped": {
+    "message": "Přepnuto na zobrazení podle kategorií."
+  },
+  "layoutChangedFlat": {
+    "message": "Přepnuto na mřížku."
+  },
+  "showFilters": {
+    "message": "Panel kategorií dole"
+  },
+  "showFiltersDesc": {
+    "message": "Zobrazit tlačítka kategorií pod zkratkami"
+  },
+  "filtersShown": {
+    "message": "Panel kategorií zobrazen."
+  },
+  "filtersHidden": {
+    "message": "Panel kategorií skryt."
+  },
+  "searchSection": {
+    "message": "Hledání"
+  },
+  "searchEngineTitle": {
+    "message": "Vyhledávač pro příští hledání"
+  },
+  "editCategories": {
+    "message": "Kategorie"
+  },
+  "categoryName": {
+    "message": "Název nové kategorie"
+  },
+  "categoryTip": {
+    "message": "Kliknutím na název přejmenujete, přetažením tlačítek změníte pořadí řádků. Prázdné kategorie zůstávají skryté."
+  },
+  "categoryExists": {
+    "message": "Kategorie „$1“ už existuje."
+  },
+  "categoryAdded": {
+    "message": "Kategorie „$1“ přidána."
+  },
+  "categoryRenamed": {
+    "message": "Kategorie přejmenována na „$1“."
+  },
+  "categoryDeleted": {
+    "message": "Kategorie „$1“ smazána."
+  },
+  "categoryOrderUpdated": {
+    "message": "Pořadí kategorií aktualizováno."
+  },
+  "siteCategoryUpdated": {
+    "message": "$1 přesunuto do „$2“."
+  },
+  "uncategorized": {
+    "message": "Bez kategorie"
+  },
+  "saveCategory": {
+    "message": "Uložit"
+  },
+  "cancel": {
+    "message": "Zrušit"
+  },
+  "deleteCategory": {
+    "message": "Smazat kategorii $1"
+  },
+  "editCategory": {
+    "message": "Přejmenovat kategorii $1"
+  },
+  "cat_all": {
+    "message": "Vše"
+  },
+  "cat_ai": {
+    "message": "AI"
+  },
+  "cat_work": {
+    "message": "Práce"
+  },
+  "cat_design": {
+    "message": "Design"
+  },
+  "cat_dev": {
+    "message": "Vývoj"
+  },
+  "cat_search": {
+    "message": "Hledání"
+  },
+  "cat_media": {
+    "message": "Média"
+  },
+  "cat_learn": {
+    "message": "Učení"
+  },
+  "cat_tool": {
+    "message": "Nástroje"
+  },
+  "cat_shop": {
+    "message": "Nakupování"
+  },
+  "cat_other": {
+    "message": "Ostatní"
+  },
+  "categoryFor": {
+    "message": "Kategorie pro $1"
+  },
+  "moreFor": {
+    "message": "Další akce pro $1"
+  },
+  "editShortcut": {
+    "message": "Upravit zkratku"
+  },
+  "layoutCategory": {
+    "message": "Kategorie"
+  },
+  "dismissToday": {
+    "message": "Skrýt pro dnešek"
+  },
+  "removeAndIgnore": {
+    "message": "Odebrat (už nenavrhovat)"
+  },
+  "removedNotice": {
+    "message": "Odebráno: $1."
+  },
+  "blockedNotice": {
+    "message": "$1 už nebude navrhováno."
+  },
+  "undo": {
+    "message": "Vrátit zpět"
+  },
+  "undoDone": {
+    "message": "Změna vrácena."
+  },
+  "ignoredSites": {
+    "message": "Ignorované stránky"
+  },
+  "ignoredCount": {
+    "message": "$1 · Kliknutím rozbalíte"
+  },
+  "restoreOne": {
+    "message": "Obnovit"
+  },
+  "restoreDomain": {
+    "message": "Obnovit $1"
+  },
+  "restoredDomain": {
+    "message": "Obnoveno: $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Aktivita"
+  },
+  "pc_rules": {
+    "message": "Jak to funguje"
+  },
+  "pc_title": {
+    "message": "Aktivita"
+  },
+  "pc_config": {
+    "message": "Nastavení Aktivity"
+  },
+  "pc_today": {
+    "message": "Dnes"
+  },
+  "pc_week": {
+    "message": "Posledních 7 dní"
+  },
+  "pc_time": {
+    "message": "Čas"
+  },
+  "pc_avg": {
+    "message": "Denní průměr"
+  },
+  "pc_visits": {
+    "message": "Návštěvy"
+  },
+  "pc_sites": {
+    "message": "Stránky"
+  },
+  "pc_cats": {
+    "message": "Kategorie"
+  },
+  "pc_more": {
+    "message": "Zobrazit vše"
+  },
+  "pc_less": {
+    "message": "Méně"
+  },
+  "pc_local": {
+    "message": "Jen v tomto zařízení"
+  },
+  "pc_paused": {
+    "message": "Časovač pozastaven"
+  },
+  "pc_start": {
+    "message": "Zapnout Aktivitu"
+  },
+  "pc_pause": {
+    "message": "Pozastavit Aktivitu"
+  },
+  "pc_idle": {
+    "message": "Pozastavit po {minutes} nečinnosti"
+  },
+  "pc_exclude": {
+    "message": "Vyloučit stránku"
+  },
+  "pc_forget": {
+    "message": "Vyloučit tuto doménu a její subdomény a smazat jejich statistiky?"
+  },
+  "pc_clear": {
+    "message": "Vymazat statistiky"
+  },
+  "pc_confirm": {
+    "message": "Vymazat všechny statistiky? Zkratky a historie Chromu zůstanou."
+  },
+  "pc_since": {
+    "message": "Měří se od"
+  },
+  "pc_empty": {
+    "message": "Žádná data. Navštivte veřejnou stránku a vraťte se sem."
+  },
+  "pc_denied": {
+    "message": "Oprávnění neudělena. Aktivita je vypnutá."
+  },
+  "pc_error": {
+    "message": "Statistiky se nepodařilo aktualizovat. Otevřete novou kartu znovu."
+  },
+  "pc_info": {
+    "message": "Měří se jen stránka, kterou právě prohlížíte. Měření se pozastaví, když přepnete aplikaci, jste neaktivní, nebo zamknete obrazovku.\nVíce stránek téhož webu se počítá jako jedna návštěva.\nVšechna data se zpracovávají místně. Ukládají se jen statistiky podle domén za posledních 1 rok. Jednotlivé stránky se nezaznamenávají."
+  },
+  "ac_website": {
+    "message": "Oficiální web"
+  },
+  "ac_open": {
+    "message": "Úplný přehled"
+  },
+  "ac_csv": {
+    "message": "Export CSV"
+  },
+  "ac_date": {
+    "message": "Datum"
+  },
+  "ac_dates": {
+    "message": "Další dny"
+  },
+  "ac_from": {
+    "message": "Datum od"
+  },
+  "ac_to": {
+    "message": "Datum do"
+  },
+  "ac_apply": {
+    "message": "Použít"
+  },
+  "ac_trend": {
+    "message": "Trendy prohlížení"
+  },
+  "ac_yesterday": {
+    "message": "Včera"
+  },
+  "ac_week": {
+    "message": "Tento týden"
+  },
+  "ac_last": {
+    "message": "Minulý týden"
+  },
+  "ac_month": {
+    "message": "Tento měsíc"
+  },
+  "ac_all": {
+    "message": "Všechna dostupná data"
+  },
+  "ac_custom": {
+    "message": "Vlastní období"
+  },
+  "ac_warning": {
+    "message": "Exportovat domény, kategorie, data, návštěvy a čas z tohoto výběru? Soubor CSV není šifrovaný. Uchovávejte ho v soukromí."
+  },
+  "ac_partial": {
+    "message": "Jen dostupná data"
+  },
+  "ac_vs": {
+    "message": "oproti"
+  },
+  "ac_hours": {
+    "message": "Podle hodin dne"
+  },
+  "pc_onboard_title": {
+    "message": "Zjistěte, kde trávíte svůj čas"
+  },
+  "pc_onboard_desc": {
+    "message": "Návštěvy a čas podle webů nebo kategorií."
+  },
+  "pc_onboard_note": {
+    "message": "Uloženo lokálně 1 rok · Kdykoli pozastavte nebo vymažte"
+  },
+  "backupHeading": {
+    "message": "Záloha a obnovení"
+  },
+  "backupTitle": {
+    "message": "Záloha nastavení"
+  },
+  "backupDesc": {
+    "message": "Exportujte nebo importujte zkratky, kategorie a rozvržení jako JSON. Historie ani statistiky se neukládají."
+  },
+  "exportSettings": {
+    "message": "Exportovat"
+  },
+  "importSettings": {
+    "message": "Importovat"
+  },
+  "exportDone": {
+    "message": "Nastavení exportováno."
+  },
+  "importDone": {
+    "message": "Nastavení importováno."
+  },
+  "importInvalid": {
+    "message": "Neplatný záložní soubor Perch."
+  },
+  "themeHeading": {
+    "message": "Vzhled"
+  },
+  "themeSystem": {
+    "message": "Systém"
+  },
+  "themeLight": {
+    "message": "Světlý"
+  },
+  "themeDark": {
+    "message": "Tmavý"
+  },
+  "ac_ins_cat": {
+    "message": "{share} času patřilo kategorii {cat}"
+  },
+  "ac_ins_split": {
+    "message": "nejdéle na {site1} ({time}) a nejčastěji na {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "hlavně na {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "nejživěji kolem {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — tak akorát, než etiopská filtrovaná káva Yirgacheffe jemně zchladne.\n{total} — tak akorát, aby se v kjótské misce čerstvé matchy usadila jemná pěna.\n{total} — zhruba doba, než na pařížském rohu jemně vychladne čerstvý croissant."
+  },
+  "ac_ana_2": {
+    "message": "{total} — dost dlouho na to, sledovat nad zasněženým Reykjavíkem rozkvět i pohasnutí polární záře.\n{total} — dost na dvě klidné plavby přívozem Star Ferry přes přístav Victoria.\n{total} — akorát na poslech tiché klavírní suity, zatímco za oknem plynou mraky."
+  },
+  "ac_ana_3": {
+    "message": "{total} — dost dlouho na to, dívat se ze Santorini, jak západ slunce pomalu klesá do Egejského moře.\n{total} — přesně čas na jeden tichý oběh vesmírné stanice kolem modré Země.\n{total} — dost na procházku podél bukinistů u Seiny, když se rozsvěcují lampy."
+  },
+  "ac_ana_4": {
+    "message": "{total} — přesně chvíle, po kterou za tiché měsíční noci rozkvétá a zavírá se královna noci.\n{total} — dost na celou symfonii ve vídeňském Musikvereinu.\n{total} — dost na cestu Eurostarem pod kanálem La Manche z Londýna do Paříže."
+  },
+  "ac_ana_5": {
+    "message": "{total} — dost na ranní let mířící na jih, z Tokia až do Singapuru.\n{total} — dost na cestu Glacier Expressem zasněženými štíty švýcarských Alp.\n{total} — dost na sledování klidného přílivu v zátoce na Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — dost na přelet Atlantiku nad mraky, z Londýna až do New Yorku.\n{total} — dost na to, aby se v ranní rose plně rozvinuly bílé lotosy.\n{total} — dost na sledování polární záře po celou polární noc v Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — dost na to, pozorovat s vesmírnou stanicí deset tichých východů slunce nad Zemí.\n{total} — dost na přímý let ze Singapuru do New Yorku přes půl světa.\n{total} — dost na tiché prožití většiny jedné otáčky Země na rovníku."
+  },
+  "ac_ana_8": {
+    "message": "{total} — dost na to, aby v kjótském jarním vánku naplno rozkvetly sakury Jošino.\n{total} — dost na jízdu klasickým nočním vlakem z Paříže až do Benátek.\n{total} — dost na to, aby atlantický vítr donesl mořskou mlhu z Lisabonu k Irsku."
+  },
+  "ac_ana_9": {
+    "message": "{total} — dost na cestu lodi SpaceX přes 384 000 km hvězdného prostoru až k Měsíci.\n{total} — dost na cestu vlakem podél jezera Bajkal skrze sibiřské břízy.\n{total} — dost na to, aby srpek měsíce nabral jas nad tichým Pacifikem."
+  },
+  "ac_ins_host": {
+    "message": "Na {site} stráveno {time} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Posledních 6 měsíců"
+  },
+  "ac_1y": {
+    "message": "Poslední rok"
+  },
+  "ac_90d": {
+    "message": "Poslední 3 měsíce"
+  },
+  "ac_ana_10": {
+    "message": "{total} — dost času na to, aby nov pomalu dorostl až do úplňku.\n{total} — plachetnice křižující Atlantik z Kanárských ostrovů do Karibiku.\n{total} — ujít pěšky polovinu starobylé Svatojakubské cesty severním Španělskem."
+  },
+  "ac_ana_11": {
+    "message": "{total} — oceánská jachta obeplouvající celou Zemi s pasáty v zádech.\n{total} — rybáci dlouhoocasí táhnoucí po větru k teplým jižním mořím.\n{total} — celá proměna roční doby, od prvních pupenů po hluboký stín."
+  },
+  "importConfirm": {
+    "message": "Nahradit stávající zkratky, kategorie, vzhled a rozvržení touto zálohou?"
+  }
+}

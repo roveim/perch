@@ -6,7 +6,7 @@
     "message": "Perch - Favori siteleriniz yeni sekmede"
   },
   "description": {
-    "message": "Perch, sık kullandığınız siteleri elinizin altında tutan sade bir Chrome yeni sekmesidir."
+    "message": "Sık kullandığınız siteler elinizin altında."
   },
   "title": {
     "message": "Yeni Sekme"
@@ -66,7 +66,7 @@
     "message": "Ekle"
   },
   "privacy": {
-    "message": "Kısayollarınız ve ayarlarınız bu Chrome profilinde kalır."
+    "message": "Veriler yalnızca bu cihazda kalır"
   },
   "visits": {
     "message": "$1 ziyaret"
@@ -120,7 +120,7 @@
     "message": "Yeni sekmenizi özelleştirin"
   },
   "onboardPrivacy": {
-    "message": "Perch, bu cihazdaki son 30 günlük Chrome geçmişinizden siteler önerebilir. Geçmiş hiçbir zaman yüklenmez. Veya boş bir listeyle başlayın ve kendinizinkini ekleyin."
+    "message": "Perch, son 30 günlük Chrome geçmişinize göre siteler önerir. Tüm veriler bu cihazda işlenir."
   },
   "startAuto": {
     "message": "Geçmişi kullan"
@@ -327,13 +327,13 @@
     "message": "Perch Etkinlik"
   },
   "pc_rules": {
-    "message": "Süre nasıl ölçülür?"
+    "message": "Nasıl çalışır"
   },
   "pc_title": {
     "message": "Etkinlik"
   },
   "pc_config": {
-    "message": "Ayarlar"
+    "message": "Etkinlik ayarları"
   },
   "pc_today": {
     "message": "Bugün"
@@ -369,13 +369,13 @@
     "message": "Duraklatıldı"
   },
   "pc_start": {
-    "message": "Başlat"
+    "message": "Etkinliği aç"
   },
   "pc_pause": {
-    "message": "Duraklat"
+    "message": "Etkinliği duraklat"
   },
   "pc_idle": {
-    "message": "Boşta kalma"
+    "message": "{minutes} hareketsizlikten sonra duraklat"
   },
   "pc_exclude": {
     "message": "Siteyi hariç tut"
@@ -396,13 +396,13 @@
     "message": "Veri yok. Ön planda herkese açık bir siteyi ziyaret edin."
   },
   "pc_denied": {
-    "message": "İzin verilmedi. Sayaç kapalı."
+    "message": "İzin verilmedi. Etkinlik kapalı."
   },
   "pc_error": {
     "message": "Yeni sekme açın."
   },
   "pc_info": {
-    "message": "Perch etkin URL’yi okur, odağı, boşta kalmayı ve kilidi kontrol eder. Yalnızca genel ana makine adları, ön plan süresi ve saatlik ziyaretler her dakika yerel olarak 30 gün saklanır. Tam URL veya başlık kaydedilmez, veri gönderilmez. Kesintisiz ziyaret bir kez sayılır. Duraklatma verileri korur."
+    "message": "Yalnızca baktığınız siteyi sayar. Uygulama değiştirince, boşta kalınca veya ekran kilitlenince duraklatır.\nAynı sitede art arda sayfa gezmek tek ziyaret sayılır.\nTüm veriler yerel işlenir; yalnızca son 1 yılın alan adı istatistikleri saklanır."
   },
   "ac_website": {
     "message": "Resmî web sitesi"
@@ -457,5 +457,113 @@
   },
   "ac_vs": {
     "message": "karşılaştırma"
+  },
+  "ac_hours": {
+    "message": "Günün saatlerine göre"
+  },
+  "pc_onboard_title": {
+    "message": "Zamanınızın hangi sitelerde geçtiğini görün"
+  },
+  "pc_onboard_desc": {
+    "message": "Site ve kategori bazlı ziyaretler ve süreler."
+  },
+  "pc_onboard_note": {
+    "message": "1 yıl yerel saklanır · İstediğiniz zaman duraklatın veya silin"
+  },
+  "backupHeading": {
+    "message": "Yedekle ve geri yükle"
+  },
+  "backupTitle": {
+    "message": "Ayar yedeği"
+  },
+  "backupDesc": {
+    "message": "Kısayolları, kategorileri ve düzeni JSON olarak dışa veya içe aktarın. Geçmiş ve istatistikler dahil edilmez."
+  },
+  "exportSettings": {
+    "message": "Dışa aktar"
+  },
+  "importSettings": {
+    "message": "İçe aktar"
+  },
+  "exportDone": {
+    "message": "Ayarlar dışa aktarıldı."
+  },
+  "importDone": {
+    "message": "Ayarlar içe aktarıldı."
+  },
+  "importInvalid": {
+    "message": "Geçersiz Perch yedek dosyası."
+  },
+  "themeHeading": {
+    "message": "Görünüm"
+  },
+  "themeSystem": {
+    "message": "Sistem"
+  },
+  "themeLight": {
+    "message": "Açık"
+  },
+  "themeDark": {
+    "message": "Koyu"
+  },
+  "ac_ins_cat": {
+    "message": "Zamanının {share}’i {cat} için geçti"
+  },
+  "ac_ins_split": {
+    "message": "en uzun {site1} ({time}) ve en sık {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "çoğunlukla {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "en canlı saat {hour} civarı."
+  },
+  "ac_ana_1": {
+    "message": "{total} — bir fincan Etiyopya Yirgacheffe kahvesinin sıcaklıktan ılıklığa döndüğü o dingin aralık kadar.\n{total} — Kyoto’da taze çırpılmış bir kâse maçanın ince köpüğü oturana kadar.\n{total} — Paris’te sabah fırından çıkan bir kruvasanın ılımasına yetecek kadar."
+  },
+  "ac_ana_2": {
+    "message": "{total} — karlı bir Reykjavík gecesinde bir kutup ışığının parlayıp sönmesini izleyecek kadar.\n{total} — Victoria Limanı’nda Star Ferry ile serin akşam rüzgârında iki sakin geçiş kadar.\n{total} — pencereden bulut gölgeleri geçerken sakin bir piyano süitini dinleyecek kadar."
+  },
+  "ac_ana_3": {
+    "message": "{total} — santorini kayalıklarında gün batımının Ege’nin mavisine karışışını izleyecek kadar.\n{total} — uzay istasyonunun mavi Dünya çevresinde sessiz bir turunu tamamlayacağı kadar.\n{total} — Seine kıyısındaki sahaflarda sokak lambaları yanarken yürüyecek kadar."
+  },
+  "ac_ana_4": {
+    "message": "{total} — bir gece kraliçesi çiçeğinin ay ışığında sessizce açıp kapanmasına yetecek kadar.\n{total} — Viyana Musikverein’da eksiksiz bir senfoni konseri dinleyecek kadar.\n{total} — Eurostar ile Manş Tüneli’nden geçip Londra’dan Paris’e varacak kadar."
+  },
+  "ac_ana_5": {
+    "message": "{total} — tokyo’dan güneye, Singapur’a uzanan bir sabah uçuşu kadar.\n{total} — Glacier Express’in İsviçre Alpleri’nin karlı zirvelerinden süzüleceği kadar.\n{total} — Maui’de bir koyda gelgitin sessizce yükselmesini izleyecek kadar."
+  },
+  "ac_ana_6": {
+    "message": "{total} — bulutların üzerinden Atlantik’i aşıp Londra’dan New York’a varacak kadar.\n{total} — sabah çiyinde bir havuz beyaz nilüferin tüm yapraklarını açacağı kadar.\n{total} — Tromsø’nun kutup gecesinde yeşil kuzey ışıklarını sabaha dek izleyecek kadar."
+  },
+  "ac_ana_7": {
+    "message": "{total} — uzay istasyonuyla birlikte Dünya üzerinde on sessiz gün doğumuna tanık olacak kadar.\n{total} — Singapur’dan New York’a yarım dünyayı aşan direkt uçuş kadar.\n{total} — ekvator çizgisinde Dünya’nın sessiz dönüşüne eşlik edecek kadar."
+  },
+  "ac_ana_8": {
+    "message": "{total} — kyoto’daki Yoshino kiraz çiçeklerinin bahar rüzgârında tam açmasını bekleyecek kadar.\n{total} — Paris’ten Venedik’e uzanan klasik bir gece treni yolculuğu kadar.\n{total} — Atlantik rüzgârının Lizbon’dan deniz sisini İrlanda kıyılarına taşıyacağı kadar."
+  },
+  "ac_ana_9": {
+    "message": "{total} — bir SpaceX aracının 384.000 km yıldız denizini aşıp Ay’a ulaşmasına yetecek kadar.\n{total} — Sibirya huş ormanları ve Baykal Gölü kıyısından trenle geçecek kadar.\n{total} — bir hilalin sakin Pasifik üzerinde ışığını toplamasına yetecek kadar."
+  },
+  "ac_ins_host": {
+    "message": "{site} üzerinde {time} geçirildi ({visits})"
+  },
+  "ac_180d": {
+    "message": "Son 6 ay"
+  },
+  "ac_1y": {
+    "message": "Son 1 yıl"
+  },
+  "ac_90d": {
+    "message": "Son 3 ay"
+  },
+  "ac_ana_10": {
+    "message": "{total} — yeni ayın yavaşça dolunaya dönüşmesine yetecek kadar.\n{total} — bir yelkenlinin Kanarya’dan Karayipler’e Atlantik’i aşması kadar.\n{total} — Kuzey İspanya’da Camino de Santiago’nun yarısını yürüyecek kadar."
+  },
+  "ac_ana_11": {
+    "message": "{total} — bir okyanus yelkenlisinin alize rüzgârlarıyla Dünya’yı turlaması kadar.\n{total} — kutup sumrularının rüzgârla güney denizlerine göç etmesi kadar.\n{total} — ilk filizlerden koyu gölgelere tam bir mevsim dönüşümü kadar."
+  },
+  "importConfirm": {
+    "message": "Mevcut kısayolları, kategorileri, temayı ve düzeni bu yedekle değiştirmek istiyor musunuz?"
   }
 }

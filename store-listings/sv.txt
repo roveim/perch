@@ -1,0 +1,8 @@
+Dina favoritsidor, alltid nära till hands.
+
+Perch är en enkel ny flik för Chrome. Sidorna du använder oftast är alltid i närheten.
+- Ordna sidor efter kategori eller visa dem i ett rutnät.
+- Lägg till sidor själv eller slå på rekommendationer för sidor du ofta besöker på den här enheten.
+- Dra för att ändra ordning. Sökningen är ett klick bort.
+- Slå på Aktivitet och se hur ofta du besöker varje sida och hur länge du stannar.
+- Inget konto krävs. Historik och statistik stannar på den här enheten och laddas aldrig upp.

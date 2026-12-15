@@ -4,7 +4,7 @@
 #editor #pc-panel header{justify-content:flex-end}
 #editor #pc-panel header:empty{display:none}
 body.pc-popup{width:420px}
-.pc-popup #pc-panel{max-height:570px}
+.pc-popup #pc-panel{max-height:600px}
 #pc-panel:not([hidden]){display:flex;flex-direction:column;min-height:0}
 #pc-panel{background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
 #pc-panel :is(h2,h3){margin:0;font-weight:600;letter-spacing:-.25px}
@@ -23,14 +23,18 @@ body.pc-popup{width:420px}
 #pc-panel button.pc-x{font-size:23px;line-height:1;background:none;color:var(--muted)}
 #pc-panel .pc-link,#pc-panel .pc-more{background:none;color:var(--blue);font-size:13px}
 #pc-panel .pc-more{width:100%;margin-top:4px}
-#pc-panel .pc-seg{padding:3px;gap:0;border-radius:10px;background:var(--btn-hover-bg)}
-#pc-panel .pc-seg button{font-size:12px;line-height:1.45;color:var(--muted);background:none;border-radius:8px;padding:5px 12px}
-#pc-panel .pc-seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #23314025;font-weight:600}
+#pc-panel .pc-seg{padding:3px;gap:2px;border-radius:10px;background:var(--btn-hover-bg);border:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+#pc-panel .pc-seg button{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.45;color:var(--muted);background:none;border-radius:8px;padding:5px 10px;transition:background .15s,color .15s,box-shadow .15s}
+#pc-panel .pc-seg [aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.08),0 0 0 1px rgba(15,23,42,.05);font-weight:600}
+#pc-panel .pc-seg-ico{width:12.5px;height:12.5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.68;flex:none}
+#pc-panel .pc-seg [aria-pressed=true] .pc-seg-ico{color:var(--blue);opacity:1}
 .pc-totals{display:flex;align-items:baseline;gap:clamp(15px,4vw,44px);margin:18px 0 0;flex-wrap:wrap}
 .pc-totals strong{display:block;font-size:24px;font-weight:580;letter-spacing:-.6px}
 .pc-totals div:first-child strong{font-size:29px}
-.pc-chart,.pc-axis{display:flex;justify-content:space-around;position:relative}
-.pc-chart{height:110px;margin:14px 0 0;background:repeating-linear-gradient(to top,var(--border) 0 1px,transparent 1px 33.333%)}
+.pc-chart,.pc-axis{display:flex;justify-content:space-around;position:relative;margin-inline-start:46px}
+.pc-chart{height:110px;margin-top:16px}
+.pc-tick{position:absolute;left:0;right:0;border-top:1px solid var(--border);pointer-events:none}
+.pc-tick span{position:absolute;right:calc(100% + 6px);transform:translateY(-50%);font-size:10px;color:var(--muted);white-space:nowrap}
 .pc-average{height:1px;position:absolute;border-top:1px dashed var(--muted);width:100%;opacity:.56;pointer-events:none;z-index:1}
 #pc-panel button.pc-bar{display:flex;align-items:end;justify-content:center;flex:1;min-width:0;padding:0;background:none;border-radius:0}
 #pc-panel .pc-pile{display:flex;flex-direction:column-reverse;width:75%;max-width:49px;border-radius:5px 5px 0 0;overflow:hidden}
@@ -85,7 +89,9 @@ ul.pc-notice li+li{margin-top:6px}
 .pc-popup .pc-totals{gap:6px 22px;margin-top:12px}
 .pc-popup .pc-totals strong,.pc-popup .pc-totals div:first-child strong{font-size:20px}
 .pc-popup .pc-totals strong span{font-size:11px;margin:0 2px}
-.pc-popup #pc-panel .pc-row{grid-template-columns:20px minmax(55px,1fr) 76px 70px 32px;gap:6px;font-size:12px}
+.pc-popup #pc-panel .pc-row{grid-template-columns:20px minmax(55px,1fr) 76px 70px 32px;gap:6px;font-size:12px;padding:5.5px 0}
+.pc-popup .pc-chart{height:94px;margin-top:10px}
+.pc-popup #pc-panel .pc-legend{margin:6px 0 8px;min-height:22px}
 .pc-popup :is(.pc-pic,.pc-pic img){width:18px;height:18px}
 .pc-popup .pc-track{display:none}
 .pc-popup .pc-axis span{font-size:10px}
@@ -94,6 +100,7 @@ ul.pc-notice li+li{margin-top:6px}
 .pc-popup .pc-axis span{display:flex;justify-content:center}
 .pc-popup .pc-axis span:first-child{justify-content:flex-start}
 .pc-popup .pc-axis span:last-child{justify-content:flex-end}
+.pc-popup .pc-chart,.pc-popup .pc-axis{margin-inline-start:42px}
 
 .pc-popup #pc-panel {
   background: radial-gradient(ellipse 92% 150px at 100% 0%, #59c5ae24, transparent),
@@ -114,3 +121,22 @@ ul.pc-notice li+li{margin-top:6px}
 .pc-popup #pc-panel footer{gap:6px}
 .pc-popup #pc-panel footer .pc-link{font-size:12px;padding:0}
 .pc-popup #pc-panel header .pc-full{padding:6px 5px;overflow-wrap:anywhere}
+
+/* Calm, inviting first-time Activity onboarding */
+#pc-panel .pc-body:has(> .pc-onboard){display:flex;flex-direction:column}
+.pc-onboard{margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 8px 12px;gap:10px}
+.pc-preview{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%;max-width:260px;height:96px;padding:14px 18px 10px;margin-bottom:4px;border-radius:16px;background:linear-gradient(180deg,#5183eb12,#39ac930c);border:1px solid var(--border);position:relative}
+.pc-preview::after{content:"";position:absolute;left:14px;right:14px;top:46%;border-top:1px dashed var(--muted);opacity:.32;pointer-events:none}
+.pc-preview-col{display:flex;flex-direction:column-reverse;gap:1px;width:18px;border-radius:5px 5px 2px 2px;overflow:hidden;opacity:.88}
+.pc-preview-col i{display:block;width:100%}
+#pc-panel .pc-onboard-title{font-size:17px;font-weight:620;letter-spacing:-.2px;margin:2px 0 0}
+.pc-onboard-desc{margin:0;max-width:320px;font-size:13px;line-height:1.55;color:var(--muted)}
+#pc-panel button.pc-onboard-cta{width:100%;max-width:260px;margin-top:6px;padding:11px 20px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(20,85,172,.16);transition:transform .12s,background .15s}
+#pc-panel button.pc-onboard-cta:hover{transform:translateY(-1px)}
+.pc-onboard-note{font-size:11.5px;color:var(--muted);opacity:.85}
+.pc-onboard-more{width:100%;max-width:340px;margin-top:4px;text-align:left}
+.pc-onboard-more summary{font-size:12px;color:var(--muted);cursor:pointer;list-style:none;text-align:center;user-select:none}
+.pc-onboard-more summary::-webkit-details-marker{display:none}
+.pc-onboard-more summary:hover{color:var(--blue)}
+.pc-onboard-more .pc-notice{margin-top:8px;padding:10px 12px 10px 24px;border-radius:10px;background:var(--btn-bg);font-size:12px;line-height:1.5}
+.pc-local-note{margin:14px 0 2px;text-align:center;font-size:11.5px;color:var(--muted);opacity:.78}

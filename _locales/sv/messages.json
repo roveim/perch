@@ -1,0 +1,569 @@
+{
+  "languageTag": {
+    "message": "sv"
+  },
+  "extName": {
+    "message": "Perch - Favoritsidor på en ny flik"
+  },
+  "description": {
+    "message": "En ny flik för välbekanta platser."
+  },
+  "title": {
+    "message": "Ny flik"
+  },
+  "searchWeb": {
+    "message": "Sök på webben"
+  },
+  "searchPlaceholder": {
+    "message": "Sök på webben"
+  },
+  "search": {
+    "message": "Sök"
+  },
+  "engine": {
+    "message": "Sökmotor"
+  },
+  "follow": {
+    "message": "Sök"
+  },
+  "baidu": {
+    "message": "Baidu"
+  },
+  "popular": {
+    "message": "Ofta besökta sidor"
+  },
+  "shortcuts": {
+    "message": "Genvägar"
+  },
+  "settings": {
+    "message": "Hantera sidor"
+  },
+  "close": {
+    "message": "Stäng"
+  },
+  "engineHint": {
+    "message": "Använder Chromes standard om du inte väljer en annan för den här sökningen."
+  },
+  "manage": {
+    "message": "Hantera sidor"
+  },
+  "tabSites": {
+    "message": "Sidor"
+  },
+  "tabLayout": {
+    "message": "Layout och kategorier"
+  },
+  "siteName": {
+    "message": "Namn"
+  },
+  "nameHint": {
+    "message": "Valfritt"
+  },
+  "siteUrl": {
+    "message": "URL"
+  },
+  "add": {
+    "message": "Lägg till"
+  },
+  "privacy": {
+    "message": "Data stannar på den här enheten"
+  },
+  "visits": {
+    "message": "$1 besök"
+  },
+  "visit": {
+    "message": "$1 besök"
+  },
+  "empty": {
+    "message": "Inga genvägar än. Öppna Hantera sidor för att lägga till en sida."
+  },
+  "emptyCategory": {
+    "message": "Inga sidor i den här kategorin än. Justera kategorier i Hantera sidor."
+  },
+  "period": {
+    "message": "Senaste 30 dagarna"
+  },
+  "reading": {
+    "message": "Uppdaterar genvägar…"
+  },
+  "stale": {
+    "message": "Visar tidigare resultat"
+  },
+  "noHistory": {
+    "message": "Genvägarna kunde inte uppdateras"
+  },
+  "delete": {
+    "message": "Ta bort"
+  },
+  "deleteSite": {
+    "message": "Ta bort $1"
+  },
+  "notSaved": {
+    "message": "Det gick inte att spara ändringarna."
+  },
+  "added": {
+    "message": "Lade till $1."
+  },
+  "invalidUrl": {
+    "message": "Ange en giltig HTTP- eller HTTPS-adress utan användarnamn och lösenord."
+  },
+  "duplicateUrl": {
+    "message": "Den här adressen finns redan i din lista."
+  },
+  "duplicateDomain": {
+    "message": "Den här domänen har redan en genväg."
+  },
+  "searchError": {
+    "message": "Det gick inte att starta sökningen. Försök igen eller använd Chromes adressfält."
+  },
+  "onboardTitle": {
+    "message": "Gör den här fliken till din egen"
+  },
+  "onboardPrivacy": {
+    "message": "Perch föreslår sidor från de senaste 30 dagarnas Chrome-historik. All data stannar på den här enheten."
+  },
+  "startAuto": {
+    "message": "Rekommendationer från den här enheten"
+  },
+  "startManual": {
+    "message": "Börja manuellt"
+  },
+  "autoRecommend": {
+    "message": "Lokala rekommendationer"
+  },
+  "autoRecommendDesc": {
+    "message": "Föreslå ofta besökta offentliga sidor från lokal historik de senaste 30 dagarna"
+  },
+  "autoEnabled": {
+    "message": "Lokala rekommendationer påslagna."
+  },
+  "autoDisabled": {
+    "message": "Växlade till manuellt läge."
+  },
+  "pin": {
+    "message": "Fäst"
+  },
+  "pinSite": {
+    "message": "Fäst $1"
+  },
+  "pinned": {
+    "message": "Fäste $1."
+  },
+  "autoEmpty": {
+    "message": "Inga sidförslag än. Du kan lägga till en sida i Hantera sidor."
+  },
+  "resetOrder": {
+    "message": "Återställ ordning"
+  },
+  "shownSites": {
+    "message": "Sparade och synliga sidor"
+  },
+  "homeDisplay": {
+    "message": "Startsidans utseende"
+  },
+  "layoutHeading": {
+    "message": "Layout"
+  },
+  "layoutDesc": {
+    "message": "Visa sidor grupperade efter kategori eller i ett rutnät"
+  },
+  "maxRows": {
+    "message": "Max antal rader"
+  },
+  "noRowLimit": {
+    "message": "Obegränsat"
+  },
+  "layoutGrouped": {
+    "message": "Grupperat"
+  },
+  "layoutFlat": {
+    "message": "Rutnät"
+  },
+  "layoutChangedGrouped": {
+    "message": "Växlade till grupperad layout."
+  },
+  "layoutChangedFlat": {
+    "message": "Växlade till rutnät."
+  },
+  "showFilters": {
+    "message": "Kategorirad längst ned"
+  },
+  "showFiltersDesc": {
+    "message": "Visa kategoriknappar under genvägarna"
+  },
+  "filtersShown": {
+    "message": "Kategoriraden visas."
+  },
+  "filtersHidden": {
+    "message": "Kategoriraden dold."
+  },
+  "searchSection": {
+    "message": "Sök"
+  },
+  "searchEngineTitle": {
+    "message": "Motor för nästa sökning"
+  },
+  "editCategories": {
+    "message": "Kategorier"
+  },
+  "categoryName": {
+    "message": "Namn på ny kategori"
+  },
+  "categoryTip": {
+    "message": "Klicka på ett namn för att byta namn, dra knapparna för att ändra radordning. Tomma kategorier förblir dolda."
+  },
+  "categoryExists": {
+    "message": "Kategorin ”$1” finns redan."
+  },
+  "categoryAdded": {
+    "message": "Lade till kategorin ”$1”."
+  },
+  "categoryRenamed": {
+    "message": "Bytte namn på kategorin till ”$1”."
+  },
+  "categoryDeleted": {
+    "message": "Tog bort kategorin ”$1”."
+  },
+  "categoryOrderUpdated": {
+    "message": "Kategoriordningen uppdaterad."
+  },
+  "siteCategoryUpdated": {
+    "message": "Flyttade $1 till ”$2”."
+  },
+  "uncategorized": {
+    "message": "Utan kategori"
+  },
+  "saveCategory": {
+    "message": "Spara"
+  },
+  "cancel": {
+    "message": "Avbryt"
+  },
+  "deleteCategory": {
+    "message": "Ta bort kategorin $1"
+  },
+  "editCategory": {
+    "message": "Byt namn på kategorin $1"
+  },
+  "cat_all": {
+    "message": "Alla"
+  },
+  "cat_ai": {
+    "message": "AI"
+  },
+  "cat_work": {
+    "message": "Jobb"
+  },
+  "cat_design": {
+    "message": "Design"
+  },
+  "cat_dev": {
+    "message": "Utveckling"
+  },
+  "cat_search": {
+    "message": "Sök"
+  },
+  "cat_media": {
+    "message": "Media"
+  },
+  "cat_learn": {
+    "message": "Lärande"
+  },
+  "cat_tool": {
+    "message": "Verktyg"
+  },
+  "cat_shop": {
+    "message": "Shopping"
+  },
+  "cat_other": {
+    "message": "Övrigt"
+  },
+  "categoryFor": {
+    "message": "Kategori för $1"
+  },
+  "moreFor": {
+    "message": "Fler åtgärder för $1"
+  },
+  "editShortcut": {
+    "message": "Redigera genväg"
+  },
+  "layoutCategory": {
+    "message": "Kategori"
+  },
+  "dismissToday": {
+    "message": "Dölj för i dag"
+  },
+  "removeAndIgnore": {
+    "message": "Ta bort (föreslå inte igen)"
+  },
+  "removedNotice": {
+    "message": "Tog bort $1."
+  },
+  "blockedNotice": {
+    "message": "$1 föreslås inte igen."
+  },
+  "undo": {
+    "message": "Ångra"
+  },
+  "undoDone": {
+    "message": "Ändringen ångrad."
+  },
+  "ignoredSites": {
+    "message": "Ignorerade sidor"
+  },
+  "ignoredCount": {
+    "message": "$1 · Klicka för att visa"
+  },
+  "restoreOne": {
+    "message": "Återställ"
+  },
+  "restoreDomain": {
+    "message": "Återställ $1"
+  },
+  "restoredDomain": {
+    "message": "Återställde $1."
+  },
+  "pc_panel_title": {
+    "message": "Perch Aktivitet"
+  },
+  "pc_rules": {
+    "message": "Så fungerar det"
+  },
+  "pc_title": {
+    "message": "Aktivitet"
+  },
+  "pc_config": {
+    "message": "Aktivitetsinställningar"
+  },
+  "pc_today": {
+    "message": "I dag"
+  },
+  "pc_week": {
+    "message": "Senaste 7 dagarna"
+  },
+  "pc_time": {
+    "message": "Tid"
+  },
+  "pc_avg": {
+    "message": "Dagligt snitt"
+  },
+  "pc_visits": {
+    "message": "Besök"
+  },
+  "pc_sites": {
+    "message": "Sidor"
+  },
+  "pc_cats": {
+    "message": "Kategorier"
+  },
+  "pc_more": {
+    "message": "Visa alla"
+  },
+  "pc_less": {
+    "message": "Mindre"
+  },
+  "pc_local": {
+    "message": "Endast på den här enheten"
+  },
+  "pc_paused": {
+    "message": "Timern pausad"
+  },
+  "pc_start": {
+    "message": "Slå på Aktivitet"
+  },
+  "pc_pause": {
+    "message": "Pausa Aktivitet"
+  },
+  "pc_idle": {
+    "message": "Pausa efter {minutes} inaktivitet"
+  },
+  "pc_exclude": {
+    "message": "Uteslut sida"
+  },
+  "pc_forget": {
+    "message": "Utesluta den här domänen och dess underdomäner och ta bort deras statistik?"
+  },
+  "pc_clear": {
+    "message": "Rensa statistik"
+  },
+  "pc_confirm": {
+    "message": "Rensa all statistik? Genvägar och Chrome-historik behålls."
+  },
+  "pc_since": {
+    "message": "Mäter sedan"
+  },
+  "pc_empty": {
+    "message": "Ingen data. Besök en offentlig sida och kom tillbaka."
+  },
+  "pc_denied": {
+    "message": "Behörighet nekades. Aktivitet är av."
+  },
+  "pc_error": {
+    "message": "Det gick inte att uppdatera statistiken. Öppna den nya fliken igen."
+  },
+  "pc_info": {
+    "message": "Bara sidan du tittar på mäts. Mätningen pausas när du byter app, är inaktiv eller låser skärmen.\nFlera sidor på samma webbplats räknas som ett besök.\nAll data bearbetas lokalt. Bara statistik per domän från de senaste 1 årna sparas. Enskilda sidor registreras inte."
+  },
+  "ac_website": {
+    "message": "Officiell webbplats"
+  },
+  "ac_open": {
+    "message": "Fullständig rapport"
+  },
+  "ac_csv": {
+    "message": "Exportera CSV"
+  },
+  "ac_date": {
+    "message": "Datum"
+  },
+  "ac_dates": {
+    "message": "Fler datum"
+  },
+  "ac_from": {
+    "message": "Startdatum"
+  },
+  "ac_to": {
+    "message": "Slutdatum"
+  },
+  "ac_apply": {
+    "message": "Tillämpa"
+  },
+  "ac_trend": {
+    "message": "Surftrender"
+  },
+  "ac_yesterday": {
+    "message": "I går"
+  },
+  "ac_week": {
+    "message": "Den här veckan"
+  },
+  "ac_last": {
+    "message": "Förra veckan"
+  },
+  "ac_month": {
+    "message": "Den här månaden"
+  },
+  "ac_all": {
+    "message": "All tillgänglig data"
+  },
+  "ac_custom": {
+    "message": "Egna datum"
+  },
+  "ac_warning": {
+    "message": "Exportera domäner, kategorier, datum, besök och tid i det här urvalet? CSV-filen är inte krypterad. Håll den privat."
+  },
+  "ac_partial": {
+    "message": "Endast tillgängliga datum"
+  },
+  "ac_vs": {
+    "message": "mot"
+  },
+  "ac_hours": {
+    "message": "Per timme på dygnet"
+  },
+  "pc_onboard_title": {
+    "message": "Se var din tid tar vägen"
+  },
+  "pc_onboard_desc": {
+    "message": "Besök och tid per sida eller kategori."
+  },
+  "pc_onboard_note": {
+    "message": "Sparas lokalt i 1 år · Pausa eller rensa när som helst"
+  },
+  "backupHeading": {
+    "message": "Säkerhetskopia"
+  },
+  "backupTitle": {
+    "message": "Säkerhetskopiera inställningar"
+  },
+  "backupDesc": {
+    "message": "Exportera eller importera genvägar, kategorier och layout som JSON. Historik och statistik ingår inte."
+  },
+  "exportSettings": {
+    "message": "Exportera"
+  },
+  "importSettings": {
+    "message": "Importera"
+  },
+  "exportDone": {
+    "message": "Inställningar exporterade."
+  },
+  "importDone": {
+    "message": "Inställningar importerade."
+  },
+  "importInvalid": {
+    "message": "Ogiltig Perch-säkerhetskopia."
+  },
+  "themeHeading": {
+    "message": "Utseende"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeLight": {
+    "message": "Ljust"
+  },
+  "themeDark": {
+    "message": "Mörkt"
+  },
+  "ac_ins_cat": {
+    "message": "{share} av din tid gick till {cat}"
+  },
+  "ac_ins_split": {
+    "message": "längst på {site1} ({time}) och oftast på {site2} ({visits})"
+  },
+  "ac_ins_same": {
+    "message": "mest på {site} ({time}, {visits})"
+  },
+  "ac_ins_peak": {
+    "message": "som mest aktiv runt {hour}."
+  },
+  "ac_ana_1": {
+    "message": "{total} — lagom länge för en etiopisk Yirgacheffe-bryggkaffe att mjukt svalna.\n{total} — lagom länge för att nyvispad matcha i Kyoto ska få sitt mjuka skum.\n{total} — ungefär tiden för en nybakad croissant i Paris att mjukt svalna."
+  },
+  "ac_ana_2": {
+    "message": "{total} — länge nog att se ett norrsken tändas och tona bort över en snöig natt i Reykjavík.\n{total} — länge nog för två lugna turer med Star Ferry över Victoria Harbour.\n{total} — lagom för att lyssna på en stilla pianosvit medan molnen driver förbi."
+  },
+  "ac_ana_3": {
+    "message": "{total} — länge nog att se solnedgången på Santorini långsamt sjunka i Egeiska havet.\n{total} — exakt tiden för rymdstationen att göra ett tyst varv runt jorden.\n{total} — länge nog för en promenad längs Seine när gatlyktorna tänds."
+  },
+  "ac_ana_4": {
+    "message": "{total} — precis den stilla stund då en nattens drottning blommar och sluter sig i månskenet.\n{total} — länge nog för en hel symfoni i Wiens Musikverein.\n{total} — länge nog att glida med Eurostar under Engelska kanalen från London till Paris."
+  },
+  "ac_ana_5": {
+    "message": "{total} — länge nog för en morgonflygning söderut, från Tokyo till Singapore.\n{total} — länge nog för Glacier Express att slingra genom de schweiziska Alperna.\n{total} — länge nog att se tidvattnet stilla stiga i en bukt på Maui."
+  },
+  "ac_ana_6": {
+    "message": "{total} — länge nog att korsa Atlanten ovan molnen, från London till New York.\n{total} — länge nog för en damm vita lotusblommor att öppna sig i morgondaggen.\n{total} — länge nog att vaka över norrskenet under en polarnatt i Tromsø."
+  },
+  "ac_ana_7": {
+    "message": "{total} — länge nog att följa rymdstationen genom tio tysta soluppgångar över jorden.\n{total} — länge nog för direktflyget från Singapore till New York över halva jorden.\n{total} — länge nog att stå vid ekvatorn och följa jordens stilla rotation."
+  },
+  "ac_ana_8": {
+    "message": "{total} — länge nog att se Kyotos Yoshino-körsbärsblommor slå ut helt i vårbrisen.\n{total} — länge nog för ett klassiskt nattåg genom Europa, från Paris till Venedig.\n{total} — länge nog för atlantvinden att bära havsdimma från Lissabon till Irland."
+  },
+  "ac_ana_9": {
+    "message": "{total} — länge nog för en SpaceX-farkost att färdas 384 000 km genom stjärnljus till månen.\n{total} — länge nog för en tågresa längs Bajkalsjön genom ändlösa björkskogar.\n{total} — länge nog för en nymåne att samla ljus över det stilla Stilla havet."
+  },
+  "ac_ins_host": {
+    "message": "Tillbringade {time} på {site} ({visits})"
+  },
+  "ac_180d": {
+    "message": "Senaste 6 månaderna"
+  },
+  "ac_1y": {
+    "message": "Senaste året"
+  },
+  "ac_90d": {
+    "message": "Senaste 3 månaderna"
+  },
+  "ac_ana_10": {
+    "message": "{total} — länge nog för en nymåne att stilla växa till fullmåne.\n{total} — en segelbåt över Atlanten från Kanarieöarna till Karibien.\n{total} — att vandra halva den gamla pilgrimsleden Camino de Santiago."
+  },
+  "ac_ana_11": {
+    "message": "{total} — en havskappseglare som rundar hela jorden med passadvindarna.\n{total} — silvertärnor som rider vinden från polen mot sydliga hav.\n{total} — ett helt årstidsskifte, från första knopp till djup sommarskugga."
+  },
+  "importConfirm": {
+    "message": "Ersätta dina nuvarande genvägar, kategorier, tema och layout med den här säkerhetskopian?"
+  }
+}
