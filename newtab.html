@@ -62,7 +62,7 @@
         <button id="close" class="icon-close" data-aria="close" aria-label="Close" type="button">×</button>
       </div>
       <div class="seg" role="tablist">
-        <button type="button" class="seg-btn" data-tab="layout" role="tab" aria-selected="false" data-msg="tabLayout">Layout &amp; Categories</button>
+        <button type="button" class="seg-btn" data-tab="layout" role="tab" aria-selected="false" data-msg="tabLayout">General</button>
         <button type="button" class="seg-btn" data-tab="sites" role="tab" aria-selected="true" data-msg="tabSites">Sites</button>
         <button type="button" class="seg-btn" data-tab="stats" role="tab" aria-selected="false" data-msg="pc_title">Activity</button>
       </div>
@@ -151,14 +151,21 @@
         <div class="card">
           <div class="setting-row backup-row">
             <div class="setting-info">
-              <strong data-msg="backupTitle">Settings backup</strong>
-              <span data-msg="backupDesc">Export or import shortcuts, categories, and layout as JSON. Browsing history and stats are not included.</span>
+              <strong data-msg="backupTitle">Settings &amp; stats backup</strong>
+              <span data-msg="backupDesc">Export or import shortcuts, categories, layout, and optional local Activity stats as JSON.</span>
             </div>
             <div class="backup-actions">
               <button type="button" id="export-settings" class="quiet" data-msg="exportSettings">Export</button>
               <button type="button" id="import-settings" class="quiet" data-msg="importSettings">Import</button>
               <input type="file" id="import-file" accept=".json,application/json" hidden>
             </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <strong data-msg="syncTitle">Google Chrome Sync</strong>
+              <span data-msg="syncDesc">Uses Google Chrome Sync to back up and sync settings and recent stats across devices, stored only in your signed-in Google Account.</span>
+            </div>
+            <label class="switch"><input id="sync-enabled" type="checkbox"><span class="slider"></span></label>
           </div>
         </div>
       </div>

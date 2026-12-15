@@ -51,7 +51,7 @@
     "message": "网站管理"
   },
   "tabLayout": {
-    "message": "布局与分类"
+    "message": "通用设置"
   },
   "siteName": {
     "message": "网站名称"
@@ -474,10 +474,10 @@
     "message": "备份与恢复"
   },
   "backupTitle": {
-    "message": "设置备份"
+    "message": "设置与统计备份"
   },
   "backupDesc": {
-    "message": "将快捷方式、分类与布局导出或导入为 JSON，不包含浏览历史与统计数据。"
+    "message": "导出或导入快捷方式、分类、布局及本机浏览统计（JSON）。"
   },
   "exportSettings": {
     "message": "导出"
@@ -565,5 +565,53 @@
   },
   "importConfirm": {
     "message": "将用此备份替换当前的快捷方式、分类、主题与布局设置，是否继续？"
+  },
+  "backupIncludeStats": {
+    "message": "包含本机浏览统计"
+  },
+  "backupIncludeStatsDesc": {
+    "message": "导出时一并包含最多 365 天本机浏览统计，卸载重装或换电脑后可完整恢复。"
+  },
+  "exportDoneWithStats": {
+    "message": "已导出备份（$1 个固定站点、$2 天浏览统计）。"
+  },
+  "importConfirmWithStats": {
+    "message": "确认导入此备份？将替换当前设置，并合并恢复 $1 天本机浏览统计。"
+  },
+  "importDoneWithStats": {
+    "message": "已恢复设置与 $1 天浏览统计。"
+  },
+  "syncTitle": {
+    "message": "Google Chrome 云同步"
+  },
+  "syncDesc": {
+    "message": "本功能借助 Chrome 云同步功能，跨设备同步 Perch 设置与访问统计，数据仅存于你的 Google 账户。"
+  },
+  "syncEnabledNotice": {
+    "message": "Chrome 云同步已开启，配置已同步。"
+  },
+  "syncDisabled": {
+    "message": "已关闭 Chrome 云同步。"
+  },
+  "syncPullConfirm": {
+    "message": "检测到你的 Chrome 账号云端有更新的 Perch 配置，是否拉取并应用到当前设备？"
+  },
+  "syncPulled": {
+    "message": "已从 Chrome 云端同步最新配置。"
+  },
+  "syncQuota": {
+    "message": "超出 Chrome 同步 100 KB 上限，已仅保存至本机。"
+  },
+  "syncFailed": {
+    "message": "暂时无法连接 Chrome 云同步，已保存到本机。"
+  },
+  "quickHistoryHeading": {
+    "message": "最近访问页面（近 30 天）"
+  },
+  "quickTabSearch": {
+    "message": "Tab 搜站内"
+  },
+  "quickSiteSearchPlaceholder": {
+    "message": "在 $1 中搜索…"
   }
 }

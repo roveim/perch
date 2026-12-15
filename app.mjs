@@ -1,6 +1,7 @@
 import {readSites, siteKeys, hostsOf, classify, resolveHost, faviconURL} from "./site-model.mjs";
 import {mount} from "./insights.mjs";
 import { backupSchemaVersion, readBackup } from "./backup.mjs";
+import { pushSync, pullSync } from "./sync.mjs";
 import {dateKey} from "./clock.mjs";
 import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
 import { CATEGORIES } from "./categories.mjs";
@@ -816,8 +817,11 @@ function edit() {
   by("edit-list").replaceChildren(...rowsNodes);
 }
 
-async function save(msg = "") {
-  const snapshot = {
+let syncEnabled = false;
+let syncUpdatedAt = 0;
+
+function syncableSnapshot() {
+  return {
     shortcutMode: mode,
     pinnedSites: pinned,
     hiddenDomains: [...hidden],
@@ -831,14 +835,66 @@ async function save(msg = "") {
     removedCatIds,
     categoryOverrides: [...categoryOverrides],
     siteLabels: [...siteLabels],
-    fixedLabels: [...fixedLabels].filter(([id]) => siteOrder.some(e => e.id === id)),
-    dismissedSites: [...dismissed].filter(([, until]) => until > Date.now())
+    fixedLabels: [...fixedLabels].filter(([id]) => siteOrder.some(e => e.id === id))
+  };
+}
+
+async function applySyncedSettings(s, updatedAt, noticeMsg = "") {
+  const sites = readSites(s, t);
+  const nextOrder = normalizePinnedOrder(s.siteOrder);
+  const orderIds = new Set(nextOrder.map(({ id }) => id));
+  const nextLabels = s.fixedLabels.filter(([id]) => orderIds.has(id)).slice(0, 500)
+    .map(([id, label]) => [id, label.slice(0, 40)]);
+  const snapshot = {
+    ...s,
+    pinnedSites: sites.pinned,
+    hiddenDomains: [...new Set(s.hiddenDomains)].slice(0, 500),
+    siteOrder: nextOrder,
+    categories: sites.categories,
+    removedCatIds: sites.removedCatIds,
+    categoryOverrides: [...sites.categoryOverrides],
+    siteLabels: [...sites.siteLabels],
+    fixedLabels: nextLabels,
+    syncUpdatedAt: updatedAt
+  };
+  await store.set(snapshot);
+  syncUpdatedAt = updatedAt;
+  siteOrder = snapshot.siteOrder;
+  groupCats = snapshot.layout === "grouped";
+  applyTheme(snapshot.theme);
+  Object.assign(maxRows, snapshot.maxRows);
+  showCats = snapshot.showFilters;
+  activeCat = "all";
+  ({ categories, removedCatIds, categoryOverrides, pinned, siteLabels } = sites);
+  mode = snapshot.shortcutMode;
+  hidden = new Set(snapshot.hiddenDomains);
+  fixedLabels = new Map(snapshot.fixedLabels);
+  if (noticeMsg) by("notice").textContent = noticeMsg;
+  show();
+  edit();
+  if (mode === "auto") void refresh();
+}
+
+async function save(msg = "") {
+  const now = Date.now();
+  const base = syncableSnapshot();
+  const snapshot = {
+    ...base,
+    dismissedSites: [...dismissed].filter(([, until]) => until > now),
+    ...(syncEnabled ? { syncUpdatedAt: now } : {})
   };
   if (msg) by("notice").textContent = msg;
   show();
   edit();
   try {
     await store.set(snapshot);
+    if (syncEnabled) {
+      syncUpdatedAt = now;
+      const res = await pushSync(base, now);
+      if (!res.ok && res.reason === "quota") {
+        by("notice").textContent = t("syncQuota");
+      }
+    }
   } catch {
     by("notice").textContent = t("notSaved");
   }
@@ -920,8 +976,53 @@ by("show-cats").addEventListener("change", async () => {
   await save(showCats ? t("filtersShown") : t("filtersHidden"));
 });
 
-// Backup & restore settings (JSON, local configuration only — never browsing history or stats)
-by("export-settings")?.addEventListener("click", () => {
+by("sync-enabled")?.addEventListener("change", async () => {
+  const next = by("sync-enabled").checked;
+  syncEnabled = next;
+  await store.set({ syncEnabled }).catch(() => {});
+  if (!syncEnabled) {
+    by("notice").textContent = t("syncDisabled");
+    return;
+  }
+  const cloud = await pullSync();
+  const localHasCustom = pinned.length > 0 || siteOrder.length > 0 || categoryOverrides.size > 0;
+  if (cloud && cloud.updatedAt > syncUpdatedAt && (!localHasCustom || confirm(t("syncPullConfirm")))) {
+    await applySyncedSettings(cloud.settings, cloud.updatedAt, t("syncPulled"));
+    void chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
+    return;
+  }
+  const now = Date.now();
+  const res = await pushSync(syncableSnapshot(), now);
+  if (res.ok) {
+    syncUpdatedAt = now;
+    await store.set({ syncUpdatedAt }).catch(() => {});
+    by("notice").textContent = t("syncEnabledNotice");
+    void chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
+  } else {
+    by("notice").textContent = res.reason === "quota" ? t("syncQuota") : t("syncFailed");
+  }
+});
+
+// Backup & restore settings + optional local Activity stats (JSON, schema v2, v1 compatible)
+by("export-settings")?.addEventListener("click", async () => {
+  let activity = null;
+  let statDays = 0;
+  try {
+    const res = await chrome.runtime.sendMessage({ type: "perch-stats", action: "read" });
+    if (res && !res.error && res.data && typeof res.data === "object") {
+      statDays = Object.keys(res.data).length;
+      if (statDays > 0 || res.settings?.since || res.settings?.blocked?.length) {
+        activity = {
+          settings: {
+            seconds: res.settings?.seconds ?? 180,
+            blocked: Array.isArray(res.settings?.blocked) ? res.settings.blocked : [],
+            since: res.settings?.since ?? null
+          },
+          days: res.data
+        };
+      }
+    }
+  } catch {}
   const payload = {
     app: "Perch",
     schemaVersion: backupSchemaVersion,
@@ -941,18 +1042,21 @@ by("export-settings")?.addEventListener("click", () => {
       categoryOverrides: [...categoryOverrides],
       siteLabels: [...siteLabels],
       fixedLabels: [...fixedLabels].filter(([id]) => siteOrder.some(e => e.id === id))
-    }
+    },
+    ...(activity ? { activity } : {})
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `Perch-settings-${dateKey(Date.now())}.json`;
+  link.download = `Perch-backup-${dateKey(Date.now())}.json`;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  by("notice").textContent = t("exportDone");
+  by("notice").textContent = statDays > 0
+    ? t("exportDoneWithStats", String(pinned.length), String(statDays))
+    : t("exportDone");
 });
 
 const importFile = by("import-file");
@@ -966,18 +1070,23 @@ importFile?.addEventListener("change", async () => {
   const file = importFile.files?.[0];
   importFile.value = "";
   if (!file) return;
-  if (file.size > 2 * 1024 * 1024) {
+  if (file.size > 10 * 1024 * 1024) {
     by("notice").textContent = t("importInvalid");
     return;
   }
   try {
-    const s = readBackup(JSON.parse(await file.text()));
+    const parsed = readBackup(JSON.parse(await file.text()));
+    const { activity, ...s } = parsed;
+    const statDays = activity ? Object.keys(activity.days).length : 0;
     const sites = readSites(s, t);
     const nextOrder = normalizePinnedOrder(s.siteOrder);
     const orderIds = new Set(nextOrder.map(({ id }) => id));
     const nextLabels = s.fixedLabels.filter(([id]) => orderIds.has(id)).slice(0, 500)
       .map(([id, label]) => [id, label.slice(0, 40)]);
-    if (!confirm(t("importConfirm"))) return;
+    const confirmMsg = statDays > 0
+      ? t("importConfirmWithStats", String(statDays))
+      : t("importConfirm");
+    if (!confirm(confirmMsg)) return;
     const snapshot = {
       ...s,
       pinnedSites: sites.pinned,
@@ -995,6 +1104,17 @@ importFile?.addEventListener("change", async () => {
       by("notice").textContent = t("notSaved");
       return;
     }
+    let statsRestored = false;
+    let statsErr = "";
+    if (activity) {
+      try {
+        const res = await chrome.runtime.sendMessage({ type: "perch-stats", action: "restore", value: { activity } });
+        statsRestored = !!(res && !res.error);
+        if (!statsRestored) statsErr = res?.detail || "restore failed";
+      } catch (e) {
+        statsErr = String(e?.message || e || "sendMessage failed");
+      }
+    }
     siteOrder = snapshot.siteOrder;
     groupCats = snapshot.layout === "grouped";
     applyTheme(snapshot.theme);
@@ -1005,11 +1125,20 @@ importFile?.addEventListener("change", async () => {
     mode = snapshot.shortcutMode;
     hidden = new Set(snapshot.hiddenDomains);
     fixedLabels = new Map(snapshot.fixedLabels);
-    by("notice").textContent = t("importDone");
+    by("notice").textContent = statsRestored && statDays > 0
+      ? t("importDoneWithStats", String(statDays))
+      : statsErr
+        ? `${t("importDone")} (${statsErr})`
+        : t("importDone");
     show();
     edit();
+    if (statsRestored) {
+      insights.refresh();
+      void updateToday().catch(() => {});
+    }
     if (mode === "auto") void refresh();
-  } catch {
+  } catch (err) {
+    console.error("Perch import failed:", err);
     by("notice").textContent = t("importInvalid");
   }
 });
@@ -1104,8 +1233,43 @@ const searchStatus = by("search-status");
 const quickList = by("quick-results");
 let quickMatches = [];
 let quickIndex = -1;
+let quickHistoryTimer = 0;
+let quickHistoryToken = 0;
+
+const PINYIN_ALIASES = new Map([
+  ["xiaohongshu.com", ["xhs", "xiaohongshu", "red"]],
+  ["zhihu.com", ["zh", "zhihu"]],
+  ["feishu.cn", ["fs", "feishu", "lark"]],
+  ["dingtalk.com", ["dd", "dingding", "dingtalk"]],
+  ["docs.dingtalk.com", ["dd", "ddwd", "dingtalk"]],
+  ["baidu.com", ["bd", "baidu"]],
+  ["taobao.com", ["tb", "taobao"]],
+  ["tmall.com", ["tm", "tmall"]],
+  ["jd.com", ["jd", "jingdong"]],
+  ["bilibili.com", ["bl", "bz", "bili", "bilibili"]],
+  ["douyin.com", ["dy", "douyin"]],
+  ["weibo.com", ["wb", "weibo"]],
+  ["yuque.com", ["yq", "yuque"]],
+  ["doubao.com", ["db", "doubao"]],
+  ["mp.weixin.qq.com", ["wx", "gzh", "weixin"]],
+  ["music.163.com", ["wy", "wyy", "wangyi"]],
+  ["github.com", ["gh", "github"]],
+  ["chatgpt.com", ["cg", "gpt", "chatgpt"]],
+  ["claude.ai", ["cl", "claude"]],
+  ["gemini.google.com", ["gm", "gemini"]],
+  ["mail.google.com", ["gm", "gmail", "mail"]],
+  ["youtube.com", ["yt", "ytb", "youtube"]],
+  ["figma.com", ["fg", "figma"]],
+  ["notion.so", ["nt", "notion"]],
+  ["notion.com", ["nt", "notion"]],
+  ["deepseek.com", ["ds", "deepseek"]],
+  ["kimi.moonshot.cn", ["km", "kimi"]],
+  ["perplexity.ai", ["pp", "pplx", "perplexity"]]
+]);
 
 function closeQuick() {
+  clearTimeout(quickHistoryTimer);
+  ++quickHistoryToken;
   quickMatches = [];
   quickIndex = -1;
   if (quickList) {
@@ -1122,14 +1286,14 @@ function matchQuickSites(raw) {
     const label = labelFor(item);
     const lowLabel = label.toLowerCase();
     const host = (safeURL(item.url)?.hostname || "").replace(/^www\./, "").toLowerCase();
+    const aliases = PINYIN_ALIASES.get(host) || [];
     let score = 0;
-    if (lowLabel === needle || host === needle) score = 100;
-    else if (lowLabel.startsWith(needle)) score = 80;
+    if (lowLabel === needle || host === needle || aliases.includes(needle)) score = 100;
+    else if (lowLabel.startsWith(needle) || aliases.some(a => a.startsWith(needle))) score = 85;
     else if (host.startsWith(needle)) score = 70;
     else if (lowLabel.includes(needle)) score = 50;
     else if (host.includes(needle)) score = 40;
     else if (needle.length >= 2) {
-      // Lightweight subsequence match (e.g. "gh" -> "GitHub")
       let pos = 0;
       for (const ch of lowLabel) {
         if (ch === needle[pos]) pos++;
@@ -1137,22 +1301,69 @@ function matchQuickSites(raw) {
       }
       if (pos === needle.length) score = 20;
     }
-    if (score > 0) scored.push({ item, label, host, score });
+    if (score > 0) scored.push({ item, label, host, score, kind: "site" });
   }
   scored.sort((a, b) => b.score - a.score || (b.item.count || 0) - (a.item.count || 0));
-  return scored.slice(0, 5);
+  return scored.slice(0, 4);
 }
 
-function renderQuick() {
+async function fetchQuickHistoryPages(needle, existingUrls) {
+  if (mode !== "auto" || needle.length < 2 || !chrome?.history?.search) return [];
+  try {
+    const hits = await chrome.history.search({
+      text: needle,
+      startTime: Date.now() - 30 * DAY,
+      maxResults: 18
+    });
+    const out = [];
+    const seen = new Set(existingUrls);
+    for (const hit of hits) {
+      if (!hit.url || !hit.title) continue;
+      const domain = publicDomain(hit.url);
+      if (!domain || excludedHost(domain, hidden)) continue;
+      const u = safeURL(hit.url);
+      if (!u || (u.pathname === "/" && !u.search)) continue;
+      u.hash = "";
+      const norm = u.href;
+      if (seen.has(norm)) continue;
+      seen.add(norm);
+      const title = hit.title.trim().slice(0, 64);
+      if (!title) continue;
+      out.push({
+        item: { id: "hist-" + norm, url: norm, label: title },
+        label: title,
+        host: key(u.hostname),
+        score: (hit.visitCount || 1),
+        kind: "history"
+      });
+      if (out.length >= 3) break;
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+function paintQuickList(items) {
   if (!quickList) return;
-  quickMatches = matchQuickSites(query.value);
+  quickMatches = items;
   quickIndex = -1;
   if (!quickMatches.length) {
-    closeQuick();
+    quickList.hidden = true;
+    quickList.replaceChildren();
     return;
   }
   quickList.replaceChildren();
+  let insertedHistorySep = false;
   quickMatches.forEach((m, i) => {
+    if (m.kind === "history" && !insertedHistorySep && i > 0) {
+      insertedHistorySep = true;
+      const sep = document.createElement("li");
+      sep.className = "quick-sep";
+      sep.setAttribute("role", "presentation");
+      sep.textContent = t("quickHistoryHeading");
+      quickList.append(sep);
+    }
     const li = document.createElement("li");
     li.setAttribute("role", "option");
     const a = document.createElement("a");
@@ -1175,10 +1386,11 @@ function renderQuick() {
     const small = document.createElement("small");
     small.textContent = m.host;
     meta.append(strong, small);
+    a.append(ico, meta);
     const hint = document.createElement("span");
     hint.className = "quick-hint";
     hint.textContent = "↵";
-    a.append(ico, meta, hint);
+    a.append(hint);
     a.addEventListener("mouseenter", () => setQuickActive(i));
     a.addEventListener("mousedown", ev => {
       if (ev.button !== 0) return;
@@ -1189,6 +1401,23 @@ function renderQuick() {
     quickList.append(li);
   });
   quickList.hidden = false;
+}
+
+function renderQuick() {
+  if (!quickList) return;
+  const needle = query.value.trim();
+  const sites = matchQuickSites(needle);
+  paintQuickList(sites);
+  clearTimeout(quickHistoryTimer);
+  const token = ++quickHistoryToken;
+  if (mode === "auto" && needle.length >= 2) {
+    quickHistoryTimer = setTimeout(async () => {
+      const existing = sites.map(s => safeURL(s.item.url)?.href).filter(Boolean);
+      const hist = await fetchQuickHistoryPages(needle, existing);
+      if (token !== quickHistoryToken || query.value.trim() !== needle) return;
+      if (hist.length) paintQuickList([...sites, ...hist]);
+    }, 100);
+  }
 }
 
 function setQuickActive(idx) {
@@ -1398,8 +1627,13 @@ gridWrap.addEventListener("dragend", async () => {
 // Hydrate state from chrome.storage.local (with seamless upgrade from 0.3/0.4)
 const init = await store.get([
   ...siteKeys, "shortcutMode", "hiddenDomains", "recommendationCache",
-  "siteOrder", "layout", "theme", "maxRows", "showFilters", "fixedLabels", "dismissedSites"
+  "siteOrder", "layout", "theme", "maxRows", "showFilters", "fixedLabels", "dismissedSites",
+  "syncEnabled", "syncUpdatedAt"
 ]).catch(() => ({}));
+
+syncEnabled = init.syncEnabled === true;
+syncUpdatedAt = Number.isFinite(init.syncUpdatedAt) ? init.syncUpdatedAt : 0;
+if (by("sync-enabled")) by("sync-enabled").checked = syncEnabled;
 
 siteOrder = normalizePinnedOrder(init.siteOrder);
 groupCats = init.layout !== "flat";
@@ -1445,7 +1679,8 @@ const insights=mount({
   icon:host=>faviconURL("https://"+host+"/"), onUpdate:updateTime
 });
 async function updateToday(){
-  if((await store.get("insights")).insights?.enabled) {
+  const ins=(await store.get("insights")).insights;
+  if(ins?.enabled || ins?.since) {
     const r=await chrome.runtime.sendMessage({type:"perch-stats",action:"today"});
     if(!r?.error)updateTime(r,insights.duration);
   }else if(todayTotals.size)updateTime(null);
@@ -1459,5 +1694,24 @@ chrome.storage.session.onChanged.addListener(delta=>{
 void updateToday().catch(()=>{});
 if (mode === "auto") aggregate = init.recommendationCache ?? null;
 await refresh();
+
+if (syncEnabled) {
+  pullSync().then(cloud => {
+    if (cloud && cloud.updatedAt > syncUpdatedAt) {
+      return applySyncedSettings(cloud.settings, cloud.updatedAt);
+    }
+  }).catch(() => {});
+  void chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
+}
+chrome.storage?.onChanged?.addListener((changes, areaName) => {
+  if (areaName !== "sync" || !syncEnabled) return;
+  const meta = changes.perch_sync_meta?.newValue;
+  if (!meta || !Number.isFinite(meta.updatedAt) || meta.updatedAt <= syncUpdatedAt) return;
+  pullSync().then(cloud => {
+    if (cloud && cloud.updatedAt > syncUpdatedAt) {
+      return applySyncedSettings(cloud.settings, cloud.updatedAt);
+    }
+  }).catch(() => {});
+});
 
 narrowGrid.addEventListener("change", () => show());

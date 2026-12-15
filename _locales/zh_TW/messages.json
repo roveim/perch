@@ -51,7 +51,7 @@
     "message": "網站管理"
   },
   "tabLayout": {
-    "message": "配置與分類"
+    "message": "一般設定"
   },
   "siteName": {
     "message": "網站名稱"
@@ -474,10 +474,10 @@
     "message": "備份與還原"
   },
   "backupTitle": {
-    "message": "設定備份"
+    "message": "設定與統計備份"
   },
   "backupDesc": {
-    "message": "將捷徑、分類與配置匯出或匯入為 JSON，不包含瀏覽記錄與統計資料。"
+    "message": "匯出或匯入捷徑、分類、版面及本機瀏覽統計（JSON）。"
   },
   "exportSettings": {
     "message": "匯出"
@@ -565,5 +565,53 @@
   },
   "importConfirm": {
     "message": "將以此備份取代目前的捷徑、分類、主題與配置設定，是否繼續？"
+  },
+  "backupIncludeStats": {
+    "message": "包含本機瀏覽統計"
+  },
+  "backupIncludeStatsDesc": {
+    "message": "匯出時一併包含最多 365 天本機瀏覽統計，重新安裝或換電腦後可完整恢復。"
+  },
+  "exportDoneWithStats": {
+    "message": "已匯出備份（$1 個釘選網站、$2 天瀏覽統計）。"
+  },
+  "importConfirmWithStats": {
+    "message": "確認匯入此備份？將取代目前設定，並合併恢復 $1 天本機瀏覽統計。"
+  },
+  "importDoneWithStats": {
+    "message": "已恢復設定與 $1 天瀏覽統計。"
+  },
+  "syncTitle": {
+    "message": "Google Chrome 雲端同步"
+  },
+  "syncDesc": {
+    "message": "本功能透過 Chrome 雲端同步，跨裝置同步 Perch 設定與造訪統計，資料僅存於你的 Google 帳戶。"
+  },
+  "syncEnabledNotice": {
+    "message": "Chrome 雲端同步已開啟，設定已同步。"
+  },
+  "syncDisabled": {
+    "message": "已關閉 Chrome 雲端同步。"
+  },
+  "syncPullConfirm": {
+    "message": "偵測到你的 Chrome 帳號雲端有較新的 Perch 設定，是否拉取並套用到目前裝置？"
+  },
+  "syncPulled": {
+    "message": "已從 Chrome 雲端同步最新設定。"
+  },
+  "syncQuota": {
+    "message": "超出 Chrome 同步 100 KB 上限，已僅儲存至本機。"
+  },
+  "syncFailed": {
+    "message": "暫時無法連線 Chrome 雲端同步，已儲存到本機。"
+  },
+  "quickHistoryHeading": {
+    "message": "最近瀏覽頁面（近 30 天）"
+  },
+  "quickTabSearch": {
+    "message": "Tab 搜站內"
+  },
+  "quickSiteSearchPlaceholder": {
+    "message": "在 $1 中搜尋…"
   }
 }

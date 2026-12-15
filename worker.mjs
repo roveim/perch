@@ -1,9 +1,59 @@
 import {permissions,intervals,trackedHost,excluded,dateKey,dates,slices,nextAnchor,addSlice} from './clock.mjs';
-import {loadDays,saveDays,trimDays,erase} from './days.mjs';
+import {loadDays,loadLocalDays,saveDays,saveRemoteDays,scrubRemoteHost,trimDays,erase} from './days.mjs';
+import {pushActivitySync,pullActivitySync,activitySyncKeys} from './sync.mjs';
 const alarm='perch-minute';
 const {local,session}=chrome.storage;
 const allowed=()=>chrome.permissions.contains({permissions});
-let tail=Promise.resolve(), settings, anchor, trimmed, idleListening=false, alarmListening=false;
+let tail=Promise.resolve(), settings, anchor, trimmed, idleListening=false, alarmListening=false, devId=null, lastSyncPush=0;
+const SYNC_PUSH_INTERVAL=15*60*1000;
+async function getDeviceId(){
+  if(devId)return devId;
+  const got=(await local.get('perchDeviceId')).perchDeviceId;
+  if(typeof got==='string' && got.length>=4){devId=got;return devId;}
+  const bytes=crypto.getRandomValues(new Uint8Array(6));
+  devId=Array.from(bytes,b=>(b%36).toString(36)).join('');
+  await local.set({perchDeviceId:devId});
+  return devId;
+}
+async function isSyncOn(){
+  return Boolean((await local.get('syncEnabled')).syncEnabled);
+}
+async function syncActivityPull(now){
+  if(!(await isSyncOn()))return false;
+  await prefs();
+  const id=await getDeviceId();
+  const raw=await pullActivitySync(id);
+  if(!raw.length)return false;
+  const keepSet=new Set(dates(now));
+  const filtered=[];
+  for(const e of raw){
+    if(!keepSet.has(e.d))continue;
+    const cleanH={};
+    for(const [host,pair] of Object.entries(e.h||{})){
+      if(!excluded(host,settings.blocked||[]))cleanH[host]=pair;
+    }
+    if(Object.keys(cleanH).length)filtered.push({d:e.d,b:e.b,h:cleanH});
+  }
+  if(!filtered.length)return false;
+  const changed=await saveRemoteDays(filtered);
+  const earliest=[...(settings.since?[settings.since]:[]),...filtered.map(e=>e.d)].sort()[0]||null;
+  if(earliest && earliest!==settings.since){
+    await setPrefs({since:earliest});
+  }
+  if(changed){
+    chrome.runtime.sendMessage({type:'perch-report-invalidated',action:'sync-pull'}).catch(()=>{});
+  }
+  return changed;
+}
+async function syncActivityPush(now,force=false){
+  if(!(await isSyncOn()))return;
+  if(!force && now-lastSyncPush<SYNC_PUSH_INTERVAL)return;
+  await prefs();
+  const id=await getDeviceId();
+  const localData=await loadLocalDays(dates(now));
+  const res=await pushActivitySync(id,localData);
+  if(res?.ok)lastSyncPush=now;
+}
 function queue(job){
   const pending=tail.then(job);
   tail=pending.catch(e=>{
@@ -53,6 +103,9 @@ async function checkpoint(now,stop=false){
   }
   if(anchor || host)await setAnchor(nextAnchor(anchor,now,tab,host));
   await purge(now);
+  if(now-lastSyncPush>=SYNC_PUSH_INTERVAL){
+    await syncActivityPush(now,false).catch(()=>{});
+  }
 }
 function tick(stop=false){
   const now=Date.now();
@@ -110,9 +163,10 @@ async function handle({action,value}){
     if(action==='block')blocked.add(host);else blocked.delete(host);
     await setPrefs({blocked:[...blocked]});
     if(action==='block'){
-      const data=await loadDays(keys);
+      const data=await loadLocalDays(keys);
       for(const row of Object.values(data))for(const name of Object.keys(row))if(excluded(name,[host]))delete row[name];
       await saveDays(data);
+      await scrubRemoteHost(keys,name=>excluded(name,[host]));
     }
     await setup();
   }else if(action==='clear'){
@@ -120,10 +174,45 @@ async function handle({action,value}){
     await erase();
     await setPrefs({since:settings.enabled?dateKey(now):null});
     await setup();
+  }else if(action==='restore'){
+    const incoming=value?.activity;
+    if(!incoming||typeof incoming!=='object'||!incoming.days||typeof incoming.days!=='object')throw Error('backup');
+    await checkpoint(now,true);
+    const keepSet=new Set(keys);
+    const blockedNext=new Set([...(settings.blocked||[]),...((incoming.settings?.blocked)||[])]);
+    const validIncomingKeys=Object.keys(incoming.days).filter(d=>keepSet.has(d));
+    const existing=validIncomingKeys.length?await loadDays(validIncomingKeys):{};
+    const merged={};
+    for(const date of validIncomingKeys){
+      const target={...(existing[date]||{})};
+      for(const [host,hours] of Object.entries(incoming.days[date]||{})){
+        if(excluded(host,[...blockedNext]))continue;
+        const dstHours={...(target[host]||{})};
+        for(const [hour,[ms,n]] of Object.entries(hours||{})){
+          const prev=dstHours[hour]||[0,0];
+          dstHours[hour]=[Math.max(prev[0],ms),Math.max(prev[1],n)];
+        }
+        if(Object.keys(dstHours).length)target[host]=dstHours;
+      }
+      if(Object.keys(target).length)merged[date]=target;
+    }
+    if(Object.keys(merged).length)await saveDays(merged);
+    const allDates=[...(settings.since?[settings.since]:[]),...(incoming.settings?.since?[incoming.settings.since]:[]),...Object.keys(merged)].sort();
+    const nextSeconds=intervals.includes(incoming.settings?.seconds)?incoming.settings.seconds:settings.seconds;
+    await setPrefs({
+      seconds:nextSeconds,
+      blocked:[...blockedNext],
+      since:allDates[0]||settings.since||null
+    });
+    await setup();
+  }else if(action==='sync-now'){
+    await checkpoint(now);
+    await syncActivityPull(now);
+    await syncActivityPush(now,true);
   }else if(action==='read'||action==='today'){
     await checkpoint(now);
   }else throw Error('action');
-  if(['clear','block','pause','start'].includes(action)){
+  if(['clear','block','pause','start','restore'].includes(action)){
     // Send no hostnames or totals. There may be no open report.
     chrome.runtime.sendMessage({type:'perch-report-invalidated',action}).catch(()=>{});
   }
@@ -134,7 +223,10 @@ async function handle({action,value}){
 bind();
 chrome.runtime.onMessage.addListener((msg,sender,send)=>{
   if(msg?.type!=='perch-stats'||sender.id!==chrome.runtime.id||sender.tab?.incognito)return;
-  queue(()=>handle(msg)).then(send,()=>send({error:true}));
+  queue(()=>handle(msg)).then(send,e=>{
+    console.error('Perch stats action failed:',msg?.action,e);
+    send({error:true,detail:String(e?.message||e||'')});
+  });
   return true;
 });
 chrome.runtime.onInstalled.addListener(()=>queue(setup));
@@ -152,4 +244,10 @@ chrome.tabs.onUpdated.addListener((id,change)=>{
 chrome.tabs.onRemoved.addListener(()=>tick());
 chrome.tabs.onReplaced.addListener(()=>tick());
 chrome.windows.onFocusChanged.addListener(id=>tick(id===chrome.windows.WINDOW_ID_NONE));
-queue(setup);
+chrome.storage?.onChanged?.addListener((changes,areaName)=>{
+  if(areaName!=='sync')return;
+  if(activitySyncKeys.some(k=>k in changes)){
+    queue(()=>syncActivityPull(Date.now()));
+  }
+});
+queue(async()=>{await setup();await syncActivityPull(Date.now()).catch(()=>{});});

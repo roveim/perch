@@ -51,7 +51,7 @@
     "message": "เว็บไซต์"
   },
   "tabLayout": {
-    "message": "เค้าโครงและหมวดหมู่"
+    "message": "General"
   },
   "siteName": {
     "message": "ชื่อ"
@@ -477,7 +477,7 @@
     "message": "สำรองการตั้งค่า"
   },
   "backupDesc": {
-    "message": "ส่งออกหรือนำเข้าทางลัด หมวดหมู่ และเลย์เอาต์เป็น JSON โดยไม่รวมประวัติและสถิติการเข้าชม"
+    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
   },
   "exportSettings": {
     "message": "ส่งออก"
@@ -565,5 +565,53 @@
   },
   "importConfirm": {
     "message": "แทนที่ทางลัด หมวดหมู่ ธีม และเลย์เอาต์ปัจจุบันด้วยไฟล์สำรองนี้หรือไม่"
+  },
+  "backupIncludeStats": {
+    "message": "Include local browsing stats"
+  },
+  "backupIncludeStatsDesc": {
+    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+  },
+  "exportDoneWithStats": {
+    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+  },
+  "importConfirmWithStats": {
+    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+  },
+  "importDoneWithStats": {
+    "message": "Backup imported (settings + $1 days of stats restored)."
+  },
+  "syncTitle": {
+    "message": "Google Chrome Sync"
+  },
+  "syncDesc": {
+    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices. Data is stored only in your Google Account."
+  },
+  "syncEnabledNotice": {
+    "message": "Chrome Sync enabled and settings synced."
+  },
+  "syncDisabled": {
+    "message": "Chrome Sync turned off."
+  },
+  "syncPullConfirm": {
+    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+  },
+  "syncPulled": {
+    "message": "Loaded settings from Chrome Sync."
+  },
+  "syncQuota": {
+    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+  },
+  "syncFailed": {
+    "message": "Could not sync right now. Saved locally."
+  },
+  "quickHistoryHeading": {
+    "message": "Recent pages (30 days)"
+  },
+  "quickTabSearch": {
+    "message": "Tab to search"
+  },
+  "quickSiteSearchPlaceholder": {
+    "message": "Search $1…"
   }
 }
