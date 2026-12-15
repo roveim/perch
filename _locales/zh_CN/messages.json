@@ -585,7 +585,7 @@
     "message": "Google Chrome 云同步"
   },
   "syncDesc": {
-    "message": "本功能借助 Chrome 云同步功能，跨设备同步 Perch 设置与访问统计，数据仅存于你的 Google 账户。"
+    "message": "借助 Chrome 云同步功能，当在多台 Chrome 登录同一 Google 账号时，跨设备同步 Perch 设置与访问统计。"
   },
   "syncEnabledNotice": {
     "message": "Chrome 云同步已开启，配置已同步。"

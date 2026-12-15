@@ -585,7 +585,7 @@
     "message": "Google Chrome Sync"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices. Data is stored only in your Google Account."
+    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
   },
   "syncEnabledNotice": {
     "message": "Chrome Sync enabled and settings synced."
