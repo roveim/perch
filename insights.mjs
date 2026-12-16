@@ -58,7 +58,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     brand.append(logo,node('h2','',t('pc_panel_title')));
     if(version){
       const home=node('a','','Perch');
-      home.href='https://perch-tab.pages.dev/';
+      home.href='https://iperch.pages.dev/';
       home.target='_blank';
       home.rel='noopener noreferrer';
       versionLabel=node('small','pc-version');

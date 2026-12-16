@@ -4,7 +4,7 @@
 
 Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activity is optional and your browsing data stays on this device.
 
-[Add to Chrome (Store: 1.1)](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://perch-tab.pages.dev/) · [Watch the video](https://youtu.be/mNp4WTY7ulw) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
+[Add to Chrome (Store: 1.1)](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://iperch.pages.dev/) · [Watch the video](https://youtu.be/mNp4WTY7ulw) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
 
 ![Perch in English with a grid of shortcuts and category filters](./docs/preview-grid.png)
 
@@ -53,7 +53,7 @@ All third-party names, trademarks, and logos shown in Perch's screenshots and vi
 
 Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏览统计默认关闭，浏览数据只留在本机。
 
-[在 Chrome 商店安装（1.1）](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://perch-tab.pages.dev/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
+[在 Chrome 商店安装（1.1）](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://iperch.pages.dev/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
 
 ![中文平铺界面，鼠标悬停在 Notion 上时显示访问次数和操作菜单](./docs/preview-zh.png)
 
