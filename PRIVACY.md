@@ -1,23 +1,39 @@
 # Perch Privacy Policy
 
-Perch for Chrome · Effective December 15, 2026 · [简体中文](#perch-隐私政策)
+Perch for Chrome · Effective December 16, 2026 · [简体中文](#perch-隐私政策)
 
-## What Perch uses
+Perch replaces the new tab with search and shortcuts. The extension requires no Perch account, uses no third-party analytics and sends no browsing data to the developer. By default, Perch stores data in this Chrome profile. **In 1.3, turning on Chrome Sync can send saved URLs and site-level Activity totals to Google. Exported files can also reveal which sites you visit.**
 
-Perch replaces Chrome’s new tab with a search box and site shortcuts. It does not require an account, use third-party analytics, or send browsing history to the developer.
+## Search and shortcuts
 
-- **History:** Only if you enable local recommendations, Perch reads and samples Chrome history to recommend sites. It counts local visits over the previous 30 days; the displayed counts are estimates. Page URLs and titles are processed locally to match site icons and choose short site names. The original URL and title lists are not saved by Perch.
+- **Local recommendations:** In automatic mode, Perch samples the past 30 days of Chrome history to rank sites and estimate visits. It uses URLs and titles locally for names and icons. Typing at least two characters can also show matching pages from that history, including page titles and links. Perch does not save the raw history list. Switching to manual mode clears the recommendation cache, not your saved shortcuts.
+- **Search:** Submitting a query sends it to your selected search provider or Chrome’s default search engine under that provider’s privacy policy. Selecting a link opens the destination instead.
+- **Site icons:** Perch reads matching website icons from Chrome’s local favicon cache. It does not send your list of sites or page addresses to an external icon service. If no matching icon is available, a letter may be shown.
+
+## Activity reports
+
 - **Optional Activity reports (1.0 and later)** are off by default. Enable Activity to see visits and time spent on sites by category or domain. Perch requests optional tabs, idle and alarms permissions to read the active tab address, check window focus, audio playback, inactivity, and screen lock, and periodically save progress. Timing pauses when Chrome loses focus or the screen locks. While the device is idle, timing can continue if the active tab is playing audio and Chrome is still focused. Activity excludes incognito windows, filters hostnames locally and does not read page content or backfill from history.
 - **Activity storage** keeps hourly totals by hostname in encrypted IndexedDB for the last 365 local calendar days (1 year). The key is in the same profile, so anyone with access to it may see reports. Hostnames can contain sensitive information. The timer does not store paths, query strings, fragments or titles. The current hostname, tab ID and timing state are held in session storage. Preferences and excluded domains remain in local storage.
-- **CSV exports (1.1)** are created on your device only when you request them. They contain dates, domains, categories, visits and time spent. Files are unencrypted and remain outside Perch until you delete them.
-- **Settings backup (1.2):** When you export settings, Perch creates a local JSON file containing only your shortcuts, categories, theme, and layout preferences. Browsing history and Activity statistics are never included.
-- **Your controls** let you pause without losing data or revoking permissions. Old days are removed at the next active checkpoint, startup or report access. Excluding a domain removes its statistics and those of its subdomains. Clearing Chrome history does not erase Activity. Clear statistics in Timer settings to remove totals while keeping preferences, exclusions and shortcuts. Uninstalling Perch removes its local data.
-- **Site icons:** Perch reads matching website icons from Chrome’s local favicon cache. It does not send your list of sites or page addresses to an external icon service. If no matching icon is available, a letter may be shown.
-- **Local storage:** Your shortcuts, settings, category choices, manual ordering, and cached aggregate recommendations remain in this Chrome profile. Perch does not synchronize them. Turning off recommendations clears the recommendations cache; removing the extension clears its local storage.
-- **Search:** Only when you submit a search is the query sent to your selected search engine or Chrome’s default search engine. That provider applies its own privacy policy.
+- **Controls:** Pausing stops timing but keeps data and permissions. Expired days are trimmed during routine checks, startup or report access. Excluding a domain removes its statistics and those of its subdomains from this profile. Clearing Chrome history does not erase Activity. Clearing Activity here keeps settings, exclusions and shortcuts. Uninstalling removes local extension data.
 
-Perch does not sell your information or share browsing history. Its use of data obtained through Chrome APIs is limited to the features described here and follows the [Chrome Web Store Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use).
+## Optional Google Chrome Sync (1.3)
 
+One switch, **off by default**, enables both types of sync below. It is separate from Activity recording. When you turn it on, Perch uses Chrome’s `chrome.storage.sync`. If Chrome sync is available and enabled, Google can store the data and sync it between Chrome profiles signed in to the same Google Account. Perch does not need your Google credentials.
+
+- **Settings:** Shortcut mode, pinned sites (including saved URLs, names and aliases), hidden domains, categories, labels, ordering, layout, theme, filters and update time. Even if the recommendation cache stays local, customized labels or ordering may identify recommended sites. Saved URLs can include sensitive paths or query parameters.
+- **Activity, if present:** Recent daily totals by hostname (date, visits and time spent), with a persistent random ID generated in this profile to distinguish devices. Existing totals may sync even while recording is paused. Perch does not sync raw Chrome history, the recommendation cache, hourly breakdowns or the Activity exclusion list. Newer days take priority; storage quotas can limit or prevent sync. This is not a complete backup.
+
+Turn off the switch on each device to stop future Perch sync there. Turning it off does not delete existing copies. Clearing local statistics or uninstalling does not guarantee deletion from Google or other devices. Synced data may reappear. Review Chrome’s sync settings separately before clearing account data, as that can affect other Chrome data too.
+
+## Exports and restore
+
+Exports are **unencrypted files** on your device. Protect them and delete unwanted copies yourself. Clearing Perch does not delete these files.
+
+- **CSV (from 1.1):** The requested report includes dates, domains, categories, visits and seconds.
+- **JSON:** Version 1.2 exported shortcut and display settings only. Version 1.3 exports those settings, including saved URLs, and automatically includes available Activity data: up to 365 days of per-site statistics with hourly detail where available, possibly including totals from other devices, plus idle interval, excluded domains and start date. The file does not include the raw Chrome history list. Export does not require sync.
+- **Restore:** After confirmation, importing a supported JSON file (up to 10 MiB) replaces the included shortcut and display settings. Activity data, when present, is merged within the 365-day window. Exclusions are combined and the idle interval may change. Restored data may later sync if sync is on.
+
+Perch does not sell personal data or use it for advertising. Data from Chrome APIs is used only for the features described here, in accordance with the [Chrome Web Store Limited Use policy](https://developer.chrome.com/docs/webstore/program-policies/limited-use). Privacy questions: [perch@rove.blog](mailto:perch@rove.blog).
 
 ## Trademark Notice
 
@@ -25,19 +41,40 @@ All third-party names, trademarks, and logos displayed on this website belong to
 
 ## Perch 隐私政策
 
-Perch 将 Chrome 新标签页替换为搜索框和常用网站入口。无需注册账号，不使用第三方分析服务，不向开发者发送浏览记录。
+Chrome 扩展 · 2026 年 12 月 16 日生效
 
-- **浏览记录：** 仅在你开启本机推荐时，Perch 才读取并抽样处理近 30 天的本机访问记录。页面地址和标题在本机用于匹配网站图标及提取简称，不保存原始地址与标题列表。访问次数为估算。
+Perch 在新标签页提供搜索和网站快捷入口。扩展无需注册 Perch 账号，不使用第三方分析服务，也不向开发者发送浏览数据。数据默认保存在当前 Chrome 配置中。**1.3 版开启 Chrome 云同步后，已保存的网址和分网站的浏览统计可能传给 Google。导出文件也可能透露你访问过哪些网站。**
+
+### 搜索和快捷入口
+
+- **本机推荐：** 自动推荐模式下，Perch 会抽样读取近 30 天的 Chrome 历史记录，为网站排序、估算访问次数，并在本机用网址和标题匹配图标、提取简称。输入至少两个字符时，也可能显示这段历史中匹配的网页标题和链接。Perch 不保存原始历史记录列表。切换到手动模式会清除推荐缓存，保留已保存的快捷入口。
+- **搜索：** 提交搜索时，查询内容会发给你选择的搜索引擎或 Chrome 默认搜索引擎，适用该服务的隐私政策。点选链接则直接打开目标网页。
+- **网站图标：** 从 Chrome 本机图标缓存读取，不向外部图标服务发送站点列表或页面地址。没有匹配图标时可能显示字母。
+
+### 浏览统计
+
 - **浏览统计（1.0 起）** 默认关闭。开启后可按域名或分类查看访问次数和前台时长。Perch 申请 tabs、idle、alarms 可选权限，读取当前标签页地址，判断窗口焦点、声音播放、闲置和锁屏状态，定期保存进度。切离 Chrome 或锁屏会暂停计时。设备闲置时，如果 Chrome 仍在前台且当前标签页正在发声，计时可以继续。统计仅在普通窗口运行，按本地规则过滤域名，不读取网页内容，也不从历史记录补算。
 - **统计存储** 按域名和小时汇总，保留最近 1 年（365 个本地自然日）的数据，使用 IndexedDB 加密保存。密钥在同一 Chrome 配置中，能访问该配置的人也可能看到报表。域名本身可能包含敏感信息。计时不保存网址路径、参数、片段或页面标题。当前域名、标签标识和计时状态暂存在浏览器会话中，偏好设置和排除列表保存在本机。
-- **导出 CSV（1.1 起）** 由你主动发起，在本机生成，包含日期、域名、分类、访问次数和时长。导出文件未加密，不随扩展内的数据一起清除，请自行保管或删除。
-- **设置备份（1.2 起）** 由你主动导出或导入，仅包含本机快捷方式、分类、外观主题与布局配置（JSON 文件），不包含浏览历史或浏览统计数据。
-- **管理统计** 暂停后保留数据和已授予的权限。过期数据会在下次计时检查、启动或读取报表时清理。排除域名会删除它及其子域名的统计。清除 Chrome 历史记录不会清除浏览统计。在计时设置中清空统计会保留偏好设置、排除列表和快捷入口。卸载扩展会移除其本地数据。
-- **网站图标：** 从 Chrome 本机图标缓存读取，不向外部图标服务发送站点列表或页面地址。没有匹配图标时可能显示字母。
-- **本机存储：** 快捷入口、设置、分类、手动顺序及汇总后的推荐信息只保存在此 Chrome 配置中，不做同步。关闭推荐会清除推荐缓存；卸载扩展会清除扩展的本机存储。
-- **搜索：** 只有提交搜索时，搜索词才会发送给你选的搜索引擎，或 Chrome 默认搜索引擎，并适用该提供方的隐私政策。
+- **管理统计：** 暂停计时会保留数据和已授予的权限。过期数据会在例行检查、启动或读取报表时清理。排除域名会从当前配置移除它及其子域名的统计。清除 Chrome 历史记录不会清除浏览统计。清空本机统计会保留设置、排除列表和快捷入口。卸载扩展会移除扩展的本机数据。
 
-Perch 不出售个人信息，不分享浏览记录。通过 Chrome API 获取的数据仅用于上述功能，遵循 [Chrome 应用商店有限使用政策](https://developer.chrome.com/docs/webstore/program-policies/limited-use)。
+### 可选的 Google Chrome 云同步（1.3 起）
+
+以下两类数据共用一个开关，**默认关闭**，与浏览计时开关相互独立。开启后，Perch 使用 Chrome 的 `chrome.storage.sync`。如果 Chrome 同步可用且已启用，Google 可保存这些数据，并在登录同一 Google 账号的 Chrome 配置之间同步。Perch 无需获取 Google 登录凭据。
+
+- **设置：** 快捷入口模式、固定网站（含保存的网址、名称和别名）、隐藏域名、分类、标签、排序、布局、主题、筛选设置及更新时间。推荐缓存只保存在本机，但自定义标签和排序可能标识推荐过的网站。保存的网址可能包含敏感路径或查询参数。
+- **已有浏览统计：** 近期按日期和域名汇总的访问次数与时长，以及当前配置生成并持久保存的随机标识，用来区分设备。即使暂停计时，已有统计仍可同步。Perch 不同步原始 Chrome 历史记录、推荐缓存、分小时明细或计时排除列表。同步优先保留较新的日期，受存储配额限制，可能不完整或失败，不能替代完整备份。
+
+要停止后续同步，请在各设备分别关闭开关。关闭不会删除既有副本。清空本机统计或卸载不保证删除 Google 或其他设备上的副本，同步数据可能再次出现。如需清理账号数据，请先查看 Chrome 同步设置，避免误删其他 Chrome 数据。
+
+### 导出与恢复
+
+导出文件保存在设备上，**未经加密**。请妥善保管，自行删除不再需要的副本。清空 Perch 不会删除这些文件。
+
+- **CSV（1.1 起）：** 按你的要求导出报表，包含日期、域名、分类、访问次数和时长（秒）。
+- **JSON：** 1.2 版只导出快捷入口和显示设置。1.3 版除上述设置（含保存的网址）外，还会自动包含可用的浏览统计数据：最多 365 天的分网站统计（含已有的分小时明细，也可能包含其他设备同步来的汇总）、闲置间隔、排除域名和开始日期。文件不含原始 Chrome 历史记录列表。无需开启同步即可导出。
+- **恢复：** 确认导入受支持的 JSON 文件（不超过 10 MiB）后，文件中的快捷入口和显示设置会替换对应设置。若含统计，则合并近 365 天内的数据和排除列表，闲置间隔也可能改变。若已开启同步，恢复的数据之后可能参与同步。
+
+Perch 不出售个人数据，也不将其用于广告。通过 Chrome API 获取的数据仅用于上述功能，遵循 [Chrome 应用商店有限使用政策](https://developer.chrome.com/docs/webstore/program-policies/limited-use)。隐私问题请联系 [perch@rove.blog](mailto:perch@rove.blog)。
 
 ## 商标声明
 
