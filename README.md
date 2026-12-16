@@ -2,7 +2,7 @@
 
 **A new tab for familiar places.**
 
-Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activity is optional and your browsing data stays on this device.
+Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activity is optional.
 
 [Add to Chrome](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://iperch.pages.dev/) · [Watch the video](https://youtu.be/mNp4WTY7ulw) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
 
@@ -14,13 +14,12 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activ
 - **Quick stats on hover.** See visits over the last 30 days and today's browsing time when available.
 - **Full Activity report.** See when and where you spend time, compare periods, and explore up to 365 days of on-device statistics.
 - **Quick site search.** Find a familiar site from the search box without changing how Enter searches the web.
-- **Theme and settings backup.** Follow your system theme or choose light or dark. Export and restore settings as JSON, without browsing history or statistics.
+- **Theme and settings backup.** Follow your system theme or choose light or dark. Export and restore settings as JSON.
 - **27 languages.** Perch follows your Chrome language.
 
 ## Privacy
 
 - No account, no server, no analytics.
-- History and Activity are processed only on this device.
 - Activity is off by default and keeps up to 365 local days of domain-level statistics. Site recommendations still use the last 30 days.
 
 Read the full [privacy policy](./PRIVACY.md).
@@ -49,7 +48,7 @@ All third-party names, trademarks, and logos shown in Perch's screenshots and vi
 
 **常用网站，随手可达。**
 
-Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏览统计默认关闭，浏览数据只留在本机。
+Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏览统计默认关闭。
 
 [在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://iperch.pages.dev/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
 
@@ -61,13 +60,12 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏
 - **悬停看数据：** 显示近 30 天访问次数，有今日时长时一并显示。
 - **完整浏览统计报告：** 查看什么时候、在哪些网站花了时间，对比不同时段，最多查看 365 天本机统计。
 - **站点快搜：** 在搜索框输入就能找到常用网站，直接回车仍是网页搜索。
-- **主题与设置备份：** 可跟随系统或手动选择浅色、深色；用 JSON 备份和恢复设置，不含浏览历史与统计。
+- **主题与设置备份：** 可跟随系统或手动选择浅色、深色；用 JSON 备份和恢复设置。
 - **27 种语言：** 跟随 Chrome 界面语言自动切换。
 
 ## 隐私
 
 - 无账号、无服务器、无统计上报。
-- 浏览历史与统计数据仅在本机处理。
 - 浏览统计默认关闭，本机最多保留 365 个自然日的域名级统计。常用网站推荐仍参考最近 30 天。
 
 完整内容见[隐私政策](./PRIVACY.md)。
