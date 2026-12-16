@@ -11,10 +11,8 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activ
 ## Features
 
 - **Your sites, your layout.** Grid shows two rows by default and Grouped shows three. Set each to 1–6 rows or Unlimited. Drag to reorder.
-- **Local recommendations.** Add sites yourself, or turn on recommendations for sites you visit often in the last 30 days.
 - **Quick stats on hover.** See visits over the last 30 days and today's browsing time when available.
 - **Full Activity report.** See when and where you spend time, compare periods, and explore up to 365 days of on-device statistics.
-- **CSV export.** Exports follow the current filters. They may contain sensitive domains, are unencrypted, and stay on disk until you delete them.
 - **Quick site search.** Find a familiar site from the search box without changing how Enter searches the web.
 - **Theme and settings backup.** Follow your system theme or choose light or dark. Export and restore settings as JSON, without browsing history or statistics.
 - **27 languages.** Perch follows your Chrome language.
@@ -60,10 +58,8 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏
 ## 功能
 
 - **布局随你定：** 平铺默认两行，分类默认三行，可分别设为 1 至 6 行或不限。拖拽即可调整顺序。
-- **本机推荐：** 手动添加网站，或开启推荐，自动发现近 30 天常用的网站。
 - **悬停看数据：** 显示近 30 天访问次数，有今日时长时一并显示。
 - **完整浏览统计报告：** 查看什么时候、在哪些网站花了时间，对比不同时段，最多查看 365 天本机统计。
-- **导出 CSV：** 只导出当前筛选范围。文件可能包含敏感域名，未加密，需要自行删除。
 - **站点快搜：** 在搜索框输入就能找到常用网站，直接回车仍是网页搜索。
 - **主题与设置备份：** 可跟随系统或手动选择浅色、深色；用 JSON 备份和恢复设置，不含浏览历史与统计。
 - **27 种语言：** 跟随 Chrome 界面语言自动切换。
