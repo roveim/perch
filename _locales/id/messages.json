@@ -6,7 +6,7 @@
     "message": "Perch - Situs favorit di tab baru"
   },
   "description": {
-    "message": "Situs yang sering dikunjungi, selalu dekat."
+    "message": "Situs yang sering Anda kunjungi, pencarian cepat, dan statistik penjelajahan dalam tab baru Chrome yang rapi."
   },
   "title": {
     "message": "Tab Baru"
@@ -51,7 +51,7 @@
     "message": "Situs"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Umum"
   },
   "siteName": {
     "message": "Nama"
@@ -117,16 +117,16 @@
     "message": "Tidak dapat memulai pencarian. Coba lagi atau gunakan bilah alamat Chrome."
   },
   "onboardTitle": {
-    "message": "Sesuaikan tab baru Anda"
+    "message": "Situs harian Anda lebih dekat"
   },
   "onboardPrivacy": {
-    "message": "Perch menyarankan situs dari riwayat Chrome 30 hari terakhir. Semua data diproses di perangkat ini."
+    "message": "Perch dapat menyarankan situs dari riwayat Chrome 30 hari terakhir — diproses lokal, tidak pernah diunggah."
   },
   "startAuto": {
-    "message": "Gunakan histori"
+    "message": "Sarankan situs utama"
   },
   "startManual": {
-    "message": "Tambah sendiri"
+    "message": "Tambah manual"
   },
   "autoRecommend": {
     "message": "Saran di perangkat"
@@ -477,7 +477,7 @@
     "message": "Cadangan pengaturan"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Ekspor atau impor pintasan, kategori, tata letak, dan statistik aktivitas lokal sebagai JSON."
   },
   "exportSettings": {
     "message": "Ekspor"
@@ -567,51 +567,81 @@
     "message": "Ganti pintasan, kategori, tema, dan tata letak saat ini dengan cadangan ini?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Sertakan statistik penjelajahan lokal"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Sertakan hingga 365 hari statistik lokal agar dapat dipulihkan setelah menginstal ulang."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Cadangan diekspor ($1 situs disematkan, $2 hari statistik)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Ganti pengaturan saat ini dan gabungkan $1 hari statistik lokal dari cadangan ini?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Cadangan diimpor (pengaturan + $1 hari statistik dipulihkan)."
   },
   "syncTitle": {
     "message": "Google Chrome Sync"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Menggunakan Chrome Sync untuk menyinkronkan pengaturan dan statistik Perch antarperangkat dengan Akun Google yang sama."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome Sync diaktifkan dan pengaturan disinkronkan."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome Sync dimatikan."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Pengaturan Perch yang lebih baru ditemukan di akun Chrome Anda. Muat ke perangkat ini?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Pengaturan dimuat dari Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Melebihi batas 100 KB Chrome Sync; hanya disimpan secara lokal."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Tidak dapat menyinkronkan sekarang. Disimpan secara lokal."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Halaman terbaru (30 hari)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab untuk mencari"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Cari di $1…"
+  },
+  "d_count": {
+    "message": "Kemarin di $1: $2 kunjungan, $3 kali lipat dari biasanya."
+  },
+  "d_down": {
+    "message": "Kemarin di $1: $2 lebih singkat dari biasanya."
+  },
+  "d_high": {
+    "message": "Kemarin di $1: $2 kunjungan."
+  },
+  "d_inverse": {
+    "message": "Kemarin di $1: kunjungan turun setidaknya 50%, tapi waktu bertambah $2."
+  },
+  "d_more": {
+    "message": "Detail"
+  },
+  "d_prev": {
+    "message": "Kemarin di $1: $2 lebih lama dari hari sebelumnya."
+  },
+  "d_return": {
+    "message": "Kemarin kembali ke $1 setelah $2 hari dan menghabiskan $3 di sana."
+  },
+  "d_share": {
+    "message": "Dari tambahan $3 kemarin, $2 dihabiskan di $1."
+  },
+  "d_trend": {
+    "message": "Waktu di $1 naik 3 hari berturut-turut: $2 → $3."
+  },
+  "d_up": {
+    "message": "Kemarin di $1: $2 lebih lama dari biasanya."
   }
 }

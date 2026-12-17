@@ -6,7 +6,7 @@
     "message": "Perch - เว็บไซต์โปรดในแท็บใหม่"
   },
   "description": {
-    "message": "เว็บไซต์ที่ใช้ประจำ อยู่ใกล้มือเสมอ"
+    "message": "เว็บไซต์ที่ใช้ประจำ ค้นหาไว และสถิติการท่องเว็บ ในแท็บใหม่ Chrome แบบเรียบง่าย"
   },
   "title": {
     "message": "แท็บใหม่"
@@ -51,7 +51,7 @@
     "message": "เว็บไซต์"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "ทั่วไป"
   },
   "siteName": {
     "message": "ชื่อ"
@@ -117,13 +117,13 @@
     "message": "ไม่สามารถเริ่มการค้นหาได้ ลองอีกครั้งหรือใช้แถบที่อยู่ของ Chrome"
   },
   "onboardTitle": {
-    "message": "ปรับแต่งแท็บใหม่ของคุณ"
+    "message": "รวมเว็บไซต์ที่ใช้ประจำไว้ใกล้มือ"
   },
   "onboardPrivacy": {
-    "message": "Perch แนะนำเว็บไซต์จากประวัติ Chrome ในช่วง 30 วันที่ผ่านมา ข้อมูลทั้งหมดประมวลผลบนอุปกรณ์นี้"
+    "message": "Perch แนะนำเว็บไซต์จากประวัติ Chrome 30 วันล่าสุดได้ โดยประมวลผลในเครื่องเท่านั้นและไม่อัปโหลด"
   },
   "startAuto": {
-    "message": "ใช้ประวัติการเข้าชม"
+    "message": "แนะนำเว็บไซต์ยอดนิยม"
   },
   "startManual": {
     "message": "เพิ่มเอง"
@@ -477,7 +477,7 @@
     "message": "สำรองการตั้งค่า"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "ส่งออกหรือนำเข้าทางลัด หมวดหมู่ เลย์เอาต์ และสถิติการใช้งานในเครื่องเป็นไฟล์ JSON"
   },
   "exportSettings": {
     "message": "ส่งออก"
@@ -567,51 +567,81 @@
     "message": "แทนที่ทางลัด หมวดหมู่ ธีม และเลย์เอาต์ปัจจุบันด้วยไฟล์สำรองนี้หรือไม่"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "รวมสถิติการเข้าชมในเครื่อง"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "รวมสถิติในเครื่องสูงสุด 365 วัน เพื่อกู้คืนได้หลังติดตั้งใหม่"
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "ส่งออกข้อมูลสำรองแล้ว (ปักหมุด $1 เว็บ, สถิติ $2 วัน)"
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "แทนที่การตั้งค่าปัจจุบันและผสานสถิติในเครื่อง $1 วันจากไฟล์สำรองนี้หรือไม่?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "นำเข้าข้อมูลสำรองแล้ว (กู้คืนการตั้งค่าและสถิติ $1 วัน)"
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "การซิงค์ Google Chrome"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "ใช้ Chrome Sync ซิงค์การตั้งค่าและสถิติ Perch ข้ามอุปกรณ์ที่ลงชื่อเข้าใช้บัญชี Google เดียวกัน"
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "เปิด Chrome Sync และซิงค์การตั้งค่าแล้ว"
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "ปิด Chrome Sync แล้ว"
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "พบการตั้งค่า Perch ที่ใหม่กว่าในบัญชี Chrome ของคุณ ต้องการโหลดมาที่อุปกรณ์นี้หรือไม่?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "โหลดการตั้งค่าจาก Chrome Sync แล้ว"
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "เกินขีดจำกัด 100 KB ของ Chrome Sync จึงบันทึกไว้ในเครื่องเท่านั้น"
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "ไม่สามารถซิงค์ได้ในขณะนี้ บันทึกไว้ในเครื่องแล้ว"
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "หน้าเว็บล่าสุด (30 วัน)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "กด Tab เพื่อค้นหา"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "ค้นหาใน $1…"
+  },
+  "d_count": {
+    "message": "เมื่อวานคุณเข้า $1 ทั้งหมด $2 ครั้ง คิดเป็น $3 เท่าของปกติ"
+  },
+  "d_down": {
+    "message": "เมื่อวานคุณใช้เวลาบน $1 น้อยกว่าปกติ $2"
+  },
+  "d_high": {
+    "message": "เมื่อวานคุณเข้า $1 ทั้งหมด $2 ครั้ง"
+  },
+  "d_inverse": {
+    "message": "เมื่อวานเข้า $1 น้อยลงอย่างน้อยครึ่งหนึ่ง แต่ใช้เวลาเพิ่ม $2"
+  },
+  "d_more": {
+    "message": "รายละเอียด"
+  },
+  "d_prev": {
+    "message": "เมื่อวานคุณใช้เวลาบน $1 มากกว่าวันก่อน $2"
+  },
+  "d_return": {
+    "message": "เมื่อวานคุณกลับมาใช้ $1 นาน $3 หลังจากหายไป $2 วัน"
+  },
+  "d_share": {
+    "message": "เมื่อวานใช้เวลาเพิ่ม $3 ในจำนวนนี้อยู่บน $1 นาน $2"
+  },
+  "d_trend": {
+    "message": "เวลาบน $1 เพิ่มขึ้น 3 วันติดกัน: $2 → $3"
+  },
+  "d_up": {
+    "message": "เมื่อวานคุณใช้เวลาบน $1 มากกว่าปกติ $2"
   }
 }

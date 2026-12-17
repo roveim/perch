@@ -6,7 +6,7 @@
     "message": "Perch - 簡潔高效的新分頁"
   },
   "description": {
-    "message": "常用網站，隨手可達。"
+    "message": "常用網站、快速搜尋與瀏覽統計，都在清爽的 Chrome 新分頁裡。"
   },
   "title": {
     "message": "新分頁"
@@ -117,13 +117,13 @@
     "message": "無法開始搜尋，請重試或使用 Chrome 網址列。"
   },
   "onboardTitle": {
-    "message": "設定你的新分頁"
+    "message": "把常用網站放到手邊"
   },
   "onboardPrivacy": {
-    "message": "Perch 根據近 30 天的 Chrome 瀏覽記錄推薦網站，所有資料均在本機處理。"
+    "message": "可從近 30 天 Chrome 瀏覽紀錄自動整理，紀錄僅在本機處理，不會上傳。"
   },
   "startAuto": {
-    "message": "依本機紀錄推薦"
+    "message": "推薦常用網站"
   },
   "startManual": {
     "message": "手動新增"
@@ -613,5 +613,35 @@
   },
   "quickSiteSearchPlaceholder": {
     "message": "在 $1 中搜尋…"
+  },
+  "d_count": {
+    "message": "昨天造訪 $1 共 $2 次，是平常的 $3 倍。"
+  },
+  "d_down": {
+    "message": "昨天在 $1 比平常少花了 $2。"
+  },
+  "d_high": {
+    "message": "昨天造訪 $1 共 $2 次。"
+  },
+  "d_inverse": {
+    "message": "昨天造訪 $1 的次數至少減半，卻多花了 $2。"
+  },
+  "d_more": {
+    "message": "詳情"
+  },
+  "d_prev": {
+    "message": "昨天在 $1 比前天多花了 $2。"
+  },
+  "d_return": {
+    "message": "隔了 $2 天，昨天又在 $1 停留了 $3。"
+  },
+  "d_share": {
+    "message": "昨天多出的 $3 裡，$1 占了 $2。"
+  },
+  "d_trend": {
+    "message": "$1 使用時間連增 3 天：$2 → $3。"
+  },
+  "d_up": {
+    "message": "昨天在 $1 比平常多花了 $2。"
   }
 }

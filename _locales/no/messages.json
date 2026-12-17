@@ -6,7 +6,7 @@
     "message": "Perch - Favorittsidene dine i en ny fane"
   },
   "description": {
-    "message": "En ny fane for velkjente steder."
+    "message": "Dine faste nettsteder, hurtigsøk og nettleserstatistikk i en ryddig ny Chrome-fane."
   },
   "title": {
     "message": "Ny fane"
@@ -51,7 +51,7 @@
     "message": "Sider"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Generelt"
   },
   "siteName": {
     "message": "Navn"
@@ -117,16 +117,16 @@
     "message": "Kunne ikke starte søket. Prøv igjen, eller bruk Chromes adresselinje."
   },
   "onboardTitle": {
-    "message": "Gjør denne nye fanen til din egen"
+    "message": "Dine daglige nettsteder nærmere"
   },
   "onboardPrivacy": {
-    "message": "Perch foreslår sider fra de siste 30 dagenes Chrome-logg. Alle data forblir på denne enheten."
+    "message": "Perch kan foreslå nettsteder fra de siste 30 dagers Chrome-logg — behandles lokalt og lastes aldri opp."
   },
   "startAuto": {
-    "message": "Anbefal fra denne enheten"
+    "message": "Foreslå toppnettsteder"
   },
   "startManual": {
-    "message": "Start manuelt"
+    "message": "Legg til manuelt"
   },
   "autoRecommend": {
     "message": "Lokale anbefalinger"
@@ -477,7 +477,7 @@
     "message": "Sikkerhetskopi av innstillinger"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Eksporter eller importer snarveier, kategorier, oppsett og lokal aktivitetsstatistikk som JSON."
   },
   "exportSettings": {
     "message": "Eksporter"
@@ -567,51 +567,81 @@
     "message": "Erstatte dine nåværende snarveier, kategorier, tema og oppsett med denne sikkerhetskopien?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Ta med lokal nettleserstatistikk"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Ta med opptil 365 dager med lokal statistikk slik at den kan gjenopprettes etter ny installasjon."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Sikkerhetskopi eksportert ($1 festede nettsteder, $2 dager statistikk)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Erstatte gjeldende innstillinger og slå sammen $1 dager lokal statistikk fra denne kopien?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Sikkerhetskopi importert (innstillinger + $1 dager statistikk gjenopprettet)."
   },
   "syncTitle": {
     "message": "Google Chrome Sync"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Bruker Chrome Sync til å synkronisere Perch-innstillinger og statistikk mellom enheter med samme Google-konto."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome Sync slått på og innstillinger synkronisert."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome Sync slått av."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Fant nyere Perch-innstillinger i Chrome-kontoen din. Laste dem inn på denne enheten?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Innstillinger lastet inn fra Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Overskrider grensen på 100 KB for Chrome Sync; lagres kun lokalt."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Kunne ikke synkronisere nå. Lagret lokalt."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Nylige sider (30 dager)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab for å søke"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Søk på $1…"
+  },
+  "d_count": {
+    "message": "I går på $1: $2 besøk, $3 ganger så mange som vanlig."
+  },
+  "d_down": {
+    "message": "I går på $1: $2 mindre enn vanlig."
+  },
+  "d_high": {
+    "message": "I går på $1: $2 besøk."
+  },
+  "d_inverse": {
+    "message": "I går på $1: minst 50 % færre besøk, men $2 mer tid."
+  },
+  "d_more": {
+    "message": "Detaljer"
+  },
+  "d_prev": {
+    "message": "I går på $1: $2 mer enn dagen før."
+  },
+  "d_return": {
+    "message": "I går tilbake på $1 etter $2 dager: $3."
+  },
+  "d_share": {
+    "message": "I går gikk $2 av de ekstra $3 til $1."
+  },
+  "d_trend": {
+    "message": "Tiden på $1 økte 3 dager på rad: $2 → $3."
+  },
+  "d_up": {
+    "message": "I går på $1: $2 mer enn vanlig."
   }
 }

@@ -1,4 +1,5 @@
-import {readSites, siteKeys, hostsOf, classify, resolveHost, faviconURL} from "./site-model.mjs";
+import { dailyCandidates, formatDaily, dailyReportURL, nextLocalDay, sameLocalDay } from "./daily.mjs";
+import {readSites, siteKeys, hostsOf, classify, resolveHost, reportHostResolver, faviconURL} from "./site-model.mjs";
 import {mount} from "./insights.mjs";
 import { backupSchemaVersion, readBackup } from "./backup.mjs";
 import { pushSync, pullSync } from "./sync.mjs";
@@ -9,6 +10,7 @@ import { hostLabel } from "./site-names.mjs";
 import { DAY, bounds, key, normalizeAdded, safeURL } from "./ranking.mjs";
 import { MAX_RECOMMENDED, publicDomain, recommend, excludedHost } from "./recommendations.mjs";
 
+const openedAt = Date.now();
 const by = id => document.getElementById(id);
 const el = (tag, cls) => Object.assign(document.createElement(tag), { className: cls ?? "" });
 const ui = chrome.i18n.getUILanguage().replaceAll("_", "-");
@@ -1692,6 +1694,50 @@ chrome.storage.session.onChanged.addListener(delta=>{
   else void updateToday().catch(()=>{});
 });
 void updateToday().catch(()=>{});
+// One insight for the first page instance of the local day, not for reloads.
+let invalidated = false, dailyTimer = null;
+const dailyVisible = ()=>!by("daily-insight").hidden;
+function hideDaily() {
+  invalidated = true;
+  clearTimeout(dailyTimer);
+  by("daily-insight").hidden = true;
+  by("daily-copy").textContent = "";
+  by("daily-more").removeAttribute("href");
+}
+function keepDailyCurrent() {
+  if (invalidated) return false;
+  const now=Date.now();
+  if (!sameLocalDay(openedAt,now)) {
+    hideDaily();
+    return false;
+  }
+  clearTimeout(dailyTimer);
+  dailyTimer=setTimeout(keepDailyCurrent,Math.max(1,nextLocalDay(now)-now));
+  return true;
+}
+const checkVisibleDaily = ()=>{if(dailyVisible())keepDailyCurrent()};
+for (const type of ["pageshow","focus"]) window.addEventListener(type,checkVisibleDaily);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisibleDaily()});
+by("daily-more").addEventListener("click",ev=>{if(!keepDailyCurrent())ev.preventDefault()});
+chrome.runtime.onMessage?.addListener(msg=>{
+  if (msg?.type==="perch-report-invalidated" && ["pause","clear","block","restore"].includes(msg.action)) hideDaily();
+});
+chrome.storage?.onChanged?.addListener((delta,area)=>{
+  if (area==="local" && (delta.hiddenDomains || delta.insights && !delta.insights.newValue?.enabled ||
+      siteKeys.some(k=>k in delta))) hideDaily();
+});
+async function dailyView() {
+  const result = await chrome.runtime.sendMessage({type:"perch-stats",action:"daily",value:openedAt});
+  if (invalidated || !result?.settings?.enabled || !mode || !sameLocalDay(openedAt,result.now)) return;
+  const resolver = reportHostResolver({pinned,categoryOverrides,categories,siteLabels});
+  const [best] = dailyCandidates(result,resolver,hidden);
+  if (!best || !keepDailyCurrent()) return;
+  by("daily-copy").textContent = formatDaily(best,t,language);
+  by("daily-more").href = dailyReportURL(result.now);
+  by("daily-insight").hidden = false;
+}
+void dailyView().catch(()=>{});
+
 if (mode === "auto") aggregate = init.recommendationCache ?? null;
 await refresh();
 

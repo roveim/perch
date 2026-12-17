@@ -6,7 +6,7 @@
     "message": "Perch - Mga paboritong site sa bagong tab"
   },
   "description": {
-    "message": "Bagong tab para sa mga pamilyar na lugar."
+    "message": "Mga site na madalas mong bisitahin, mabilis na paghahanap, at mga estadistika sa isang malinis na bagong tab ng Chrome."
   },
   "title": {
     "message": "Bagong Tab"
@@ -51,7 +51,7 @@
     "message": "Mga Site"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Pangkalahatan"
   },
   "siteName": {
     "message": "Pangalan"
@@ -117,16 +117,16 @@
     "message": "Hindi masimulan ang paghahanap. Subukan ulit o gamitin ang address bar ng Chrome."
   },
   "onboardTitle": {
-    "message": "Gawing iyo ang bagong tab na ito"
+    "message": "Ilapit ang mga madalas mong bisitahin"
   },
   "onboardPrivacy": {
-    "message": "Nagmumungkahi ang Perch ng mga site mula sa huling 30 araw ng Chrome history. Nananatili sa device na ito ang lahat ng data."
+    "message": "Maaaring magmungkahi ang Perch mula sa huling 30 araw ng Chrome history — pinoproseso sa device lang, hindi ina-upload."
   },
   "startAuto": {
-    "message": "Magrekomenda mula sa device na ito"
+    "message": "Magmungkahi ng mga site"
   },
   "startManual": {
-    "message": "Magsimula nang mano-mano"
+    "message": "Magdagdag nang mano-mano"
   },
   "autoRecommend": {
     "message": "Mga lokal na rekomendasyon"
@@ -477,7 +477,7 @@
     "message": "Backup ng mga setting"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "I-export o i-import ang mga shortcut, kategorya, layout, at lokal na istatistika ng aktibidad bilang JSON."
   },
   "exportSettings": {
     "message": "I-export"
@@ -567,51 +567,81 @@
     "message": "Palitan ang kasalukuyang mga shortcut, kategorya, tema, at layout gamit ang backup na ito?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Isama ang lokal na istatistika ng pag-browse"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Isama ang hanggang 365 araw ng lokal na istatistika upang maibalik pagkatapos i-reinstall."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Na-export ang backup ($1 naka-pin na site, $2 araw ng istatistika)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Palitan ang kasalukuyang setting at pagsamahin ang $1 araw ng lokal na istatistika mula sa backup na ito?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Na-import ang backup (naibalik ang mga setting at $1 araw ng istatistika)."
   },
   "syncTitle": {
     "message": "Google Chrome Sync"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Gumagamit ng Chrome Sync para i-sync ang mga setting at istatistika ng Perch sa mga device na naka-sign in sa parehong Google Account."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Naka-on ang Chrome Sync at na-sync ang mga setting."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Naka-off ang Chrome Sync."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "May nakitang mas bagong setting ng Perch sa Chrome account mo. I-load sa device na ito?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Na-load ang mga setting mula sa Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Lumampas sa 100 KB na limitasyon ng Chrome Sync; lokal lang na na-save."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Hindi ma-sync ngayon. Na-save nang lokal."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Mga kamakailang page (30 araw)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab para maghanap"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Maghanap sa $1…"
+  },
+  "d_count": {
+    "message": "Kahapon sa $1: $2 pagbisita, $3× ng karaniwan."
+  },
+  "d_down": {
+    "message": "Kahapon sa $1: $2 na mas maikli kaysa karaniwan."
+  },
+  "d_high": {
+    "message": "Kahapon sa $1: $2 pagbisita."
+  },
+  "d_inverse": {
+    "message": "Kahapon sa $1: kalahati o mas kaunti ang pagbisita, pero nadagdagan ng $2 ang oras."
+  },
+  "d_more": {
+    "message": "Mga detalye"
+  },
+  "d_prev": {
+    "message": "Kahapon sa $1: $2 na mas matagal kaysa noong isang araw."
+  },
+  "d_return": {
+    "message": "Bumalik ka sa $1 kahapon pagkalipas ng $2 araw at gumugol ng $3 doon."
+  },
+  "d_share": {
+    "message": "Sa dagdag na $3 kahapon, $2 ang napunta sa $1."
+  },
+  "d_trend": {
+    "message": "3 araw na sunod na humaba ang oras sa $1: $2 → $3."
+  },
+  "d_up": {
+    "message": "Kahapon sa $1: $2 na mas matagal kaysa karaniwan."
   }
 }

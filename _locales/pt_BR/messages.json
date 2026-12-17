@@ -6,7 +6,7 @@
     "message": "Perch - Seus sites favoritos em uma nova guia"
   },
   "description": {
-    "message": "Seus sites frequentes, sempre à mão."
+    "message": "Seus sites de sempre, busca rápida e estatísticas de navegação em uma nova guia do Chrome sem distrações."
   },
   "title": {
     "message": "Nova guia"
@@ -51,7 +51,7 @@
     "message": "Locais"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Geral"
   },
   "siteName": {
     "message": "Nome"
@@ -117,16 +117,16 @@
     "message": "Não foi possível iniciar a pesquisa. Tente novamente ou use a barra de endereço do Chrome."
   },
   "onboardTitle": {
-    "message": "Personalize sua nova guia"
+    "message": "Seus sites do dia a dia sempre por perto"
   },
   "onboardPrivacy": {
-    "message": "O Perch sugere sites com base no seu histórico do Chrome dos últimos 30 dias. Tudo é processado neste dispositivo."
+    "message": "O Perch pode sugerir sites dos últimos 30 dias do histórico do Chrome — processado localmente, nunca enviado."
   },
   "startAuto": {
-    "message": "Usar meu histórico"
+    "message": "Sugerir sites frequentes"
   },
   "startManual": {
-    "message": "Adicionar sites"
+    "message": "Adicionar manualmente"
   },
   "autoRecommend": {
     "message": "Sugestões no dispositivo"
@@ -477,7 +477,7 @@
     "message": "Backup das configurações"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Exporte ou importe seus atalhos, categorias, layout e estatísticas locais em JSON."
   },
   "exportSettings": {
     "message": "Exportar"
@@ -567,51 +567,81 @@
     "message": "Substituir seus atalhos, categorias, tema e layout atuais por este backup?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Incluir estatísticas locais"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Inclua até 365 dias de estatísticas locais para restaurar após reinstalar."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Backup exportado ($1 sites fixados, $2 dias de estatísticas)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Substituir as configurações atuais e mesclar $1 dias de estatísticas locais deste backup?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Backup importado (configurações + $1 dias de estatísticas restaurados)."
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Sincronização do Google Chrome"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Usa o Chrome Sync para sincronizar configurações e estatísticas do Perch entre dispositivos com a mesma Conta do Google."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Sincronização do Chrome ativada e configurações sincronizadas."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Sincronização do Chrome desativada."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Foram encontradas configurações mais recentes do Perch na sua conta do Chrome. Carregar neste dispositivo?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Configurações carregadas do Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Excede o limite de 100 KB do Chrome Sync; salvo apenas localmente."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Não foi possível sincronizar agora. Salvo localmente."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Páginas recentes (30 dias)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab para pesquisar"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Pesquisar em $1…"
+  },
+  "d_count": {
+    "message": "Ontem em $1: $2 visitas, $3 vezes o normal."
+  },
+  "d_down": {
+    "message": "Ontem em $1: $2 a menos que o normal."
+  },
+  "d_high": {
+    "message": "Ontem em $1: $2 visitas."
+  },
+  "d_inverse": {
+    "message": "Ontem em $1: metade das visitas ou menos, mas $2 a mais."
+  },
+  "d_more": {
+    "message": "Detalhes"
+  },
+  "d_prev": {
+    "message": "Ontem em $1: $2 a mais que no dia anterior."
+  },
+  "d_return": {
+    "message": "Ontem você voltou a $1 após $2 dias e ficou $3."
+  },
+  "d_share": {
+    "message": "Dos $3 extras de ontem, $2 foram em $1."
+  },
+  "d_trend": {
+    "message": "O tempo em $1 aumentou por 3 dias seguidos: $2 → $3."
+  },
+  "d_up": {
+    "message": "Ontem em $1: $2 a mais que o normal."
   }
 }

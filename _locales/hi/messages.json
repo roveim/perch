@@ -6,7 +6,7 @@
     "message": "Perch - नए टैब में आपकी पसंदीदा साइटें"
   },
   "description": {
-    "message": "आपकी पसंदीदा साइटें, हमेशा पास।"
+    "message": "Chrome के सादे नए टैब में रोज़ की साइटें, तेज़ खोज और ब्राउज़िंग के आँकड़े।"
   },
   "title": {
     "message": "नया टैब"
@@ -51,7 +51,7 @@
     "message": "साइटें"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "सामान्य"
   },
   "siteName": {
     "message": "नाम"
@@ -117,16 +117,16 @@
     "message": "खोज प्रारंभ नहीं हो सकी. पुनः प्रयास करें या Chrome के एड्रेस बार का उपयोग करें।"
   },
   "onboardTitle": {
-    "message": "अपना नया टैब कस्टमाइज़ करें"
+    "message": "अपनी रोज़ की साइटें पास रखें"
   },
   "onboardPrivacy": {
-    "message": "Perch पिछले 30 दिनों के Chrome इतिहास के आधार पर साइटें सुझाता है। सारा डेटा इसी डिवाइस पर रहता है।"
+    "message": "Perch पिछले 30 दिनों के Chrome इतिहास से साइटें सुझा सकता है — केवल इसी डिवाइस पर प्रोसेस, कभी अपलोड नहीं।"
   },
   "startAuto": {
-    "message": "इतिहास का उपयोग करें"
+    "message": "शीर्ष साइटें सुझाएं"
   },
   "startManual": {
-    "message": "खुद जोड़ें"
+    "message": "मैन्युअल रूप से जोड़ें"
   },
   "autoRecommend": {
     "message": "इस डिवाइस पर सुझाव"
@@ -477,7 +477,7 @@
     "message": "सेटिंग्स बैकअप"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "शॉर्टकट, श्रेणियाँ, लेआउट और स्थानीय गतिविधि आँकड़ों को JSON के रूप में एक्सपोर्ट या इम्पोर्ट करें।"
   },
   "exportSettings": {
     "message": "एक्सपोर्ट"
@@ -567,51 +567,81 @@
     "message": "क्या मौजूदा शॉर्टकट, श्रेणियों, थीम और लेआउट को इस बैकअप से बदलें?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "स्थानीय ब्राउज़िंग आँकड़े शामिल करें"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "रीइंस्टॉल के बाद रीस्टोर करने के लिए अधिकतम 365 दिनों के स्थानीय आँकड़े शामिल करें।"
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "बैकअप एक्सपोर्ट हुआ ($1 पिन साइटें, $2 दिनों के आँकड़े)।"
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "मौजूदा सेटिंग्स बदलें और इस बैकअप से $1 दिनों के स्थानीय आँकड़े मर्ज करें?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "बैकअप इम्पोर्ट हुआ (सेटिंग्स + $1 दिनों के आँकड़े रीस्टोर)।"
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Google Chrome सिंक"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "एक ही Google खाते से साइन-इन किए गए उपकरणों के बीच Perch सेटिंग्स और गतिविधि आँकड़े सिंक करने के लिए Chrome Sync का उपयोग करता है।"
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome सिंक चालू है और सेटिंग्स सिंक हो गईं।"
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome सिंक बंद कर दिया गया।"
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "आपके Chrome खाते में नई Perch सेटिंग्स मिली हैं। क्या उन्हें इस डिवाइस पर लोड करें?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Chrome सिंक से सेटिंग्स लोड की गईं।"
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Chrome सिंक की 100 KB सीमा से अधिक; केवल स्थानीय रूप से सहेजा गया।"
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "अभी सिंक नहीं हो सका। स्थानीय रूप से सहेजा गया।"
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "हाल के पेज (30 दिन)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "खोजने के लिए Tab दबाएँ"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "$1 में खोजें…"
+  },
+  "d_count": {
+    "message": "कल आपने $1 को $2 बार खोला, यानी सामान्य से $3 गुना।"
+  },
+  "d_down": {
+    "message": "कल आपने $1 पर सामान्य से $2 कम बिताए।"
+  },
+  "d_high": {
+    "message": "कल आपने $1 को $2 बार खोला।"
+  },
+  "d_inverse": {
+    "message": "कल $1 पर विज़िट कम से कम आधी घट गईं, फिर भी समय $2 बढ़ा।"
+  },
+  "d_more": {
+    "message": "विवरण"
+  },
+  "d_prev": {
+    "message": "कल आपने $1 पर परसों से $2 ज़्यादा बिताए।"
+  },
+  "d_return": {
+    "message": "कल $2 दिन बाद $1 पर लौटकर आपने $3 बिताए।"
+  },
+  "d_share": {
+    "message": "कल के अतिरिक्त $3 में से $2 आपने $1 पर बिताए।"
+  },
+  "d_trend": {
+    "message": "$1 पर बिताया समय लगातार 3 दिन बढ़ा: $2 → $3।"
+  },
+  "d_up": {
+    "message": "कल आपने $1 पर सामान्य से $2 ज़्यादा बिताए।"
   }
 }

@@ -6,7 +6,7 @@
     "message": "Perch - Trang web quen thuộc trong thẻ mới"
   },
   "description": {
-    "message": "Các trang quen thuộc, luôn trong tầm tay."
+    "message": "Các trang bạn hay dùng, tìm kiếm nhanh và thống kê duyệt web trong một thẻ mới Chrome gọn gàng."
   },
   "title": {
     "message": "Tab mới"
@@ -51,7 +51,7 @@
     "message": "Trang web"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Chung"
   },
   "siteName": {
     "message": "Tên"
@@ -117,16 +117,16 @@
     "message": "Không thể bắt đầu tìm kiếm. Hãy thử lại hoặc sử dụng thanh địa chỉ của Chrome."
   },
   "onboardTitle": {
-    "message": "Tùy chỉnh tab mới của bạn"
+    "message": "Đưa các trang quen thuộc đến gần hơn"
   },
   "onboardPrivacy": {
-    "message": "Perch gợi ý trang web từ lịch sử Chrome 30 ngày qua. Mọi dữ liệu đều được xử lý trên thiết bị này."
+    "message": "Perch có thể gợi ý từ lịch sử Chrome 30 ngày qua — xử lý hoàn toàn trên máy, không tải lên."
   },
   "startAuto": {
-    "message": "Dùng lịch sử duyệt web"
+    "message": "Gợi ý trang hay dùng"
   },
   "startManual": {
-    "message": "Tự thêm"
+    "message": "Thêm thủ công"
   },
   "autoRecommend": {
     "message": "Gợi ý trên thiết bị"
@@ -477,7 +477,7 @@
     "message": "Sao lưu cài đặt"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Xuất hoặc nhập lối tắt, danh mục, bố cục và thống kê hoạt động cục bộ dưới dạng JSON."
   },
   "exportSettings": {
     "message": "Xuất"
@@ -567,51 +567,81 @@
     "message": "Thay thế lối tắt, danh mục, giao diện và bố cục hiện tại bằng bản sao lưu này?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Bao gồm thống kê duyệt web cục bộ"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Bao gồm tối đa 365 ngày thống kê cục bộ để khôi phục sau khi cài lại."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Đã xuất bản sao lưu ($1 trang đã ghim, $2 ngày thống kê)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Thay thế cài đặt hiện tại và gộp $1 ngày thống kê cục bộ từ bản sao lưu này?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Đã nhập bản sao lưu (đã khôi phục cài đặt và $1 ngày thống kê)."
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Đồng bộ hóa Google Chrome"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Dùng Chrome Sync để đồng bộ cài đặt và thống kê Perch giữa các thiết bị đăng nhập cùng tài khoản Google."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Đã bật đồng bộ Chrome và đồng bộ cài đặt."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Đã tắt đồng bộ Chrome."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Đã tìm thấy cài đặt Perch mới hơn trong tài khoản Chrome của bạn. Tải về thiết bị này?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Đã tải cài đặt từ Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Vượt quá giới hạn 100 KB của Chrome Sync; chỉ lưu cục bộ."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Hiện không thể đồng bộ. Đã lưu cục bộ."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Trang gần đây (30 ngày)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Nhấn Tab để tìm"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Tìm trên $1…"
+  },
+  "d_count": {
+    "message": "Hôm qua bạn vào $1 $2 lần, gấp $3 lần thường lệ."
+  },
+  "d_down": {
+    "message": "Hôm qua bạn dùng $1 ít hơn thường lệ $2."
+  },
+  "d_high": {
+    "message": "Hôm qua bạn vào $1 $2 lần."
+  },
+  "d_inverse": {
+    "message": "Hôm qua số lượt vào $1 giảm ít nhất một nửa nhưng thời gian tăng $2."
+  },
+  "d_more": {
+    "message": "Chi tiết"
+  },
+  "d_prev": {
+    "message": "Hôm qua bạn dùng $1 nhiều hơn hôm kia $2."
+  },
+  "d_return": {
+    "message": "Hôm qua bạn trở lại $1 sau $2 ngày và ở đó $3."
+  },
+  "d_share": {
+    "message": "Trong $3 tăng thêm hôm qua, bạn dành $2 cho $1."
+  },
+  "d_trend": {
+    "message": "Thời gian trên $1 tăng 3 ngày liền: $2 → $3."
+  },
+  "d_up": {
+    "message": "Hôm qua bạn dùng $1 nhiều hơn thường lệ $2."
   }
 }

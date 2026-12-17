@@ -6,7 +6,7 @@
     "message": "Perch - Uusi välilehti tutuille sivuille"
   },
   "description": {
-    "message": "Uusi välilehti tutuille paikoille."
+    "message": "Tutut sivustot, pikahaku ja selaustilastot selkeällä uudella Chrome-välilehdellä."
   },
   "title": {
     "message": "Uusi välilehti"
@@ -51,7 +51,7 @@
     "message": "Sivustot"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Yleiset"
   },
   "siteName": {
     "message": "Nimi"
@@ -117,16 +117,16 @@
     "message": "Hakua ei voitu aloittaa. Yritä uudelleen tai käytä Chromen osoiteriviä."
   },
   "onboardTitle": {
-    "message": "Tee tästä uudesta välilehdestä omasi"
+    "message": "Päivittäiset sivustosi lähemmäs"
   },
   "onboardPrivacy": {
-    "message": "Perch ehdottaa sivustoja viimeisen 30 päivän Chrome-historiasta. Kaikki tiedot pysyvät tällä laitteella."
+    "message": "Perch voi ehdottaa sivustoja viimeisen 30 päivän Chrome-historiasta — käsitellään paikallisesti, ei lähetetä."
   },
   "startAuto": {
-    "message": "Suosittele tältä laitteelta"
+    "message": "Ehdota suosituimpia"
   },
   "startManual": {
-    "message": "Aloita manuaalisesti"
+    "message": "Lisää käsin"
   },
   "autoRecommend": {
     "message": "Paikalliset suositukset"
@@ -477,7 +477,7 @@
     "message": "Asetusten varmuuskopio"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Vie tai tuo pikakuvakkeet, kategoriat, asettelu ja paikalliset tilastot JSON-muodossa."
   },
   "exportSettings": {
     "message": "Vie"
@@ -567,51 +567,81 @@
     "message": "Korvataanko nykyiset pikakuvakkeet, luokat, teema ja asettelu tällä varmuuskopiolla?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Sisällytä paikalliset selaustilastot"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Sisällytä jopa 365 päivän paikalliset tilastot palautusta varten uudelleenasennuksen jälkeen."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Varmuuskopio viety ($1 kiinnitettyä sivustoa, $2 päivää tilastoja)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Korvataanko nykyiset asetukset ja yhdistetäänkö $1 päivää paikallisia tilastoja tästä varmuuskopiosta?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Varmuuskopio tuotu (asetukset + $1 päivää tilastoja palautettu)."
   },
   "syncTitle": {
     "message": "Google Chrome Sync"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Synkronoi Perch-asetukset ja tilastot Chrome Syncin kautta saman Google-tilin laitteiden välillä."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome Sync käytössä ja asetukset synkronoitu."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome Sync poistettu käytöstä."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Chrome-tililtäsi löytyi uudemmat Perch-asetukset. Ladataanko ne tälle laitteelle?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Asetukset ladattu Chrome Syncistä."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Ylittää Chrome Syncin 100 kt:n rajan; tallennettu vain paikallisesti."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Synkronointi ei onnistunut nyt. Tallennettu paikallisesti."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Viimeisimmät sivut (30 päivää)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Hae Tab-näppäimellä"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Hae sivustolta $1…"
+  },
+  "d_count": {
+    "message": "Eilen: $1, yhteensä $2 käyntiä eli $3 kertaa tavanomainen määrä."
+  },
+  "d_down": {
+    "message": "Eilen: $1, $2 tavallista vähemmän."
+  },
+  "d_high": {
+    "message": "Eilen: $1, yhteensä $2 käyntiä."
+  },
+  "d_inverse": {
+    "message": "Eilen: $1, käyntejä vähintään 50 % vähemmän, aikaa $2 enemmän."
+  },
+  "d_more": {
+    "message": "Lisätiedot"
+  },
+  "d_prev": {
+    "message": "Eilen: $1, $2 enemmän kuin toissapäivänä."
+  },
+  "d_return": {
+    "message": "Eilen taas sivustolla $1, taukoa $2 päivää, aikaa $3."
+  },
+  "d_share": {
+    "message": "Eilen: $1 vei lisäajasta $2 (yhteensä $3)."
+  },
+  "d_trend": {
+    "message": "$1: käyttöaika kasvoi 3 päivää peräkkäin: $2 → $3."
+  },
+  "d_up": {
+    "message": "Eilen: $1, $2 tavallista enemmän."
   }
 }

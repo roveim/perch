@@ -1,12 +1,13 @@
 # Perch Privacy Policy
 
-Perch for Chrome · Effective December 16, 2026 · [简体中文](#perch-隐私政策)
+Perch for Chrome · Effective December 17, 2026 · [简体中文](#perch-隐私政策)
 
 Perch replaces the new tab with search and shortcuts. The extension requires no Perch account, uses no third-party analytics and sends no browsing data to the developer. By default, Perch stores data in this Chrome profile. **In 1.3, turning on Chrome Sync can send saved URLs and site-level Activity totals to Google. Exported files can also reveal which sites you visit.**
 
 ## Search and shortcuts
 
 - **Local recommendations:** In automatic mode, Perch samples the past 30 days of Chrome history to rank sites and estimate visits. It uses URLs and titles locally for names and icons. Typing at least two characters can also show matching pages from that history, including page titles and links. Perch does not save the raw history list. Switching to manual mode clears the recommendation cache, not your saved shortcuts.
+- **Yesterday (1.3.1):** If Activity is on, the first new tab of the day may show a short comparison, including a site or category name, from your existing report data. A local date prevents repeats. “Usual” uses the median of at least three observed days for that subject in the preceding seven; previous-day comparisons use the day before yesterday.
 - **Search:** Submitting a query sends it to your selected search provider or Chrome’s default search engine under that provider’s privacy policy. Selecting a link opens the destination instead.
 - **Site icons:** Perch reads matching website icons from Chrome’s local favicon cache. It does not send your list of sites or page addresses to an external icon service. If no matching icon is available, a letter may be shown.
 
@@ -41,13 +42,14 @@ All third-party names, trademarks, and logos displayed on this website belong to
 
 ## Perch 隐私政策
 
-Chrome 扩展 · 2026 年 12 月 16 日生效
+Chrome 扩展 · 2026 年 12 月 17 日生效
 
 Perch 在新标签页提供搜索和网站快捷入口。扩展无需注册 Perch 账号，不使用第三方分析服务，也不向开发者发送浏览数据。数据默认保存在当前 Chrome 配置中。**1.3 版开启 Chrome 云同步后，已保存的网址和分网站的浏览统计可能传给 Google。导出文件也可能透露你访问过哪些网站。**
 
 ### 搜索和快捷入口
 
 - **本机推荐：** 自动推荐模式下，Perch 会抽样读取近 30 天的 Chrome 历史记录，为网站排序、估算访问次数，并在本机用网址和标题匹配图标、提取简称。输入至少两个字符时，也可能显示这段历史中匹配的网页标题和链接。Perch 不保存原始历史记录列表。切换到手动模式会清除推荐缓存，保留已保存的快捷入口。
+- **昨日洞察（1.3.1）：** 开启浏览统计后，每天首次打开新标签页时可能显示一句包含网站名或分类名的对比。只用现有报表数据，在本机记下日期避免重复。「平时」取昨天之前七天里该项至少三个有记录日的中位数；前日对比则以昨天的前一天为准。
 - **搜索：** 提交搜索时，查询内容会发给你选择的搜索引擎或 Chrome 默认搜索引擎，适用该服务的隐私政策。点选链接则直接打开目标网页。
 - **网站图标：** 从 Chrome 本机图标缓存读取，不向外部图标服务发送站点列表或页面地址。没有匹配图标时可能显示字母。
 

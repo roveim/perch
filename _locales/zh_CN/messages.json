@@ -3,10 +3,10 @@
     "message": "zh-CN"
   },
   "extName": {
-    "message": "Perch - 简洁高效的新标签页"
+    "message": "Perch"
   },
   "description": {
-    "message": "常用网站，随手可达。"
+    "message": "常用网站、浏览统计、搜索直达，一页就够。"
   },
   "title": {
     "message": "新标签页"
@@ -117,13 +117,13 @@
     "message": "无法开始搜索，请重试或使用 Chrome 地址栏。"
   },
   "onboardTitle": {
-    "message": "设置你的新标签页"
+    "message": "把常用网站放到手边"
   },
   "onboardPrivacy": {
-    "message": "Perch 根据近 30 天的 Chrome 浏览历史推荐网站，所有数据均在本机处理。"
+    "message": "可从近 30 天 Chrome 历史自动整理，浏览历史仅在本机处理，不会上传。"
   },
   "startAuto": {
-    "message": "按本机历史推荐"
+    "message": "推荐常用网站"
   },
   "startManual": {
     "message": "手动添加"
@@ -613,5 +613,35 @@
   },
   "quickSiteSearchPlaceholder": {
     "message": "在 $1 中搜索…"
+  },
+  "d_count": {
+    "message": "昨天访问 $1 共 $2 次，是平时的 $3 倍。"
+  },
+  "d_down": {
+    "message": "昨天在 $1 比平时少花了 $2。"
+  },
+  "d_high": {
+    "message": "昨天访问 $1 共 $2 次。"
+  },
+  "d_inverse": {
+    "message": "昨天访问 $1 次数至少减半，却多用了 $2。"
+  },
+  "d_more": {
+    "message": "详情"
+  },
+  "d_prev": {
+    "message": "昨天在 $1 比前天多花了 $2。"
+  },
+  "d_return": {
+    "message": "时隔 $2 天，昨天又在 $1 看了 $3。"
+  },
+  "d_share": {
+    "message": "昨天多出的 $3 里，$1 占了 $2。"
+  },
+  "d_trend": {
+    "message": "$1 用时连涨 3 天：$2 → $3。"
+  },
+  "d_up": {
+    "message": "昨天在 $1 比平时多花了 $2。"
   }
 }

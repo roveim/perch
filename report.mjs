@@ -1,4 +1,4 @@
-import {dateKey,dates} from './clock.mjs';
+import {dateKey,dates,excluded} from './clock.mjs';
 
 function shift(key,days){
   const d=new Date(key+'T12:00:00');
@@ -22,6 +22,23 @@ export function windowFor(now,since,preset,custom=[]){
   const start=available.indexOf(from);
   const previous=!partial && start>=keys.length ? available.slice(start-keys.length,start) : [];
   return {available,keys,previous,partial};
+}
+// Saved sync data can predate a block. Apply the same exclusion when
+// serving reports and daily insights without changing navigation hiding.
+export function reportScope(data,blocked=[]){
+  return blocked.length ? Object.fromEntries(Object.entries(data).map(([day,hosts])=>[
+    day,Object.fromEntries(Object.entries(hosts).filter(([host])=>!excluded(host,blocked)))
+  ])) : data;
+}
+export function fixedReportDay(search){
+  const p=new URLSearchParams(search), day=p.get('date');
+  if(p.get('period')!=='yesterday'||!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return null;
+  const stamp=+new Date(day+'T12:00:00');
+  return Number.isFinite(stamp)&&dateKey(stamp)===day?day:null;
+}
+export function reportSelection(now,period,custom,pinnedDay){
+  if(!pinnedDay)return {period,custom};
+  return {period:pinnedDay===dates(now,2)[0]?'yesterday':'custom',custom:[pinnedDay,pinnedDay]};
 }
 export function csvFor(data,keys,resolve,category,filter){
   const lines=['Date,Domain,Category,Visits,Seconds'];

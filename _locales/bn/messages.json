@@ -6,7 +6,7 @@
     "message": "Perch - নতুন ট্যাবে পছন্দের সাইট"
   },
   "description": {
-    "message": "পরিচিত জায়গার জন্য নতুন ট্যাব।"
+    "message": "শান্ত একটি Chrome নতুন ট্যাবে নিয়মিত সাইট, দ্রুত খোঁজ ও ব্রাউজিং পরিসংখ্যান।"
   },
   "title": {
     "message": "নতুন ট্যাব"
@@ -51,7 +51,7 @@
     "message": "সাইট"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "সাধারণ"
   },
   "siteName": {
     "message": "নাম"
@@ -117,16 +117,16 @@
     "message": "সার্চ শুরু করা যায়নি। আবার চেষ্টা করুন বা Chrome-এর অ্যাড্রেস বার ব্যবহার করুন।"
   },
   "onboardTitle": {
-    "message": "এই নতুন ট্যাবটিকে নিজের মতো করুন"
+    "message": "প্রতিদিনের সাইটগুলো হাতের কাছে রাখুন"
   },
   "onboardPrivacy": {
-    "message": "Perch গত ৩০ দিনের Chrome হিস্ট্রি থেকে সাইট সুপারিশ করে। সব ডেটা এই ডিভাইসেই থাকে।"
+    "message": "Perch গত ৩০ দিনের Chrome ইতিহাস থেকে সাইট সাজেস্ট করতে পারে — সবকিছু এই ডিভাইসেই প্রসেস হয়, আপলোড হয় না।"
   },
   "startAuto": {
-    "message": "এই ডিভাইস থেকে পরামর্শ দিন"
+    "message": "জনপ্রিয় সাইট সাজেস্ট করুন"
   },
   "startManual": {
-    "message": "নিজে শুরু করুন"
+    "message": "নিজে যোগ করুন"
   },
   "autoRecommend": {
     "message": "স্থানীয় পরামর্শ"
@@ -477,7 +477,7 @@
     "message": "সেটিংস ব্যাকআপ"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "আপনার শর্টকাট, বিভাগ, লেআউট এবং স্থানীয় কার্যকলাপের পরিসংখ্যান JSON হিসেবে এক্সপোর্ট বা ইমপোর্ট করুন।"
   },
   "exportSettings": {
     "message": "এক্সপোর্ট"
@@ -567,51 +567,81 @@
     "message": "বর্তমান শর্টকাট, ক্যাটাগরি, থিম ও লেআউট এই ব্যাকআপ দিয়ে প্রতিস্থাপন করবেন?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "স্থানীয় ব্রাউজিং পরিসংখ্যান অন্তর্ভুক্ত করুন"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "পুনরায় ইনস্টল করার পর পুনরুদ্ধারের জন্য সর্বোচ্চ ৩৬৫ দিনের স্থানীয় পরিসংখ্যান অন্তর্ভুক্ত করুন।"
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "ব্যাকআপ এক্সপোর্ট হয়েছে ($1টি পিন করা সাইট, $2 দিনের পরিসংখ্যান)।"
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "বর্তমান সেটিংস প্রতিস্থাপন করে এই ব্যাকআপ থেকে $1 দিনের স্থানীয় পরিসংখ্যান একত্র করবেন?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "ব্যাকআপ ইমপোর্ট হয়েছে (সেটিংস + $1 দিনের পরিসংখ্যান পুনরুদ্ধার হয়েছে)।"
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Google Chrome সিঙ্ক"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "একই Google অ্যাকাউন্টে সাইন-ইন করা ডিভাইসগুলোর মধ্যে Perch সেটিংস ও পরিসংখ্যান সিঙ্ক করতে Chrome Sync ব্যবহার করে।"
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome সিঙ্ক চালু হয়েছে এবং সেটিংস সিঙ্ক হয়েছে।"
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome সিঙ্ক বন্ধ করা হয়েছে।"
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "আপনার Chrome অ্যাকাউন্টে নতুন Perch সেটিংস পাওয়া গেছে। এই ডিভাইসে লোড করবেন?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Chrome সিঙ্ক থেকে সেটিংস লোড হয়েছে।"
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Chrome সিঙ্কের ১০০ KB সীমা অতিক্রম করেছে; শুধু স্থানীয়ভাবে সংরক্ষিত হয়েছে।"
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "এখন সিঙ্ক করা যায়নি। স্থানীয়ভাবে সংরক্ষিত হয়েছে।"
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "সাম্প্রতিক পৃষ্ঠা (৩০ দিন)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "খুঁজতে Tab চাপুন"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "$1-এ খুঁজুন…"
+  },
+  "d_count": {
+    "message": "গতকাল $1-এ গেছেন $2 বার, স্বাভাবিকের $3 গুণ।"
+  },
+  "d_down": {
+    "message": "গতকাল $1-এ স্বাভাবিকের চেয়ে $2 কম সময় কাটিয়েছেন।"
+  },
+  "d_high": {
+    "message": "গতকাল $1-এ গেছেন $2 বার।"
+  },
+  "d_inverse": {
+    "message": "গতকাল $1-এ ভিজিট অন্তত অর্ধেক কমেছে, তবু সময় বেড়েছে $2।"
+  },
+  "d_more": {
+    "message": "বিস্তারিত"
+  },
+  "d_prev": {
+    "message": "গতকাল $1-এ আগের দিনের চেয়ে $2 বেশি সময় কাটিয়েছেন।"
+  },
+  "d_return": {
+    "message": "$2 দিন পর গতকাল $1-এ ফিরে $3 কাটিয়েছেন।"
+  },
+  "d_share": {
+    "message": "গতকালের অতিরিক্ত $3-এর মধ্যে $2 কেটেছে $1-এ।"
+  },
+  "d_trend": {
+    "message": "টানা ৩ দিন $1-এ সময় বেড়েছে: $2 → $3।"
+  },
+  "d_up": {
+    "message": "গতকাল $1-এ স্বাভাবিকের চেয়ে $2 বেশি সময় কাটিয়েছেন।"
   }
 }

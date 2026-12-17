@@ -6,7 +6,7 @@
     "message": "Perch - Любимые сайты в новой вкладке"
   },
   "description": {
-    "message": "Знакомые сайты всегда под рукой."
+    "message": "Часто посещаемые сайты, быстрый поиск и статистика просмотра на новой вкладке Chrome без лишнего."
   },
   "title": {
     "message": "Новая вкладка"
@@ -51,7 +51,7 @@
     "message": "Сайты"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Общие"
   },
   "siteName": {
     "message": "Имя"
@@ -117,13 +117,13 @@
     "message": "Не удалось начать поиск. Попробуйте еще раз или используйте адресную строку Chrome."
   },
   "onboardTitle": {
-    "message": "Настройте новую вкладку"
+    "message": "Любимые сайты всегда под рукой"
   },
   "onboardPrivacy": {
-    "message": "Perch предлагает сайты по истории Chrome за последние 30 дней. Все данные обрабатываются на этом устройстве."
+    "message": "Perch может подобрать сайты из истории Chrome за последние 30 дней — всё обрабатывается локально и никуда не отправляется."
   },
   "startAuto": {
-    "message": "Использовать историю"
+    "message": "Предложить частые сайты"
   },
   "startManual": {
     "message": "Добавить вручную"
@@ -477,7 +477,7 @@
     "message": "Копия настроек"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Экспорт и импорт ярлыков, категорий, макета и локальной статистики в формате JSON."
   },
   "exportSettings": {
     "message": "Экспорт"
@@ -567,51 +567,81 @@
     "message": "Заменить текущие ярлыки, категории, тему и макет данными из этой резервной копии?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Включить локальную статистику"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Включить до 365 дней локальной статистики для восстановления после переустановки."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Резервная копия экспортирована ($1 закреплённых сайтов, $2 дн. статистики)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Заменить текущие настройки и объединить $1 дн. локальной статистики из этой копии?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Резервная копия импортирована (настройки и $1 дн. статистики восстановлены)."
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Синхронизация Google Chrome"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Использует Chrome Sync для синхронизации настроек и статистики Perch между устройствами с одним аккаунтом Google."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Синхронизация Chrome включена, настройки синхронизированы."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Синхронизация Chrome отключена."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "В аккаунте Chrome найдены более новые настройки Perch. Загрузить их на это устройство?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Настройки загружены из Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Превышен лимит Chrome Sync (100 КБ); сохранено только локально."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Не удалось синхронизировать сейчас. Сохранено локально."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Недавние страницы (30 дней)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab для поиска"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Поиск на $1…"
+  },
+  "d_count": {
+    "message": "Вчера на $1 посещений: $2 ($3× от обычного)."
+  },
+  "d_down": {
+    "message": "Вчера на $1: на $2 меньше обычного."
+  },
+  "d_high": {
+    "message": "Вчера на $1 посещений: $2."
+  },
+  "d_inverse": {
+    "message": "Вчера на $1: посещений как минимум вдвое меньше, но времени на $2 больше."
+  },
+  "d_more": {
+    "message": "Подробнее"
+  },
+  "d_prev": {
+    "message": "Вчера на $1: на $2 больше, чем позавчера."
+  },
+  "d_return": {
+    "message": "Вчера снова на $1 после перерыва в $2 дн.: $3."
+  },
+  "d_share": {
+    "message": "Вчера из дополнительных $3 на $1 пришлось $2."
+  },
+  "d_trend": {
+    "message": "Время на $1 росло 3 дня подряд: $2 → $3."
+  },
+  "d_up": {
+    "message": "Вчера на $1: на $2 больше обычного."
   }
 }

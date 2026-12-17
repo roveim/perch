@@ -1,6 +1,8 @@
 import {permissions,intervals,trackedHost,excluded,dateKey,dates,slices,nextAnchor,addSlice} from './clock.mjs';
 import {loadDays,loadLocalDays,saveDays,saveRemoteDays,scrubRemoteHost,trimDays,erase} from './days.mjs';
 import {pushActivitySync,pullActivitySync,activitySyncKeys} from './sync.mjs';
+import {firstDailyOpen} from './daily.mjs';
+import {reportScope} from './report.mjs';
 const alarm='perch-minute';
 const {local,session}=chrome.storage;
 const allowed=()=>chrome.permissions.contains({permissions});
@@ -86,7 +88,8 @@ async function checkpoint(now,stop=false){
   if(!(await prefs()).enabled) return;
   const parts=slices(anchor,now);
   if(parts.length){
-    const data=await loadDays([...new Set(parts.map(p=>p.date))]);
+    // A checkpoint must not copy synced totals into this device's ledger.
+    const data=await loadLocalDays([...new Set(parts.map(p=>p.date))]);
     for(const part of parts)addSlice(data[part.date]??={},part);
     await saveDays(data);
   }
@@ -138,9 +141,18 @@ async function setup(){
     if(settings.since)await purge(Date.now());
   }
 }
+const reportDays=async keys=>reportScope(await loadDays(keys),settings.blocked);
 async function handle({action,value}){
   await prefs();
   const now=Date.now(),keys=dates(now);
+  if(action==='daily'){
+    if(!await firstDailyOpen(local,now,value))return null;
+    if(!settings.enabled || !settings.since || !(await allowed()))return null;
+    const complete=keys.slice(-32,-1).filter(k=>k>=settings.since);
+    if(!complete.length)return null;
+    await checkpoint(now);
+    return {settings,now,data:await reportDays(complete)};
+  }
   if(action==='start'){
     if(!await allowed())throw Error('permission');
     await setPrefs({enabled:true,since:settings.since||dateKey(now)});
@@ -217,7 +229,7 @@ async function handle({action,value}){
     chrome.runtime.sendMessage({type:'perch-report-invalidated',action}).catch(()=>{});
   }
   if(settings.since)await purge(now);
-  const data=settings.since?await loadDays(action==='today'?[dateKey(now)]:keys):{};
+  const data=settings.since?await reportDays(action==='today'?[dateKey(now)]:keys):{};
   return {settings,data,now};
 }
 bind();

@@ -6,7 +6,7 @@
     "message": "Perch - よく使うサイトを新しいタブに"
   },
   "description": {
-    "message": "よく使うサイトを、すぐ手元に。"
+    "message": "よく使うサイト、クイック検索、閲覧統計を、すっきりしたChromeの新しいタブに。"
   },
   "title": {
     "message": "新しいタブ"
@@ -51,7 +51,7 @@
     "message": "サイト"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "一般"
   },
   "siteName": {
     "message": "名前"
@@ -117,16 +117,16 @@
     "message": "検索を開始できませんでした。もう一度試すか、Chrome のアドレス バーを使用してください。"
   },
   "onboardTitle": {
-    "message": "新しいタブをカスタマイズする"
+    "message": "よく使うサイトをすぐ手元に"
   },
   "onboardPrivacy": {
-    "message": "過去 30 日間の Chrome 閲覧履歴からサイトをおすすめします。データはすべて端末内で処理されます。"
+    "message": "過去30日間のChrome履歴から自動で候補を作成します。履歴はこの端末内でのみ処理され、送信されません。"
   },
   "startAuto": {
-    "message": "履歴からおすすめを表示"
+    "message": "よく使うサイトを提案"
   },
   "startManual": {
-    "message": "自分で追加"
+    "message": "手動で追加"
   },
   "autoRecommend": {
     "message": "この端末の履歴からおすすめ"
@@ -477,7 +477,7 @@
     "message": "設定のバックアップ"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "ショートカット、カテゴリ、レイアウト、端末内の閲覧統計を JSON で書き出し・読み込みできます。"
   },
   "exportSettings": {
     "message": "書き出し"
@@ -567,51 +567,81 @@
     "message": "現在のショートカット、カテゴリ、テーマ、レイアウトをこのバックアップで置き換えますか？"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "端末内の閲覧統計を含める"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "最大 365 日分の端末内統計を含め、再インストール後も復元できます。"
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "バックアップを書き出しました（固定サイト $1 件・統計 $2 日分）。"
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "現在の設定を置き換え、このバックアップの閲覧統計 $1 日分を統合しますか？"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "バックアップを読み込みました（設定と統計 $1 日分を復元）。"
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Google Chrome 同期"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "同じ Google アカウントでログインした Chrome 端末間で、Chrome 同期を使って Perch の設定と閲覧統計を同期します。"
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome 同期をオンにし、設定を同期しました。"
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome 同期をオフにしました。"
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Chrome アカウントに新しい Perch 設定があります。この端末に読み込みますか？"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Chrome 同期から最新の設定を読み込みました。"
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Chrome 同期の上限（100 KB）を超えたため、端末内のみに保存しました。"
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "現在同期できません。端末内に保存しました。"
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "最近のページ（30 日）"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab でサイト内検索"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "$1 内を検索…"
+  },
+  "d_count": {
+    "message": "昨日は $1 に普段の $3 倍の $2 回アクセスしました。"
+  },
+  "d_down": {
+    "message": "昨日の $1 の利用時間は普段より $2 短くなりました。"
+  },
+  "d_high": {
+    "message": "昨日は $1 に $2 回アクセスしました。"
+  },
+  "d_inverse": {
+    "message": "昨日の $1 への訪問回数は半分以下でも、利用時間は $2 増えました。"
+  },
+  "d_more": {
+    "message": "詳細"
+  },
+  "d_prev": {
+    "message": "昨日の $1 の利用時間は前日より $2 増えました。"
+  },
+  "d_return": {
+    "message": "昨日は $2 日ぶりに $1 を $3 利用しました。"
+  },
+  "d_share": {
+    "message": "昨日増えた $3 のうち、$2 は $1 でした。"
+  },
+  "d_trend": {
+    "message": "$1 の利用時間が3日連続で増加：$2 → $3。"
+  },
+  "d_up": {
+    "message": "昨日は $1 を普段より $2 長く使いました。"
   }
 }

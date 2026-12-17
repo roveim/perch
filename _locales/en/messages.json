@@ -6,7 +6,7 @@
     "message": "Perch - A new tab for familiar places"
   },
   "description": {
-    "message": "A new tab for familiar places."
+    "message": "Your everyday sites, quick search, and browsing stats in a quiet Chrome new tab."
   },
   "title": {
     "message": "New Tab"
@@ -117,16 +117,16 @@
     "message": "Could not start the search. Try again or use Chrome’s address bar."
   },
   "onboardTitle": {
-    "message": "Make this new tab yours"
+    "message": "Bring your everyday sites closer"
   },
   "onboardPrivacy": {
-    "message": "Perch suggests sites from your last 30 days of Chrome history. All data stays on this device."
+    "message": "Perch can pick sites from your last 30 days of Chrome history — processed locally, never uploaded."
   },
   "startAuto": {
-    "message": "Recommend from this device"
+    "message": "Suggest top sites"
   },
   "startManual": {
-    "message": "Start manually"
+    "message": "Add manually"
   },
   "autoRecommend": {
     "message": "Local recommendations"
@@ -613,5 +613,35 @@
   },
   "quickSiteSearchPlaceholder": {
     "message": "Search $1…"
+  },
+  "d_count": {
+    "message": "Yesterday: $2 visits to $1, $3× the usual."
+  },
+  "d_down": {
+    "message": "Yesterday: $1, $2 less than usual."
+  },
+  "d_high": {
+    "message": "Yesterday: $2 visits to $1."
+  },
+  "d_inverse": {
+    "message": "Yesterday: half as many visits to $1 or fewer, $2 more time."
+  },
+  "d_more": {
+    "message": "Details"
+  },
+  "d_prev": {
+    "message": "Yesterday: $1, $2 more than the day before."
+  },
+  "d_return": {
+    "message": "Back on $1 yesterday after $2 days: $3."
+  },
+  "d_share": {
+    "message": "Yesterday, $1 accounted for $2 of $3 extra."
+  },
+  "d_trend": {
+    "message": "$1 rose 3 days in a row: $2 → $3."
+  },
+  "d_up": {
+    "message": "Yesterday: $1, $2 more than usual."
   }
 }

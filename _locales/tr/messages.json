@@ -6,7 +6,7 @@
     "message": "Perch - Favori siteleriniz yeni sekmede"
   },
   "description": {
-    "message": "Sık kullandığınız siteler elinizin altında."
+    "message": "Sık kullandığınız siteler, hızlı arama ve gezinme istatistikleri sade bir Chrome yeni sekmesinde."
   },
   "title": {
     "message": "Yeni Sekme"
@@ -51,7 +51,7 @@
     "message": "Siteler"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Genel"
   },
   "siteName": {
     "message": "İsim"
@@ -117,13 +117,13 @@
     "message": "Arama başlatılamadı. Tekrar deneyin veya Chrome'un adres çubuğunu kullanın."
   },
   "onboardTitle": {
-    "message": "Yeni sekmenizi özelleştirin"
+    "message": "Günlük siteleriniz elinizin altında"
   },
   "onboardPrivacy": {
-    "message": "Perch, son 30 günlük Chrome geçmişinize göre siteler önerir. Tüm veriler bu cihazda işlenir."
+    "message": "Perch son 30 günlük Chrome geçmişinizden siteler önerebilir — yalnızca bu cihazda işlenir, yüklenmez."
   },
   "startAuto": {
-    "message": "Geçmişi kullan"
+    "message": "Sık kullanılanları öner"
   },
   "startManual": {
     "message": "Elle ekle"
@@ -477,7 +477,7 @@
     "message": "Ayar yedeği"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Kısayollarınızı, kategorilerinizi, düzeninizi ve yerel etkinlik istatistiklerinizi JSON olarak dışa veya içe aktarın."
   },
   "exportSettings": {
     "message": "Dışa aktar"
@@ -567,51 +567,81 @@
     "message": "Mevcut kısayolları, kategorileri, temayı ve düzeni bu yedekle değiştirmek istiyor musunuz?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Yerel gezinme istatistiklerini dahil et"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Yeniden yüklemeden sonra geri yükleyebilmek için 365 güne kadar yerel istatistik ekleyin."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Yedek dışa aktarıldı ($1 sabitlenmiş site, $2 günlük istatistik)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Mevcut ayarlar değiştirilsin ve bu yedekteki $1 günlük yerel istatistik birleştirilsin mi?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Yedek içe aktarıldı (ayarlar + $1 günlük istatistik geri yüklendi)."
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Google Chrome Senkronizasyonu"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Aynı Google Hesabında oturum açmış cihazlar arasında Perch ayarlarını ve istatistiklerini Chrome Sync ile senkronize eder."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome Sync açıldı ve ayarlar senkronize edildi."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome Sync kapatıldı."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Chrome hesabınızda daha yeni Perch ayarları bulundu. Bu cihaza yüklensin mi?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Ayarlar Chrome Sync üzerinden yüklendi."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Chrome Sync 100 KB sınırını aşıyor; yalnızca yerel olarak kaydedildi."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Şu anda senkronize edilemedi. Yerel olarak kaydedildi."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Son sayfalar (30 gün)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Aramak için Tab"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "$1 içinde ara…"
+  },
+  "d_count": {
+    "message": "Dün $1 sitesini $2 kez ziyaret ettiniz, normalin $3 katı."
+  },
+  "d_down": {
+    "message": "Dün $1 için normalden $2 daha az zaman harcadınız."
+  },
+  "d_high": {
+    "message": "Dün $1 sitesini $2 kez ziyaret ettiniz."
+  },
+  "d_inverse": {
+    "message": "Dün $1 ziyaretleri en az yarı yarıya azaldı, süre ise $2 arttı."
+  },
+  "d_more": {
+    "message": "Ayrıntılar"
+  },
+  "d_prev": {
+    "message": "Dün $1 için önceki güne göre $2 daha fazla zaman harcadınız."
+  },
+  "d_return": {
+    "message": "Dün $2 gün sonra $1 sitesine dönüp $3 geçirdiniz."
+  },
+  "d_share": {
+    "message": "Dün ek sürenin $2 kadarı $1 içindi (toplam $3)."
+  },
+  "d_trend": {
+    "message": "$1 kullanım süresi 3 gün üst üste arttı: $2 → $3."
+  },
+  "d_up": {
+    "message": "Dün $1 için normalden $2 daha fazla zaman harcadınız."
   }
 }

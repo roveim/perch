@@ -6,7 +6,7 @@
     "message": "Perch - Oblíbené stránky na nové kartě"
   },
   "description": {
-    "message": "Nová karta pro známá místa."
+    "message": "Oblíbené weby, rychlé hledání a statistiky prohlížení v nerušivé nové kartě Chromu."
   },
   "title": {
     "message": "Nová karta"
@@ -51,7 +51,7 @@
     "message": "Stránky"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Obecné"
   },
   "siteName": {
     "message": "Název"
@@ -117,16 +117,16 @@
     "message": "Hledání se nepodařilo spustit. Zkuste to znovu, nebo použijte adresní řádek Chromu."
   },
   "onboardTitle": {
-    "message": "Udělejte si tuto kartu podle svého"
+    "message": "Vaše každodenní weby na dosah"
   },
   "onboardPrivacy": {
-    "message": "Perch doporučuje stránky z historie Chromu za posledních 30 dní. Všechna data zůstávají v tomto zařízení."
+    "message": "Perch může navrhnout weby z historie Chrome za posledních 30 dní — zpracováno lokálně, nikdy se nenahrává."
   },
   "startAuto": {
-    "message": "Doporučení z tohoto zařízení"
+    "message": "Navrhnout časté weby"
   },
   "startManual": {
-    "message": "Začít ručně"
+    "message": "Přidat ručně"
   },
   "autoRecommend": {
     "message": "Místní doporučení"
@@ -477,7 +477,7 @@
     "message": "Záloha nastavení"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Exportujte nebo importujte zkratky, kategorie, rozvržení a místní statistiky aktivity jako JSON."
   },
   "exportSettings": {
     "message": "Exportovat"
@@ -567,51 +567,81 @@
     "message": "Nahradit stávající zkratky, kategorie, vzhled a rozvržení touto zálohou?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Zahrnout místní statistiky prohlížení"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Zahrnout až 365 dní místních statistik pro obnovení po přeinstalaci."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Záloha exportována ($1 připnutých webů, $2 dní statistik)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Nahradit aktuální nastavení a sloučit $1 dní místních statistik z této zálohy?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Záloha importována (nastavení a $1 dní statistik obnoveno)."
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Synchronizace Google Chrome"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Pomocí Chrome Sync synchronizuje nastavení a statistiky Perch mezi zařízeními se stejným účtem Google."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Synchronizace Chrome zapnuta a nastavení synchronizována."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Synchronizace Chrome vypnuta."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "V účtu Chrome byla nalezena novější nastavení Perch. Načíst je na toto zařízení?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Nastavení načtena z Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Překračuje limit 100 KB Chrome Sync; uloženo pouze místně."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Nyní nelze synchronizovat. Uloženo místně."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Nedávné stránky (30 dní)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab pro hledání"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Hledat na $1…"
+  },
+  "d_count": {
+    "message": "Včera na $1: počet návštěv $2, tedy $3× tolik co obvykle."
+  },
+  "d_down": {
+    "message": "Včera na $1: o $2 méně než obvykle."
+  },
+  "d_high": {
+    "message": "Včera na $1: počet návštěv $2."
+  },
+  "d_inverse": {
+    "message": "Včera na $1: alespoň o 50 % méně návštěv, ale o $2 více času."
+  },
+  "d_more": {
+    "message": "Podrobnosti"
+  },
+  "d_prev": {
+    "message": "Včera na $1: o $2 více než předevčírem."
+  },
+  "d_return": {
+    "message": "Včera návrat na $1 po $2 dnech: $3."
+  },
+  "d_share": {
+    "message": "Včera připadlo na $1 celkem $2 z $3 navíc."
+  },
+  "d_trend": {
+    "message": "Čas na $1 rostl 3 dny po sobě: $2 → $3."
+  },
+  "d_up": {
+    "message": "Včera na $1: o $2 více než obvykle."
   }
 }

@@ -6,7 +6,7 @@
     "message": "Perch - Улюблені сайти в новій вкладці"
   },
   "description": {
-    "message": "Нова вкладка для знайомих місць."
+    "message": "Звичні сайти, швидкий пошук і статистика перегляду в новій вкладці Chrome без зайвого."
   },
   "title": {
     "message": "Нова вкладка"
@@ -51,7 +51,7 @@
     "message": "Сайти"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Загальні"
   },
   "siteName": {
     "message": "Назва"
@@ -117,16 +117,16 @@
     "message": "Не вдалося почати пошук. Спробуйте ще раз або скористайтеся адресним рядком Chrome."
   },
   "onboardTitle": {
-    "message": "Зробіть цю вкладку своєю"
+    "message": "Улюблені сайти завжди поруч"
   },
   "onboardPrivacy": {
-    "message": "Perch пропонує сайти з історії Chrome за останні 30 днів. Усі дані обробляються на цьому пристрої."
+    "message": "Perch може підібрати сайти з історії Chrome за останні 30 днів — обробка відбувається локально без надсилання."
   },
   "startAuto": {
-    "message": "Рекомендації з цього пристрою"
+    "message": "Запропонувати часті сайти"
   },
   "startManual": {
-    "message": "Почати вручну"
+    "message": "Додати вручну"
   },
   "autoRecommend": {
     "message": "Локальні рекомендації"
@@ -477,7 +477,7 @@
     "message": "Копія налаштувань"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Експортуйте або імпортуйте ярлики, категорії, макет і локальну статистику у форматі JSON."
   },
   "exportSettings": {
     "message": "Експорт"
@@ -567,51 +567,81 @@
     "message": "Замінити поточні ярлики, категорії, тему й вигляд даними з цієї резервної копії?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Додати локальну статистику"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Додайте до 365 днів локальної статистики, щоб відновити її після перевстановлення."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Резервну копію експортовано ($1 закріплених сайтів, $2 дн. статистики)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Замінити поточні налаштування та об’єднати $1 дн. локальної статистики з цієї копії?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Резервну копію імпортовано (налаштування та $1 дн. статистики відновлено)."
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Синхронізація Google Chrome"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Використовує Chrome Sync для синхронізації налаштувань і статистики Perch між пристроями з одним обліковим записом Google."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Синхронізацію Chrome увімкнено, налаштування синхронізовано."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Синхронізацію Chrome вимкнено."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "В обліковому записі Chrome знайдено новіші налаштування Perch. Завантажити їх на цей пристрій?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Налаштування завантажено з Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Перевищено ліміт Chrome Sync (100 КБ); збережено лише локально."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Зараз не вдалося синхронізувати. Збережено локально."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Нещодавні сторінки (30 днів)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab для пошуку"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Пошук на $1…"
+  },
+  "d_count": {
+    "message": "Учора на $1 відвідувань: $2 ($3× від звичайного)."
+  },
+  "d_down": {
+    "message": "Учора на $1: на $2 менше, ніж зазвичай."
+  },
+  "d_high": {
+    "message": "Учора на $1 відвідувань: $2."
+  },
+  "d_inverse": {
+    "message": "Учора на $1: відвідувань щонайменше вдвічі менше, але часу на $2 більше."
+  },
+  "d_more": {
+    "message": "Детальніше"
+  },
+  "d_prev": {
+    "message": "Учора на $1: на $2 більше, ніж позавчора."
+  },
+  "d_return": {
+    "message": "Учора знову на $1 після перерви у $2 дн.: $3."
+  },
+  "d_share": {
+    "message": "Учора з додаткових $3 на $1 припало $2."
+  },
+  "d_trend": {
+    "message": "Час на $1 зростав 3 дні поспіль: $2 → $3."
+  },
+  "d_up": {
+    "message": "Учора на $1: на $2 більше, ніж зазвичай."
   }
 }

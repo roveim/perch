@@ -6,7 +6,7 @@
     "message": "Perch - Ulubione strony na nowej karcie"
   },
   "description": {
-    "message": "Znajome strony zawsze pod ręką."
+    "message": "Ulubione strony, szybkie wyszukiwanie i statystyki przeglądania na przejrzystej nowej karcie Chrome."
   },
   "title": {
     "message": "Nowa karta"
@@ -51,7 +51,7 @@
     "message": "Witryny"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Ogólne"
   },
   "siteName": {
     "message": "Nazwa"
@@ -117,13 +117,13 @@
     "message": "Nie można rozpocząć wyszukiwania. Spróbuj ponownie lub użyj paska adresu przeglądarki Chrome."
   },
   "onboardTitle": {
-    "message": "Dostosuj swoją nową kartę"
+    "message": "Twoje codzienne strony pod ręką"
   },
   "onboardPrivacy": {
-    "message": "Perch proponuje strony z historii Chrome z ostatnich 30 dni. Wszystkie dane są przetwarzane na tym urządzeniu."
+    "message": "Perch może zaproponować strony z ostatnich 30 dni historii Chrome — przetwarzane lokalnie, bez wysyłania."
   },
   "startAuto": {
-    "message": "Użyj historii"
+    "message": "Zaproponuj częste strony"
   },
   "startManual": {
     "message": "Dodaj ręcznie"
@@ -477,7 +477,7 @@
     "message": "Kopia ustawień"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Eksportuj lub importuj skróty, kategorie, układ i lokalne statystyki aktywności w formacie JSON."
   },
   "exportSettings": {
     "message": "Eksportuj"
@@ -567,51 +567,81 @@
     "message": "Zastąpić obecne skróty, kategorie, motyw i układ tą kopią zapasową?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Dołącz lokalne statystyki przeglądania"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Dołącz do 365 dni lokalnych statystyk, aby przywrócić je po ponownej instalacji."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Wyeksportowano kopię ($1 przypiętych stron, $2 dni statystyk)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Zastąpić bieżące ustawienia i scalić $1 dni lokalnych statystyk z tej kopii?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Zaimportowano kopię (przywrócono ustawienia i $1 dni statystyk)."
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Synchronizacja Google Chrome"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Używa Chrome Sync do synchronizacji ustawień i statystyk Perch między urządzeniami z tym samym kontem Google."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Włączono synchronizację Chrome i zsynchronizowano ustawienia."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Wyłączono synchronizację Chrome."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Znaleziono nowsze ustawienia Perch na koncie Chrome. Załadować je na to urządzenie?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Załadowano ustawienia z Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Przekroczono limit 100 KB Chrome Sync; zapisano tylko lokalnie."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Nie można teraz zsynchronizować. Zapisano lokalnie."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Ostatnie strony (30 dni)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab, aby szukać"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Szukaj w $1…"
+  },
+  "d_count": {
+    "message": "Wczorajsza liczba wizyt na $1: $2, czyli $3 razy tyle co zwykle."
+  },
+  "d_down": {
+    "message": "Wczoraj na $1: o $2 mniej niż zwykle."
+  },
+  "d_high": {
+    "message": "Wczorajsza liczba wizyt na $1: $2."
+  },
+  "d_inverse": {
+    "message": "Wczoraj na $1: co najmniej 50% mniej wizyt, ale o $2 więcej czasu."
+  },
+  "d_more": {
+    "message": "Szczegóły"
+  },
+  "d_prev": {
+    "message": "Wczoraj na $1: o $2 więcej niż przedwczoraj."
+  },
+  "d_return": {
+    "message": "Wczoraj powrót na $1 po $2 dniach: $3."
+  },
+  "d_share": {
+    "message": "Wczoraj z dodatkowych $3 na $1 przypadło $2."
+  },
+  "d_trend": {
+    "message": "Czas na $1 rósł 3 dni z rzędu: $2 → $3."
+  },
+  "d_up": {
+    "message": "Wczoraj na $1: o $2 więcej niż zwykle."
   }
 }

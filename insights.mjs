@@ -58,7 +58,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     brand.append(logo,node('h2','',t('pc_panel_title')));
     if(version){
       const home=node('a','','Perch');
-      home.href='https://iperch.pages.dev/';
+      home.href='https://perch.rove.im';
       home.target='_blank';
       home.rel='noopener noreferrer';
       versionLabel=node('small','pc-version');
@@ -215,15 +215,15 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
       head.replaceChildren(brand,s.since?group(full,x):x);
     }
     if(versionLabel){
-      foot.replaceChildren(s.since?config:node('span','pc-muted',text('local')));
+      foot.replaceChildren(...(s.since?[config]:[]));
       if(s.since&&!s.enabled)foot.append(node('span','pc-muted',text('paused')));
       foot.append(versionLabel);
     }else if(editor && !settingsOnly){
-      foot.replaceChildren(...(s.since?[config]:[node('span','',text('local'))]));
+      foot.replaceChildren(...(s.since?[config]:[]));
       if(s.since && !s.enabled)foot.append(node('span','pc-muted',text('paused')));
       if(s.since && !settings)foot.append(full);
     }else{
-      foot.replaceChildren(node('span','',demo?'模拟数据 · 未读取浏览记录':text(s.enabled?'local':'paused')));
+      foot.replaceChildren(...(demo?[node('span','','模拟数据 · 未读取浏览记录')]:!s.enabled?[node('span','',text('paused'))]:[]));
     }
     body.replaceChildren();
     if(!s.since && !settingsOnly){body.append(onboard());return}
@@ -393,7 +393,6 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     body.append(table);
     if(rows.length>5)body.append(button(all?'⌃ '+text('less'):text('more')+' ('+rows.length+')',()=>{all=!all;draw()},'pc-more'));
     if(filter?.host)body.append(button(text('exclude'),()=>{if(confirm(filter.host+' · '+text('forget')))void send('block',filter.host)},'pc-danger'));
-    if(editor && !settingsOnly)body.append(node('p','pc-local-note',demo?'模拟数据 · 未读取浏览记录':text('local')));
   }
   return {duration,openStats,refresh};
 }

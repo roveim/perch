@@ -34,17 +34,22 @@
     <p id="search-status" role="status"></p>
 
     <section id="onboard" class="onboard" hidden aria-labelledby="onboard-title">
-      <h2 id="onboard-title" data-msg="onboardTitle">Make this new tab yours</h2>
-      <p data-msg="onboardPrivacy">Perch can suggest sites from your last 30 days of Chrome history on this device. History is never uploaded. Or start with a blank list and add your own.</p>
+      <h2 id="onboard-title" data-msg="onboardTitle">Bring your everyday sites closer</h2>
+      <p data-msg="onboardPrivacy">Perch can pick sites from your last 30 days of Chrome history — processed locally, never uploaded.</p>
       <div class="onboard-actions">
-        <button id="start-auto" class="primary" type="button" data-msg="startAuto">Recommend from this device</button>
-        <button id="start-manual" class="quiet" type="button" data-msg="startManual">Start manually</button>
+        <button id="start-auto" class="primary" type="button" data-msg="startAuto">Suggest top sites</button>
+        <button id="start-manual" class="quiet" type="button" data-msg="startManual">Add manually</button>
       </div>
     </section>
 
     <section class="links" data-aria="popular" aria-label="Frequently visited sites">
       <div class="bar">
-        <span id="status" aria-live="polite"></span>
+        <div class="period-line">
+          <span id="status" aria-live="polite"></span>
+          <span id="daily-insight" hidden><span id="daily-copy"></span>
+            <a id="daily-more" data-msg="d_more">Details</a>
+          </span>
+        </div>
         <span class="actions">
           <button id="reset-order" class="quiet" type="button" data-msg="resetOrder" hidden>Restore order</button>
           <button id="manage" hidden class="quiet" type="button" data-msg="manage">Settings</button>
@@ -79,6 +84,10 @@
         </div>
         <div class="sec-label" data-msg="shownSites">Saved &amp; visible sites</div>
         <div class="card"><ul id="edit-list"></ul></div>
+        <details id="ignored-box" class="ignored-box" hidden>
+          <summary><span data-msg="ignoredSites">Ignored sites</span><span id="ignored-count" class="badge"></span></summary>
+          <div class="card"><ul id="ignored-list"></ul></div>
+        </details>
       </div>
 
       <div id="panel-layout" class="panel" role="tabpanel" hidden>
@@ -141,11 +150,6 @@
           <ul id="cat-list"></ul>
           <p class="card-tip" data-msg="categoryTip">Click a name to rename, drag pills to reorder rows. Empty categories stay hidden.</p>
         </div>
-
-        <details id="ignored-box" class="ignored-box" hidden>
-          <summary><span data-msg="ignoredSites">Ignored sites</span><span id="ignored-count" class="badge"></span></summary>
-          <div class="card"><ul id="ignored-list"></ul></div>
-        </details>
 
         <div class="sec-label" data-msg="backupHeading">Backup &amp; restore</div>
         <div class="card">

@@ -23,12 +23,13 @@ for (const locale of locales) {
     const d = messages(locale);
     assert.deepEqual(Object.keys(d).sort(), Object.keys(english).sort());
     assert.equal(d.languageTag.message, locale.replace("_", "-"));
-    assert.ok(d.extName.message.startsWith("Perch - ") && d.extName.message.length <= 75);
+    if (locale === "zh_CN") assert.equal(d.extName.message, "Perch");
+    else assert.ok(d.extName.message.startsWith("Perch - ") && d.extName.message.length <= 75);
     assert.ok(d.description.message.length <= 132);
     for (const [key, value] of Object.entries(d)) {
       assert.ok(value.message.trim(), key);
       assert.deepEqual(args(value.message), args(english[key].message), key);
-      assert.doesNotMatch(value.message.replace(/\$[12]/g, ""), /\$|\uFFFD|US\$|\u200b/u, key);
+      assert.doesNotMatch(value.message.replace(key.startsWith("d_") ? /\$[123]/g : /\$[12]/g, ""), /\$|\uFFFD|US\$|\u200b/u, key);
     }
     const defaults = d => CATEGORIES.map(id => ({id, label: d["cat_"+id].message, renamed: false}));
     const saved = defaults(d);

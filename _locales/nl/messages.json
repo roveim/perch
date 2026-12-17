@@ -6,7 +6,7 @@
     "message": "Perch - Nieuw tabblad voor je sites"
   },
   "description": {
-    "message": "Een nieuw tabblad voor vertrouwde sites."
+    "message": "Je vaste sites, snel zoeken en browserstatistieken in een rustig nieuw Chrome-tabblad."
   },
   "title": {
     "message": "Nieuw tabblad"
@@ -51,7 +51,7 @@
     "message": "Sites"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "Algemeen"
   },
   "siteName": {
     "message": "Naam"
@@ -117,16 +117,16 @@
     "message": "Kan de zoekopdracht niet starten. Probeer het opnieuw of gebruik de adresbalk van Chrome."
   },
   "onboardTitle": {
-    "message": "Pas uw nieuwe tabblad aan"
+    "message": "Je dagelijkse sites binnen handbereik"
   },
   "onboardPrivacy": {
-    "message": "Perch stelt sites voor op basis van je Chrome-geschiedenis van de afgelopen 30 dagen. Alle gegevens blijven op dit apparaat."
+    "message": "Perch kan sites voorstellen uit je laatste 30 dagen Chrome-geschiedenis — lokaal verwerkt, nooit geüpload."
   },
   "startAuto": {
-    "message": "Geschiedenis gebruiken"
+    "message": "Topsites voorstellen"
   },
   "startManual": {
-    "message": "Zelf toevoegen"
+    "message": "Handmatig toevoegen"
   },
   "autoRecommend": {
     "message": "Suggesties op dit apparaat"
@@ -477,7 +477,7 @@
     "message": "Instellingen back-uppen"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "Exporteer of importeer snelkoppelingen, categorieën, indeling en lokale statistieken als JSON."
   },
   "exportSettings": {
     "message": "Exporteren"
@@ -567,51 +567,81 @@
     "message": "Huidige snelkoppelingen, categorieën, thema en indeling vervangen door deze back-up?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "Lokale browse-statistieken opnemen"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "Neem tot 365 dagen aan lokale statistieken op om ze na herinstallatie te herstellen."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "Back-up geëxporteerd ($1 vastgezette sites, $2 dagen statistieken)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "Huidige instellingen vervangen en $1 dagen lokale statistieken uit deze back-up samenvoegen?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "Back-up geïmporteerd (instellingen + $1 dagen statistieken hersteld)."
   },
   "syncTitle": {
     "message": "Google Chrome Sync"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "Gebruikt Chrome Sync om Perch-instellingen en statistieken te synchroniseren tussen apparaten met hetzelfde Google-account."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome Sync ingeschakeld en instellingen gesynchroniseerd."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome Sync uitgeschakeld."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Nieuwere Perch-instellingen gevonden in je Chrome-account. Laden op dit apparaat?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Instellingen geladen vanuit Chrome Sync."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Overschrijdt de limiet van 100 KB van Chrome Sync; alleen lokaal opgeslagen."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "Kan nu niet synchroniseren. Lokaal opgeslagen."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "Recente pagina’s (30 dagen)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab om te zoeken"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "Zoeken op $1…"
+  },
+  "d_count": {
+    "message": "Gisteren op $1: $2 bezoeken, $3 keer zoveel als normaal."
+  },
+  "d_down": {
+    "message": "Gisteren op $1: $2 minder dan normaal."
+  },
+  "d_high": {
+    "message": "Gisteren op $1: $2 bezoeken."
+  },
+  "d_inverse": {
+    "message": "Gisteren op $1: minstens 50% minder bezoeken, maar $2 meer tijd."
+  },
+  "d_more": {
+    "message": "Details"
+  },
+  "d_prev": {
+    "message": "Gisteren op $1: $2 meer dan eergisteren."
+  },
+  "d_return": {
+    "message": "Gisteren na $2 dagen weer op $1: $3."
+  },
+  "d_share": {
+    "message": "Van de $3 extra ging gisteren $2 naar $1."
+  },
+  "d_trend": {
+    "message": "De tijd op $1 nam 3 dagen op rij toe: $2 → $3."
+  },
+  "d_up": {
+    "message": "Gisteren op $1: $2 meer dan normaal."
   }
 }

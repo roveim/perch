@@ -67,7 +67,23 @@ export function resolveHost(host, {pinned, categoryOverrides, categories, siteLa
     {id:categoryOverrides.has("auto-www."+host) ? "auto-www."+host : "auto-"+host,
      url:"https://"+host+"/",label:hostLabel(host)};
   const label = siteLabels.get(item.id) || item.customLabel || item.label;
-  return {label,cat:classify(item,categories,categoryOverrides,label)||"other"};
+  const cat = classify(item,categories,categoryOverrides,label) || "other";
+  return {label, cat};
+}
+export function reportHostResolver(model) {
+  const labels = new Map(model.categories.map(c=>[c.id,c]));
+  const assigned = new Set([...model.categoryOverrides.values(),
+    ...model.pinned.map(item=>model.categoryOverrides.get(item.id)||item.category)]);
+  const resolved = new Map();
+  return host => {
+    if (resolved.has(host)) return resolved.get(host);
+    const { label, cat } = resolveHost(host,model);
+    const group = labels.get(cat);
+    const result = { label, cat, categoryLabel:group?.label,
+      customCategory:!!group && (group.renamed===true || !CATEGORIES.includes(cat) || assigned.has(cat)) };
+    resolved.set(host,result);
+    return result;
+  };
 }
 export function faviconURL(page) {
   if (!chrome?.runtime?.getURL) return "";

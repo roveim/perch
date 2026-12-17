@@ -6,7 +6,7 @@
     "message": "Perch - 자주 찾는 사이트를 새 탭에"
   },
   "description": {
-    "message": "자주 찾는 사이트를 가장 가까운 곳에."
+    "message": "자주 찾는 사이트, 빠른 검색, 브라우징 통계를 깔끔한 Chrome 새 탭에서."
   },
   "title": {
     "message": "새 탭"
@@ -51,7 +51,7 @@
     "message": "사이트"
   },
   "tabLayout": {
-    "message": "General"
+    "message": "일반"
   },
   "siteName": {
     "message": "이름"
@@ -117,13 +117,13 @@
     "message": "검색을 시작할 수 없습니다. 다시 시도하거나 Chrome의 주소 표시줄을 사용하세요."
   },
   "onboardTitle": {
-    "message": "새 탭을 맞춤설정하세요"
+    "message": "자주 찾는 사이트를 가까이"
   },
   "onboardPrivacy": {
-    "message": "최근 30일간의 Chrome 방문 기록을 바탕으로 사이트를 추천합니다. 모든 데이터는 기기 내에서만 처리됩니다."
+    "message": "최근 30일간의 Chrome 기록에서 자동으로 추천합니다. 방문 기록은 이 기기에서만 처리되며 업로드되지 않습니다."
   },
   "startAuto": {
-    "message": "방문 기록으로 추천받기"
+    "message": "자주 가는 사이트 추천"
   },
   "startManual": {
     "message": "직접 추가"
@@ -477,7 +477,7 @@
     "message": "설정 백업"
   },
   "backupDesc": {
-    "message": "Export or import your shortcuts, categories, layout, and local Activity stats as JSON."
+    "message": "바로가기, 카테고리, 레이아웃 및 기기 내 활동 통계를 JSON으로 내보내거나 가져옵니다."
   },
   "exportSettings": {
     "message": "내보내기"
@@ -567,51 +567,81 @@
     "message": "현재 바로가기, 카테고리, 테마 및 레이아웃을 이 백업으로 대체할까요?"
   },
   "backupIncludeStats": {
-    "message": "Include local browsing stats"
+    "message": "기기 내 방문 통계 포함"
   },
   "backupIncludeStatsDesc": {
-    "message": "Include up to 365 days of local Activity stats so you can restore them after reinstalling."
+    "message": "재설치 후 복원할 수 있도록 최대 365일간의 기기 내 활동 통계를 포함합니다."
   },
   "exportDoneWithStats": {
-    "message": "Backup exported ($1 pinned sites, $2 days of stats)."
+    "message": "백업을 내보냈습니다(고정 사이트 $1개, 통계 $2일)."
   },
   "importConfirmWithStats": {
-    "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
+    "message": "현재 설정을 교체하고 이 백업의 방문 통계 $1일을 병합할까요?"
   },
   "importDoneWithStats": {
-    "message": "Backup imported (settings + $1 days of stats restored)."
+    "message": "백업을 가져왔습니다(설정 + 통계 $1일 복원)."
   },
   "syncTitle": {
-    "message": "Google Chrome Sync"
+    "message": "Google Chrome 동기화"
   },
   "syncDesc": {
-    "message": "Uses Chrome Sync to sync Perch settings and activity stats across devices signed in to the same Google Account."
+    "message": "같은 Google 계정에 로그인된 Chrome 기기 간에 Chrome 동기화로 Perch 설정과 활동 통계를 동기화합니다."
   },
   "syncEnabledNotice": {
-    "message": "Chrome Sync enabled and settings synced."
+    "message": "Chrome 동기화가 켜졌고 설정이 동기화되었습니다."
   },
   "syncDisabled": {
-    "message": "Chrome Sync turned off."
+    "message": "Chrome 동기화가 꺼졌습니다."
   },
   "syncPullConfirm": {
-    "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
+    "message": "Chrome 계정에 더 최신 Perch 설정이 있습니다. 이 기기로 불러올까요?"
   },
   "syncPulled": {
-    "message": "Loaded settings from Chrome Sync."
+    "message": "Chrome 동기화에서 설정을 불러왔습니다."
   },
   "syncQuota": {
-    "message": "Exceeds Chrome Sync’s 100 KB limit; saved locally only."
+    "message": "Chrome 동기화 100 KB 한도를 초과해 기기에만 저장되었습니다."
   },
   "syncFailed": {
-    "message": "Could not sync right now. Saved locally."
+    "message": "지금 동기화할 수 없습니다. 기기에 저장되었습니다."
   },
   "quickHistoryHeading": {
-    "message": "Recent pages (30 days)"
+    "message": "최근 페이지(30일)"
   },
   "quickTabSearch": {
-    "message": "Tab to search"
+    "message": "Tab으로 사이트 내 검색"
   },
   "quickSiteSearchPlaceholder": {
-    "message": "Search $1…"
+    "message": "$1에서 검색…"
+  },
+  "d_count": {
+    "message": "어제 $1 방문은 $2회로 평소의 $3배였어요."
+  },
+  "d_down": {
+    "message": "어제 $1 이용 시간이 평소보다 $2 줄었어요."
+  },
+  "d_high": {
+    "message": "어제 $1 방문은 총 $2회였어요."
+  },
+  "d_inverse": {
+    "message": "어제 $1 방문은 절반 이하로 줄었지만 이용 시간은 $2 늘었어요."
+  },
+  "d_more": {
+    "message": "자세히"
+  },
+  "d_prev": {
+    "message": "어제 $1 이용 시간이 그제보다 $2 늘었어요."
+  },
+  "d_return": {
+    "message": "어제 $2일 만에 $1에 다시 들러 $3 머물렀어요."
+  },
+  "d_share": {
+    "message": "어제 늘어난 $3 중 $1에서 보낸 시간은 $2였어요."
+  },
+  "d_trend": {
+    "message": "$1 이용 시간이 3일 연속 늘었어요: $2 → $3."
+  },
+  "d_up": {
+    "message": "어제 $1 이용 시간이 평소보다 $2 늘었어요."
   }
 }

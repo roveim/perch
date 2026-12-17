@@ -1,7 +1,7 @@
 import {permissions,summarize} from './clock.mjs';
-import {csvFor,windowFor} from './report.mjs';
+import {csvFor,windowFor,fixedReportDay,reportSelection} from './report.mjs';
 import {mount} from './insights.mjs';
-import {faviconURL,readSites,resolveHost,siteKeys} from './site-model.mjs';
+import {faviconURL,readSites,reportHostResolver,siteKeys} from './site-model.mjs';
 
 const $=id=>document.getElementById(id);
 const t=(k,...args)=>chrome.i18n.getMessage(k,args.map(String))||k;
@@ -44,8 +44,10 @@ function options(id,items,selected,action){
     b.setAttribute('aria-pressed',String(selected===key));return b;
   }));
 }
-let snapshot,model,period='seven',custom=[],metric='n',group='cats',filter=null,output;
-const resolve=host=>resolveHost(host,model);
+let snapshot,model,period=new URLSearchParams(location.search).get('period')==='yesterday'?'yesterday':'seven',custom=[],metric='n',group='cats',filter=null,output;
+let pinnedDay=fixedReportDay(location.search);
+let resolveForReport;
+const resolve=host=>resolveForReport(host);
 const category=id=>model.categories.find(c=>c.id===id)?.label||t('cat_other');
 const settings=mount({t,lang,resolve,category,settingsOnly:true});
 const duration=settings.duration;
@@ -58,7 +60,7 @@ for(const [v,k] of extra)$('more').add(new Option(t(k),v));
 let editing=false;
 function choose(v){
   editing=false;
-  if(v)period=v;
+  if(v){period=v;pinnedDay=null;}
   render();
 }
 function editDates(){
@@ -362,26 +364,28 @@ function renderOnboard(){
 function render(){
   if(!snapshot)return;
   const {now,settings:s,data}=snapshot;
-  const {keys,previous,available,partial}=windowFor(now,s.since,period,custom);
+  const selection=reportSelection(now,period,custom,pinnedDay);
+  const {period:selectedPeriod}=selection;
+  const {keys,previous,available,partial}=windowFor(now,s.since,selectedPeriod,selection.custom);
   const summary=list=>summarize(data,list,resolve,filter,metric,group);
   const report=summary(keys);
   const prior=previous.length?summary(previous):null;
   output=report.sites.length?{keys,data,filter}:null;
   $('download').disabled=editing || !output;
-  $('status').textContent=t('pc_local')+(s.enabled?'':' · '+t('pc_paused'));
+  $('status').textContent=s.enabled?'':t('pc_paused');
   $('range').textContent=keys.length?(span(keys)+(previous.length?' '+t('ac_vs')+' '+span(previous):'')):'';
   $('notice').textContent=!s.since?'':!output?t('pc_empty'):partial?t('ac_partial')+' · '+span(keys):'';
   $('empty-onboard').hidden=!!s.since;
   if(!s.since)renderOnboard();
   $('content').hidden=!output;
-  $('custom').hidden=!editing && period!=='custom';
-  $('more').value=editing?'custom':extra.some(([v])=>v===period)?period:'';
+  $('custom').hidden=!editing && selectedPeriod!=='custom';
+  $('more').value=editing?'custom':extra.some(([v])=>v===selectedPeriod)?selectedPeriod:'';
   $('more').classList.toggle('active',!!$('more').value);
   for(const [i,id] of ['from','to'].entries()){
     const input=$(id);input.required=true;input.min=available[0]||'';input.max=available.at(-1)||'';
     if(!editing)input.value=(i?keys.at(-1):keys[0])||available.at(-1)||'';
   }
-  options('presets',presets,period,choose);
+  options('presets',presets,selectedPeriod,choose);
   $('scope').hidden=!filter;
   if(filter)$('scope').replaceChildren(button('‹ '+t('cat_all'),()=>{filter=null;render()}),el('b','',filter.host||category(filter.cat)));
   if(!output){
@@ -451,7 +455,7 @@ async function refresh(){
     else document.documentElement.dataset.theme=th;
     try{localStorage.setItem('perchTheme',th)}catch{}
     if(!response?.settings)throw Error();
-    model=readSites(sites,t);snapshot=response;$('error').textContent='';render();
+    model=readSites(sites,t);resolveForReport=reportHostResolver(model);snapshot=response;$('error').textContent='';render();
   }catch{
     if(token!==revision)return;
     snapshot=output=null;$('content').hidden=true;$('download').disabled=true;$('error').textContent=t('pc_error');
