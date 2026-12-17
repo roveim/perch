@@ -1,6 +1,6 @@
 # Perch
 
-**A new tab for familiar places.**
+**A new tab for familiar places. See where your time goes.**
 
 Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activity is optional.
 
