@@ -49,9 +49,9 @@ All third-party names, trademarks, and logos shown in Perch's screenshots and vi
 
 # Perch 中文介绍
 
-**常用网站，随手可达。**
+**常用网站，随手可达；浏览时间，心里有数。**
 
-Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏览统计默认关闭。
+Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。
 
 [在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://perch.rove.im/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
 
