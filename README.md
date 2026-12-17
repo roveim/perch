@@ -4,7 +4,7 @@
 
 Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activity is optional.
 
-[Add to Chrome](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://iperch.pages.dev/) · [Watch the video](https://youtu.be/mNp4WTY7ulw) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
+[Add to Chrome](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [Website](https://perch.rove.im/) · [Watch the video](https://youtu.be/mNp4WTY7ulw) · [Privacy policy](./PRIVACY.md) · [中文介绍](#perch-中文介绍)
 
 ![Perch in English with a grid of shortcuts and category filters](./docs/preview-grid.png)
 
@@ -12,6 +12,7 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activ
 
 - **Your sites, your layout.** Grid shows two rows by default and Grouped shows three. Set each to 1–6 rows or Unlimited. Drag to reorder.
 - **Quick stats on hover.** See visits over the last 30 days and today's browsing time when available.
+- **Yesterday at a glance.** With Activity on, the first new tab of the day may show one short comparison. Choose **Details** to open yesterday’s report.
 - **Full Activity report.** See when and where you spend time, compare periods, and explore up to 365 days of on-device statistics.
 - **Quick site search.** Find a familiar site from the search box without changing how Enter searches the web.
 - **Theme and settings backup.** Follow your system theme or choose light or dark. Export and restore settings as JSON.
@@ -19,14 +20,14 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activ
 
 ## Privacy
 
-- No account, no server, no analytics.
+- No account required. The extension does not send browsing history to the developer. Chrome Sync is optional and off by default.
 - Activity is off by default and keeps up to 365 local days of domain-level statistics. Site recommendations still use the last 30 days.
 
 Read the full [privacy policy](./PRIVACY.md).
 
 ## Install manually
 
-1. Open the [official manual installation guide](https://iperch.pages.dev/install-en), download the extension ZIP, and unzip it.
+1. Open the [official manual installation guide](https://perch.rove.im/install-en), download the extension ZIP, and unzip it.
 2. In Chrome 115 or later, open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the folder that contains `manifest.json`.
 
@@ -50,7 +51,7 @@ All third-party names, trademarks, and logos shown in Perch's screenshots and vi
 
 Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏览统计默认关闭。
 
-[在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://iperch.pages.dev/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
+[在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://perch.rove.im/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
 
 ![中文平铺界面，鼠标悬停在 Notion 上时显示访问次数和操作菜单](./docs/preview-zh.png)
 
@@ -58,6 +59,7 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏
 
 - **布局随你定：** 平铺默认两行，分类默认三行，可分别设为 1 至 6 行或不限。拖拽即可调整顺序。
 - **悬停看数据：** 显示近 30 天访问次数，有今日时长时一并显示。
+- **昨日洞察：** 开启浏览统计后，每天首次打开新标签页时，可能看到一条简短的数据对比。点「详情」即可打开昨天的统计。
 - **完整浏览统计报告：** 查看什么时候、在哪些网站花了时间，对比不同时段，最多查看 365 天本机统计。
 - **站点快搜：** 在搜索框输入就能找到常用网站，直接回车仍是网页搜索。
 - **主题与设置备份：** 可跟随系统或手动选择浅色、深色；用 JSON 备份和恢复设置。
@@ -65,14 +67,14 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。浏
 
 ## 隐私
 
-- 无账号、无服务器、无统计上报。
+- 无需注册账号，扩展不会向开发者发送浏览记录。可选 Chrome 云同步默认关闭。
 - 浏览统计默认关闭，本机最多保留 365 个自然日的域名级统计。常用网站推荐仍参考最近 30 天。
 
 完整内容见[隐私政策](./PRIVACY.md)。
 
 ## 手动安装
 
-1. 打开[官方手动安装指南](https://iperch.pages.dev/install-zh)，下载扩展 ZIP 并解压。
+1. 打开[官方手动安装指南](https://perch.rove.im/install-zh)，下载扩展 ZIP 并解压。
 2. 在 Chrome 115 或更高版本中打开 `chrome://extensions`，开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选择包含 `manifest.json` 的文件夹。
 
