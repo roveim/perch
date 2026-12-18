@@ -35,7 +35,7 @@ Read the full [privacy policy](./PRIVACY.md).
 
 Run tests with Node.js 18 or later: `node --test`.
 
-The Chrome Web Store version may lag behind GitHub while an update is under review.
+Already using v1.3? Update to v1.4 to fix inflated Activity totals that could occur when Chrome Sync was enabled.
 
 ## License
 
@@ -82,7 +82,7 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。
 
 使用 Node.js 18 或更高版本运行测试：`node --test`。
 
-更新审核期间，Chrome 商店版本可能比 GitHub 晚。
+如果你正在使用 1.3，请升级到 1.4，修复开启 Chrome 云同步后浏览统计可能重复累加的问题。
 
 ## 许可证
 

@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome 同期をオフにしました。"
   },
+  "syncDeletePending": {
+    "message": "同期はオフです。このデバイスの閲覧統計はまだクラウドから削除されていません。Perch が再試行します。"
+  },
   "syncPullConfirm": {
     "message": "Chrome アカウントに新しい Perch 設定があります。この端末に読み込みますか？"
   },

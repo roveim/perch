@@ -1,5 +1,5 @@
 import { safeURL } from "./ranking.mjs";
-import { intervals } from "./clock.mjs";
+import { intervals, MAX_HOUR_VISITS, MAX_DAY_MS, MAX_DAY_VISITS, safeHost, plausibleVisits, hourCap } from "./clock.mjs";
 
 export const backupSchemaVersion = 2;
 
@@ -29,20 +29,56 @@ function readActivity(raw) {
     const cleanHosts = {};
     for (const [host, hours] of Object.entries(hosts)) {
       if (!text(host) || !record(hours)) throw new Error("Invalid activity host entry");
+      const hostKey = host.trim().toLowerCase();
+      if (!safeHost(hostKey)) continue;
       const cleanHours = {};
       for (const [hour, pair] of Object.entries(hours)) {
         if (!hourPattern.test(hour) || !Array.isArray(pair) || pair.length !== 2) {
           throw new Error("Invalid activity hour entry");
         }
         const [ms, n] = pair;
-        if (!Number.isFinite(ms) || ms < 0 || ms > 3600000 || !Number.isInteger(n) || n < 0) {
+        if (!Number.isFinite(ms) || ms < 0 || !Number.isInteger(n) || n < 0) {
           throw new Error("Invalid activity counters");
         }
+        // Totals no real hour can hold (such as 1.3 sync carry-over) are left
+        // out instead of rejecting the whole backup and its settings.
+        if (ms > hourCap(date) || n > MAX_HOUR_VISITS || !plausibleVisits(ms, n)) continue;
         if (ms > 0 || n > 0) cleanHours[hour] = [Math.round(ms), n];
       }
-      if (Object.keys(cleanHours).length) cleanHosts[host.trim().toLowerCase()] = cleanHours;
+      if (Object.keys(cleanHours).length) cleanHosts[hostKey] = cleanHours;
     }
     if (Object.keys(cleanHosts).length) cleanDays[date] = cleanHosts;
+  }
+  const cleanRemoteDays = {};
+  if (raw.remoteDays !== undefined && raw.remoteDays !== null) {
+    if (!record(raw.remoteDays)) throw new Error("Invalid Perch remote activity backup");
+    const rEntries = Object.entries(raw.remoteDays);
+    if (rEntries.length > 400) throw new Error("Too many remote activity days in backup");
+    for (const [date, byDev] of rEntries) {
+      if (!datePattern.test(date) || !record(byDev)) throw new Error("Invalid remote activity day entry");
+      const devEntries = Object.entries(byDev);
+      if (devEntries.length > 32) throw new Error("Too many remote devices in backup");
+      const cleanDevs = {};
+      for (const [devId, hosts] of devEntries) {
+        if (!text(devId) || !record(hosts)) throw new Error("Invalid remote device entry");
+        if (!safeHost(devId.trim())) continue;
+        const cleanHosts = {};
+        for (const [host, pair] of Object.entries(hosts)) {
+          if (!text(host) || !Array.isArray(pair) || pair.length !== 2) {
+            throw new Error("Invalid remote host entry");
+          }
+          const [ms, n] = pair;
+          if (!Number.isFinite(ms) || ms < 0 || !Number.isInteger(n) || n < 0) {
+            throw new Error("Invalid remote activity counters");
+          }
+          const hostKey = host.trim().toLowerCase();
+          if (!safeHost(hostKey) || ms > MAX_DAY_MS || n > MAX_DAY_VISITS || !plausibleVisits(ms, n, 24)) continue;
+          if (ms > 0 || n > 0) cleanHosts[hostKey] = [Math.round(ms), n];
+        }
+        if (Object.keys(cleanHosts).length) cleanDevs[devId.trim()] = cleanHosts;
+      }
+      if (Object.keys(cleanDevs).length) cleanRemoteDays[date] = cleanDevs;
+    }
   }
   return {
     settings: {
@@ -50,7 +86,9 @@ function readActivity(raw) {
       blocked: [...new Set(blocked.map(h => h.trim().toLowerCase()))].slice(0, 500),
       since: since || null
     },
-    days: cleanDays
+    days: cleanDays,
+    ...(Object.keys(cleanRemoteDays).length ? { remoteDays: cleanRemoteDays } : {}),
+    ...(typeof raw.deviceId === "string" && /^[a-z0-9]{4,32}$/.test(raw.deviceId) ? { deviceId: raw.deviceId } : {})
   };
 }
 

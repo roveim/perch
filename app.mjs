@@ -3,7 +3,7 @@ import {readSites, siteKeys, hostsOf, classify, resolveHost, reportHostResolver,
 import {mount} from "./insights.mjs";
 import { backupSchemaVersion, readBackup } from "./backup.mjs";
 import { pushSync, pullSync } from "./sync.mjs";
-import {dateKey} from "./clock.mjs";
+import {dateKey, dates} from "./clock.mjs";
 import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
 import { CATEGORIES } from "./categories.mjs";
 import { hostLabel } from "./site-names.mjs";
@@ -979,14 +979,34 @@ by("show-cats").addEventListener("change", async () => {
 });
 
 by("sync-enabled")?.addEventListener("change", async () => {
-  const next = by("sync-enabled").checked;
+  const toggle = by("sync-enabled");
+  const next = toggle.checked;
+  const prior = syncEnabled;
+  // Stop this tab's settings sync immediately on opt-out. Persist the
+  // preference and cloud cleanup intent together in the worker queue.
+  if (!next) syncEnabled = false;
+  toggle.disabled = true;
+  let result;
+  try {
+    result = await chrome.runtime.sendMessage({ type: "perch-stats", action: next ? "sync-on" : "sync-off" });
+  } catch {} finally {
+    toggle.disabled = false;
+  }
+  if (!result?.ok) {
+    const actual = await store.get(["syncEnabled", "activityRemovalPending"]).catch(() => ({
+      syncEnabled: prior
+    }));
+    syncEnabled = toggle.checked = actual.syncEnabled === true;
+    by("notice").textContent = t(!syncEnabled && actual.activityRemovalPending ? "syncDeletePending" : "syncFailed");
+    return;
+  }
   syncEnabled = next;
-  await store.set({ syncEnabled }).catch(() => {});
-  if (!syncEnabled) {
-    by("notice").textContent = t("syncDisabled");
+  if (!next) {
+    by("notice").textContent = t(result.removed ? "syncDisabled" : "syncDeletePending");
     return;
   }
   const cloud = await pullSync();
+  if (!syncEnabled) return;
   const localHasCustom = pinned.length > 0 || siteOrder.length > 0 || categoryOverrides.size > 0;
   if (cloud && cloud.updatedAt > syncUpdatedAt && (!localHasCustom || confirm(t("syncPullConfirm")))) {
     await applySyncedSettings(cloud.settings, cloud.updatedAt, t("syncPulled"));
@@ -995,6 +1015,7 @@ by("sync-enabled")?.addEventListener("change", async () => {
   }
   const now = Date.now();
   const res = await pushSync(syncableSnapshot(), now);
+  if (!syncEnabled) return;
   if (res.ok) {
     syncUpdatedAt = now;
     await store.set({ syncUpdatedAt }).catch(() => {});
@@ -1010,9 +1031,11 @@ by("export-settings")?.addEventListener("click", async () => {
   let activity = null;
   let statDays = 0;
   try {
-    const res = await chrome.runtime.sendMessage({ type: "perch-stats", action: "read" });
-    if (res && !res.error && res.data && typeof res.data === "object") {
-      statDays = Object.keys(res.data).length;
+    const res = await chrome.runtime.sendMessage({ type: "perch-stats", action: "export" });
+    const days = res?.days ?? res?.data;
+    const remoteDays = res?.remoteDays && typeof res.remoteDays === "object" ? res.remoteDays : {};
+    if (res && !res.error && days && typeof days === "object") {
+      statDays = new Set([...Object.keys(days), ...Object.keys(remoteDays)]).size;
       if (statDays > 0 || res.settings?.since || res.settings?.blocked?.length) {
         activity = {
           settings: {
@@ -1020,7 +1043,9 @@ by("export-settings")?.addEventListener("click", async () => {
             blocked: Array.isArray(res.settings?.blocked) ? res.settings.blocked : [],
             since: res.settings?.since ?? null
           },
-          days: res.data
+          days,
+          ...(Object.keys(remoteDays).length ? { remoteDays } : {}),
+          ...(typeof res.deviceId === "string" ? { deviceId: res.deviceId } : {})
         };
       }
     }
@@ -1079,7 +1104,12 @@ importFile?.addEventListener("change", async () => {
   try {
     const parsed = readBackup(JSON.parse(await file.text()));
     const { activity, ...s } = parsed;
-    const statDays = activity ? Object.keys(activity.days).length : 0;
+    // Only the last 365 local days are restored; count only those.
+    const restorable = new Set(dates(Date.now()));
+    const statDays = activity
+      ? new Set([...Object.keys(activity.days), ...Object.keys(activity.remoteDays || {})]
+        .filter(d => restorable.has(d))).size
+      : 0;
     const sites = readSites(s, t);
     const nextOrder = normalizePinnedOrder(s.siteOrder);
     const orderIds = new Set(nextOrder.map(({ id }) => id));
@@ -1089,6 +1119,7 @@ importFile?.addEventListener("change", async () => {
       ? t("importConfirmWithStats", String(statDays))
       : t("importConfirm");
     if (!confirm(confirmMsg)) return;
+    const importNow = Math.max(Date.now(), syncUpdatedAt + 1);
     const snapshot = {
       ...s,
       pinnedSites: sites.pinned,
@@ -1098,7 +1129,8 @@ importFile?.addEventListener("change", async () => {
       removedCatIds: sites.removedCatIds,
       categoryOverrides: [...sites.categoryOverrides],
       siteLabels: [...sites.siteLabels],
-      fixedLabels: nextLabels
+      fixedLabels: nextLabels,
+      ...(syncEnabled ? { syncUpdatedAt: importNow } : {})
     };
     try {
       await store.set(snapshot);
@@ -1127,11 +1159,19 @@ importFile?.addEventListener("change", async () => {
     mode = snapshot.shortcutMode;
     hidden = new Set(snapshot.hiddenDomains);
     fixedLabels = new Map(snapshot.fixedLabels);
-    by("notice").textContent = statsRestored && statDays > 0
-      ? t("importDoneWithStats", String(statDays))
-      : statsErr
-        ? `${t("importDone")} (${statsErr})`
-        : t("importDone");
+    let syncQuotaHit = false;
+    if (syncEnabled) {
+      syncUpdatedAt = importNow;
+      const syncRes = await pushSync(syncableSnapshot(), importNow);
+      if (!syncRes.ok && syncRes.reason === "quota") syncQuotaHit = true;
+    }
+    by("notice").textContent = syncQuotaHit && !statsErr
+      ? t("syncQuota")
+      : statsRestored && statDays > 0
+        ? t("importDoneWithStats", String(statDays))
+        : statsErr
+          ? `${t("importDone")} (${statsErr})`
+          : t("importDone");
     show();
     edit();
     if (statsRestored) {
@@ -1630,12 +1670,13 @@ gridWrap.addEventListener("dragend", async () => {
 const init = await store.get([
   ...siteKeys, "shortcutMode", "hiddenDomains", "recommendationCache",
   "siteOrder", "layout", "theme", "maxRows", "showFilters", "fixedLabels", "dismissedSites",
-  "syncEnabled", "syncUpdatedAt"
+  "syncEnabled", "syncUpdatedAt", "activityRemovalPending"
 ]).catch(() => ({}));
 
 syncEnabled = init.syncEnabled === true;
 syncUpdatedAt = Number.isFinite(init.syncUpdatedAt) ? init.syncUpdatedAt : 0;
 if (by("sync-enabled")) by("sync-enabled").checked = syncEnabled;
+if (!syncEnabled && init.activityRemovalPending) by("notice").textContent = t("syncDeletePending");
 
 siteOrder = normalizePinnedOrder(init.siteOrder);
 groupCats = init.layout !== "flat";
@@ -1743,18 +1784,28 @@ await refresh();
 
 if (syncEnabled) {
   pullSync().then(cloud => {
-    if (cloud && cloud.updatedAt > syncUpdatedAt) {
+    if (syncEnabled && cloud && cloud.updatedAt > syncUpdatedAt) {
       return applySyncedSettings(cloud.settings, cloud.updatedAt);
     }
   }).catch(() => {});
   void chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
 }
 chrome.storage?.onChanged?.addListener((changes, areaName) => {
+  if (areaName === "local") {
+    if (changes.syncEnabled) {
+      syncEnabled = changes.syncEnabled.newValue === true;
+      if (by("sync-enabled")) by("sync-enabled").checked = syncEnabled;
+    }
+    if (!syncEnabled && changes.activityRemovalPending) {
+      by("notice").textContent = t(changes.activityRemovalPending.newValue ? "syncDeletePending" : "syncDisabled");
+    }
+    return;
+  }
   if (areaName !== "sync" || !syncEnabled) return;
   const meta = changes.perch_sync_meta?.newValue;
   if (!meta || !Number.isFinite(meta.updatedAt) || meta.updatedAt <= syncUpdatedAt) return;
   pullSync().then(cloud => {
-    if (cloud && cloud.updatedAt > syncUpdatedAt) {
+    if (syncEnabled && cloud && cloud.updatedAt > syncUpdatedAt) {
       return applySyncedSettings(cloud.settings, cloud.updatedAt);
     }
   }).catch(() => {});

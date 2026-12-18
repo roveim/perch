@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome 동기화가 꺼졌습니다."
   },
+  "syncDeletePending": {
+    "message": "동기화가 꺼져 있습니다. 이 기기의 브라우징 통계가 아직 클라우드에서 삭제되지 않았습니다. Perch가 다시 시도합니다."
+  },
   "syncPullConfirm": {
     "message": "Chrome 계정에 더 최신 Perch 설정이 있습니다. 이 기기로 불러올까요?"
   },

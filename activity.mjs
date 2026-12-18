@@ -1,4 +1,4 @@
-import {permissions,summarize} from './clock.mjs';
+import {isHourBucket,permissions,summarize} from './clock.mjs';
 import {csvFor,windowFor,fixedReportDay,reportSelection} from './report.mjs';
 import {mount} from './insights.mjs';
 import {faviconURL,readSites,reportHostResolver,siteKeys} from './site-model.mjs';
@@ -244,7 +244,9 @@ function insight(report, data, keys) {
   for (const dk of keys) {
     for (const [host, byHour] of Object.entries(data[dk] || {})) {
       if (filter && (filter.host ? filter.host !== host : filter.cat !== resolve(host).cat)) continue;
-      for (const [h, [time]] of Object.entries(byHour)) hourTotals[Number(h)] += time;
+      for (const [h, [time]] of Object.entries(byHour)) {
+        if (isHourBucket(h)) hourTotals[Number(h)] += time;
+      }
     }
   }
   const maxHourVal = Math.max(...hourTotals);
@@ -300,15 +302,16 @@ function skyIcon(h){
 }
 function hours(data,keys){
   const box=$('hoursbox');
-  box.hidden=keys.length<2;
-  if(box.hidden)return;
+  if(keys.length<2){box.hidden=true;return}
   const totals=Array(24).fill(0);
   for(const date of keys)
     for(const [host,byHour] of Object.entries(data[date]||{})){
       if(filter && (filter.host?filter.host!==host:filter.cat!==resolve(host).cat))continue;
-      for(const [hour,[time,visits]] of Object.entries(byHour))totals[Number(hour)]+=metric==='n'?visits:time;
+      for(const [hour,[time,visits]] of Object.entries(byHour))if(isHourBucket(hour))totals[Number(hour)]+=metric==='n'?visits:time;
     }
   const peakVal=Math.max(...totals);
+  box.hidden=peakVal<=0;
+  if(box.hidden)return;
   const peak=Math.max(peakVal,1),peakHour=totals.indexOf(peakVal);
   $('hourhint').textContent=formatPeriodHour(peakHour)+' · '+labeled(totals[peakHour]);
   $('hours').replaceChildren(...totals.map((n,i)=>{
@@ -390,6 +393,7 @@ function render(){
   if(filter)$('scope').replaceChildren(button('‹ '+t('cat_all'),()=>{filter=null;render()}),el('b','',filter.host||category(filter.cat)));
   if(!output){
     $('rows').replaceChildren();$('plot').replaceChildren();$('totals').replaceChildren();$('key').replaceChildren();
+    $('insight').replaceChildren();$('hours').replaceChildren();$('hoursbox').hidden=true;
     return;
   }
   options('metric',[['n','pc_visits'],['ms','pc_time']],metric,v=>{metric=v;render()});

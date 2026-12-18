@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome Sync deaktiviert."
   },
+  "syncDeletePending": {
+    "message": "Die Synchronisierung ist deaktiviert. Die Aktivitätsdaten dieses Geräts wurden noch nicht aus der Cloud entfernt. Perch versucht es erneut."
+  },
   "syncPullConfirm": {
     "message": "Neuere Perch-Einstellungen in Ihrem Chrome-Konto gefunden. Auf dieses Gerät laden?"
   },

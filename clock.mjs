@@ -5,6 +5,26 @@ export const permissions = ['tabs','idle','alarms'];
 export const intervals = [60,180,300,600];
 export const maxGap = 90000;
 export const minStay = 1000;
+export const SYNC_BUCKET = 'sync';
+export const MAX_HOUR_MS = 3600000;
+export const MAX_HOUR_VISITS = 3600;
+// A day with a repeated hour (DST fall-back) lasts 25 hours.
+export const MAX_DAY_MS = 90000000;
+export const MAX_DAY_VISITS = 86400;
+export const isHourBucket = h => /^(?:[0-9]|1[0-9]|2[0-3])$/.test(String(h));
+// Host names come from storage, backups and other devices: never let one
+// address an object prototype.
+export const safeHost = h => typeof h === 'string' && h.length > 0 && h.length <= 253
+  && h !== '__proto__' && h !== 'constructor' && h !== 'prototype';
+// A visit counts only after one second, and only the visit that starts in the
+// last second of a bucket can put less than a second into it.
+export const plausibleVisits = (ms, n, buckets = 1) => n <= Math.floor(ms / 1000) + buckets + 1;
+// On a DST fall-back day one local hour happens twice.
+export function hourCap(date) {
+  const [y, m, d] = String(date).split('-').map(Number);
+  if (!y || !m || !d) return MAX_HOUR_MS;
+  return new Date(y, m - 1, d + 1) - new Date(y, m - 1, d) > 86400000 ? 2 * MAX_HOUR_MS : MAX_HOUR_MS;
+}
 export function dateKey(date) {
   const d = new Date(date);
   return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
@@ -61,8 +81,11 @@ export function summarize(data, keys, resolve, filter=null, metric='ms', groupBy
       const cat = byCat.get(meta.cat) || {cat:meta.cat,ms:0,n:0};
       const series=groupBy==='sites'?host:meta.cat;
       for(const [hour,[time,visits]] of Object.entries(hours)){
-        const bar=chart[keys.length===1?Number(hour):i];
-        bar.set(series,(bar.get(series)||0)+(metric==='n'?visits:time));
+        if(!(time>0 || visits>0)) continue;
+        if(keys.length!==1 || isHourBucket(hour)){
+          const bar=chart[keys.length===1?Number(hour):i];
+          bar.set(series,(bar.get(series)||0)+(metric==='n'?visits:time));
+        }
         ms+=time; n+=visits; meta.ms+=time; meta.n+=visits; cat.ms+=time; cat.n+=visits;
       }
       bySite.set(host,meta); byCat.set(meta.cat,cat);

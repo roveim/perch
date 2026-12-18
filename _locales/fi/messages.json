@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome Sync poistettu käytöstä."
   },
+  "syncDeletePending": {
+    "message": "Synkronointi on pois käytöstä. Tämän laitteen selaustilastoja ei ole vielä poistettu pilvestä. Perch yrittää uudelleen."
+  },
   "syncPullConfirm": {
     "message": "Chrome-tililtäsi löytyi uudemmat Perch-asetukset. Ladataanko ne tälle laitteelle?"
   },

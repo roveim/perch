@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "已關閉 Chrome 雲端同步。"
   },
+  "syncDeletePending": {
+    "message": "同步已關閉，此裝置的雲端瀏覽統計尚未刪除。Perch 會重試。"
+  },
   "syncPullConfirm": {
     "message": "偵測到你的 Chrome 帳號雲端有較新的 Perch 設定，是否拉取並套用到目前裝置？"
   },

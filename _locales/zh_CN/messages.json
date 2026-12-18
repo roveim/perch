@@ -6,7 +6,7 @@
     "message": "Perch"
   },
   "description": {
-    "message": "常用网站、浏览统计、搜索直达，一页就够。"
+    "message": "常用网站，随手可达；浏览时间，心里有数。"
   },
   "title": {
     "message": "新标签页"
@@ -592,6 +592,9 @@
   },
   "syncDisabled": {
     "message": "已关闭 Chrome 云同步。"
+  },
+  "syncDeletePending": {
+    "message": "同步已关闭，本设备的云端统计尚未删除。Perch 会重试。"
   },
   "syncPullConfirm": {
     "message": "检测到你的 Chrome 账号云端有更新的 Perch 配置，是否拉取并应用到当前设备？"

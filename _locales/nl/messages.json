@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome Sync uitgeschakeld."
   },
+  "syncDeletePending": {
+    "message": "Synchronisatie staat uit. De browsegegevens van dit apparaat zijn nog niet uit de cloud verwijderd. Perch probeert het opnieuw."
+  },
   "syncPullConfirm": {
     "message": "Nieuwere Perch-instellingen gevonden in je Chrome-account. Laden op dit apparaat?"
   },

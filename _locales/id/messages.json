@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome Sync dimatikan."
   },
+  "syncDeletePending": {
+    "message": "Sinkronisasi nonaktif. Statistik penjelajahan perangkat ini belum dihapus dari cloud. Perch akan mencoba lagi."
+  },
   "syncPullConfirm": {
     "message": "Pengaturan Perch yang lebih baru ditemukan di akun Chrome Anda. Muat ke perangkat ini?"
   },

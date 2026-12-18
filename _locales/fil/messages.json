@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Naka-off ang Chrome Sync."
   },
+  "syncDeletePending": {
+    "message": "Naka-off ang pag-sync. Hindi pa naaalis sa cloud ang mga istatistika ng pag-browse sa device na ito. Susubukan ulit ng Perch."
+  },
   "syncPullConfirm": {
     "message": "May nakitang mas bagong setting ng Perch sa Chrome account mo. I-load sa device na ito?"
   },

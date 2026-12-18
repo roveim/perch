@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome Sync kapatıldı."
   },
+  "syncDeletePending": {
+    "message": "Senkronizasyon kapalı. Bu cihazın tarama istatistikleri henüz buluttan kaldırılmadı. Perch tekrar deneyecek."
+  },
   "syncPullConfirm": {
     "message": "Chrome hesabınızda daha yeni Perch ayarları bulundu. Bu cihaza yüklensin mi?"
   },

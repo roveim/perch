@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Đã tắt đồng bộ Chrome."
   },
+  "syncDeletePending": {
+    "message": "Tính năng đồng bộ hóa đã tắt. Số liệu duyệt web của thiết bị này vẫn chưa được xóa khỏi đám mây. Perch sẽ thử lại."
+  },
   "syncPullConfirm": {
     "message": "Đã tìm thấy cài đặt Perch mới hơn trong tài khoản Chrome của bạn. Tải về thiết bị này?"
   },

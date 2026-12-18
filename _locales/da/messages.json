@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome Sync slået fra."
   },
+  "syncDeletePending": {
+    "message": "Synkronisering er slået fra. Denne enheds aktivitetsdata i skyen er endnu ikke fjernet. Perch prøver igen."
+  },
   "syncPullConfirm": {
     "message": "Nyere Perch-indstillinger fundet på din Chrome-konto. Indlæs dem på denne enhed?"
   },

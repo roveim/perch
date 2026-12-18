@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Chrome Sync turned off."
   },
+  "syncDeletePending": {
+    "message": "Sync is off. This device’s cloud activity hasn’t been removed yet. Perch will retry."
+  },
   "syncPullConfirm": {
     "message": "Found newer Perch settings in your Chrome account. Load them onto this device?"
   },

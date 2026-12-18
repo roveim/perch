@@ -593,6 +593,9 @@
   "syncDisabled": {
     "message": "Sincronización de Chrome desactivada."
   },
+  "syncDeletePending": {
+    "message": "La sincronización está desactivada. Aún no se han eliminado los datos de actividad de este dispositivo en la nube. Perch volverá a intentarlo."
+  },
   "syncPullConfirm": {
     "message": "Se encontró una configuración más reciente de Perch en tu cuenta de Chrome. ¿Cargarla en este dispositivo?"
   },
