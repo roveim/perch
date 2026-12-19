@@ -3,7 +3,7 @@
     "message": "ja"
   },
   "extName": {
-    "message": "Perch - よく使うサイトを新しいタブに"
+    "message": "Perch"
   },
   "description": {
     "message": "よく使うサイト、クイック検索、閲覧統計を、すっきりしたChromeの新しいタブに。"
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "サイト"
   },
+  "pc_all_cats": {
+    "message": "すべてのカテゴリ"
+  },
+  "pc_all_sites": {
+    "message": "すべてのサイト"
+  },
   "pc_cats": {
     "message": "カテゴリ"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "昨日は $1 を普段より $2 長く使いました。"
+  },
+  "footerTip": {
+    "message": "フッターは右クリックか「Chrome をカスタマイズ」から非表示にできます。"
+  },
+  "footerTipDismiss": {
+    "message": "今後表示しない"
+  },
+  "onboardStatsTitle": {
+    "message": "毎日の時間の使い方も見ますか？"
+  },
+  "onboardStatsDesc": {
+    "message": "任意で閲覧統計をオンにすると、サイトごとの訪問回数と滞在時間を記録します。"
+  },
+  "onboardStatsSkip": {
+    "message": "今はしない"
   }
 }

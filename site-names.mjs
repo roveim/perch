@@ -39,9 +39,20 @@ const PRETTY_NAMES = {
   "notion.so": "Notion",
   "notion.com": "Notion",
   "mail.google.com": "Gmail",
+  "docs.google.com": "Google Docs",
+  "sheets.google.com": "Google Sheets",
+  "slides.google.com": "Google Slides",
+  "drive.google.com": "Google Drive",
+  "calendar.google.com": "Google Calendar",
+  "chromewebstore.google.com": "Chrome Web Store",
+  "aistudio.google.com": "Google AI Studio",
+  "notebooklm.google.com": "NotebookLM",
+  "perch.rove.im": "Perch",
   "google.com": "Google",
   "x.com": "X"
 };
+
+const SHARED_HOSTS = /^(?:pages\.dev|vercel\.app|netlify\.app|github\.io|workers\.dev)$/;
 
 function brief(s) {
   return s.length >= 2 && [...s].length <= 28 && s.split(" ").length <= 4 && !generic.test(s) &&
@@ -52,9 +63,11 @@ export function hostLabel(host) {
   const plain = String(host || "").toLowerCase().replace(/^www\./i, "").replace(/\.$/, "");
   if (PRETTY_NAMES[plain]) return PRETTY_NAMES[plain];
   const parts = plain.split(".");
-  const core = parts.length >= 3 && /^(com|net|org|gov|edu|co)$/.test(parts[parts.length - 2])
-    ? parts[parts.length - 3]
-    : parts.length >= 2 ? parts[parts.length - 2] : parts[0];
+  const core = parts.length >= 3 && SHARED_HOSTS.test(parts.slice(-2).join("."))
+    ? parts[0]
+    : parts.length >= 3 && /^(com|net|org|gov|edu|co)$/.test(parts[parts.length - 2])
+      ? parts[parts.length - 3]
+      : parts.length >= 2 ? parts[parts.length - 2] : parts[0];
   return core ? core[0].toUpperCase() + core.slice(1) : plain;
 }
 

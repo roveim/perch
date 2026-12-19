@@ -76,7 +76,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     if(!m)return (ms?Math.max(1,Math.floor(ms/1000)):0)+'s';
     return [h?h+'h':'',m%60?(m%60)+'m':''].filter(Boolean).join(' ');
   }
-  let snap,range=7,offset=0,mode,metric,filter=null,parent=null,all=false,settings=false,busy=false;
+  let snap,range=7,offset=0,mode,metric,filter=null,trail=[],all=false,settings=false,busy=false;
   const text=k=>t('pc_'+k);
   const close=()=>window.close();
   async function send(action='read',value){
@@ -95,7 +95,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
       err.textContent=text('error');
     }finally{busy=false}
   }
-  function reset(){filter=parent=null;all=false}
+  function reset(){filter=null;trail=[];all=false}
   function openStats(host=null){
     reset(); settings=false;offset=0;
     mode='cats';
@@ -245,22 +245,48 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     }else nav.append(node('span','pc-muted',short(list[0])+' – '+short(today)));
     body.append(group(period,nav));
     if(!s.enabled)body.append(group(node('small','',text('paused')),button(text('start'),()=>send('start'),'pc-link')));
-    if(filter){
-      const back=button('‹ '+(parent?category(parent.cat):t('cat_all')),()=>{filter=parent;parent=null;draw()},'pc-link');
-      const name=node('strong','pc-host',filter.host||category(filter.cat));
-      body.append(group(back,name));
-    }
+    const backLabel=()=>{
+      const prev=trail.at(-1);
+      if(prev?.filter?.cat)return '‹ '+category(prev.filter.cat);
+      if(prev?.filter?.host)return '‹ '+prev.filter.host;
+      const topMode=prev?prev.mode:mode;
+      return '‹ '+(topMode==='sites'?text('all_sites'):text('all_cats'));
+    };
+    const back=()=>{
+      if(trail.length){
+        const prev=trail.pop();
+        filter=prev.filter;
+        mode=prev.mode;
+        all=prev.all;
+        draw();
+        body.scrollTop=prev.scrollTop;
+        requestAnimationFrame(()=>{body.scrollTop=prev.scrollTop});
+      }else{
+        filter=null;
+        all=false;
+        draw();
+      }
+    };
+    const scopeBar=cls=>{
+      const bar=group(button(backLabel(),back,'pc-link pc-back'),node('strong','pc-host',filter.host||category(filter.cat)));
+      if(cls)bar.classList.add(cls);
+      return bar;
+    };
     const groupBy=filter?'sites':mode;
     const a=summarize(data,list,resolve,filter,metric,groupBy);
-    const rows=a[groupBy].sort((a,b)=>b[metric]-a[metric]||b.ms-a.ms);
+    const isOther=item=>groupBy==='cats'&&item.cat==='other';
+    const rows=a[groupBy].sort((a,b)=>(isOther(a)-isOther(b))||b[metric]-a[metric]||b.ms-a.ms);
     const keyOf=item=>item.host||item.cat;
     const nameOf=item=>item.host?item.label:category(item.cat);
     const drill=item=>{
-      parent=filter;
+      if(filter?.host)return;
+      const keepScroll=body.scrollTop;
+      trail.push({filter,mode,all,scrollTop:keepScroll});
       filter=item.host?{host:item.host}:{cat:item.cat};
       all=false;
       draw();
-      body.scrollTop=0;
+      body.scrollTop=keepScroll;
+      requestAnimationFrame(()=>{body.scrollTop=keepScroll});
     };
     // Limit the legend, but keep every domain in the totals and ranking.
     const active=rows.filter(item=>item[metric]>0);
@@ -365,14 +391,17 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
       }
     }
     legend.append(caption);body.append(legend);
+    if(filter)body.append(scopeBar('pc-scope'));
     if(!a.ms && !a.n){
       body.append(node('p','pc-empty',text('empty')));
       return;
     }
     const table=node('div','pc-table');
-    for(const item of rows.slice(0,all?undefined:5)){
+    const limit=groupBy==='cats'?Infinity:10;
+    for(const item of (all||rows.length<=limit?rows:rows.slice(0,limit))){
       const label=nameOf(item);
-      const row=filter?.host?node('div','pc-row'):button('',()=>drill(item),'pc-row');
+      const drillable=!filter?.host;
+      const row=drillable?button('',()=>drill(item),'pc-row pc-row-link'):node('div','pc-row');
       const pic=node('span','pc-pic',label.slice(0,1));pic.style.background=color(item);
       if(item.host){
         const img=node('img');img.alt='';img.onload=()=>{pic.replaceChildren(img);pic.style.background='transparent'};
@@ -388,11 +417,20 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
       (metric==='ms'?time:visits).className='pc-bold';
       const pct=node('small','',total?Math.round(item[metric]*100/total)+'%':'–');
       row.append(pic,name,track,time,visits,pct);
+      if(drillable){
+        const arrow=node('span','pc-chevron','›');
+        arrow.setAttribute('aria-hidden','true');
+        row.append(arrow);
+      }
       table.append(row);
     }
     body.append(table);
-    if(rows.length>5)body.append(button(all?'⌃ '+text('less'):text('more')+' ('+rows.length+')',()=>{all=!all;draw()},'pc-more'));
-    if(filter?.host)body.append(button(text('exclude'),()=>{if(confirm(filter.host+' · '+text('forget')))void send('block',filter.host)},'pc-danger'));
+    if(rows.length>limit)body.append(button(all?'⌃ '+text('less'):text('more')+' ('+rows.length+')',()=>{const keep=body.scrollTop;all=!all;draw();body.scrollTop=keep},'pc-more'));
+    if(filter?.host){
+      const bottomBar=group(button(text('exclude'),()=>{if(confirm(filter.host+' · '+text('forget')))void send('block',filter.host)},'pc-danger'));
+      bottomBar.classList.add('pc-table-foot');
+      body.append(bottomBar);
+    }
   }
   return {duration,openStats,refresh};
 }

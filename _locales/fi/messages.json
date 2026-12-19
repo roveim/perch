@@ -3,7 +3,7 @@
     "message": "fi"
   },
   "extName": {
-    "message": "Perch - Uusi välilehti tutuille sivuille"
+    "message": "Perch"
   },
   "description": {
     "message": "Tutut sivustot, pikahaku ja selaustilastot selkeällä uudella Chrome-välilehdellä."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Sivustot"
   },
+  "pc_all_cats": {
+    "message": "Kaikki luokat"
+  },
+  "pc_all_sites": {
+    "message": "Kaikki sivustot"
+  },
   "pc_cats": {
     "message": "Luokat"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Eilen: $1, $2 tavallista enemmän."
+  },
+  "footerTip": {
+    "message": "Voit piilottaa alatunnisteen hiiren oikealla tai Chrome-mukautuksessa."
+  },
+  "footerTipDismiss": {
+    "message": "Älä näytä uudelleen"
+  },
+  "onboardStatsTitle": {
+    "message": "Haluatko nähdä, mihin aikasi kuluu?"
+  },
+  "onboardStatsDesc": {
+    "message": "Ota selaustilastot halutessasi käyttöön nähdäksesi päivittäiset käynnit ja ajat."
+  },
+  "onboardStatsSkip": {
+    "message": "Ei nyt"
   }
 }

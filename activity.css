@@ -18,7 +18,9 @@
 .report #presets button[aria-pressed=true],.report #more.active{background:var(--tile);font-weight:600}
 .report #custom,.report #scope,.report #notice,.report #error{margin:12px 0}
 .report #error{color:var(--danger)}
-.report #scope button{background:var(--tile)}
+.report #scope button,.report .rank-scope button{background:var(--tile);font-weight:520}
+.report .rank-scope{padding:8px 6px 12px;margin-bottom:2px;border-bottom:1px solid var(--border)}
+.report .rank-scope b{min-width:0;overflow-wrap:anywhere}
 .report #range,.report #notice,.report footer,.report .sub,.report .legend,.report small{color:var(--muted);font-size:12px}
 .report .box{border:1px solid var(--border);border-radius:18px;padding:21px 24px;background:var(--bg)}
 .report .hero{display:grid;grid-template-columns:minmax(0,1.55fr) auto;align-items:center;gap:28px;padding:18px 24px;border-radius:18px;border:1px solid color-mix(in srgb,#5584df 20%,var(--border));background:radial-gradient(ellipse 55% 150% at 96% 0%,rgba(56,166,141,.10),transparent 70%),radial-gradient(ellipse 55% 150% at 0% 100%,rgba(85,132,223,.10),transparent 70%),var(--bg)}
@@ -57,6 +59,11 @@
 .report #hint{min-height:16px}
 .report .ranking{padding-block:8px}
 .report .row{display:grid;grid-template-columns:minmax(110px,1.3fr) 1fr minmax(66px,.45fr) minmax(88px,.5fr) 58px;width:100%;align-items:center;gap:16px;padding:13px 6px;text-align:right;border-radius:0;font-size:13px}
+.report .row.row-link{grid-template-columns:minmax(110px,1.3fr) 1fr minmax(66px,.45fr) minmax(88px,.5fr) 58px 16px}
+.report button.row.row-link{border-radius:10px;transition:background .15s}
+.report button.row.row-link:hover{background:color-mix(in srgb,var(--tile) 72%,transparent)}
+.report .row-chevron{color:var(--muted);opacity:.42;font-size:16px;line-height:1;text-align:center;transition:opacity .15s,transform .15s,color .15s}
+.report button.row.row-link:is(:hover,:focus-visible) .row-chevron{opacity:.95;color:var(--blue);transform:translateX(2px)}
 .report .row+.row{border-top:1px solid var(--border)}
 .report .row>:first-child{text-align:left;overflow-wrap:anywhere}
 .report .row.sub>*,.report .stat,.report #scope b{min-width:0;overflow-wrap:anywhere}
@@ -87,6 +94,7 @@
  .report #totals{gap:8px}
  .report .stat strong{font-size:18px;white-space:normal}
  .report .row{grid-template-columns:minmax(0,1fr) 64px 77px 38px;gap:6px;padding-inline:0;font-size:12px}
+ .report .row.row-link{grid-template-columns:minmax(0,1fr) 64px 77px 38px 14px}
  .report .row>:nth-child(2){display:none}
  .report #plot{height:148px;margin-left:53px}
  .report .segmented button,.report #presets button{padding:6px 8px;font-size:12px}

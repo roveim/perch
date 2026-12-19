@@ -3,7 +3,7 @@
     "message": "fil"
   },
   "extName": {
-    "message": "Perch - Mga paboritong site sa bagong tab"
+    "message": "Perch"
   },
   "description": {
     "message": "Mga site na madalas mong bisitahin, mabilis na paghahanap, at mga estadistika sa isang malinis na bagong tab ng Chrome."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Mga Site"
   },
+  "pc_all_cats": {
+    "message": "Lahat ng kategorya"
+  },
+  "pc_all_sites": {
+    "message": "Lahat ng site"
+  },
   "pc_cats": {
     "message": "Mga Kategorya"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Kahapon sa $1: $2 na mas matagal kaysa karaniwan."
+  },
+  "footerTip": {
+    "message": "Maaaring itago ang footer sa right-click o sa I-customize ang Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Huwag nang ipakita"
+  },
+  "onboardStatsTitle": {
+    "message": "Tingnan kung saan napupunta ang oras mo?"
+  },
+  "onboardStatsDesc": {
+    "message": "Opsyonal na i-on ang Activity para masubaybayan ang araw-araw na bisita at oras."
+  },
+  "onboardStatsSkip": {
+    "message": "Hindi muna"
   }
 }

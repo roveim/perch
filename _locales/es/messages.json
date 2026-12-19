@@ -3,7 +3,7 @@
     "message": "es"
   },
   "extName": {
-    "message": "Perch - Nueva pestaña para tus sitios"
+    "message": "Perch"
   },
   "description": {
     "message": "Tus sitios habituales, búsqueda rápida y estadísticas de navegación en una nueva pestaña de Chrome sin distracciones."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Sitios"
   },
+  "pc_all_cats": {
+    "message": "Todas las categorías"
+  },
+  "pc_all_sites": {
+    "message": "Todos los sitios"
+  },
   "pc_cats": {
     "message": "Categorías"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Ayer en $1: $2 más de lo habitual."
+  },
+  "footerTip": {
+    "message": "Puedes ocultar el pie de página con clic derecho o en Personalizar Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "No volver a mostrar"
+  },
+  "onboardStatsTitle": {
+    "message": "¿Ver en qué se va tu tiempo?"
+  },
+  "onboardStatsDesc": {
+    "message": "Activa opcionalmente la actividad para ver visitas diarias y tiempo por sitio."
+  },
+  "onboardStatsSkip": {
+    "message": "Ahora no"
   }
 }

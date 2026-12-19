@@ -10,6 +10,10 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activ
 
 ![Perch Activity report showing visits, time, and browsing trends](./docs/preview-activity-en.png)
 
+## What’s new in 1.4.1
+
+Browse Activity by category or site and go back without losing your place. The first-run Activity guide is easier to follow or skip. [Release notes](https://perch.rove.im/changelog-en).
+
 ## Features
 
 - **Your sites, your layout.** Grid shows two rows by default and Grouped shows three. Set each to 1–6 rows or Unlimited. Drag to reorder.
@@ -56,6 +60,10 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。
 [在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://perch.rove.im/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
 
 ![Perch 中文工具栏统计弹窗：Notion 访问 50 次，停留 2 小时 22 分钟](./docs/preview-popup-zh.png)
+
+## 1.4.1 更新
+
+浏览统计支持按分类、网站逐级查看，返回时保留原来的位置。首次统计引导更清楚，可以开启或跳过。[更新日志](https://perch.rove.im/changelog)。
 
 ## 功能
 

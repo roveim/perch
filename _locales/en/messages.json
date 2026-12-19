@@ -3,7 +3,7 @@
     "message": "en"
   },
   "extName": {
-    "message": "Perch - A new tab for familiar places"
+    "message": "Perch"
   },
   "description": {
     "message": "Your everyday sites, quick search, and browsing stats in a quiet Chrome new tab."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Sites"
   },
+  "pc_all_cats": {
+    "message": "All categories"
+  },
+  "pc_all_sites": {
+    "message": "All sites"
+  },
   "pc_cats": {
     "message": "Categories"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Yesterday: $1, $2 more than usual."
+  },
+  "footerTip": {
+    "message": "You can hide the footer by right-clicking it or in Customize Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Don’t show again"
+  },
+  "onboardStatsTitle": {
+    "message": "See where your time goes?"
+  },
+  "onboardStatsDesc": {
+    "message": "Optionally turn on Activity to track daily visits and time per site."
+  },
+  "onboardStatsSkip": {
+    "message": "Not now"
   }
 }

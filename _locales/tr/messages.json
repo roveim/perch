@@ -3,7 +3,7 @@
     "message": "tr"
   },
   "extName": {
-    "message": "Perch - Favori siteleriniz yeni sekmede"
+    "message": "Perch"
   },
   "description": {
     "message": "Sık kullandığınız siteler, hızlı arama ve gezinme istatistikleri sade bir Chrome yeni sekmesinde."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Siteler"
   },
+  "pc_all_cats": {
+    "message": "Tüm kategoriler"
+  },
+  "pc_all_sites": {
+    "message": "Tüm siteler"
+  },
   "pc_cats": {
     "message": "Kategoriler"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Dün $1 için normalden $2 daha fazla zaman harcadınız."
+  },
+  "footerTip": {
+    "message": "Alt bilgiyi sağ tıklayarak veya Chrome’u Özelleştir’den gizleyebilirsiniz."
+  },
+  "footerTipDismiss": {
+    "message": "Bir daha gösterme"
+  },
+  "onboardStatsTitle": {
+    "message": "Zamanınızın nereye gittiğini görmek ister misiniz?"
+  },
+  "onboardStatsDesc": {
+    "message": "Günlük ziyaret ve süreleri görmek için isteğe bağlı olarak istatistikleri açın."
+  },
+  "onboardStatsSkip": {
+    "message": "Şimdi değil"
   }
 }

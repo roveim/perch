@@ -3,7 +3,7 @@ import {readSites, siteKeys, hostsOf, classify, resolveHost, reportHostResolver,
 import {mount} from "./insights.mjs";
 import { backupSchemaVersion, readBackup } from "./backup.mjs";
 import { pushSync, pullSync } from "./sync.mjs";
-import {dateKey, dates} from "./clock.mjs";
+import {dateKey, dates, permissions} from "./clock.mjs";
 import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
 import { CATEGORIES } from "./categories.mjs";
 import { hostLabel } from "./site-names.mjs";
@@ -592,8 +592,12 @@ function show() {
     by("sites").replaceChildren(ul);
   }
 
+  const inStatsOnboard = onboardStep === 2;
   by("onboard").hidden = mode !== null;
-  by("manage").hidden = mode === null;
+  by("onboard-stats").hidden = !inStatsOnboard;
+  const linksSection = document.querySelector(".links");
+  if (linksSection) linksSection.hidden = mode === null || inStatsOnboard;
+  by("manage").hidden = mode === null || inStatsOnboard;
   by("reset-order").hidden = !siteOrder.length;
   by("status").textContent = mode === null
     ? ""
@@ -912,18 +916,74 @@ async function setMode(next, openDialog = false) {
   }
   await save(mode === "auto" ? t("autoEnabled") : t("autoDisabled"));
   const scanning = refresh();
-  if (openDialog) openEditor();
+  if (openDialog) openEditor("sites");
   await scanning;
 }
 
 // Onboarding & mode toggles
-by("start-auto").addEventListener("click", () => setMode("auto"));
-by("start-manual").addEventListener("click", () => setMode("manual", true));
+let onboardStep = 1;
+for (const rule of t("pc_info").split("\n")) {
+  const li = el("li");
+  li.textContent = rule;
+  by("onboard-rules").append(li);
+}
+by("onboard-rules-btn").addEventListener("click", () => {
+  const box = by("onboard-rules");
+  box.hidden = !box.hidden;
+  by("onboard-rules-btn").setAttribute("aria-expanded", String(!box.hidden));
+});
+by("start-auto").addEventListener("click", async () => {
+  const auto = by("start-auto"), manual = by("start-manual");
+  if (mode !== null || auto.disabled) return;
+  auto.disabled = manual.disabled = true;
+  try {
+    const prefs = await store.get("insights").catch(() => null);
+    const ins = prefs?.insights;
+    if (prefs && !ins?.enabled && !ins?.since) {
+      onboardStep = 2;
+      by("onboard-rules").hidden = true;
+      by("onboard-rules-btn").setAttribute("aria-expanded", "false");
+      by("onboard-stats-err").textContent = "";
+    }
+    await setMode("auto");
+  } finally {
+    auto.disabled = manual.disabled = false;
+  }
+});
+by("start-manual").addEventListener("click", () => {
+  onboardStep = 0;
+  void setMode("manual", true);
+});
+by("start-stats").addEventListener("click", async () => {
+  const btn = by("start-stats");
+  const errEl = by("onboard-stats-err");
+  btn.disabled = true;
+  errEl.textContent = "";
+  try {
+    if (!await chrome.permissions.request({ permissions })) {
+      errEl.textContent = t("pc_denied");
+      return;
+    }
+    const r = await chrome.runtime.sendMessage({ type: "perch-stats", action: "start" });
+    if (!r || r.error) throw Error();
+    onboardStep = 0;
+    show();
+    void updateToday().catch(() => {});
+  } catch {
+    errEl.textContent = t("pc_error");
+  } finally {
+    btn.disabled = false;
+  }
+});
+by("skip-stats").addEventListener("click", () => {
+  onboardStep = 0;
+  show();
+});
 by("auto-mode").addEventListener("change", () => setMode(by("auto-mode").checked ? "auto" : "manual"));
 
 // Settings tabs & controls
-function openEditor() {
-  setEditorTab("sites");
+function openEditor(tab = "layout") {
+  setEditorTab(tab);
   by("editor").showModal();
 }
 const statsVisible = () => by("editor").open && !by("pc-panel").hidden;
@@ -1736,20 +1796,25 @@ chrome.storage.session.onChanged.addListener(delta=>{
 });
 void updateToday().catch(()=>{});
 // One insight for the first page instance of the local day, not for reloads.
-let invalidated = false, dailyTimer = null;
+const FOOTER_TIP_DAYS = [1, 7, 14, 21, 30, 60];
+let invalidated = false, dailyTimer = null, showingFooterTip = false;
 const dailyVisible = ()=>!by("daily-insight").hidden;
-function hideDaily() {
-  invalidated = true;
+function hideDaily(force = false) {
+  if (!force && showingFooterTip) return;
+  if (!showingFooterTip) invalidated = true;
+  showingFooterTip = false;
   clearTimeout(dailyTimer);
   by("daily-insight").hidden = true;
   by("daily-copy").textContent = "";
   by("daily-more").removeAttribute("href");
+  by("daily-more").hidden = false;
+  by("daily-dismiss").hidden = true;
 }
 function keepDailyCurrent() {
-  if (invalidated) return false;
+  if (invalidated && !showingFooterTip) return false;
   const now=Date.now();
   if (!sameLocalDay(openedAt,now)) {
-    hideDaily();
+    hideDaily(true);
     return false;
   }
   clearTimeout(dailyTimer);
@@ -1760,6 +1825,13 @@ const checkVisibleDaily = ()=>{if(dailyVisible())keepDailyCurrent()};
 for (const type of ["pageshow","focus"]) window.addEventListener(type,checkVisibleDaily);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVisibleDaily()});
 by("daily-more").addEventListener("click",ev=>{if(!keepDailyCurrent())ev.preventDefault()});
+by("daily-dismiss").addEventListener("click",()=>{
+  hideDaily(true);
+  void store.get("footerTipState").then(({footerTipState})=>{
+    const cur = footerTipState && typeof footerTipState === "object" ? footerTipState : {};
+    return store.set({footerTipState: {...cur, dismissed: true}});
+  }).catch(()=>{});
+});
 chrome.runtime.onMessage?.addListener(msg=>{
   if (msg?.type==="perch-report-invalidated" && ["pause","clear","block","restore"].includes(msg.action)) hideDaily();
 });
@@ -1767,15 +1839,56 @@ chrome.storage?.onChanged?.addListener((delta,area)=>{
   if (area==="local" && (delta.hiddenDomains || delta.insights && !delta.insights.newValue?.enabled ||
       siteKeys.some(k=>k in delta))) hideDaily();
 });
-async function dailyView() {
-  const result = await chrome.runtime.sendMessage({type:"perch-stats",action:"daily",value:openedAt});
-  if (invalidated || !result?.settings?.enabled || !mode || !sameLocalDay(openedAt,result.now)) return;
-  const resolver = reportHostResolver({pinned,categoryOverrides,categories,siteLabels});
-  const [best] = dailyCandidates(result,resolver,hidden);
-  if (!best || !keepDailyCurrent()) return;
-  by("daily-copy").textContent = formatDaily(best,t,language);
-  by("daily-more").href = dailyReportURL(result.now);
+function localDayDiff(fromKey, toKey) {
+  const a = new Date(fromKey + "T12:00:00");
+  const b = new Date(toKey + "T12:00:00");
+  if (Number.isNaN(+a) || Number.isNaN(+b)) return -1;
+  return Math.round((b - a) / 86400000);
+}
+async function maybeShowFooterTip(insightShown) {
+  if (!mode) return;
+  const today = dateKey(openedAt);
+  const { perchInstallDate, footerTipState } = await store.get(["perchInstallDate", "footerTipState"]);
+  let installDate = typeof perchInstallDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(perchInstallDate) ? perchInstallDate : "";
+  if (!installDate) {
+    installDate = today;
+    await store.set({ perchInstallDate: installDate });
+  }
+  const prev = footerTipState && typeof footerTipState === "object" ? footerTipState : {};
+  const shown = Array.isArray(prev.shown) ? prev.shown.filter(n => Number.isInteger(n)) : [];
+  const dismissed = Boolean(prev.dismissed);
+  const opens = prev.day === today ? (Number(prev.opens) || 0) + 1 : 1;
+  const nthDay = localDayDiff(installDate, today) + 1;
+  const minOpens = nthDay === 1 ? 10 : 5;
+  const shouldShow = !insightShown && !dismissed && opens >= minOpens && FOOTER_TIP_DAYS.includes(nthDay) && !shown.includes(nthDay);
+  const nextShown = shouldShow ? [...shown, nthDay] : shown;
+  await store.set({ footerTipState: { shown: nextShown, dismissed, day: today, opens } });
+  if (!shouldShow || !sameLocalDay(openedAt, Date.now())) return;
+  showingFooterTip = true;
+  if (!keepDailyCurrent()) return;
+  by("daily-copy").textContent = t("footerTip");
+  by("daily-more").hidden = true;
+  by("daily-dismiss").hidden = false;
   by("daily-insight").hidden = false;
+}
+async function dailyView() {
+  let insightShown = false;
+  try {
+    const result = await chrome.runtime.sendMessage({type:"perch-stats",action:"daily",value:openedAt});
+    if (!invalidated && result?.settings?.enabled && mode && sameLocalDay(openedAt,result.now)) {
+      const resolver = reportHostResolver({pinned,categoryOverrides,categories,siteLabels});
+      const [best] = dailyCandidates(result,resolver,hidden);
+      if (best && keepDailyCurrent()) {
+        by("daily-copy").textContent = formatDaily(best,t,language);
+        by("daily-more").href = dailyReportURL(result.now);
+        by("daily-more").hidden = false;
+        by("daily-dismiss").hidden = true;
+        by("daily-insight").hidden = false;
+        insightShown = true;
+      }
+    }
+  } catch {}
+  await maybeShowFooterTip(insightShown);
 }
 void dailyView().catch(()=>{});
 

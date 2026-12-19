@@ -3,7 +3,7 @@
     "message": "pt-BR"
   },
   "extName": {
-    "message": "Perch - Seus sites favoritos em uma nova guia"
+    "message": "Perch"
   },
   "description": {
     "message": "Seus sites de sempre, busca rápida e estatísticas de navegação em uma nova guia do Chrome sem distrações."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Sites"
   },
+  "pc_all_cats": {
+    "message": "Todas as categorias"
+  },
+  "pc_all_sites": {
+    "message": "Todos os sites"
+  },
   "pc_cats": {
     "message": "Categorias"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Ontem em $1: $2 a mais que o normal."
+  },
+  "footerTip": {
+    "message": "Você pode ocultar o rodapé com o botão direito ou em Personalizar Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Não mostrar novamente"
+  },
+  "onboardStatsTitle": {
+    "message": "Ver para onde vai o seu tempo?"
+  },
+  "onboardStatsDesc": {
+    "message": "Ative opcionalmente a atividade para acompanhar visitas e tempo por site."
+  },
+  "onboardStatsSkip": {
+    "message": "Agora não"
   }
 }

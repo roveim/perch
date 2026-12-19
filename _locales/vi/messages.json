@@ -3,7 +3,7 @@
     "message": "vi"
   },
   "extName": {
-    "message": "Perch - Trang web quen thuộc trong thẻ mới"
+    "message": "Perch"
   },
   "description": {
     "message": "Các trang bạn hay dùng, tìm kiếm nhanh và thống kê duyệt web trong một thẻ mới Chrome gọn gàng."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Trang web"
   },
+  "pc_all_cats": {
+    "message": "Tất cả danh mục"
+  },
+  "pc_all_sites": {
+    "message": "Tất cả trang web"
+  },
   "pc_cats": {
     "message": "Danh mục"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Hôm qua bạn dùng $1 nhiều hơn thường lệ $2."
+  },
+  "footerTip": {
+    "message": "Bạn có thể ẩn chân trang bằng nhấp chuột phải hoặc trong Tùy chỉnh Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Không hiện lại"
+  },
+  "onboardStatsTitle": {
+    "message": "Xem thời gian mỗi ngày của bạn đi đâu?"
+  },
+  "onboardStatsDesc": {
+    "message": "Tùy chọn bật thống kê để theo dõi lượt truy cập và thời lượng theo trang."
+  },
+  "onboardStatsSkip": {
+    "message": "Để sau"
   }
 }

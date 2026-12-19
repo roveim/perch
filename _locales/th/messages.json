@@ -3,7 +3,7 @@
     "message": "th"
   },
   "extName": {
-    "message": "Perch - เว็บไซต์โปรดในแท็บใหม่"
+    "message": "Perch"
   },
   "description": {
     "message": "เว็บไซต์ที่ใช้ประจำ ค้นหาไว และสถิติการท่องเว็บ ในแท็บใหม่ Chrome แบบเรียบง่าย"
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "เว็บไซต์"
   },
+  "pc_all_cats": {
+    "message": "หมวดหมู่ทั้งหมด"
+  },
+  "pc_all_sites": {
+    "message": "เว็บไซต์ทั้งหมด"
+  },
   "pc_cats": {
     "message": "หมวดหมู่"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "เมื่อวานคุณใช้เวลาบน $1 มากกว่าปกติ $2"
+  },
+  "footerTip": {
+    "message": "ซ่อนส่วนท้ายได้โดยคลิกขวาหรือปิดในปรับแต่ง Chrome"
+  },
+  "footerTipDismiss": {
+    "message": "ไม่ต้องแสดงอีก"
+  },
+  "onboardStatsTitle": {
+    "message": "อยากดูไหมว่าใช้เวลาไปกับเว็บไหนบ้าง?"
+  },
+  "onboardStatsDesc": {
+    "message": "เปิดสถิติการใช้งานได้ตามต้องการเพื่อดูจำนวนครั้งและเวลาในแต่ละวัน"
+  },
+  "onboardStatsSkip": {
+    "message": "ไว้ทีหลัง"
   }
 }

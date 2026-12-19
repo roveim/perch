@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "网站"
   },
+  "pc_all_cats": {
+    "message": "全部分类"
+  },
+  "pc_all_sites": {
+    "message": "全部网站"
+  },
   "pc_cats": {
     "message": "分类"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "昨天在 $1 比平时多花了 $2。"
+  },
+  "footerTip": {
+    "message": "如需隐藏页脚，可右键或在「自定义 Chrome」中关闭。"
+  },
+  "footerTipDismiss": {
+    "message": "不再提示"
+  },
+  "onboardStatsTitle": {
+    "message": "顺便了解每天的时间花在了哪？"
+  },
+  "onboardStatsDesc": {
+    "message": "可选开启浏览统计，记录各网站的访问次数与停留时长。"
+  },
+  "onboardStatsSkip": {
+    "message": "先不用，直接进入"
   }
 }

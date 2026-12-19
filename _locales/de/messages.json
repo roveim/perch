@@ -3,7 +3,7 @@
     "message": "de"
   },
   "extName": {
-    "message": "Perch - Lieblingsseiten im neuen Tab"
+    "message": "Perch"
   },
   "description": {
     "message": "Deine häufig besuchten Websites, schnelle Suche und Browserstatistiken in einem aufgeräumten neuen Chrome-Tab."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Websites"
   },
+  "pc_all_cats": {
+    "message": "Alle Kategorien"
+  },
+  "pc_all_sites": {
+    "message": "Alle Websites"
+  },
   "pc_cats": {
     "message": "Kategorien"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Gestern auf $1: $2 länger als sonst."
+  },
+  "footerTip": {
+    "message": "Die Fußzeile lässt sich per Rechtsklick oder in „Chrome anpassen“ ausblenden."
+  },
+  "footerTipDismiss": {
+    "message": "Nicht mehr anzeigen"
+  },
+  "onboardStatsTitle": {
+    "message": "Sehen, wohin deine Zeit geht?"
+  },
+  "onboardStatsDesc": {
+    "message": "Aktiviere optional die Aktivitätsstatistik für tägliche Besuche und Zeiten."
+  },
+  "onboardStatsSkip": {
+    "message": "Jetzt nicht"
   }
 }

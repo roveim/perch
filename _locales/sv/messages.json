@@ -3,7 +3,7 @@
     "message": "sv"
   },
   "extName": {
-    "message": "Perch - Favoritsidor på en ny flik"
+    "message": "Perch"
   },
   "description": {
     "message": "Dina vanliga webbplatser, snabb sökning och surfstatistik på en avskalad ny flik i Chrome."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Sidor"
   },
+  "pc_all_cats": {
+    "message": "Alla kategorier"
+  },
+  "pc_all_sites": {
+    "message": "Alla sidor"
+  },
   "pc_cats": {
     "message": "Kategorier"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "I går på $1: $2 mer än vanligt."
+  },
+  "footerTip": {
+    "message": "Du kan dölja sidfoten genom att högerklicka eller i Anpassa Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Visa inte igen"
+  },
+  "onboardStatsTitle": {
+    "message": "Se vart din tid tar vägen?"
+  },
+  "onboardStatsDesc": {
+    "message": "Aktivera valfritt statistik för att se dagliga besök och tid per sajt."
+  },
+  "onboardStatsSkip": {
+    "message": "Inte nu"
   }
 }

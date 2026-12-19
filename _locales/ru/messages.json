@@ -3,7 +3,7 @@
     "message": "ru"
   },
   "extName": {
-    "message": "Perch - Любимые сайты в новой вкладке"
+    "message": "Perch"
   },
   "description": {
     "message": "Часто посещаемые сайты, быстрый поиск и статистика просмотра на новой вкладке Chrome без лишнего."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Сайты"
   },
+  "pc_all_cats": {
+    "message": "Все категории"
+  },
+  "pc_all_sites": {
+    "message": "Все сайты"
+  },
   "pc_cats": {
     "message": "Категории"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Вчера на $1: на $2 больше обычного."
+  },
+  "footerTip": {
+    "message": "Нижний колонтитул можно скрыть правой кнопкой или в «Настроить Chrome»."
+  },
+  "footerTipDismiss": {
+    "message": "Больше не показывать"
+  },
+  "onboardStatsTitle": {
+    "message": "Хотите видеть, на что уходит время?"
+  },
+  "onboardStatsDesc": {
+    "message": "При желании включите статистику визитов и времени на сайтах."
+  },
+  "onboardStatsSkip": {
+    "message": "Не сейчас"
   }
 }

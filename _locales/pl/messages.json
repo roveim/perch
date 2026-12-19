@@ -3,7 +3,7 @@
     "message": "pl"
   },
   "extName": {
-    "message": "Perch - Ulubione strony na nowej karcie"
+    "message": "Perch"
   },
   "description": {
     "message": "Ulubione strony, szybkie wyszukiwanie i statystyki przeglądania na przejrzystej nowej karcie Chrome."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Strony"
   },
+  "pc_all_cats": {
+    "message": "Wszystkie kategorie"
+  },
+  "pc_all_sites": {
+    "message": "Wszystkie strony"
+  },
   "pc_cats": {
     "message": "Kategorie"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Wczoraj na $1: o $2 więcej niż zwykle."
+  },
+  "footerTip": {
+    "message": "Stopkę możesz ukryć prawym przyciskiem lub w Dostosuj Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Nie pokazuj ponownie"
+  },
+  "onboardStatsTitle": {
+    "message": "Sprawdzić, na co poświęcasz czas?"
+  },
+  "onboardStatsDesc": {
+    "message": "Opcjonalnie włącz statystyki, aby śledzić dzienne wizyty i czas na stronach."
+  },
+  "onboardStatsSkip": {
+    "message": "Nie teraz"
   }
 }

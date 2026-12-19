@@ -3,7 +3,7 @@
     "message": "hi"
   },
   "extName": {
-    "message": "Perch - नए टैब में आपकी पसंदीदा साइटें"
+    "message": "Perch"
   },
   "description": {
     "message": "Chrome के सादे नए टैब में रोज़ की साइटें, तेज़ खोज और ब्राउज़िंग के आँकड़े।"
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "साइटें"
   },
+  "pc_all_cats": {
+    "message": "सभी श्रेणियाँ"
+  },
+  "pc_all_sites": {
+    "message": "सभी साइटें"
+  },
   "pc_cats": {
     "message": "श्रेणियाँ"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "कल आपने $1 पर सामान्य से $2 ज़्यादा बिताए।"
+  },
+  "footerTip": {
+    "message": "फ़ुटर छिपाने के लिए राइट-क्लिक करें या Customize Chrome में बंद करें।"
+  },
+  "footerTipDismiss": {
+    "message": "फिर न दिखाएँ"
+  },
+  "onboardStatsTitle": {
+    "message": "जानना चाहते हैं आपका समय कहाँ जाता है?"
+  },
+  "onboardStatsDesc": {
+    "message": "दैनिक विज़िट और समय देखने के लिए वैकल्पिक रूप से गतिविधि चालू करें।"
+  },
+  "onboardStatsSkip": {
+    "message": "अभी नहीं"
   }
 }

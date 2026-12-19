@@ -3,7 +3,7 @@
     "message": "no"
   },
   "extName": {
-    "message": "Perch - Favorittsidene dine i en ny fane"
+    "message": "Perch"
   },
   "description": {
     "message": "Dine faste nettsteder, hurtigsøk og nettleserstatistikk i en ryddig ny Chrome-fane."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Sider"
   },
+  "pc_all_cats": {
+    "message": "Alle kategorier"
+  },
+  "pc_all_sites": {
+    "message": "Alle sider"
+  },
   "pc_cats": {
     "message": "Kategorier"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "I går på $1: $2 mer enn vanlig."
+  },
+  "footerTip": {
+    "message": "Du kan skjule bunnteksten ved å høyreklikke eller i Tilpass Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Ikke vis igjen"
+  },
+  "onboardStatsTitle": {
+    "message": "Vil du se hva tiden går til?"
+  },
+  "onboardStatsDesc": {
+    "message": "Slå valgfritt på statistikk for å følge daglige besøk og tid per side."
+  },
+  "onboardStatsSkip": {
+    "message": "Ikke nå"
   }
 }

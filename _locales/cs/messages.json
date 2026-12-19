@@ -3,7 +3,7 @@
     "message": "cs"
   },
   "extName": {
-    "message": "Perch - Oblíbené stránky na nové kartě"
+    "message": "Perch"
   },
   "description": {
     "message": "Oblíbené weby, rychlé hledání a statistiky prohlížení v nerušivé nové kartě Chromu."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Stránky"
   },
+  "pc_all_cats": {
+    "message": "Všechny kategorie"
+  },
+  "pc_all_sites": {
+    "message": "Všechny stránky"
+  },
   "pc_cats": {
     "message": "Kategorie"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Včera na $1: o $2 více než obvykle."
+  },
+  "footerTip": {
+    "message": "Zápatí můžete skrýt pravým kliknutím nebo v Přizpůsobit Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Znovu nezobrazovat"
+  },
+  "onboardStatsTitle": {
+    "message": "Chcete vidět, kam jde váš čas?"
+  },
+  "onboardStatsDesc": {
+    "message": "Volitelně zapněte statistiky pro sledování denních návštěv a času na webech."
+  },
+  "onboardStatsSkip": {
+    "message": "Teď ne"
   }
 }

@@ -3,7 +3,7 @@
     "message": "fr"
   },
   "extName": {
-    "message": "Perch - Nouvel onglet pour vos sites"
+    "message": "Perch"
   },
   "description": {
     "message": "Vos sites habituels, la recherche rapide et les statistiques de navigation dans un nouvel onglet Chrome épuré."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Sites"
   },
+  "pc_all_cats": {
+    "message": "Toutes les catégories"
+  },
+  "pc_all_sites": {
+    "message": "Tous les sites"
+  },
   "pc_cats": {
     "message": "Catégories"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Hier sur $1 : $2 de plus que d’habitude."
+  },
+  "footerTip": {
+    "message": "Vous pouvez masquer le pied de page par clic droit ou dans Personnaliser Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Ne plus afficher"
+  },
+  "onboardStatsTitle": {
+    "message": "Voir où passe votre temps ?"
+  },
+  "onboardStatsDesc": {
+    "message": "Activez l’activité si vous souhaitez suivre vos visites et temps par site."
+  },
+  "onboardStatsSkip": {
+    "message": "Plus tard"
   }
 }

@@ -3,7 +3,7 @@
     "message": "ms"
   },
   "extName": {
-    "message": "Perch - Tapak kegemaran di tab baharu"
+    "message": "Perch"
   },
   "description": {
     "message": "Laman yang kerap anda lawati, carian pantas dan statistik pelayaran dalam tab baharu Chrome yang ringkas."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Tapak"
   },
+  "pc_all_cats": {
+    "message": "Semua kategori"
+  },
+  "pc_all_sites": {
+    "message": "Semua tapak"
+  },
   "pc_cats": {
     "message": "Kategori"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Semalam di $1: $2 lebih lama daripada biasa."
+  },
+  "footerTip": {
+    "message": "Anda boleh menyembunyikan pengaki melalui klik kanan atau Sesuaikan Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Jangan tunjukkan lagi"
+  },
+  "onboardStatsTitle": {
+    "message": "Lihat ke mana masa anda pergi?"
+  },
+  "onboardStatsDesc": {
+    "message": "Hidupkan statistik secara pilihan untuk menjejak lawatan dan tempoh harian."
+  },
+  "onboardStatsSkip": {
+    "message": "Nanti dahulu"
   }
 }

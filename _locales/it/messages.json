@@ -3,7 +3,7 @@
     "message": "it"
   },
   "extName": {
-    "message": "Perch - Nuova scheda per i tuoi siti"
+    "message": "Perch"
   },
   "description": {
     "message": "I tuoi siti abituali, la ricerca rapida e le statistiche di navigazione in una nuova scheda Chrome essenziale."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Siti"
   },
+  "pc_all_cats": {
+    "message": "Tutte le categorie"
+  },
+  "pc_all_sites": {
+    "message": "Tutti i siti"
+  },
   "pc_cats": {
     "message": "Categorie"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Ieri su $1: $2 in più del solito."
+  },
+  "footerTip": {
+    "message": "Puoi nascondere il piè di pagina con clic destro o in Personalizza Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Non mostrare più"
+  },
+  "onboardStatsTitle": {
+    "message": "Vuoi vedere come passi il tempo?"
+  },
+  "onboardStatsDesc": {
+    "message": "Attiva facoltativamente le statistiche per visite e tempo giornaliero."
+  },
+  "onboardStatsSkip": {
+    "message": "Non ora"
   }
 }

@@ -34,6 +34,7 @@
     <p id="search-status" role="status"></p>
 
     <section id="onboard" class="onboard" hidden aria-labelledby="onboard-title">
+      <div class="onboard-dots" aria-hidden="true"><i class="active"></i><i></i></div>
       <h2 id="onboard-title" data-msg="onboardTitle">Bring your everyday sites closer</h2>
       <p data-msg="onboardPrivacy">Perch can pick sites from your last 30 days of Chrome history — processed locally, never uploaded.</p>
       <div class="onboard-actions">
@@ -42,12 +43,34 @@
       </div>
     </section>
 
+    <section id="onboard-stats" class="onboard onboard-stats" hidden aria-labelledby="onboard-stats-title">
+      <div class="onboard-dots" aria-hidden="true"><i></i><i class="active"></i></div>
+      <div class="onboard-preview" aria-hidden="true">
+        <span class="onboard-col"><i style="height:18px;background:#5183eb"></i><i style="height:12px;background:#39ac93"></i><i style="height:8px;background:#e99b42"></i></span>
+        <span class="onboard-col"><i style="height:24px;background:#5183eb"></i><i style="height:14px;background:#39ac93"></i><i style="height:10px;background:#e99b42"></i></span>
+        <span class="onboard-col"><i style="height:16px;background:#5183eb"></i><i style="height:12px;background:#39ac93"></i><i style="height:7px;background:#e99b42"></i></span>
+        <span class="onboard-col"><i style="height:30px;background:#5183eb"></i><i style="height:16px;background:#39ac93"></i><i style="height:10px;background:#e99b42"></i></span>
+        <span class="onboard-col"><i style="height:22px;background:#5183eb"></i><i style="height:14px;background:#39ac93"></i><i style="height:8px;background:#e99b42"></i></span>
+        <span class="onboard-col"><i style="height:28px;background:#5183eb"></i><i style="height:12px;background:#39ac93"></i><i style="height:11px;background:#e99b42"></i></span>
+        <span class="onboard-col"><i style="height:20px;background:#5183eb"></i><i style="height:11px;background:#39ac93"></i><i style="height:7px;background:#e99b42"></i></span>
+      </div>
+      <h2 id="onboard-stats-title" data-msg="onboardStatsTitle">See where your time goes?</h2>
+      <p class="onboard-stats-desc"><span data-msg="onboardStatsDesc">Optionally turn on Activity to track daily visits and time per site.</span><button id="onboard-rules-btn" class="onboard-inline-btn" type="button" aria-expanded="false" data-msg="pc_rules">How timing works</button></p>
+      <ul id="onboard-rules" class="onboard-rules" hidden></ul>
+      <div class="onboard-actions">
+        <button id="start-stats" class="primary" type="button" data-msg="pc_start">Turn on Activity</button>
+      </div>
+      <button id="skip-stats" class="onboard-skip" type="button" data-msg="onboardStatsSkip">Not now</button>
+      <p id="onboard-stats-err" class="onboard-err" role="alert"></p>
+    </section>
+
     <section class="links" data-aria="popular" aria-label="Frequently visited sites">
       <div class="bar">
         <div class="period-line">
           <span id="status" aria-live="polite"></span>
           <span id="daily-insight" hidden><span id="daily-copy"></span>
             <a id="daily-more" data-msg="d_more">Details</a>
+            <button id="daily-dismiss" type="button" hidden data-msg="footerTipDismiss">Don’t show again</button>
           </span>
         </div>
         <span class="actions">

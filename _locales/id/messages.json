@@ -3,7 +3,7 @@
     "message": "id"
   },
   "extName": {
-    "message": "Perch - Situs favorit di tab baru"
+    "message": "Perch"
   },
   "description": {
     "message": "Situs yang sering Anda kunjungi, pencarian cepat, dan statistik penjelajahan dalam tab baru Chrome yang rapi."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Situs"
   },
+  "pc_all_cats": {
+    "message": "Semua kategori"
+  },
+  "pc_all_sites": {
+    "message": "Semua situs"
+  },
   "pc_cats": {
     "message": "Kategori"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Kemarin di $1: $2 lebih lama dari biasanya."
+  },
+  "footerTip": {
+    "message": "Anda bisa menyembunyikan footer lewat klik kanan atau Sesuaikan Chrome."
+  },
+  "footerTipDismiss": {
+    "message": "Jangan tampilkan lagi"
+  },
+  "onboardStatsTitle": {
+    "message": "Lihat ke mana waktu Anda pergi?"
+  },
+  "onboardStatsDesc": {
+    "message": "Aktifkan statistik secara opsional untuk mencatat kunjungan dan durasi harian."
+  },
+  "onboardStatsSkip": {
+    "message": "Nanti saja"
   }
 }

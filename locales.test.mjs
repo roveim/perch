@@ -23,8 +23,7 @@ for (const locale of locales) {
     const d = messages(locale);
     assert.deepEqual(Object.keys(d).sort(), Object.keys(english).sort());
     assert.equal(d.languageTag.message, locale.replace("_", "-"));
-    if (locale === "zh_CN") assert.equal(d.extName.message, "Perch");
-    else assert.ok(d.extName.message.startsWith("Perch - ") && d.extName.message.length <= 75);
+    assert.equal(d.extName.message, "Perch", locale);
     assert.ok(d.description.message.length <= 132);
     for (const [key, value] of Object.entries(d)) {
       assert.ok(value.message.trim(), key);

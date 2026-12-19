@@ -3,7 +3,7 @@
     "message": "nl"
   },
   "extName": {
-    "message": "Perch - Nieuw tabblad voor je sites"
+    "message": "Perch"
   },
   "description": {
     "message": "Je vaste sites, snel zoeken en browserstatistieken in een rustig nieuw Chrome-tabblad."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "Sites"
   },
+  "pc_all_cats": {
+    "message": "Alle categorieën"
+  },
+  "pc_all_sites": {
+    "message": "Alle sites"
+  },
   "pc_cats": {
     "message": "Categorieën"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "Gisteren op $1: $2 meer dan normaal."
+  },
+  "footerTip": {
+    "message": "Je kunt de voettekst verbergen via rechtsklik of Chrome aanpassen."
+  },
+  "footerTipDismiss": {
+    "message": "Niet meer tonen"
+  },
+  "onboardStatsTitle": {
+    "message": "Zien waar je tijd naartoe gaat?"
+  },
+  "onboardStatsDesc": {
+    "message": "Schakel optioneel statistieken in voor dagelijkse bezoeken en tijd per site."
+  },
+  "onboardStatsSkip": {
+    "message": "Nu niet"
   }
 }

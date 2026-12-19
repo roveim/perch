@@ -3,7 +3,7 @@
     "message": "bn"
   },
   "extName": {
-    "message": "Perch - নতুন ট্যাবে পছন্দের সাইট"
+    "message": "Perch"
   },
   "description": {
     "message": "শান্ত একটি Chrome নতুন ট্যাবে নিয়মিত সাইট, দ্রুত খোঁজ ও ব্রাউজিং পরিসংখ্যান।"
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "সাইট"
   },
+  "pc_all_cats": {
+    "message": "সব ক্যাটাগরি"
+  },
+  "pc_all_sites": {
+    "message": "সব সাইট"
+  },
   "pc_cats": {
     "message": "ক্যাটাগরি"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "গতকাল $1-এ স্বাভাবিকের চেয়ে $2 বেশি সময় কাটিয়েছেন।"
+  },
+  "footerTip": {
+    "message": "ফুটার লুকাতে রাইট-ক্লিক করুন বা Customize Chrome-এ বন্ধ করুন।"
+  },
+  "footerTipDismiss": {
+    "message": "আর দেখাবেন না"
+  },
+  "onboardStatsTitle": {
+    "message": "প্রতিদিন কোথায় কত সময় কাটছে জানতে চান?"
+  },
+  "onboardStatsDesc": {
+    "message": "ঐচ্ছিকভাবে ব্রাউজিং পরিসংখ্যান চালু করে প্রতিদিনের ভিজিট ও সময় দেখুন।"
+  },
+  "onboardStatsSkip": {
+    "message": "এখন নয়"
   }
 }

@@ -3,7 +3,7 @@
     "message": "ko"
   },
   "extName": {
-    "message": "Perch - 자주 찾는 사이트를 새 탭에"
+    "message": "Perch"
   },
   "description": {
     "message": "자주 찾는 사이트, 빠른 검색, 브라우징 통계를 깔끔한 Chrome 새 탭에서."
@@ -353,6 +353,12 @@
   "pc_sites": {
     "message": "사이트"
   },
+  "pc_all_cats": {
+    "message": "모든 카테고리"
+  },
+  "pc_all_sites": {
+    "message": "모든 사이트"
+  },
   "pc_cats": {
     "message": "카테고리"
   },
@@ -646,5 +652,20 @@
   },
   "d_up": {
     "message": "어제 $1 이용 시간이 평소보다 $2 늘었어요."
+  },
+  "footerTip": {
+    "message": "바닥글은 우클릭하거나 Chrome 맞춤설정에서 숨길 수 있어요."
+  },
+  "footerTipDismiss": {
+    "message": "다시 표시 안 함"
+  },
+  "onboardStatsTitle": {
+    "message": "매일 어디에 시간을 쓰는지 볼까요?"
+  },
+  "onboardStatsDesc": {
+    "message": "원하면 브라우징 통계를 켜서 일일 방문과 체류 시간을 기록할 수 있어요."
+  },
+  "onboardStatsSkip": {
+    "message": "나중에"
   }
 }
