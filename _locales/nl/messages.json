@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Nu niet"
+  },
+  "syncStatus": {
+    "message": "Gesynchroniseerd · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 apparaat"
+  },
+  "syncDeviceMany": {
+    "message": "$1 apparaten"
+  },
+  "syncTruncated": {
+    "message": "oudere dagen ingekort voor limiet"
   }
 }

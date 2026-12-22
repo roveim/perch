@@ -1,4 +1,5 @@
 import {dates,dateKey,intervals,permissions,summarize,trackedHost} from './clock.mjs';
+import {confirmAction} from './confirm-dialog.mjs';
 const palette=['#5183eb','#39ac93','#e99b42','#a18adc','#e1647a','#469dbb','#c48754','#969da8'];
 const node=(tag,cls,text)=>{
   const n=document.createElement(tag);
@@ -175,12 +176,12 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     input.placeholder='example.com';input.required=true;
     input.setAttribute('aria-label',text('exclude'));
     const add=node('button','',t('add'));add.type='submit';form.append(input,add);
-    form.onsubmit=e=>{
+    form.onsubmit=async e=>{
       e.preventDefault();
       const raw=input.value.trim();
       const host=trackedHost(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
       if(!host){err.textContent=t('invalidUrl');return}
-      if(confirm(host+' · '+text('forget')))void send('block',host);
+      if(await confirmAction({message:host+' · '+text('forget'),confirmLabel:text('exclude'),cancelLabel:t('cancel'),danger:true}))void send('block',host);
     };
     p.append(form);
     for(const host of s.blocked){
@@ -188,7 +189,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
       b.setAttribute('aria-label',t('deleteSite',host));
       p.append(group(node('span','pc-host',host),b));
     }
-    if(s.since)p.append(button(text('clear'),()=>{if(confirm(text('confirm')))void send('clear')},'pc-danger'));
+    if(s.since)p.append(button(text('clear'),async()=>{if(await confirmAction({message:text('confirm'),confirmLabel:text('clear'),cancelLabel:t('cancel'),danger:true}))void send('clear')},'pc-danger'));
     return p;
   }
   function draw(){
@@ -427,7 +428,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     body.append(table);
     if(rows.length>limit)body.append(button(all?'⌃ '+text('less'):text('more')+' ('+rows.length+')',()=>{const keep=body.scrollTop;all=!all;draw();body.scrollTop=keep},'pc-more'));
     if(filter?.host){
-      const bottomBar=group(button(text('exclude'),()=>{if(confirm(filter.host+' · '+text('forget')))void send('block',filter.host)},'pc-danger'));
+      const bottomBar=group(button(text('exclude'),async()=>{if(await confirmAction({message:filter.host+' · '+text('forget'),confirmLabel:text('exclude'),cancelLabel:t('cancel'),danger:true}))void send('block',filter.host)},'pc-danger'));
       bottomBar.classList.add('pc-table-foot');
       body.append(bottomBar);
     }

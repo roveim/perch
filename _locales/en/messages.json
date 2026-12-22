@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Not now"
+  },
+  "syncStatus": {
+    "message": "Synced · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 device"
+  },
+  "syncDeviceMany": {
+    "message": "$1 devices"
+  },
+  "syncTruncated": {
+    "message": "older days trimmed for quota"
   }
 }

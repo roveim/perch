@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "先不用，直接进入"
+  },
+  "syncStatus": {
+    "message": "已同步 · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 台设备"
+  },
+  "syncDeviceMany": {
+    "message": "$1 台设备"
+  },
+  "syncTruncated": {
+    "message": "较早记录因配额已精简"
   }
 }

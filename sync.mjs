@@ -288,3 +288,30 @@ export async function pullActivitySyncState(myDeviceId, now = Date.now()) {
     return { ok: false, entries: [], lanes: new Map() };
   }
 }
+
+export async function readSyncStatus(myDeviceId, now = Date.now()) {
+  if (!chrome?.storage?.sync) return null;
+  try {
+    const all = await chrome.storage.sync.get(null);
+    if (!all || typeof all !== "object") return null;
+    const { lanes } = parseLanes(all, now);
+    const meta = all.perch_sync_meta;
+    const myHead = myDeviceId ? all[laneKey(myDeviceId, 0)] : null;
+    const devices = new Set(lanes.keys());
+    for (const [k, val] of Object.entries(all)) {
+      const m = LANE_KEY_RE.exec(k);
+      if (m && m[2] === "0" && val && val.v === LANE_VERSION && Number.isFinite(val.t) && now - val.t <= LANE_EXPIRY_MS) {
+        devices.add(m[1]);
+      }
+    }
+    if (myDeviceId) devices.add(myDeviceId);
+    const updatedAt = Math.max(
+      Number.isFinite(meta?.updatedAt) ? meta.updatedAt : 0,
+      Number.isFinite(myHead?.t) ? myHead.t : 0
+    );
+    const truncated = Boolean(myHead && myHead.v === LANE_VERSION && myHead.from !== null);
+    return { devices: devices.size || 1, updatedAt, truncated };
+  } catch {
+    return null;
+  }
+}

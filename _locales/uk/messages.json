@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Не зараз"
+  },
+  "syncStatus": {
+    "message": "Синхронізовано · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 пристрій"
+  },
+  "syncDeviceMany": {
+    "message": "Пристроїв: $1"
+  },
+  "syncTruncated": {
+    "message": "старі дні скорочено через квоту"
   }
 }

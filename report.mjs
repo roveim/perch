@@ -5,23 +5,95 @@ function shift(key,days){
   d.setDate(d.getDate()+days);
   return dateKey(d);
 }
-export function windowFor(now,since,preset,custom=[]){
+function shiftMonthBounds(today, monthsBack){
+  const [y,m,day] = today.split('-').map(Number);
+  const target = new Date(y, m - 1 - monthsBack, 1, 12);
+  const ty = target.getFullYear(), tm = target.getMonth();
+  const first = dateKey(new Date(ty, tm, 1, 12));
+  const lastDay = new Date(ty, tm + 1, 0, 12).getDate();
+  const end = monthsBack === 0 ? today : dateKey(new Date(ty, tm, lastDay, 12));
+  return [first, end, lastDay, day];
+}
+export function windowFor(now,since,preset,custom=[],offset=0){
   const available=dates(now).filter(k=>since && k>=since);
   const today=dateKey(now);
+  const curHour=new Date(now).getHours();
   const monday=shift(today,-((new Date(now).getDay()+6)%7));
-  let [from,to]=({
-    today:[today,today], yesterday:[shift(today,-1),shift(today,-1)],
-    week:[monday,today], last:[shift(monday,-7),shift(monday,-1)],
-    month:[today.slice(0,8)+'01',today], seven:[shift(today,-6),today],
-    thirty:[shift(today,-29),today], ninety:[shift(today,-89),today],
-    half:[shift(today,-179),today], year:[shift(today,-364),today],
-    all:[available[0],today], custom
-  })[preset];
+  const step=Math.max(0,Math.floor(Number(offset)||0));
+  let from,to,previous=[],priorMaxHour=null,canPrev=false,canNext=false;
+
+  if(preset==='today'){
+    const target=shift(today,-step);
+    [from,to]=[target,target];
+    canNext=step>0;
+    canPrev=available.length>0 && shift(target,-1)>=available[0];
+    if(step===0) priorMaxHour=curHour;
+  }else if(preset==='yesterday'){
+    const target=shift(today,-1-step);
+    [from,to]=[target,target];
+    canNext=step>0;
+    canPrev=available.length>0 && shift(target,-1)>=available[0];
+  }else if(preset==='seven'){
+    to=shift(today,-step*7);
+    from=shift(to,-6);
+    canNext=step>0;
+    canPrev=available.length>0 && shift(from,-1)>=available[0];
+    if(step===0) priorMaxHour=curHour;
+  }else if(preset==='week'){
+    if(step===0){
+      from=monday; to=today; priorMaxHour=curHour;
+    }else{
+      from=shift(monday,-step*7);
+      to=shift(from,6);
+    }
+    canNext=step>0;
+    canPrev=available.length>0 && shift(from,-1)>=available[0];
+  }else if(preset==='last'){
+    from=shift(monday,-(step+1)*7);
+    to=shift(from,6);
+    canNext=step>0;
+    canPrev=available.length>0 && shift(from,-1)>=available[0];
+  }else if(preset==='month'){
+    const [mFrom,mTo]=shiftMonthBounds(today,step);
+    from=mFrom; to=mTo;
+    canNext=step>0;
+    canPrev=available.length>0 && shift(from,-1)>=available[0];
+  }else{
+    [from,to]=({
+      thirty:[shift(today,-29),today], ninety:[shift(today,-89),today],
+      half:[shift(today,-179),today], year:[shift(today,-364),today],
+      all:[available[0],today], custom
+    })[preset];
+    if(preset==='custom' && from===today && to===today) priorMaxHour=curHour;
+  }
+
   const keys=available.filter(k=>k>=from && k<=to);
-  const partial=keys[0]!==from || keys.at(-1)!==to;
-  const start=available.indexOf(from);
-  const previous=!partial && start>=keys.length ? available.slice(start-keys.length,start) : [];
-  return {available,keys,previous,partial};
+  const partial=!from || !to || keys[0]!==from || keys.at(-1)!==to;
+
+  if(!partial && keys.length){
+    if(preset==='week' && step===0){
+      const pFrom=shift(monday,-7), pTo=shift(today,-7);
+      const pKeys=available.filter(k=>k>=pFrom && k<=pTo);
+      if(pKeys.length===keys.length && pKeys[0]===pFrom && pKeys.at(-1)===pTo) previous=pKeys;
+    }else if(preset==='month' && step===0){
+      const [pFrom,,prevLast,curDay]=shiftMonthBounds(today,1);
+      const [py,pm]=pFrom.split('-').map(Number);
+      const pTo=dateKey(new Date(py,pm-1,Math.min(curDay,prevLast),12));
+      const pKeys=available.filter(k=>k>=pFrom && k<=pTo);
+      if(pKeys.length && pKeys[0]===pFrom && pKeys.at(-1)===pTo){
+        previous=pKeys;
+        if(curDay<=prevLast) priorMaxHour=curHour;
+      }
+    }else if(preset==='month' && step>0){
+      const [pFrom,pTo]=shiftMonthBounds(today,step+1);
+      const pKeys=available.filter(k=>k>=pFrom && k<=pTo);
+      if(pKeys.length && pKeys[0]===pFrom && pKeys.at(-1)===pTo) previous=pKeys;
+    }else{
+      const start=available.indexOf(from);
+      if(start>=keys.length) previous=available.slice(start-keys.length,start);
+    }
+  }
+  return {available,keys,previous,partial,canPrev,canNext,priorMaxHour:previous.length?priorMaxHour:null};
 }
 // Saved sync data can predate a block. Apply the same exclusion when
 // serving reports and daily insights without changing navigation hiding.

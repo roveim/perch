@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Nanti dahulu"
+  },
+  "syncStatus": {
+    "message": "Disegerakkan · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 peranti"
+  },
+  "syncDeviceMany": {
+    "message": "$1 peranti"
+  },
+  "syncTruncated": {
+    "message": "hari lama dipendekkan mengikut kuota"
   }
 }

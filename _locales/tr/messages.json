@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Şimdi değil"
+  },
+  "syncStatus": {
+    "message": "Eşitlendi · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 cihaz"
+  },
+  "syncDeviceMany": {
+    "message": "$1 cihaz"
+  },
+  "syncTruncated": {
+    "message": "kota nedeniyle eski günler kısaltıldı"
   }
 }

@@ -2,6 +2,7 @@ import {isHourBucket,permissions,summarize} from './clock.mjs';
 import {csvFor,windowFor,fixedReportDay,reportSelection} from './report.mjs';
 import {mount} from './insights.mjs';
 import {faviconURL,readSites,reportHostResolver,siteKeys} from './site-model.mjs';
+import {confirmAction} from './confirm-dialog.mjs';
 
 const $=id=>document.getElementById(id);
 const t=(k,...args)=>chrome.i18n.getMessage(k,args.map(String))||k;
@@ -44,7 +45,7 @@ function options(id,items,selected,action){
     b.setAttribute('aria-pressed',String(selected===key));return b;
   }));
 }
-let snapshot,model,period=new URLSearchParams(location.search).get('period')==='yesterday'?'yesterday':'seven',custom=[],metric='n',group='cats',filter=null,trail=[],output;
+let snapshot,model,period=new URLSearchParams(location.search).get('period')==='yesterday'?'yesterday':'seven',offset=0,dayView=null,dayTrail=null,custom=[],metric='n',group='cats',filter=null,trail=[],output;
 let pinnedDay=fixedReportDay(location.search);
 let resolveForReport;
 const resolve=host=>resolveForReport(host);
@@ -54,17 +55,36 @@ const duration=settings.duration;
 const decimals=new Intl.NumberFormat(lang,{maximumFractionDigits:1});
 const value=n=>metric==='ms'?duration(n):num.format(n);
 const labeled=(n,frac=false)=>metric==='ms'?duration(n):t(n===1?'visit':'visits',(frac?decimals:num).format(n));
-const presets=[['seven','pc_week'],['today','pc_today'],['yesterday','ac_yesterday'],['week','ac_week'],['last','ac_last'],['month','ac_month']];
+const presets=[['today','pc_today'],['yesterday','ac_yesterday'],['seven','pc_week'],['week','ac_week'],['last','ac_last'],['month','ac_month']];
 const extra=[['','ac_dates'],['thirty','period'],['ninety','ac_90d'],['half','ac_180d'],['year','ac_1y'],['all','ac_all'],['custom','ac_custom']];
 for(const [v,k] of extra)$('more').add(new Option(t(k),v));
 let editing=false;
 function choose(v){
   editing=false;
-  if(v){period=v;pinnedDay=null;}
+  if(v){period=v;offset=0;pinnedDay=null;dayView=null;dayTrail=null;}
   render();
 }
+function shiftDayStr(day,delta){
+  const d=new Date(day+'T12:00:00');
+  d.setDate(d.getDate()+delta);
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function stepPeriod(delta){
+  if(dayView){
+    dayView=shiftDayStr(dayView,delta);
+    render();
+    return;
+  }
+  pinnedDay=null;
+  offset=Math.max(0,offset-delta);
+  render();
+}
+$('prev-period').onclick=()=>stepPeriod(-1);
+$('next-period').onclick=()=>stepPeriod(1);
 function editDates(){
   editing=true;
+  dayView=null;
+  dayTrail=null;
   $('download').disabled=true;
 }
 $('custom').oninput=editDates;
@@ -84,13 +104,18 @@ $('apply').onclick=()=>{
 $('settings').onclick=()=>{$('options').showModal();settings.openStats()};
 $('dismiss').onclick=()=>$('options').close();
 $('options').onclose=()=>refresh();
-$('download').onclick=()=>{
-  if(editing || !output || !confirm(t('ac_warning')))return;
+$('download').onclick=async()=>{
+  if(editing || !output)return;
+  if(!await confirmAction({message:t('ac_warning'),confirmLabel:t('ac_csv'),cancelLabel:t('cancel')}))return;
   const {data,keys,filter:selection}=output;
   const url=URL.createObjectURL(new Blob([csvFor(data,keys,resolve,category,selection)],{type:'text/csv;charset=utf-8'}));
   const link=el('a');link.href=url;link.download='Perch-'+keys[0]+'_'+keys.at(-1)+'.csv';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
+function periodTitle(p){
+  const item=presets.find(([k])=>k===p)||extra.find(([k])=>k===p);
+  return item?t(item[1]):t('pc_week');
+}
 function backLabel(){
   const prev=trail.at(-1);
   if(prev?.filter?.cat)return '‹ '+category(prev.filter.cat);
@@ -106,15 +131,32 @@ function back(){
     render();
     window.scrollTo({top:prev.scrollY,behavior:'instant'});
     requestAnimationFrame(()=>window.scrollTo({top:prev.scrollY,behavior:'instant'}));
-  }else{
+  }else if(filter){
     filter=null;
     render();
+  }else if(dayTrail){
+    const prev=dayTrail;
+    dayView=null;dayTrail=null;
+    period=prev.period;offset=prev.offset;pinnedDay=prev.pinnedDay;custom=prev.custom;
+    render();
+    window.scrollTo({top:prev.scrollY,behavior:'instant'});
+    requestAnimationFrame(()=>window.scrollTo({top:prev.scrollY,behavior:'instant'}));
   }
 }
 function renderScope(target){
-  target.hidden=!filter;
-  if(!filter){target.replaceChildren();return}
-  target.replaceChildren(button(backLabel(),back,'scope-back'),el('b','',filter.host||category(filter.cat)));
+  if(filter){
+    target.hidden=false;
+    const label=filter.host?(resolve(filter.host).label||filter.host):category(filter.cat);
+    target.replaceChildren(button(backLabel(),back,'scope-back'),el('b','',label));
+    return;
+  }
+  if(dayView && dayTrail && target.id==='scope'){
+    target.hidden=false;
+    target.replaceChildren(button('‹ '+periodTitle(dayTrail.period),back,'scope-back'),el('b','',short(dayView)));
+    return;
+  }
+  target.hidden=true;
+  target.replaceChildren();
 }
 function drill(item){
   if(filter?.host)return;
@@ -181,10 +223,19 @@ function plot(report,keys,ranked){
   const avg=t('pc_avg')+' · '+labeled(metric==='n'?report.n/keys.length:report.ms/keys.length,true);
   $('hint').textContent=avg;
   const stride=Math.ceil(totals.length/Math.max(3,Math.floor(chart.clientWidth/60)));
+  const canDrillDay=keys.length>1 && keys.length<=31;
   grouped.forEach((g,i)=>{
     const label=g.label;
     const hint=g.hintLabel+' · '+labeled(totals[i]);
-    const col=el('div','barcol');col.tabIndex=0;col.title=hint;col.setAttribute('aria-label',hint);
+    const col=canDrillDay
+      ? button('',()=>{
+        dayTrail={period,offset,pinnedDay,custom:[...custom],scrollY:window.scrollY};
+        dayView=keys[i];
+        render();
+      },'barcol barcol-link')
+      : el('div','barcol');
+    if(!canDrillDay)col.tabIndex=0;
+    col.title=hint;col.setAttribute('aria-label',hint);
     col.onfocus=col.onmouseenter=()=>$('hint').textContent=hint;
     col.onblur=col.onmouseleave=()=>$('hint').textContent=avg;
     const parts=ids.map(id=>g.map.get(id)||0);
@@ -192,14 +243,14 @@ function plot(report,keys,ranked){
     parts.forEach((n,j)=>{
       if(!n)return;
       const block=el('i');block.style.height=n/top*100+'%';block.style.background=colors[j===ids.length?5:j];
-      block.title=g.hintLabel+' · '+(j===ids.length?remaining:(leaders[j].host||category(ids[j])))+' · '+labeled(n);
+      block.title=g.hintLabel+' · '+(j===ids.length?remaining:(leaders[j].label||leaders[j].host||category(ids[j])))+' · '+labeled(n);
       col.append(block);
     });
     if(i%stride===0)col.append(el('span','',label));
     bars.append(col);
   });
   chart.append(bars);
-  const labels=leaders.map(r=>r.host||category(r.cat));
+  const labels=leaders.map(r=>r.label||r.host||category(r.cat));
   if(positive.length>5)labels.push(remaining);
   labels.forEach((label,i)=>{
     const n=el('span','',label),dot=el('i','dot');dot.style.background=colors[i];n.prepend(dot);key.append(n);
@@ -230,8 +281,10 @@ function fillTokens(parent, tpl, values) {
     if (m && m[1] in values) {
       const val = values[m[1]];
       if (val && typeof val === 'object' && val.host) {
+        const displayName = val.label || val.host;
         const strong = el('strong', 'ins-site');
-        const ico = el('span', 'ins-ico', val.host.slice(0, 1).toUpperCase());
+        strong.title = val.host;
+        const ico = el('span', 'ins-ico', displayName.slice(0, 1).toUpperCase());
         const src = faviconURL('https://' + val.host + '/');
         if (src) {
           const img = document.createElement('img');
@@ -239,7 +292,7 @@ function fillTokens(parent, tpl, values) {
           img.onload = () => { if (img.naturalWidth > 0) { ico.replaceChildren(img); ico.classList.add('has-img'); } };
           img.src = src;
         }
-        strong.append(ico, document.createTextNode(val.host));
+        strong.append(ico, document.createTextNode(displayName));
         parent.append(strong);
       } else {
         parent.append(el('strong', '', val));
@@ -290,13 +343,13 @@ function insight(report, data, keys) {
     const visitsStr = t(topVisits.n === 1 ? 'visit' : 'visits', num.format(topVisits.n));
     const timeVisitsStr = t(topTime.n === 1 ? 'visit' : 'visits', num.format(topTime.n));
     if (topVisits && topVisits.host !== topTime.host) {
-      chunks.push([t('ac_ins_split'), { site1: { host: topTime.host }, time: duration(topTime.ms), site2: { host: topVisits.host }, visits: visitsStr }]);
+      chunks.push([t('ac_ins_split'), { site1: { host: topTime.host, label: topTime.label }, time: duration(topTime.ms), site2: { host: topVisits.host, label: topVisits.label }, visits: visitsStr }]);
     } else {
-      chunks.push([t('ac_ins_same'), { site: { host: topTime.host }, time: duration(topTime.ms), visits: timeVisitsStr }]);
+      chunks.push([t('ac_ins_same'), { site: { host: topTime.host, label: topTime.label }, time: duration(topTime.ms), visits: timeVisitsStr }]);
     }
   } else if (topTime) {
     const timeVisitsStr = t(topTime.n === 1 ? 'visit' : 'visits', num.format(topTime.n));
-    chunks.push([t('ac_ins_host'), { site: { host: topTime.host }, time: duration(topTime.ms), visits: timeVisitsStr }]);
+    chunks.push([t('ac_ins_host'), { site: { host: topTime.host, label: topTime.label }, time: duration(topTime.ms), visits: timeVisitsStr }]);
   }
   if (peakHour) {
     chunks.push([t('ac_ins_peak'), { hour: peakHour }]);
@@ -397,28 +450,45 @@ function renderOnboard(){
 function render(){
   if(!snapshot)return;
   const {now,settings:s,data}=snapshot;
-  const selection=reportSelection(now,period,custom,pinnedDay);
+  const selection=dayView?{period:'custom',custom:[dayView,dayView]}:reportSelection(now,period,custom,pinnedDay);
   const {period:selectedPeriod}=selection;
-  const {keys,previous,available,partial}=windowFor(now,s.since,selectedPeriod,selection.custom);
-  const summary=list=>summarize(data,list,resolve,filter,metric,group);
+  const win=windowFor(now,s.since,selectedPeriod,selection.custom,dayView?0:offset);
+  const {keys,previous,available,partial,priorMaxHour}=win;
+  const todayKey=available.at(-1)||'';
+  const prevAllowed=dayView?(available.length>0 && shiftDayStr(dayView,-1)>=available[0]):win.canPrev;
+  const nextAllowed=dayView?(todayKey && dayView<todayKey):win.canNext;
+  const showNav=!!s.since && (dayView || ['today','yesterday','seven','week','last','month'].includes(selectedPeriod));
+  $('prev-period').hidden=!showNav;
+  $('next-period').hidden=!showNav;
+  $('prev-period').disabled=!prevAllowed;
+  $('next-period').disabled=!nextAllowed;
+  const summary=(list,cutoff=null)=>summarize(data,list,resolve,filter,metric,group,cutoff);
   const report=summary(keys);
-  const prior=previous.length?summary(previous):null;
+  let prior=null;
+  if(previous.length){
+    const cutoff=priorMaxHour!==null?{day:previous.at(-1),maxHour:priorMaxHour}:null;
+    const candidate=summary(previous,cutoff);
+    if(!candidate.unslicable)prior=candidate;
+  }
   output=report.sites.length?{keys,data,filter}:null;
   $('download').disabled=editing || !output;
   $('status').textContent=s.enabled?'':t('pc_paused');
-  $('range').textContent=keys.length?(span(keys)+(previous.length?' '+t('ac_vs')+' '+span(previous):'')):'';
+  $('range').textContent=keys.length?(span(keys)+(previous.length&&prior?' '+t('ac_vs')+' '+span(previous):'')):'';
   $('notice').textContent=!s.since?'':!output?t('pc_empty'):partial?t('ac_partial')+' · '+span(keys):'';
   $('empty-onboard').hidden=!!s.since;
   if(!s.since)renderOnboard();
   $('content').hidden=!output;
-  $('custom').hidden=!editing && selectedPeriod!=='custom';
-  $('more').value=editing?'custom':extra.some(([v])=>v===selectedPeriod)?selectedPeriod:'';
+  $('custom').hidden=!editing && (Boolean(dayView) || selectedPeriod!=='custom');
+  $('more').value=dayView?'':editing?'custom':extra.some(([v])=>v===selectedPeriod)?selectedPeriod:'';
   $('more').classList.toggle('active',!!$('more').value);
   for(const [i,id] of ['from','to'].entries()){
     const input=$(id);input.required=true;input.min=available[0]||'';input.max=available.at(-1)||'';
     if(!editing)input.value=(i?keys.at(-1):keys[0])||available.at(-1)||'';
   }
-  options('presets',presets,selectedPeriod,choose);
+  const activePreset=dayView
+    ?(todayKey&&dayView===todayKey?'today':todayKey&&dayView===shiftDayStr(todayKey,-1)?'yesterday':'')
+    :(offset>0?'':selectedPeriod);
+  options('presets',presets,activePreset,choose);
   renderScope($('scope'));
   renderScope($('rank-scope'));
   if(!output){
@@ -520,6 +590,10 @@ chrome.runtime.onMessage?.addListener(message=>{
   }
   void refresh();
 });
+let resizeTimer=0;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('options').open)refresh()});
-window.addEventListener('resize',()=>{if(snapshot&&!$('content').hidden)render()});
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(snapshot&&!$('content').hidden)render()},120);
+});
 await refresh();

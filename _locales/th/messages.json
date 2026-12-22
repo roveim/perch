@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "ไว้ทีหลัง"
+  },
+  "syncStatus": {
+    "message": "ซิงค์แล้ว · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 อุปกรณ์"
+  },
+  "syncDeviceMany": {
+    "message": "$1 อุปกรณ์"
+  },
+  "syncTruncated": {
+    "message": "ตัดข้อมูลวันเก่าออกตามโควตา"
   }
 }

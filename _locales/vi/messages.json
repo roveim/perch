@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Để sau"
+  },
+  "syncStatus": {
+    "message": "Đã đồng bộ · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 thiết bị"
+  },
+  "syncDeviceMany": {
+    "message": "$1 thiết bị"
+  },
+  "syncTruncated": {
+    "message": "ngày cũ hơn được rút gọn theo hạn mức"
   }
 }

@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "अभी नहीं"
+  },
+  "syncStatus": {
+    "message": "सिंक किया गया · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 डिवाइस"
+  },
+  "syncDeviceMany": {
+    "message": "$1 डिवाइस"
+  },
+  "syncTruncated": {
+    "message": "कोटा के कारण पुराने दिन सीमित किए गए"
   }
 }

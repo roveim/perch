@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "এখন নয়"
+  },
+  "syncStatus": {
+    "message": "সিঙ্ক করা হয়েছে · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "১টি ডিভাইস"
+  },
+  "syncDeviceMany": {
+    "message": "$1টি ডিভাইস"
+  },
+  "syncTruncated": {
+    "message": "কোটার কারণে পুরোনো দিন কমানো হয়েছে"
   }
 }

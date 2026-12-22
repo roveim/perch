@@ -20,7 +20,14 @@
   <p id="error" role="alert"></p>
   <section class="line period">
     <div id="presets" class="pair"></div>
-    <div class="pair"><select id="more" data-label="ac_dates"></select><span id="range"></span></div>
+    <div class="pair">
+      <select id="more" data-label="ac_dates"></select>
+      <div class="pair nav-range" id="nav-range">
+        <button id="prev-period" type="button" class="nav-btn" aria-label="Previous" hidden>‹</button>
+        <span id="range"></span>
+        <button id="next-period" type="button" class="nav-btn" aria-label="Next" hidden>›</button>
+      </div>
+    </div>
   </section>
   <div class="pair" id="custom" hidden>
     <input type="date" id="from" data-label="ac_from"><span>–</span><input type="date" id="to" data-label="ac_to">

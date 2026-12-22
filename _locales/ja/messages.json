@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "今はしない"
+  },
+  "syncStatus": {
+    "message": "同期済み · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 台のデバイス"
+  },
+  "syncDeviceMany": {
+    "message": "$1 台のデバイス"
+  },
+  "syncTruncated": {
+    "message": "容量制限のため古い日付を省略"
   }
 }

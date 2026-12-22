@@ -49,24 +49,24 @@ const CAT_RULES = [
     id: "work",
     hosts: [
       "docs.dingtalk.com", "dingtalk.com", "feishu.cn", "larksuite.com",
-      "larkoffice.com", "docs.google.com", "drive.google.com", "calendar.google.com",
+      "larkoffice.com", "mail.google.com", "docs.google.com", "drive.google.com", "calendar.google.com",
       "atlassian.net", "slack.com", "teams.microsoft.com", "outlook.live.com",
       "outlook.office.com", "office.com", "yuque.com", "wolai.com", "flowus.cn",
       "asana.com", "trello.com", "zoom.us", "meet.google.com", "docs.qq.com",
       "shimo.im", "wps.cn", "kdocs.cn", "work.weixin.qq.com", "teambition.com",
       "tapd.cn", "ones.cn"
     ],
-    re: /文档|知识库|办公|会议|日程|飞书|钉钉|协作|审批|绩效|\b(wiki|jira|slack|zoom|wps)\b/i
+    re: /文档|知识库|办公|会议|日程|飞书|钉钉|协作|审批|绩效|邮箱|\b(wiki|jira|slack|zoom|wps|gmail)\b/i
   },
   {
     id: "search",
     hosts: [
-      "google.com", "mail.google.com", "baidu.com", "bing.com", "duckduckgo.com",
+      "google.com", "baidu.com", "bing.com", "duckduckgo.com",
       "sogou.com", "so.com", "yandex.com", "yahoo.com", "search.yahoo.com",
       "search.brave.com", "kagi.com", "ecosia.org", "wikipedia.org",
       "wolframalpha.com"
     ],
-    re: /搜索|邮箱|维基|google|gmail|百度|bing/i
+    re: /搜索|维基|google|百度|bing/i
   },
   {
     id: "media",
@@ -75,13 +75,7 @@ const CAT_RULES = [
       "music.163.com", "y.qq.com", "iqiyi.com", "v.qq.com", "youku.com",
       "twitch.tv", "vimeo.com", "douyin.com", "tiktok.com", "kwai.com",
       "kuaishou.com", "xiaoyuzhoufm.com", "podcasts.apple.com",
-      "music.apple.com", "tv.apple.com", "mgtv.com"
-    ],
-    re: /视频|音乐|播客|影视|直播|哔哩|抖音|\b(youtube|bilibili|netflix|spotify|twitch)\b/i
-  },
-  {
-    id: "media",
-    hosts: [
+      "music.apple.com", "tv.apple.com", "mgtv.com",
       "x.com", "twitter.com", "xiaohongshu.com", "xhslink.com", "weibo.com",
       "weibo.cn", "zhihu.com", "instagram.com", "facebook.com", "linkedin.com",
       "reddit.com", "threads.com", "threads.net", "mp.weixin.qq.com",
@@ -89,7 +83,7 @@ const CAT_RULES = [
       "substack.com", "news.ycombinator.com", "theverge.com", "techcrunch.com",
       "toutiao.com", "jianshu.com", "discord.com", "mastodon.social", "bsky.app"
     ],
-    re: /小红书|微博|知乎|媒体|资讯|头条|博客|社区|\b(x|twitter|reddit|medium|substack)\b/i
+    re: /视频|音乐|播客|影视|直播|哔哩|抖音|小红书|微博|知乎|媒体|资讯|头条|博客|社区|\b(youtube|bilibili|netflix|spotify|twitch|x|twitter|reddit|medium|substack)\b/i
   },
   {
     id: "learn",
