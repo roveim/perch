@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Jetzt nicht"
+  },
+  "syncStatus": {
+    "message": "Synchronisiert · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 Gerät"
+  },
+  "syncDeviceMany": {
+    "message": "$1 Geräte"
+  },
+  "syncTruncated": {
+    "message": "ältere Tage wegen Speicherlimit gekürzt"
   }
 }

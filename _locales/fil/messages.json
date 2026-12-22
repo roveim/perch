@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Hindi muna"
+  },
+  "syncStatus": {
+    "message": "Na-sync · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 device"
+  },
+  "syncDeviceMany": {
+    "message": "$1 device"
+  },
+  "syncTruncated": {
+    "message": "binawasan ang mas lumang araw para sa quota"
   }
 }

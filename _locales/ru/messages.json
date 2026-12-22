@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Не сейчас"
+  },
+  "syncStatus": {
+    "message": "Синхронизировано · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 устройство"
+  },
+  "syncDeviceMany": {
+    "message": "Устройств: $1"
+  },
+  "syncTruncated": {
+    "message": "старые дни сокращены по квоте"
   }
 }

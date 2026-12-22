@@ -1,6 +1,6 @@
 import {permissions,intervals,trackedHost,excluded,dateKey,dates,slices,nextAnchor,addSlice,isHourBucket,MAX_HOUR_VISITS,safeHost,plausibleVisits,hourCap} from './clock.mjs';
 import {loadDays,loadLocalDays,loadRemoteDays,saveDays,saveRemoteDays,scrubRemoteHost,trimDays,erase} from './days.mjs';
-import {pushActivitySync,pullActivitySyncState,removeActivityLane,isActivitySyncKey,summarizeLocalDays} from './sync.mjs';
+import {pushActivitySync,pullActivitySyncState,removeActivityLane,isActivitySyncKey,summarizeLocalDays,readSyncStatus} from './sync.mjs';
 import {firstDailyOpen} from './daily.mjs';
 import {reportScope} from './report.mjs';
 const alarm='perch-minute';
@@ -169,6 +169,12 @@ async function handle({action,value}){
   if(action==='sync-on'){
     await local.set({syncEnabled:true,activityRemovalPending:false});
     return {ok:true};
+  }
+  if(action==='sync-status'){
+    if(!(await isSyncOn()))return {ok:true,enabled:false};
+    const info=await readSyncStatus(await getDeviceId(),Date.now());
+    if(!info)return {ok:false,enabled:true};
+    return {ok:true,enabled:true,...info};
   }
   await prefs();
   const now=Date.now(),keys=dates(now);

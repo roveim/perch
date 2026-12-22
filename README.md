@@ -10,9 +10,11 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activ
 
 ![Perch Activity report showing visits, time, and browsing trends](./docs/preview-activity-en.png)
 
-## What’s new in 1.4.1
+## What’s new in 1.4.2
 
-Browse Activity by category or site and go back without losing your place. The first-run Activity guide is easier to follow or skip. [Release notes](https://perch.rove.im/changelog-en).
+- Move between periods in the full Activity report, or select a day to see its hourly breakdown.
+- Perch hides comparisons when synced daily totals cannot be split into matching time windows. Hourly charts still show activity from this device only.
+- Improved hover stats, quick site search, and sync status. No new permissions.
 
 ## Features
 
@@ -61,9 +63,11 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。
 
 ![Perch 中文工具栏统计弹窗：Notion 访问 50 次，停留 2 小时 22 分钟](./docs/preview-popup-zh.png)
 
-## 1.4.1 更新
+## 1.4.2 更新
 
-浏览统计支持按分类、网站逐级查看，返回时保留原来的位置。首次统计引导更清楚，可以开启或跳过。[更新日志](https://perch.rove.im/changelog)。
+- 完整浏览统计报告可切换上一期、下一期，也可点击单日查看时段。
+- 远端日汇总无法按小时切分时，不显示不公平的环比。小时图仍仅显示本机数据。
+- 优化悬停统计、站点快搜和同步状态提示。未新增权限。
 
 ## 功能
 

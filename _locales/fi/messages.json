@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Ei nyt"
+  },
+  "syncStatus": {
+    "message": "Synkronoitu · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 laite"
+  },
+  "syncDeviceMany": {
+    "message": "$1 laitetta"
+  },
+  "syncTruncated": {
+    "message": "vanhempia päiviä rajattu kiintiön vuoksi"
   }
 }

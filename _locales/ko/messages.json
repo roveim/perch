@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "나중에"
+  },
+  "syncStatus": {
+    "message": "동기화됨 · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "기기 1대"
+  },
+  "syncDeviceMany": {
+    "message": "기기 $1대"
+  },
+  "syncTruncated": {
+    "message": "용량 제한으로 이전 기록 일부 생략"
   }
 }

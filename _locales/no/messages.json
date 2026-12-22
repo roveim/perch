@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Ikke nå"
+  },
+  "syncStatus": {
+    "message": "Synkronisert · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 enhet"
+  },
+  "syncDeviceMany": {
+    "message": "$1 enheter"
+  },
+  "syncTruncated": {
+    "message": "eldre dager forkortet pga. kvote"
   }
 }

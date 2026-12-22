@@ -3,6 +3,8 @@ import {readSites, siteKeys, hostsOf, classify, resolveHost, reportHostResolver,
 import {mount} from "./insights.mjs";
 import { backupSchemaVersion, readBackup } from "./backup.mjs";
 import { pushSync, pullSync } from "./sync.mjs";
+import { confirmAction } from "./confirm-dialog.mjs";
+import { setupQuickSearch } from "./quick-search.mjs";
 import {dateKey, dates, permissions} from "./clock.mjs";
 import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
 import { CATEGORIES } from "./categories.mjs";
@@ -477,6 +479,17 @@ function openTileMenu(item, btn, li) {
   renderMain();
 }
 
+function fitTileCount(count) {
+  if (!count) return;
+  const primary = count.querySelector(".tile-visits");
+  const sep = count.querySelector(".tile-sep");
+  const time = count.querySelector(".tile-time");
+  if (!primary || !sep || !time) return;
+  count.classList.remove("is-wrapped");
+  const wrapped = time.offsetTop > primary.offsetTop + 1;
+  count.classList.toggle("is-wrapped", wrapped);
+}
+
 function makeTile(item, index) {
   const li = el("li");
   const a = el("a");
@@ -512,6 +525,7 @@ function makeTile(item, index) {
   a.append(circ, label);
 
   const todayLabel = todayTime ? t("pc_today") + " " + todayTime : "";
+  let countWithTime = null;
   if (typeof item.count === "number") {
     const visits = t(item.count === 1 ? "visit" : "visits", fmt.format(item.count));
     const count = el("span", "count");
@@ -519,10 +533,14 @@ function makeTile(item, index) {
     primary.textContent = visits;
     count.append(primary);
     if (todayLabel) {
+      const sep = el("span", "tile-sep");
+      sep.setAttribute("aria-hidden", "true");
+      sep.textContent = "·";
       const extra = el("span", "tile-time");
       const compact = language === "zh-CN" ? todayTime.replace("小时", "时").replace("分钟", "分").replaceAll(" ", "") : todayTime;
-      extra.textContent = "· " + compact;
-      count.append(extra);
+      extra.textContent = compact;
+      count.append(sep, extra);
+      countWithTime = count;
     }
     a.append(count);
     const verb = language === "zh-CN" ? "访问" : language === "zh-TW" ? "造訪" : "";
@@ -550,6 +568,11 @@ function makeTile(item, index) {
   });
 
   li.append(a, more);
+  if (countWithTime) {
+    const syncWrap = () => fitTileCount(countWithTime);
+    li.addEventListener("mouseenter", syncWrap);
+    li.addEventListener("focusin", syncWrap);
+  }
   return li;
 }
 
@@ -899,6 +922,8 @@ async function save(msg = "") {
       const res = await pushSync(base, now);
       if (!res.ok && res.reason === "quota") {
         by("notice").textContent = t("syncQuota");
+      } else if (res.ok && by("editor")?.open) {
+        void refreshSyncStatus();
       }
     }
   } catch {
@@ -985,6 +1010,44 @@ by("auto-mode").addEventListener("change", () => setMode(by("auto-mode").checked
 function openEditor(tab = "layout") {
   setEditorTab(tab);
   by("editor").showModal();
+  void refreshSyncStatus();
+}
+function formatSyncTime(ts) {
+  if (!Number.isFinite(ts) || ts <= 0) return "";
+  const d = new Date(ts);
+  const sameDay = dateKey(ts) === dateKey(Date.now());
+  return new Intl.DateTimeFormat(ui || language, sameDay
+    ? { hour: "2-digit", minute: "2-digit" }
+    : { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }
+  ).format(d);
+}
+async function refreshSyncStatus() {
+  const elStatus = by("sync-status");
+  if (!elStatus) return;
+  if (!syncEnabled) {
+    elStatus.hidden = true;
+    elStatus.textContent = "";
+    return;
+  }
+  try {
+    const res = await chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-status" });
+    if (!syncEnabled || !res?.ok || !res.enabled) {
+      elStatus.hidden = true;
+      elStatus.textContent = "";
+      return;
+    }
+    const count = Math.max(1, Number(res.devices) || 1);
+    const devText = count === 1 ? t("syncDeviceOne") : t("syncDeviceMany", fmt.format(count));
+    const ts = Math.max(Number(res.updatedAt) || 0, syncUpdatedAt || 0);
+    const timeText = formatSyncTime(ts);
+    let line = timeText ? t("syncStatus", devText, timeText) : devText;
+    if (res.truncated) line += " · " + t("syncTruncated");
+    elStatus.textContent = line;
+    elStatus.hidden = false;
+  } catch {
+    elStatus.hidden = true;
+    elStatus.textContent = "";
+  }
 }
 const statsVisible = () => by("editor").open && !by("pc-panel").hidden;
 function setEditorTab(tab) {
@@ -1063,14 +1126,20 @@ by("sync-enabled")?.addEventListener("change", async () => {
   syncEnabled = next;
   if (!next) {
     by("notice").textContent = t(result.removed ? "syncDisabled" : "syncDeletePending");
+    void refreshSyncStatus();
     return;
   }
   const cloud = await pullSync();
   if (!syncEnabled) return;
   const localHasCustom = pinned.length > 0 || siteOrder.length > 0 || categoryOverrides.size > 0;
-  if (cloud && cloud.updatedAt > syncUpdatedAt && (!localHasCustom || confirm(t("syncPullConfirm")))) {
+  if (cloud && cloud.updatedAt > syncUpdatedAt && (!localHasCustom || await confirmAction({
+    message: t("syncPullConfirm"),
+    confirmLabel: t("ac_apply"),
+    cancelLabel: t("cancel")
+  }))) {
     await applySyncedSettings(cloud.settings, cloud.updatedAt, t("syncPulled"));
-    void chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
+    await chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
+    void refreshSyncStatus();
     return;
   }
   const now = Date.now();
@@ -1080,7 +1149,8 @@ by("sync-enabled")?.addEventListener("change", async () => {
     syncUpdatedAt = now;
     await store.set({ syncUpdatedAt }).catch(() => {});
     by("notice").textContent = t("syncEnabledNotice");
-    void chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
+    await chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
+    void refreshSyncStatus();
   } else {
     by("notice").textContent = res.reason === "quota" ? t("syncQuota") : t("syncFailed");
   }
@@ -1178,7 +1248,7 @@ importFile?.addEventListener("change", async () => {
     const confirmMsg = statDays > 0
       ? t("importConfirmWithStats", String(statDays))
       : t("importConfirm");
-    if (!confirm(confirmMsg)) return;
+    if (!await confirmAction({ message: confirmMsg, confirmLabel: t("importSettings"), cancelLabel: t("cancel") })) return;
     const importNow = Math.max(Date.now(), syncUpdatedAt + 1);
     const snapshot = {
       ...s,
@@ -1332,229 +1402,18 @@ const searchEngines = new Map([
 const engine = by("engine");
 const query = by("query");
 const searchStatus = by("search-status");
-const quickList = by("quick-results");
-let quickMatches = [];
-let quickIndex = -1;
-let quickHistoryTimer = 0;
-let quickHistoryToken = 0;
-
-const PINYIN_ALIASES = new Map([
-  ["xiaohongshu.com", ["xhs", "xiaohongshu", "red"]],
-  ["zhihu.com", ["zh", "zhihu"]],
-  ["feishu.cn", ["fs", "feishu", "lark"]],
-  ["dingtalk.com", ["dd", "dingding", "dingtalk"]],
-  ["docs.dingtalk.com", ["dd", "ddwd", "dingtalk"]],
-  ["baidu.com", ["bd", "baidu"]],
-  ["taobao.com", ["tb", "taobao"]],
-  ["tmall.com", ["tm", "tmall"]],
-  ["jd.com", ["jd", "jingdong"]],
-  ["bilibili.com", ["bl", "bz", "bili", "bilibili"]],
-  ["douyin.com", ["dy", "douyin"]],
-  ["weibo.com", ["wb", "weibo"]],
-  ["yuque.com", ["yq", "yuque"]],
-  ["doubao.com", ["db", "doubao"]],
-  ["mp.weixin.qq.com", ["wx", "gzh", "weixin"]],
-  ["music.163.com", ["wy", "wyy", "wangyi"]],
-  ["github.com", ["gh", "github"]],
-  ["chatgpt.com", ["cg", "gpt", "chatgpt"]],
-  ["claude.ai", ["cl", "claude"]],
-  ["gemini.google.com", ["gm", "gemini"]],
-  ["mail.google.com", ["gm", "gmail", "mail"]],
-  ["youtube.com", ["yt", "ytb", "youtube"]],
-  ["figma.com", ["fg", "figma"]],
-  ["notion.so", ["nt", "notion"]],
-  ["notion.com", ["nt", "notion"]],
-  ["deepseek.com", ["ds", "deepseek"]],
-  ["kimi.moonshot.cn", ["km", "kimi"]],
-  ["perplexity.ai", ["pp", "pplx", "perplexity"]]
-]);
-
-function closeQuick() {
-  clearTimeout(quickHistoryTimer);
-  ++quickHistoryToken;
-  quickMatches = [];
-  quickIndex = -1;
-  if (quickList) {
-    quickList.hidden = true;
-    quickList.replaceChildren();
-  }
-}
-
-function matchQuickSites(raw) {
-  const needle = raw.trim().toLowerCase();
-  if (!needle || mode === null) return [];
-  const scored = [];
-  for (const item of rows()) {
-    const label = labelFor(item);
-    const lowLabel = label.toLowerCase();
-    const host = (safeURL(item.url)?.hostname || "").replace(/^www\./, "").toLowerCase();
-    const aliases = PINYIN_ALIASES.get(host) || [];
-    let score = 0;
-    if (lowLabel === needle || host === needle || aliases.includes(needle)) score = 100;
-    else if (lowLabel.startsWith(needle) || aliases.some(a => a.startsWith(needle))) score = 85;
-    else if (host.startsWith(needle)) score = 70;
-    else if (lowLabel.includes(needle)) score = 50;
-    else if (host.includes(needle)) score = 40;
-    else if (needle.length >= 2) {
-      let pos = 0;
-      for (const ch of lowLabel) {
-        if (ch === needle[pos]) pos++;
-        if (pos === needle.length) break;
-      }
-      if (pos === needle.length) score = 20;
-    }
-    if (score > 0) scored.push({ item, label, host, score, kind: "site" });
-  }
-  scored.sort((a, b) => b.score - a.score || (b.item.count || 0) - (a.item.count || 0));
-  return scored.slice(0, 4);
-}
-
-async function fetchQuickHistoryPages(needle, existingUrls) {
-  if (mode !== "auto" || needle.length < 2 || !chrome?.history?.search) return [];
-  try {
-    const hits = await chrome.history.search({
-      text: needle,
-      startTime: Date.now() - 30 * DAY,
-      maxResults: 18
-    });
-    const out = [];
-    const seen = new Set(existingUrls);
-    for (const hit of hits) {
-      if (!hit.url || !hit.title) continue;
-      const domain = publicDomain(hit.url);
-      if (!domain || excludedHost(domain, hidden)) continue;
-      const u = safeURL(hit.url);
-      if (!u || (u.pathname === "/" && !u.search)) continue;
-      u.hash = "";
-      const norm = u.href;
-      if (seen.has(norm)) continue;
-      seen.add(norm);
-      const title = hit.title.trim().slice(0, 64);
-      if (!title) continue;
-      out.push({
-        item: { id: "hist-" + norm, url: norm, label: title },
-        label: title,
-        host: key(u.hostname),
-        score: (hit.visitCount || 1),
-        kind: "history"
-      });
-      if (out.length >= 3) break;
-    }
-    return out;
-  } catch {
-    return [];
-  }
-}
-
-function paintQuickList(items) {
-  if (!quickList) return;
-  quickMatches = items;
-  quickIndex = -1;
-  if (!quickMatches.length) {
-    quickList.hidden = true;
-    quickList.replaceChildren();
-    return;
-  }
-  quickList.replaceChildren();
-  let insertedHistorySep = false;
-  quickMatches.forEach((m, i) => {
-    if (m.kind === "history" && !insertedHistorySep && i > 0) {
-      insertedHistorySep = true;
-      const sep = document.createElement("li");
-      sep.className = "quick-sep";
-      sep.setAttribute("role", "presentation");
-      sep.textContent = t("quickHistoryHeading");
-      quickList.append(sep);
-    }
-    const li = document.createElement("li");
-    li.setAttribute("role", "option");
-    const a = document.createElement("a");
-    a.className = "quick-item";
-    a.href = m.item.url;
-    const ico = document.createElement("span");
-    ico.className = "quick-ico";
-    ico.textContent = (m.label[0] || "?").toUpperCase();
-    const src = faviconURL(iconPages.get(m.item.id) || m.item.url);
-    if (src) {
-      const img = document.createElement("img");
-      img.alt = "";
-      img.src = src;
-      img.onload = () => { if (img.naturalWidth > 0) ico.replaceChildren(img); };
-    }
-    const meta = document.createElement("span");
-    meta.className = "quick-meta";
-    const strong = document.createElement("strong");
-    strong.textContent = m.label;
-    const small = document.createElement("small");
-    small.textContent = m.host;
-    meta.append(strong, small);
-    a.append(ico, meta);
-    const hint = document.createElement("span");
-    hint.className = "quick-hint";
-    hint.textContent = "↵";
-    a.append(hint);
-    a.addEventListener("mouseenter", () => setQuickActive(i));
-    a.addEventListener("mousedown", ev => {
-      if (ev.button !== 0) return;
-      ev.preventDefault();
-      openQuickItem(m.item, ev.metaKey || ev.ctrlKey || ev.shiftKey);
-    });
-    li.append(a);
-    quickList.append(li);
-  });
-  quickList.hidden = false;
-}
-
-function renderQuick() {
-  if (!quickList) return;
-  const needle = query.value.trim();
-  const sites = matchQuickSites(needle);
-  paintQuickList(sites);
-  clearTimeout(quickHistoryTimer);
-  const token = ++quickHistoryToken;
-  if (mode === "auto" && needle.length >= 2) {
-    quickHistoryTimer = setTimeout(async () => {
-      const existing = sites.map(s => safeURL(s.item.url)?.href).filter(Boolean);
-      const hist = await fetchQuickHistoryPages(needle, existing);
-      if (token !== quickHistoryToken || query.value.trim() !== needle) return;
-      if (hist.length) paintQuickList([...sites, ...hist]);
-    }, 100);
-  }
-}
-
-function setQuickActive(idx) {
-  quickIndex = idx;
-  if (!quickList) return;
-  const items = quickList.querySelectorAll(".quick-item");
-  items.forEach((el, i) => el.classList.toggle("active", i === quickIndex));
-}
-
-function openQuickItem(item, newTab = false) {
-  closeQuick();
-  if (newTab) window.open(item.url, "_blank", "noopener");
-  else window.location.assign(item.url);
-}
-
-query.addEventListener("input", () => renderQuick());
-query.addEventListener("keydown", ev => {
-  if (!quickMatches.length || quickList?.hidden) return;
-  if (ev.key === "ArrowDown") {
-    ev.preventDefault();
-    setQuickActive((quickIndex + 1) % quickMatches.length);
-  } else if (ev.key === "ArrowUp") {
-    ev.preventDefault();
-    setQuickActive(quickIndex <= 0 ? -1 : quickIndex - 1);
-  } else if (ev.key === "Escape") {
-    ev.preventDefault();
-    closeQuick();
-  } else if (ev.key === "Enter" && quickIndex >= 0 && quickMatches[quickIndex]) {
-    ev.preventDefault();
-    openQuickItem(quickMatches[quickIndex].item, ev.metaKey || ev.ctrlKey || ev.shiftKey);
-  }
+const quickSearch = setupQuickSearch({
+  form: by("search"),
+  query,
+  list: by("quick-results"),
+  t,
+  getRows: rows,
+  getMode: () => mode,
+  getHidden: () => hidden,
+  labelFor,
+  getIconPage: id => iconPages.get(id)
 });
-document.addEventListener("click", ev => {
-  if (!by("search").contains(ev.target)) closeQuick();
-});
+const closeQuick = () => quickSearch.close();
 
 function chooseEngine(value) {
   engine.value = searchEngines.has(value) ? value : "";

@@ -667,5 +667,17 @@
   },
   "onboardStatsSkip": {
     "message": "Teď ne"
+  },
+  "syncStatus": {
+    "message": "Synchronizováno · $1 · $2"
+  },
+  "syncDeviceOne": {
+    "message": "1 zařízení"
+  },
+  "syncDeviceMany": {
+    "message": "$1 zařízení"
+  },
+  "syncTruncated": {
+    "message": "starší dny zkráceny kvůli limitu"
   }
 }

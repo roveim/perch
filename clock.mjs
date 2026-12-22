@@ -70,26 +70,38 @@ export function addSlice(day,{hour,host,ms,n}){
   pair[0]+=ms;
   pair[1]+=n;
 }
-export function summarize(data, keys, resolve, filter=null, metric='ms', groupBy='cats') {
+export function summarize(data, keys, resolve, filter=null, metric='ms', groupBy='cats', cutoff=null) {
   const bySite=new Map(),byCat=new Map();
   const chart = Array.from({length:keys.length===1?24:keys.length},()=>new Map());
-  let ms=0,n=0;
+  let ms=0,n=0,unslicable=false;
   for(const [i,date] of keys.entries()) {
+    const capHour = cutoff && cutoff.day === date && Number.isInteger(cutoff.maxHour) ? cutoff.maxHour : null;
     for(const [host,hours] of Object.entries(data[date]||{})) {
       const meta = bySite.get(host) || {...resolve(host),host,ms:0,n:0};
       if(filter && (filter.host ? filter.host!==host : filter.cat!==meta.cat)) continue;
       const cat = byCat.get(meta.cat) || {cat:meta.cat,ms:0,n:0};
       const series=groupBy==='sites'?host:meta.cat;
+      let hit=false;
       for(const [hour,[time,visits]] of Object.entries(hours)){
         if(!(time>0 || visits>0)) continue;
+        if(capHour !== null){
+          if(isHourBucket(hour)){
+            if(Number(hour) > capHour) continue;
+          }else if(capHour < 23){
+            // Remote synced totals are whole-day buckets and cannot be sliced by hour.
+            unslicable=true;
+            continue;
+          }
+        }
+        hit=true;
         if(keys.length!==1 || isHourBucket(hour)){
           const bar=chart[keys.length===1?Number(hour):i];
           bar.set(series,(bar.get(series)||0)+(metric==='n'?visits:time));
         }
         ms+=time; n+=visits; meta.ms+=time; meta.n+=visits; cat.ms+=time; cat.n+=visits;
       }
-      bySite.set(host,meta); byCat.set(meta.cat,cat);
+      if(hit){ bySite.set(host,meta); byCat.set(meta.cat,cat); }
     }
   }
-  return {ms,n,sites:[...bySite.values()],cats:[...byCat.values()],chart};
+  return {ms,n,sites:[...bySite.values()],cats:[...byCat.values()],chart,unslicable};
 }
