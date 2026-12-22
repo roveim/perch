@@ -602,9 +602,6 @@
   "syncDeletePending": {
     "message": "Sinkronisasi nonaktif. Statistik penjelajahan perangkat ini belum dihapus dari cloud. Perch akan mencoba lagi."
   },
-  "syncPullConfirm": {
-    "message": "Pengaturan Perch yang lebih baru ditemukan di akun Chrome Anda. Muat ke perangkat ini?"
-  },
   "syncPulled": {
     "message": "Pengaturan dimuat dari Chrome Sync."
   },
@@ -679,5 +676,32 @@
   },
   "syncTruncated": {
     "message": "hari lama dipangkas karena kuota"
+  },
+  "w_total": {
+    "message": "Minggu lalu: $1"
+  },
+  "w_more": {
+    "message": "Minggu lalu: $1, naik $2"
+  },
+  "w_less": {
+    "message": "Minggu lalu: $1, turun $2"
+  },
+  "w_top": {
+    "message": "$1. Terlama: $2."
+  },
+  "ac_dev": {
+    "message": "Perangkat"
+  },
+  "ac_dev_all": {
+    "message": "Semua perangkat"
+  },
+  "ac_dev_local": {
+    "message": "Perangkat ini"
+  },
+  "ac_dev_others": {
+    "message": "Perangkat lain"
+  },
+  "pc_cleared": {
+    "message": "Statistik dihapus. Bisa diurungkan dalam 5 menit."
   }
 }

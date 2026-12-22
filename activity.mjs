@@ -45,7 +45,7 @@ function options(id,items,selected,action){
     b.setAttribute('aria-pressed',String(selected===key));return b;
   }));
 }
-let snapshot,model,period=new URLSearchParams(location.search).get('period')==='yesterday'?'yesterday':'seven',offset=0,dayView=null,dayTrail=null,custom=[],metric='n',group='cats',filter=null,trail=[],output;
+let snapshot,model,period=['yesterday','last'].find(p=>p===new URLSearchParams(location.search).get('period'))||'seven',device='all',offset=0,dayView=null,dayTrail=null,custom=[],metric='n',group='cats',filter=null,trail=[],output;
 let pinnedDay=fixedReportDay(location.search);
 let resolveForReport;
 const resolve=host=>resolveForReport(host);
@@ -58,6 +58,8 @@ const labeled=(n,frac=false)=>metric==='ms'?duration(n):t(n===1?'visit':'visits'
 const presets=[['today','pc_today'],['yesterday','ac_yesterday'],['seven','pc_week'],['week','ac_week'],['last','ac_last'],['month','ac_month']];
 const extra=[['','ac_dates'],['thirty','period'],['ninety','ac_90d'],['half','ac_180d'],['year','ac_1y'],['all','ac_all'],['custom','ac_custom']];
 for(const [v,k] of extra)$('more').add(new Option(t(k),v));
+for(const v of ['all','local','others'])$('device').add(new Option(t('ac_dev_'+v),v));
+$('device').onchange=e=>{device=e.target.value;filter=null;trail=[];render()};
 let editing=false;
 function choose(v){
   editing=false;
@@ -109,7 +111,7 @@ $('download').onclick=async()=>{
   if(!await confirmAction({message:t('ac_warning'),confirmLabel:t('ac_csv'),cancelLabel:t('cancel')}))return;
   const {data,keys,filter:selection}=output;
   const url=URL.createObjectURL(new Blob([csvFor(data,keys,resolve,category,selection)],{type:'text/csv;charset=utf-8'}));
-  const link=el('a');link.href=url;link.download='Perch-'+keys[0]+'_'+keys.at(-1)+'.csv';
+  const link=el('a');link.href=url;link.download='Perch-'+keys[0]+'_'+keys.at(-1)+({local:'-this-device',others:'-other-devices'}[device]||'')+'.csv';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
 function periodTitle(p){
@@ -449,7 +451,13 @@ function renderOnboard(){
 }
 function render(){
   if(!snapshot)return;
-  const {now,settings:s,data}=snapshot;
+  const {now,settings:s,devices}=snapshot;
+  // Shown only when some records came from another device.
+  if(!devices)device='all';
+  $('device').hidden=!devices;
+  $('device').value=device;
+  $('device').classList.toggle('active',device!=='all');
+  const data=device==='all'?snapshot.data:devices[device];
   const selection=dayView?{period:'custom',custom:[dayView,dayView]}:reportSelection(now,period,custom,pinnedDay);
   const {period:selectedPeriod}=selection;
   const win=windowFor(now,s.since,selectedPeriod,selection.custom,dayView?0:offset);
@@ -561,7 +569,7 @@ async function refresh(){
   output=null;
   $('download').disabled=true;
   try{
-    const [sites,response]=await Promise.all([chrome.storage.local.get([...siteKeys,'theme']),chrome.runtime.sendMessage({type:'perch-stats',action:'read'})]);
+    const [sites,response]=await Promise.all([chrome.storage.local.get([...siteKeys,'theme']),chrome.runtime.sendMessage({type:'perch-stats',action:'read',value:'devices'})]);
     if(token!==revision)return;
     const th=sites.theme==='light'||sites.theme==='dark'?sites.theme:'system';
     if(th==='system')delete document.documentElement.dataset.theme;

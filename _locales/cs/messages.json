@@ -602,9 +602,6 @@
   "syncDeletePending": {
     "message": "Synchronizace je vypnutá. Statistiky tohoto zařízení v cloudu zatím nebyly odstraněny. Perch to zkusí znovu."
   },
-  "syncPullConfirm": {
-    "message": "V účtu Chrome byla nalezena novější nastavení Perch. Načíst je na toto zařízení?"
-  },
   "syncPulled": {
     "message": "Nastavení načtena z Chrome Sync."
   },
@@ -679,5 +676,32 @@
   },
   "syncTruncated": {
     "message": "starší dny zkráceny kvůli limitu"
+  },
+  "w_total": {
+    "message": "Minulý týden: $1"
+  },
+  "w_more": {
+    "message": "Minulý týden: $1, o $2 více"
+  },
+  "w_less": {
+    "message": "Minulý týden: $1, o $2 méně"
+  },
+  "w_top": {
+    "message": "$1. Nejvíce: $2."
+  },
+  "ac_dev": {
+    "message": "Zařízení"
+  },
+  "ac_dev_all": {
+    "message": "Všechna zařízení"
+  },
+  "ac_dev_local": {
+    "message": "Toto zařízení"
+  },
+  "ac_dev_others": {
+    "message": "Ostatní zařízení"
+  },
+  "pc_cleared": {
+    "message": "Statistiky vymazány. Vrátit zpět lze do 5 minut."
   }
 }

@@ -71,6 +71,8 @@ ul.pc-notice li+li{margin-top:6px}
 #pc-panel button.pc-primary{background:var(--ink);color:var(--bg);padding:10px 18px}
 #pc-panel button.pc-primary:hover{background:var(--blue);color:var(--bg)}
 #pc-panel button.pc-danger,.pc-error{background:none;color:var(--danger);margin-top:10px}
+.pc-undo:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 24px 0;padding:8px 8px 8px 14px;border-radius:10px;background:var(--btn-bg);font-size:13px}
+.pc-undo:empty{display:none}
 .pc-error:not(:empty){padding:5px 24px}.pc-error:empty{display:none}
 .pc-host{overflow-wrap:anywhere;max-width:100%}
 @media(max-width:620px){

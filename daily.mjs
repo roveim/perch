@@ -30,6 +30,43 @@ export function nextLocalDay(now) {
   next.setHours(0,0,0,0);
   return +next;
 }
+export function weekStart(now) {
+  const day = new Date(now);
+  day.setDate(day.getDate() - (day.getDay() + 6) % 7);
+  return dateKey(day);
+}
+export const weeklyReportURL = () => './activity.html?period=last';
+
+// Last Monday to Sunday, for the first open of a week. Weeks are compared only
+// when both were recorded on a similar number of days.
+export function weeklySummary({now, data, settings}, resolve, hidden = []) {
+  if (!settings?.enabled || !settings.since || !data) return null;
+  const past = dates(now, 32).filter(k => k < weekStart(now));
+  const week = past.slice(-7), before = past.slice(-14, -7);
+  if (settings.since > week[0]) return null;
+  const scoped = reportScope(data, settings.blocked);
+  const observed = keys => keys.filter(k => Object.keys(scoped[k] || {}).length).length;
+  const {ms, sites} = summarize(scoped, week, resolve);
+  if (observed(week) < 3 || ms < 60 * minute) return null;
+  let diff = null;
+  if (settings.since <= before[0] && observed(before) >= 3 && Math.abs(observed(week) - observed(before)) <= 2) {
+    const prior = summarize(scoped, before, resolve).ms;
+    diff = ms - prior;
+    if (Math.abs(diff) < Math.max(15 * minute, prior * .05)) diff = 0;
+  }
+  const [first] = sites.sort((a, b) => b.ms - a.ms || b.n - a.n);
+  // Hidden sites count in the total, as in the report, but are never named.
+  const privateSites = [...hidden].map(h => h.replace(/^www\./, ''));
+  const top = excluded(first.host, privateSites) ? null : label(first.label || first.host) || first.host;
+  return {ms, diff, top};
+}
+// One short line: a week much like the one before is not compared.
+export function formatWeekly({ms, diff, top}, t, duration) {
+  const lead = diff
+    ? t(diff > 0 ? 'w_more' : 'w_less', duration(ms), duration(Math.abs(diff)))
+    : t('w_total', duration(ms));
+  return top ? t('w_top', lead, top) : lead;
+}
 export function dailyReportURL(now) {
   return './activity.html?period=yesterday&date='+dates(now,2)[0];
 }

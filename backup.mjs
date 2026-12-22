@@ -1,5 +1,5 @@
 import { safeURL } from "./ranking.mjs";
-import { intervals, MAX_HOUR_VISITS, MAX_DAY_MS, MAX_DAY_VISITS, safeHost, plausibleVisits, hourCap } from "./clock.mjs";
+import { intervals, MAX_HOUR_VISITS, MAX_DAY_MS, MAX_DAY_VISITS, safeHost, plausibleVisits, hourCap, validTzOffset } from "./clock.mjs";
 
 export const backupSchemaVersion = 2;
 
@@ -80,6 +80,29 @@ function readActivity(raw) {
       if (Object.keys(cleanDevs).length) cleanRemoteDays[date] = cleanDevs;
     }
   }
+  // Hours of other devices are extra detail on top of remoteDays: anything
+  // malformed is left out and the daily totals still restore.
+  const cleanRemoteHours = {};
+  const hEntries = record(raw.remoteHours) ? Object.entries(raw.remoteHours) : [];
+  if (hEntries.length > 400) throw new Error("Too many remote activity days in backup");
+  for (const [date, byDev] of hEntries) {
+    if (!datePattern.test(date) || !record(byDev)) continue;
+    const cleanDevs = {};
+    for (const [devId, rec] of Object.entries(byDev).slice(0, 32)) {
+      if (!safeHost(devId) || !record(rec) || !validTzOffset(rec.tz) || !record(rec.h)) continue;
+      const cleanHosts = {};
+      for (const [host, hours] of Object.entries(rec.h)) {
+        const hostKey = host.trim().toLowerCase();
+        if (!safeHost(hostKey) || !record(hours)) continue;
+        const kept = Object.entries(hours).filter(([hour, pair]) => hourPattern.test(hour)
+          && Array.isArray(pair) && pair.length === 2 && pair.every(v => Number.isInteger(v) && v >= 0)
+          && pair[0] <= hourCap(date) && pair[1] <= MAX_HOUR_VISITS && plausibleVisits(...pair));
+        if (kept.length) cleanHosts[hostKey] = Object.fromEntries(kept);
+      }
+      if (Object.keys(cleanHosts).length) cleanDevs[devId] = { tz: rec.tz, h: cleanHosts };
+    }
+    if (Object.keys(cleanDevs).length) cleanRemoteHours[date] = cleanDevs;
+  }
   return {
     settings: {
       seconds,
@@ -88,6 +111,8 @@ function readActivity(raw) {
     },
     days: cleanDays,
     ...(Object.keys(cleanRemoteDays).length ? { remoteDays: cleanRemoteDays } : {}),
+    ...(Object.keys(cleanRemoteHours).length ? { remoteHours: cleanRemoteHours } : {}),
+    ...(typeof raw.timeZone === "string" && /^[\w+\-/]{1,64}$/.test(raw.timeZone) ? { timeZone: raw.timeZone } : {}),
     ...(typeof raw.deviceId === "string" && /^[a-z0-9]{4,32}$/.test(raw.deviceId) ? { deviceId: raw.deviceId } : {})
   };
 }

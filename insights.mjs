@@ -49,7 +49,10 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
   const editor=panel.closest('dialog');
   const head=node('header'),body=node('section','pc-body'),foot=node('footer'),err=node('div','pc-error');
   err.setAttribute('role','alert');
-  panel.append(head,err,body,foot);
+  const undoBar=node('div','pc-undo');
+  undoBar.setAttribute('role','status');
+  let undoTimer=0;
+  panel.append(head,err,undoBar,body,foot);
   let versionLabel;
   const brand=node('div','pc-brand');
   if(!editor && !settingsOnly){
@@ -89,7 +92,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
       if(r?.denied){err.textContent=text('denied');return}
       if(!r||r.error)throw Error();
       snap=r;
-      if(['start','clear','block'].includes(action)){reset();settings=false}
+      if(['start','clear','undo','block'].includes(action)){reset();settings=false}
       onUpdate(r,duration);
       draw();
     }catch{
@@ -103,6 +106,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     metric='n';
     if(host)filter={host};
     head.replaceChildren(...(editor?[]:[brand]));
+    undoBar.replaceChildren();
     body.replaceChildren();foot.replaceChildren();
 
     void send();
@@ -192,8 +196,15 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     if(s.since)p.append(button(text('clear'),async()=>{if(await confirmAction({message:text('confirm'),confirmLabel:text('clear'),cancelLabel:t('cancel'),danger:true}))void send('clear')},'pc-danger'));
     return p;
   }
+  function drawUndo(){
+    clearTimeout(undoTimer);
+    const left=(snap.undoUntil||0)-Date.now();
+    undoBar.replaceChildren(...(left>0?[node('span','',text('cleared')),button(t('undo'),()=>send('undo'),'pc-link')]:[]));
+    if(left>0)undoTimer=setTimeout(drawUndo,left);
+  }
   function draw(){
     const {settings:s,data,now}=snap;
+    drawUndo();
     const keys=dates(now,30);
     const today=keys.at(-1);
     const list=range===1

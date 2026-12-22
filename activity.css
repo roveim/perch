@@ -12,13 +12,13 @@
 .report .top{margin-bottom:26px}
 .report #apply{background:var(--ink);color:var(--bg);padding-inline:16px}
 .report #apply:hover{background:var(--ink);opacity:.85}
-.report :is(#more,input){border:1px solid var(--border);background:var(--bg)}
+.report :is(#more,#device,input){border:1px solid var(--border);background:var(--bg)}
 .report .period{gap:12px;margin-bottom:16px}
 .report .nav-range{gap:4px;flex-wrap:nowrap}
 .report .nav-btn{padding:4px 8px;font-size:15px;line-height:1.1;color:var(--muted)}
 .report .nav-btn:hover:not(:disabled){color:var(--ink)}
 .report #presets{gap:2px}
-.report #presets button[aria-pressed=true],.report #more.active{background:var(--tile);font-weight:600}
+.report #presets button[aria-pressed=true],.report :is(#more,#device).active{background:var(--tile);font-weight:600}
 .report #custom,.report #scope,.report #notice,.report #error{margin:12px 0}
 .report #error{color:var(--danger)}
 .report #scope button,.report .rank-scope button{background:var(--tile);font-weight:520}

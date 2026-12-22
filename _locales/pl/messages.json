@@ -602,9 +602,6 @@
   "syncDeletePending": {
     "message": "Synchronizacja jest wyłączona. Statystyki przeglądania z tego urządzenia nie zostały jeszcze usunięte z chmury. Perch spróbuje ponownie."
   },
-  "syncPullConfirm": {
-    "message": "Znaleziono nowsze ustawienia Perch na koncie Chrome. Załadować je na to urządzenie?"
-  },
   "syncPulled": {
     "message": "Załadowano ustawienia z Chrome Sync."
   },
@@ -679,5 +676,32 @@
   },
   "syncTruncated": {
     "message": "starsze dni skrócono przez limit"
+  },
+  "w_total": {
+    "message": "Zeszły tydzień: $1"
+  },
+  "w_more": {
+    "message": "Zeszły tydzień: $1, o $2 więcej"
+  },
+  "w_less": {
+    "message": "Zeszły tydzień: $1, o $2 mniej"
+  },
+  "w_top": {
+    "message": "$1. Najwięcej: $2."
+  },
+  "ac_dev": {
+    "message": "Urządzenia"
+  },
+  "ac_dev_all": {
+    "message": "Wszystkie urządzenia"
+  },
+  "ac_dev_local": {
+    "message": "To urządzenie"
+  },
+  "ac_dev_others": {
+    "message": "Inne urządzenia"
+  },
+  "pc_cleared": {
+    "message": "Statystyki wyczyszczone. Możesz to cofnąć przez 5 minut."
   }
 }

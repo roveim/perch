@@ -19,11 +19,35 @@ export const safeHost = h => typeof h === 'string' && h.length > 0 && h.length <
 // A visit counts only after one second, and only the visit that starts in the
 // last second of a bucket can put less than a second into it.
 export const plausibleVisits = (ms, n, buckets = 1) => n <= Math.floor(ms / 1000) + buckets + 1;
-// On a DST fall-back day one local hour happens twice.
+// On a DST fall-back day one local hour happens twice. The record may come from
+// another zone: this device can have travelled since, or it is another
+// device's. Clocks go back on Sundays, in these months, nearly everywhere.
 export function hourCap(date) {
   const [y, m, d] = String(date).split('-').map(Number);
   if (!y || !m || !d) return MAX_HOUR_MS;
+  if ([3, 4, 9, 10, 11].includes(m) && new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0) return 2 * MAX_HOUR_MS;
   return new Date(y, m - 1, d + 1) - new Date(y, m - 1, d) > 86400000 ? 2 * MAX_HOUR_MS : MAX_HOUR_MS;
+}
+export function validTzOffset(tz) {
+  return Number.isInteger(tz) && tz >= -840 && tz <= 840;
+}
+export function offsetOn(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(y, m - 1, d, 12).getTimezoneOffset();
+}
+// Offsets of a named time zone, by date. A backup can span clock changes, so
+// one offset is not enough. Falls back to this device's zone.
+export function zoneOffsets(timeZone) {
+  let format;
+  try {
+    if (typeof timeZone !== 'string' || !timeZone) return offsetOn;
+    format = new Intl.DateTimeFormat('en-US', { timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+  } catch { return offsetOn; }
+  return date => {
+    const at = Date.parse(date + 'T12:00:00Z');
+    const p = Object.fromEntries(format.formatToParts(at).map(x => [x.type, Number(x.value)]));
+    return (at - Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute)) / 60000;
+  };
 }
 export function dateKey(date) {
   const d = new Date(date);

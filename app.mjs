@@ -1,8 +1,9 @@
-import { dailyCandidates, formatDaily, dailyReportURL, nextLocalDay, sameLocalDay } from "./daily.mjs";
+import { dailyCandidates, formatDaily, dailyReportURL, formatWeekly, nextLocalDay, sameLocalDay, weeklyReportURL, weeklySummary } from "./daily.mjs";
 import {readSites, siteKeys, hostsOf, classify, resolveHost, reportHostResolver, faviconURL} from "./site-model.mjs";
 import {mount} from "./insights.mjs";
 import { backupSchemaVersion, readBackup } from "./backup.mjs";
-import { pushSync, pullSync } from "./sync.mjs";
+import { isSettingsSyncKey } from "./sync.mjs";
+import { createSettingsSync } from "./settings-sync.mjs";
 import { confirmAction } from "./confirm-dialog.mjs";
 import { setupQuickSearch } from "./quick-search.mjs";
 import {dateKey, dates, permissions} from "./clock.mjs";
@@ -868,7 +869,27 @@ function syncableSnapshot() {
   };
 }
 
-async function applySyncedSettings(s, updatedAt, noticeMsg = "") {
+const settingsSync = createSettingsSync({
+  store,
+  snapshot: syncableSnapshot,
+  apply: applySyncedSettings,
+  enabled: () => syncEnabled,
+  async deviceId() {
+    const read = async () => (await store.get("perchDeviceId")).perchDeviceId;
+    if (!await read()) await chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-status" }).catch(() => {});
+    return read();
+  }
+});
+async function syncSettings(options) {
+  const res = await settingsSync.reconcile(options);
+  if (res.updatedAt) syncUpdatedAt = res.updatedAt;
+  if (res.reason === "quota") by("notice").textContent = t("syncQuota");
+  else if (res.ok && by("editor").open) void refreshSyncStatus();
+  return res;
+}
+
+// State changes before the first await, so an edit made while saving is kept.
+async function applySyncedSettings(s) {
   const sites = readSites(s, t);
   const nextOrder = normalizePinnedOrder(s.siteOrder);
   const orderIds = new Set(nextOrder.map(({ id }) => id));
@@ -883,11 +904,8 @@ async function applySyncedSettings(s, updatedAt, noticeMsg = "") {
     removedCatIds: sites.removedCatIds,
     categoryOverrides: [...sites.categoryOverrides],
     siteLabels: [...sites.siteLabels],
-    fixedLabels: nextLabels,
-    syncUpdatedAt: updatedAt
+    fixedLabels: nextLabels
   };
-  await store.set(snapshot);
-  syncUpdatedAt = updatedAt;
   siteOrder = snapshot.siteOrder;
   groupCats = snapshot.layout === "grouped";
   applyTheme(snapshot.theme);
@@ -898,34 +916,23 @@ async function applySyncedSettings(s, updatedAt, noticeMsg = "") {
   mode = snapshot.shortcutMode;
   hidden = new Set(snapshot.hiddenDomains);
   fixedLabels = new Map(snapshot.fixedLabels);
-  if (noticeMsg) by("notice").textContent = noticeMsg;
   show();
   edit();
+  await store.set(snapshot);
   if (mode === "auto") void refresh();
 }
 
 async function save(msg = "") {
-  const now = Date.now();
-  const base = syncableSnapshot();
-  const snapshot = {
-    ...base,
-    dismissedSites: [...dismissed].filter(([, until]) => until > now),
-    ...(syncEnabled ? { syncUpdatedAt: now } : {})
-  };
+  settingsSync.track();
   if (msg) by("notice").textContent = msg;
   show();
   edit();
   try {
-    await store.set(snapshot);
-    if (syncEnabled) {
-      syncUpdatedAt = now;
-      const res = await pushSync(base, now);
-      if (!res.ok && res.reason === "quota") {
-        by("notice").textContent = t("syncQuota");
-      } else if (res.ok && by("editor")?.open) {
-        void refreshSyncStatus();
-      }
-    }
+    await settingsSync.persist(() => ({
+      ...syncableSnapshot(),
+      dismissedSites: [...dismissed].filter(([, until]) => until > Date.now())
+    }));
+    if (syncEnabled) await syncSettings();
   } catch {
     by("notice").textContent = t("notSaved");
   }
@@ -1129,26 +1136,11 @@ by("sync-enabled")?.addEventListener("change", async () => {
     void refreshSyncStatus();
     return;
   }
-  const cloud = await pullSync();
-  if (!syncEnabled) return;
-  const localHasCustom = pinned.length > 0 || siteOrder.length > 0 || categoryOverrides.size > 0;
-  if (cloud && cloud.updatedAt > syncUpdatedAt && (!localHasCustom || await confirmAction({
-    message: t("syncPullConfirm"),
-    confirmLabel: t("ac_apply"),
-    cancelLabel: t("cancel")
-  }))) {
-    await applySyncedSettings(cloud.settings, cloud.updatedAt, t("syncPulled"));
-    await chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
-    void refreshSyncStatus();
-    return;
-  }
-  const now = Date.now();
-  const res = await pushSync(syncableSnapshot(), now);
+  // Both sides are combined, so there is nothing to choose between.
+  const res = await syncSettings({ join: true }).catch(() => ({ ok: false }));
   if (!syncEnabled) return;
   if (res.ok) {
-    syncUpdatedAt = now;
-    await store.set({ syncUpdatedAt }).catch(() => {});
-    by("notice").textContent = t("syncEnabledNotice");
+    by("notice").textContent = t(res.applied ? "syncPulled" : "syncEnabledNotice");
     await chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
     void refreshSyncStatus();
   } else {
@@ -1175,6 +1167,8 @@ by("export-settings")?.addEventListener("click", async () => {
           },
           days,
           ...(Object.keys(remoteDays).length ? { remoteDays } : {}),
+          ...(res.remoteHours && Object.keys(res.remoteHours).length ? { remoteHours: res.remoteHours } : {}),
+          ...(typeof res.timeZone === "string" ? { timeZone: res.timeZone } : {}),
           ...(typeof res.deviceId === "string" ? { deviceId: res.deviceId } : {})
         };
       }
@@ -1202,7 +1196,7 @@ by("export-settings")?.addEventListener("click", async () => {
     },
     ...(activity ? { activity } : {})
   };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const blob = new Blob([JSON.stringify(payload)], { type: "application/json;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -1249,7 +1243,6 @@ importFile?.addEventListener("change", async () => {
       ? t("importConfirmWithStats", String(statDays))
       : t("importConfirm");
     if (!await confirmAction({ message: confirmMsg, confirmLabel: t("importSettings"), cancelLabel: t("cancel") })) return;
-    const importNow = Math.max(Date.now(), syncUpdatedAt + 1);
     const snapshot = {
       ...s,
       pinnedSites: sites.pinned,
@@ -1259,8 +1252,7 @@ importFile?.addEventListener("change", async () => {
       removedCatIds: sites.removedCatIds,
       categoryOverrides: [...sites.categoryOverrides],
       siteLabels: [...sites.siteLabels],
-      fixedLabels: nextLabels,
-      ...(syncEnabled ? { syncUpdatedAt: importNow } : {})
+      fixedLabels: nextLabels
     };
     try {
       await store.set(snapshot);
@@ -1289,12 +1281,9 @@ importFile?.addEventListener("change", async () => {
     mode = snapshot.shortcutMode;
     hidden = new Set(snapshot.hiddenDomains);
     fixedLabels = new Map(snapshot.fixedLabels);
-    let syncQuotaHit = false;
-    if (syncEnabled) {
-      syncUpdatedAt = importNow;
-      const syncRes = await pushSync(syncableSnapshot(), importNow);
-      if (!syncRes.ok && syncRes.reason === "quota") syncQuotaHit = true;
-    }
+    settingsSync.track();
+    await settingsSync.persist(syncableSnapshot);
+    const syncQuotaHit = syncEnabled && (await syncSettings()).reason === "quota";
     by("notice").textContent = syncQuotaHit && !statsErr
       ? t("syncQuota")
       : statsRestored && statDays > 0
@@ -1626,6 +1615,8 @@ dismissed = new Map(
     : []
 );
 
+settingsSync.reset();
+
 const todayTotals = new Map();
 function updateTime(result,format){
   todayTotals.clear();
@@ -1736,10 +1727,12 @@ async function dailyView() {
     const result = await chrome.runtime.sendMessage({type:"perch-stats",action:"daily",value:openedAt});
     if (!invalidated && result?.settings?.enabled && mode && sameLocalDay(openedAt,result.now)) {
       const resolver = reportHostResolver({pinned,categoryOverrides,categories,siteLabels});
-      const [best] = dailyCandidates(result,resolver,hidden);
-      if (best && keepDailyCurrent()) {
-        by("daily-copy").textContent = formatDaily(best,t,language);
-        by("daily-more").href = dailyReportURL(result.now);
+      // The first open of a week sums up the last one; other days, yesterday.
+      const week = result.weekly ? weeklySummary(result,resolver,hidden) : null;
+      const [best] = week ? [] : dailyCandidates(result,resolver,hidden);
+      if ((week || best) && keepDailyCurrent()) {
+        by("daily-copy").textContent = week ? formatWeekly(week,t,insights.duration) : formatDaily(best,t,language);
+        by("daily-more").href = week ? weeklyReportURL() : dailyReportURL(result.now);
         by("daily-more").hidden = false;
         by("daily-dismiss").hidden = true;
         by("daily-insight").hidden = false;
@@ -1755,12 +1748,8 @@ if (mode === "auto") aggregate = init.recommendationCache ?? null;
 await refresh();
 
 if (syncEnabled) {
-  pullSync().then(cloud => {
-    if (syncEnabled && cloud && cloud.updatedAt > syncUpdatedAt) {
-      return applySyncedSettings(cloud.settings, cloud.updatedAt);
-    }
-  }).catch(() => {});
-  void chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now" }).catch(() => {});
+  void syncSettings({ background: true }).catch(() => {});
+  void chrome.runtime.sendMessage({ type: "perch-stats", action: "sync-now", value: "open" }).catch(() => {});
 }
 chrome.storage?.onChanged?.addListener((changes, areaName) => {
   if (areaName === "local") {
@@ -1774,13 +1763,9 @@ chrome.storage?.onChanged?.addListener((changes, areaName) => {
     return;
   }
   if (areaName !== "sync" || !syncEnabled) return;
-  const meta = changes.perch_sync_meta?.newValue;
-  if (!meta || !Number.isFinite(meta.updatedAt) || meta.updatedAt <= syncUpdatedAt) return;
-  pullSync().then(cloud => {
-    if (syncEnabled && cloud && cloud.updatedAt > syncUpdatedAt) {
-      return applySyncedSettings(cloud.settings, cloud.updatedAt);
-    }
-  }).catch(() => {});
+  // Parts of one save can arrive separately, so any of them counts.
+  if (!Object.keys(changes).some(k => isSettingsSyncKey(k) && changes[k].newValue)) return;
+  void syncSettings({ background: true }).catch(() => {});
 });
 
 narrowGrid.addEventListener("change", () => show());
