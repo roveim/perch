@@ -16,13 +16,6 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activ
 - Improved site recommendations, naming and categorization; fixes for pinned sites, drag ordering and quick search.
 - Settings changes in multiple tabs are merged before saving. No new permissions.
 
-## What’s new in 1.4.3
-
-- Weekly Activity recap, plus views for all devices, this device, or other devices.
-- Recent hourly totals sync across devices with matching time-zone offsets, subject to Chrome storage limits. With different offsets, daily totals still sync.
-- Backups preserve hourly detail where available; settings changes from multiple devices merge.
-- Undo clearing Activity for five minutes. No new permissions.
-
 ## Features
 
 - **Your sites, your layout.** Grid shows two rows by default and Grouped shows three. Set each to 1–6 rows or Unlimited. Drag to reorder.
@@ -75,13 +68,6 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。
 - 完整报告、工具栏弹窗和「管理网站」内的浏览统计默认打开「今天」。
 - 改进网站推荐、名称和分类，修复固定网站、拖拽排序和快搜问题。
 - 多标签页的设置修改会在保存前合并。未新增权限。
-
-## 1.4.3 更新
-
-- 新增每周浏览小结，完整报告可切换全部设备、本机或其他设备。
-- 时区偏移一致时，可同步近期小时汇总，实际范围受 Chrome 存储配额限制；偏移不同时仍同步每日总数。
-- 备份保留已有的小时明细，多设备的设置修改可逐项合并。
-- 清空统计后 5 分钟内可撤销。未新增权限。
 
 ## 功能
 
