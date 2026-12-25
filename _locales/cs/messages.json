@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Záloha exportována ($1 připnutých webů, $2 dní statistik)."
   },
+  "exportNoStats": {
+    "message": "Nastavení exportováno, ale statistiky se nepodařilo načíst a v souboru chybí. Zkuste to později znovu."
+  },
   "importConfirmWithStats": {
     "message": "Nahradit aktuální nastavení a sloučit $1 dní místních statistik z této zálohy?"
   },

@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Na-export ang backup ($1 naka-pin na site, $2 araw ng istatistika)."
   },
+  "exportNoStats": {
+    "message": "Na-export ang mga setting, pero hindi nabasa ang istatistika at wala ito sa file. Subukan ulit mamaya."
+  },
   "importConfirmWithStats": {
     "message": "Palitan ang kasalukuyang setting at pagsamahin ang $1 araw ng lokal na istatistika mula sa backup na ito?"
   },

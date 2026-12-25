@@ -7,6 +7,10 @@ import { dropUnusedLayout, pullSync, pushSync, stable } from "./sync.mjs";
 // whatever arrives. An edit is dropped once another device's copy confirms it:
 // Chrome may still replace a copy this device has only just written.
 const VALUES = ["shortcutMode", "layout", "theme", "showFilters"];
+// Everything a tab saves from here. What another tab saved shows in these.
+const SAVED = [...VALUES, "maxRows", "pinnedSites", "siteOrder", "categories", "categoryOrderV2", "hiddenDomains",
+  "removedCatIds", "categoryOverrides", "siteLabels", "fixedLabels", "dismissedSites"];
+const print = stored => stable(Object.fromEntries(SAVED.map(name => [name, stored[name]])));
 const DEVICES = 16;
 const RETRY_AFTER_QUOTA = 6 * 3600000;
 const HOUR = 3600000, DAY = 24 * HOUR;
@@ -133,10 +137,12 @@ export const forgetEdits = until => withLock(async () => {
   await chrome.storage.local.set({ syncOps: { ...syncOps, ops } });
 });
 
-export function createSettingsSync({ store, snapshot, apply, deviceId, enabled }) {
+// apply: shows settings and saves them. take: only shows them.
+export function createSettingsSync({ store, snapshot, apply, take, deviceId, enabled }) {
   let base = null, fresh = {}, edits = 0;
+  let basis = null; // the saved settings this tab started from
   const local = () => { const s = snapshot(); try { return clean(s); } catch { return s; } };
-  const reset = () => { base = settingRows(local()); };
+  const reset = stored => { base = settingRows(local()); basis = stored ? print(stored) : null; };
 
   // Call right after an edit, before anything async.
   function track() {
@@ -163,21 +169,43 @@ export function createSettingsSync({ store, snapshot, apply, deviceId, enabled }
     }
     return { batch, seq, ops };
   }
+  const show = (settings, stored) => { take(settings, stored); base = settingRows(local()); };
   // Saves settings and the edit list together, so closing the tab loses neither.
-  const persist = settings => withLock(async () => {
-    const { syncOps } = await store.get("syncOps");
-    if (!syncOps && !enabled()) {
-      fresh = {};
-      await store.set(settings());
-      return;
-    }
+  // With sync off nothing else combines two open tabs: if another one has saved
+  // since, put this tab's edits on top of that. `replace` is for an import.
+  const persist = (settings, { replace = false } = {}) => withLock(async () => {
+    const stored = await store.get([...SAVED, "syncOps"]);
+    const { syncOps } = stored, on = enabled();
     const { batch, seq, ops } = fold(syncOps);
+    if (!on && !replace && take && basis !== null && print(stored) !== basis) {
+      const mine = Object.fromEntries(Object.keys(batch).map(k => [k, ops[k]]));
+      let merged = null;
+      try { merged = applyEdits(clean(stored), mine); } catch {} // an older format: save as is
+      if (merged) {
+        for (const k in batch) if (!(k in mine)) delete ops[k]; // the same address, added in both tabs
+        show(merged);
+      }
+    }
+    const next = settings(stored);
+    if (syncOps || on) next.syncOps = { ...syncOps, seq, ops, ...(!syncOps || syncOps.joining ? { joining: true } : {}) };
     try {
-      await store.set({ ...settings(), syncOps: { ...syncOps, seq, ops, ...(!syncOps || syncOps.joining ? { joining: true } : {}) } });
+      await store.set(next);
+      if (basis !== null) basis = print({ ...stored, ...next });
     } catch (err) {
       fresh = { ...batch, ...fresh };
       throw err;
     }
+  });
+  // For a tab that comes back into view, and before sync starts from its settings.
+  const adopt = () => withLock(async () => {
+    if (!take || basis === null || enabled()) return;
+    const stored = await store.get(SAVED), now = print(stored);
+    // An edit still waiting to be saved is combined when its turn comes.
+    if (now === basis || enabled() || Object.keys(fresh).length) return;
+    let settings;
+    try { settings = clean(stored); } catch { return; }
+    show(settings, stored);
+    basis = now;
   });
 
   // background: started by a page load or an incoming change, not by an edit.
@@ -268,6 +296,7 @@ export function createSettingsSync({ store, snapshot, apply, deviceId, enabled }
       if (canon(merged) !== canon(mine)) {
         const saving = apply(merged);
         base = settingRows(local());
+        if (basis !== null) basis = ""; // moved on from that copy: compare again once sync is off
         applied = true;
         await saving;
       }
@@ -275,5 +304,5 @@ export function createSettingsSync({ store, snapshot, apply, deviceId, enabled }
     }
     return { ok: false, reason: "error", applied };
   });
-  return { reset, track, persist, reconcile };
+  return { reset, track, persist, adopt, reconcile };
 }

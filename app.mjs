@@ -7,7 +7,7 @@ import { createSettingsSync } from "./settings-sync.mjs";
 import { confirmAction } from "./confirm-dialog.mjs";
 import { setupQuickSearch } from "./quick-search.mjs";
 import {dateKey, dates, permissions} from "./clock.mjs";
-import { normalizePinnedOrder, applyPinnedOrder, movePinnedSite } from "./pinned-order.mjs";
+import { normalizePinnedOrder, applyPinnedOrder, dropSite } from "./pinned-order.mjs";
 import { CATEGORIES } from "./categories.mjs";
 import { hostLabel } from "./site-names.mjs";
 import { DAY, bounds, key, normalizeAdded, safeURL } from "./ranking.mjs";
@@ -31,6 +31,8 @@ for (const [data, attr] of [["aria", "aria-label"], ["title", "title"], ["placeh
 }
 
 const store = chrome.storage.local;
+// An input method is still composing: Enter, Esc and the arrows are for it.
+const composing = ev => ev.isComposing || ev.keyCode === 229;
 const fmt = new Intl.NumberFormat(ui || language);
 const narrowGrid = matchMedia("(max-width: 675px)");
 const maxRows = { flat: 2, grouped: 3 };
@@ -60,6 +62,7 @@ let iconPages = new Map();
 let siteLabels = new Map();
 let fixedLabels = new Map();
 let dismissed = new Map();
+let dismissedSaved = new Map(); // as last read from or written to storage
 let undoRemoval = null;
 let menuTileEl = null;
 let draggedEl = null;
@@ -75,12 +78,12 @@ function siteCategory(item) {
 }
 
 function rows() {
-  const matched = new Set(pinned.map(item => publicDomain(item.url) || key(safeURL(item.url)?.hostname || "")).filter(Boolean));
+  const matched = new Set(pinned.map(item => key(safeURL(item.url)?.hostname)).filter(Boolean));
   const ranked = aggregate?.domains ?? [];
   const lookup = new Map(ranked.map(row => [row[0], row]));
   const fixed = new Set(siteOrder.map(entry => entry.id));
   const now = Date.now();
-  const allowed = domain => !matched.has(domain) && !matched.has(key(domain)) && !excludedHost(domain, hidden) && (dismissed.get("auto-" + domain) || 0) <= now;
+  const allowed = domain => !matched.has(key(domain)) && !excludedHost(domain, hidden) && (dismissed.get("auto-" + domain) || 0) <= now;
 
   const fixedRows = [...fixed]
     .filter(id => id.startsWith("auto-"))
@@ -103,18 +106,12 @@ function rows() {
     : [];
 
   const counts = new Map();
-  for (const [domain, count] of ranked) {
-    counts.set(domain, count);
-    counts.set(key(domain), (counts.get(key(domain)) ?? 0) + count);
-  }
+  for (const [domain, count] of ranked) counts.set(key(domain), (counts.get(key(domain)) ?? 0) + count);
 
+  // Ignored domains only hold back suggestions, never a site the user added.
   const pinnedRows = pinned
-    .filter(v => safeURL(v.url) && !excludedHost(publicDomain(v.url) || key(safeURL(v.url).hostname), hidden))
-    .map(v => {
-      const h = key(safeURL(v.url).hostname);
-      const c = mode === "auto" ? (counts.get(publicDomain(v.url)) ?? counts.get(h)) : undefined;
-      return { ...v, count: c };
-    });
+    .filter(v => safeURL(v.url))
+    .map(v => ({ ...v, count: mode === "auto" ? counts.get(key(safeURL(v.url).hostname)) : undefined }));
 
   const natural = [...pinnedRows, ...auto].filter(item => (dismissed.get(item.id) || 0) <= now);
   natural.sort((a, b) => (b.count ?? -1) - (a.count ?? -1));
@@ -205,9 +202,10 @@ function buildGroups(ordered) {
 
   const head = nonEmpty.slice(0, groupLimit - 1);
   const tail = nonEmpty.slice(groupLimit - 1);
-  const mergedItems = tail.flatMap(g => g.items);
+  // In the same order as everywhere else, or the first drag would rearrange this row.
+  const merged = new Set(tail.flatMap(g => g.items));
   const mergedIds = new Set(tail.flatMap(g => [...g.catIds]));
-  const finalItems = siteOrder.length ? mergedItems : [...mergedItems].sort((a, b) => (b.count ?? -1) - (a.count ?? -1));
+  const finalItems = ordered.filter(item => merged.has(item));
   return [
     ...head,
     {
@@ -293,6 +291,8 @@ function clearUndo() {
 async function removeSite(item, block = true) {
   const domain = publicDomain(item.url) || key(safeURL(item.url)?.hostname || "");
   const index = pinned.findIndex(site => site.id === item.id);
+  // Another entry of the same site stays, so the site is not ignored.
+  if (index >= 0 && pinned.some(site => site.id !== item.id && key(safeURL(site.url)?.hostname) === key(domain))) block = false;
   const oldEntry = siteOrder.find(entry => entry.id === item.id);
   const previousDismiss = dismissed.get(item.id);
   const alreadyHidden = domain && hidden.has(domain);
@@ -448,9 +448,9 @@ function openTileMenu(item, btn, li) {
       u.hash = "";
       const nextLabel = i1.value.trim().slice(0, 40) || hostLabel(u.hostname);
       const nextHost = key(u.hostname);
-      const oldUrl = safeURL(item.url)?.href;
+      const moved = u.href !== safeURL(item.url)?.href;
 
-      if (item.auto && u.href !== oldUrl) {
+      if (item.auto && moved) {
         // Convert edited auto-recommended item into a pinned custom item.
         const newId = "custom-" + nextHost + "-" + Date.now().toString(36);
         pinned = [...pinned, { id: newId, label: nextLabel, url: u.href, aliases: [nextHost], custom: true, category: siteCategory(item) }];
@@ -459,16 +459,21 @@ function openTileMenu(item, btn, li) {
           categoryOverrides.set(newId, categoryOverrides.get(item.id));
           categoryOverrides.delete(item.id);
         }
-        if (item.domain) hidden.add(item.domain);
+        // The old site would be suggested again. The new address may be on that same site.
+        if (item.domain && key(item.domain) !== nextHost) hidden.add(item.domain);
       } else if (item.auto) {
         siteLabels.set(item.id, nextLabel);
       } else {
         siteLabels.set(item.id, nextLabel);
         pinned = pinned.map(s => s.id === item.id ? { ...s, label: nextLabel, url: u.href, aliases: [nextHost] } : s);
       }
+      if (moved) {
+        hidden.delete(nextHost);
+        hidden.delete("www." + nextHost);
+      }
       closeTileMenu();
       await save();
-      if (u.href !== oldUrl) await refresh();
+      if (moved) await refresh();
     });
 
     menu.replaceChildren(form);
@@ -636,19 +641,38 @@ function show() {
             : t("period");
 }
 
+// Redrawing would close an open menu or form, cancel a drag, empty a field being
+// edited, or lose a click between press and release.
+let pressedAt = 0, pressedOn = null;
+window.addEventListener("pointerdown", ev => { pressedAt = Date.now(); pressedOn = ev.target; }, true);
+for (const type of ["pointerup", "pointercancel"]) window.addEventListener(type, () => { pressedAt = 0; }, true);
+function busy() {
+  return !by("tile-menu").hidden || draggedEl?.isConnected || draggedCat?.isConnected
+    || Date.now() - pressedAt < 2000
+    || by("editor").open && !!document.activeElement?.closest("#cat-list, #edit-list");
+}
+// For changes that arrive by themselves: wait until the user is done.
+let redrawTimer = 0;
+function redraw() {
+  clearTimeout(redrawTimer);
+  if (busy()) redrawTimer = setTimeout(redraw, 400);
+  else {
+    show();
+    edit();
+  }
+}
+
 async function refresh() {
   const token = ++revision;
   failed = false;
   loading = false;
   if (mode !== "auto") {
-    show();
-    edit();
+    redraw();
     return;
   }
   // Cache renders immediately; silently recompute in background for real-time stats.
   loading = true;
-  show();
-  edit();
+  redraw();
   try {
     const pages = new Map();
     const now = Date.now();
@@ -662,8 +686,7 @@ async function refresh() {
   } finally {
     if (token === revision) {
       loading = false;
-      show();
-      edit();
+      redraw();
     }
   }
 }
@@ -743,7 +766,7 @@ function editCats() {
       await save(t("categoryRenamed", next));
     };
     inp.addEventListener("change", commit);
-    inp.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); inp.blur(); } });
+    inp.addEventListener("keydown", ev => { if (ev.key === "Enter" && !composing(ev)) { ev.preventDefault(); inp.blur(); } });
 
     del.type = "button";
     del.textContent = "×";
@@ -873,6 +896,11 @@ const settingsSync = createSettingsSync({
   store,
   snapshot: syncableSnapshot,
   apply: applySyncedSettings,
+  take(s, stored) {
+    takeSettings(s, stored);
+    if (mode === "auto") void refresh();
+    else redraw();
+  },
   enabled: () => syncEnabled,
   async deviceId() {
     const read = async () => (await store.get("perchDeviceId")).perchDeviceId;
@@ -888,8 +916,8 @@ async function syncSettings(options) {
   return res;
 }
 
-// State changes before the first await, so an edit made while saving is kept.
-async function applySyncedSettings(s) {
+// Shows settings from another device or another tab, without saving them.
+function takeSettings(s, stored) {
   const sites = readSites(s, t);
   const nextOrder = normalizePinnedOrder(s.siteOrder);
   const orderIds = new Set(nextOrder.map(({ id }) => id));
@@ -911,15 +939,38 @@ async function applySyncedSettings(s) {
   applyTheme(snapshot.theme);
   Object.assign(maxRows, snapshot.maxRows);
   showCats = snapshot.showFilters;
-  activeCat = "all";
   ({ categories, removedCatIds, categoryOverrides, pinned, siteLabels } = sites);
   mode = snapshot.shortcutMode;
   hidden = new Set(snapshot.hiddenDomains);
   fixedLabels = new Map(snapshot.fixedLabels);
-  show();
-  edit();
+  if (stored) {
+    dismissed = mergeDismissed(stored.dismissedSites);
+    dismissedSaved = readDismissed(stored.dismissedSites);
+  }
+  return snapshot;
+}
+
+// State changes before the first await, so an edit made while saving is kept.
+async function applySyncedSettings(s) {
+  const snapshot = takeSettings(s);
+  activeCat = "all";
+  redraw();
   await store.set(snapshot);
   if (mode === "auto") void refresh();
+}
+
+// Sites hidden for today. Another tab may have added or restored some since
+// this one read the list, so only this tab's own changes are put on top.
+function readDismissed(rows) {
+  const now = Date.now();
+  return new Map((Array.isArray(rows) ? rows : [])
+    .filter(v => Array.isArray(v) && typeof v[0] === "string" && Number.isFinite(v[1]) && v[1] > now).slice(0, 500));
+}
+function mergeDismissed(rows) {
+  const merged = readDismissed(rows), now = Date.now();
+  for (const id of dismissedSaved.keys()) if (!dismissed.has(id)) merged.delete(id);
+  for (const [id, until] of dismissed) if (until > now && dismissedSaved.get(id) !== until) merged.set(id, until);
+  return merged;
 }
 
 async function save(msg = "") {
@@ -928,10 +979,12 @@ async function save(msg = "") {
   show();
   edit();
   try {
-    await settingsSync.persist(() => ({
-      ...syncableSnapshot(),
-      dismissedSites: [...dismissed].filter(([, until]) => until > Date.now())
-    }));
+    let kept;
+    await settingsSync.persist(stored => {
+      kept = dismissed = mergeDismissed(stored.dismissedSites);
+      return { ...syncableSnapshot(), dismissedSites: [...kept] };
+    });
+    dismissedSaved = new Map(kept);
     if (syncEnabled) await syncSettings();
   } catch {
     by("notice").textContent = t("notSaved");
@@ -940,6 +993,7 @@ async function save(msg = "") {
 
 async function setMode(next, openDialog = false) {
   mode = next;
+  settingsSync.track(); // before anything async: settings from another tab may arrive meanwhile
   ++revision;
   if (mode !== "auto") {
     aggregate = null;
@@ -1117,6 +1171,8 @@ by("sync-enabled")?.addEventListener("change", async () => {
   if (!next) syncEnabled = false;
   toggle.disabled = true;
   let result;
+  // Joining starts from this tab's settings: catch up with other tabs first.
+  if (next) await settingsSync.adopt().catch(() => {});
   try {
     result = await chrome.runtime.sendMessage({ type: "perch-stats", action: next ? "sync-on" : "sync-off" });
   } catch {} finally {
@@ -1150,13 +1206,16 @@ by("sync-enabled")?.addEventListener("change", async () => {
 
 // Backup & restore settings + optional local Activity stats (JSON, schema v2, v1 compatible)
 by("export-settings")?.addEventListener("click", async () => {
+  await settingsSync.adopt().catch(() => {});
   let activity = null;
   let statDays = 0;
+  let statsMissing = true;
   try {
     const res = await chrome.runtime.sendMessage({ type: "perch-stats", action: "export" });
     const days = res?.days ?? res?.data;
     const remoteDays = res?.remoteDays && typeof res.remoteDays === "object" ? res.remoteDays : {};
     if (res && !res.error && days && typeof days === "object") {
+      statsMissing = false;
       statDays = new Set([...Object.keys(days), ...Object.keys(remoteDays)]).size;
       if (statDays > 0 || res.settings?.since || res.settings?.blocked?.length) {
         activity = {
@@ -1174,6 +1233,8 @@ by("export-settings")?.addEventListener("click", async () => {
       }
     }
   } catch {}
+  // Nothing is missing for someone who never turned statistics on.
+  if (statsMissing) statsMissing = await store.get("insights").then(r => !!(r.insights?.since || r.insights?.enabled), () => true);
   const payload = {
     app: "Perch",
     schemaVersion: backupSchemaVersion,
@@ -1205,7 +1266,7 @@ by("export-settings")?.addEventListener("click", async () => {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
-  by("notice").textContent = statDays > 0
+  by("notice").textContent = statsMissing ? t("exportNoStats") : statDays > 0
     ? t("exportDoneWithStats", String(pinned.length), String(statDays))
     : t("exportDone");
 });
@@ -1282,7 +1343,7 @@ importFile?.addEventListener("change", async () => {
     hidden = new Set(snapshot.hiddenDomains);
     fixedLabels = new Map(snapshot.fixedLabels);
     settingsSync.track();
-    await settingsSync.persist(syncableSnapshot);
+    await settingsSync.persist(syncableSnapshot, { replace: true });
     const syncQuotaHit = syncEnabled && (await syncSettings()).reason === "quota";
     by("notice").textContent = syncQuotaHit && !statsErr
       ? t("syncQuota")
@@ -1310,7 +1371,9 @@ by("manage").addEventListener("click", () => {
   openEditor();
 });
 by("close").addEventListener("click", () => by("editor").close());
-by("editor").addEventListener("click", ev => { if (ev.target === by("editor")) by("editor").close(); });
+// Selecting text in a field can end outside it, which counts as a click there:
+// go by where the press began.
+by("editor").addEventListener("click", ev => { if (ev.target === by("editor") && pressedOn === ev.target) by("editor").close(); });
 
 by("add").addEventListener("submit", async ev => {
   ev.preventDefault();
@@ -1340,6 +1403,21 @@ by("add-cat").addEventListener("submit", async ev => {
   await save(t("categoryAdded", label));
 });
 
+// Both lists rearrange while dragging. Letting go anywhere on the page keeps
+// that; Esc or letting go outside the window puts it back.
+let dropped = false;
+// Both events: letting go right after a tile has moved under the pointer counts too.
+for (const type of ["dragenter", "dragover"]) document.addEventListener(type, ev => {
+  if (!draggedEl && !draggedCat) return;
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "move";
+});
+document.addEventListener("drop", ev => {
+  if (!draggedEl && !draggedCat) return;
+  ev.preventDefault();
+  dropped = true;
+});
+
 // Drag-and-drop reorder for category pills in Settings
 const catList = by("cat-list");
 let draggedCat = null, startCatOrder = [];
@@ -1347,6 +1425,7 @@ catList.addEventListener("dragstart", ev => {
   const li = ev.target.closest("li[data-cid]");
   if (!li || !li.draggable) return;
   draggedCat = li;
+  dropped = false;
   startCatOrder = [...catList.children].map(n => n.dataset.cid);
   ev.dataTransfer.effectAllowed = "move";
   ev.dataTransfer.setData("text/plain", li.dataset.cid);
@@ -1354,23 +1433,22 @@ catList.addEventListener("dragstart", ev => {
 });
 catList.addEventListener("dragover", ev => {
   if (!draggedCat) return;
-  ev.preventDefault();
-  ev.dataTransfer.dropEffect = "move";
   const target = ev.target.closest("li[data-cid]");
   if (!target || target === draggedCat) return;
   const list = [...catList.children];
   if (list.indexOf(draggedCat) < list.indexOf(target)) target.after(draggedCat);
   else target.before(draggedCat);
 });
-catList.addEventListener("drop", ev => { if (draggedCat) ev.preventDefault(); });
 catList.addEventListener("dragend", async () => {
   if (!draggedCat) return;
   draggedCat.classList.remove("dragging");
   draggedCat = null;
+  if (!dropped) { editCats(); return; }
   const nextOrder = [...catList.children].map(n => n.dataset.cid);
   if (nextOrder.join("\0") === startCatOrder.join("\0")) return;
+  // The list is not redrawn during a drag: keep a category that arrived meanwhile.
   const map = new Map(categories.map(c => [c.id, c]));
-  categories = nextOrder.map(id => map.get(id)).filter(Boolean);
+  categories = [...nextOrder.map(id => map.get(id)).filter(Boolean), ...categories.filter(c => !nextOrder.includes(c.id))];
   await save(t("categoryOrderUpdated"));
 });
 
@@ -1450,7 +1528,7 @@ chooseEngine("");
 // Keyboard shortcuts: hold Control -> show 1-9 badges; Ctrl+1~9 opens (Ctrl+Shift+1~9 new tab); / focuses search
 const setHints = on => document.body.classList.toggle("show-hints", on && !by("editor").open);
 window.addEventListener("keydown", ev => {
-  if (by("editor").open) return;
+  if (by("editor").open || composing(ev)) return;
   if (ev.key === "/" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) {
     ev.preventDefault();
     query?.focus();
@@ -1478,7 +1556,10 @@ window.addEventListener("keydown", ev => {
   }
 });
 window.addEventListener("keyup", ev => { if (ev.key === "Control") setHints(false); });
-window.addEventListener("blur", () => { setHints(false); closeTileMenu(); });
+window.addEventListener("blur", () => {
+  setHints(false);
+  if (!by("tile-menu").querySelector("form")) closeTileMenu(); // the address may be copied from another window
+});
 let lastVisibleRefresh = 0;
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
@@ -1489,18 +1570,19 @@ document.addEventListener("visibilitychange", () => {
   const now = Date.now();
   if (now - lastVisibleRefresh < 1500) return;
   lastVisibleRefresh = now;
-  void refresh();
+  void settingsSync.adopt().catch(() => {}).then(refresh);
 });
 
 // Close tile menu on outside clicks / resize / scroll
 by("tile-menu").addEventListener("click", ev => ev.stopPropagation());
 document.addEventListener("click", ev => {
-  if (!by("tile-menu").hidden && !by("tile-menu").contains(ev.target) && !ev.target.closest(".tile-more")) {
-    closeTileMenu();
-  }
+  const menu = by("tile-menu");
+  if (menu.hidden || menu.contains(ev.target) || ev.detail && menu.contains(pressedOn) || ev.target.closest(".tile-more")) return;
+  closeTileMenu();
 });
 window.addEventListener("resize", closeTileMenu);
-window.addEventListener("scroll", closeTileMenu, true);
+// A long address also scrolls, inside its own field.
+window.addEventListener("scroll", ev => { if (!ev.target.closest?.("#tile-menu")) closeTileMenu(); }, true);
 
 // Drag-and-drop tiles (supports reordering AND cross-category dragging)
 by("reset-order").addEventListener("click", async () => {
@@ -1514,6 +1596,7 @@ gridWrap.addEventListener("dragstart", ev => {
   const li = ev.target.closest("li[data-id]");
   if (!li) return;
   draggedEl = li;
+  dropped = false;
   startOrder = [...gridWrap.querySelectorAll("li[data-id]")].map(n => n.dataset.id);
   startCat = li.closest("ul[data-cat]")?.dataset.cat ?? null;
   ev.dataTransfer.effectAllowed = "move";
@@ -1522,8 +1605,6 @@ gridWrap.addEventListener("dragstart", ev => {
 });
 gridWrap.addEventListener("dragover", ev => {
   if (!draggedEl) return;
-  ev.preventDefault();
-  ev.dataTransfer.dropEffect = "move";
   const target = ev.target.closest("li[data-id]");
   if (target && target !== draggedEl) {
     const list = [...gridWrap.querySelectorAll("li[data-id]")];
@@ -1534,42 +1615,35 @@ gridWrap.addEventListener("dragover", ev => {
   const ul = ev.target.closest("ul.grid");
   if (ul && ul !== draggedEl.parentElement) ul.append(draggedEl);
 });
-gridWrap.addEventListener("drop", ev => { if (draggedEl) ev.preventDefault(); });
 gridWrap.addEventListener("dragend", async () => {
   if (!draggedEl) return;
   const elMoved = draggedEl;
   elMoved.classList.remove("dragging");
   draggedEl = null;
+  // Nor are the tiles: one of them may have been deleted elsewhere meanwhile.
+  const movedId = elMoved.dataset.id;
+  const all = rows(), known = new Set(all.map(r => r.id));
+  if (!dropped || !known.has(movedId)) { show(); return; }
 
-  const newOrder = [...gridWrap.querySelectorAll("li[data-id]")].map(n => n.dataset.id);
+  const newOrder = [...gridWrap.querySelectorAll("li[data-id]")].map(n => n.dataset.id).filter(id => known.has(id));
   const newCat = elMoved.closest("ul[data-cat]")?.dataset.cat ?? null;
   const catChanged = newCat !== null && newCat !== startCat;
-  const orderChanged = newOrder.join("\0") !== startOrder.join("\0");
+  const orderChanged = newOrder.join("\0") !== startOrder.filter(id => known.has(id)).join("\0");
   if (!orderChanged && !catChanged) return;
 
-  const movedId = elMoved.dataset.id;
   if (catChanged) {
     if (newCat) categoryOverrides.set(movedId, newCat);
     else categoryOverrides.delete(movedId);
     pinned = pinned.map(s => s.id === movedId ? { ...s, category: newCat || undefined } : s);
   }
-  if (orderChanged) {
-    const all = rows();
-    const visibleSet = new Set(newOrder);
-    const scope = all.filter(r => visibleSet.has(r.id));
-    const idx = newOrder.indexOf(movedId);
-    const neighborId = newOrder[idx + 1] ?? newOrder[idx - 1];
-    if (neighborId) {
-      const targetId = idx === newOrder.length - 1 ? newOrder[idx - 1] : newOrder[idx + 1];
-      const next = movePinnedSite(all, scope, siteOrder, movedId, targetId);
-      if (next) {
-        const src = all.find(r => r.id === movedId);
-        if (src?.auto) fixedLabels.set(movedId, labelFor(src));
-        siteOrder = next;
-      } else {
-        siteOrder = newOrder.map((id, i) => ({ id, index: i }));
-      }
-    }
+  const row = [...elMoved.parentElement.querySelectorAll("li[data-id]")].map(n => n.dataset.id).filter(id => known.has(id));
+  const at = row.indexOf(movedId), last = (narrowGrid.matches ? 4 : MAX_PER_ROW) - 1;
+  if (catChanged && at > last) row.splice(last, 0, ...row.splice(at, 1)); // a full row has no room after its last place
+  const next = dropSite(all, row, siteOrder, movedId);
+  if (next) {
+    const src = all.find(r => r.id === movedId);
+    if (src?.auto) fixedLabels.set(movedId, labelFor(src));
+    siteOrder = next;
   }
   await save();
 });
@@ -1609,13 +1683,10 @@ fixedLabels = new Map(
     : []
 );
 
-dismissed = new Map(
-  Array.isArray(init.dismissedSites)
-    ? init.dismissedSites.filter(v => Array.isArray(v) && typeof v[0] === "string" && Number.isFinite(v[1]) && v[1] > Date.now()).slice(0, 500)
-    : []
-);
+dismissed = readDismissed(init.dismissedSites);
+dismissedSaved = new Map(dismissed);
 
-settingsSync.reset();
+settingsSync.reset(init);
 
 const todayTotals = new Map();
 function updateTime(result,format){
@@ -1625,7 +1696,8 @@ function updateTime(result,format){
       todayTotals.set(host,format(Object.values(hours).reduce((n,row)=>n+row[0],0)));
     }
   }
-  if(!draggedEl && !menuTileEl)show();
+  if(busy())redraw();
+  else show();
 }
 const insights=mount({
   t,lang:language,resolve:host=>resolveHost(host,{pinned,categoryOverrides,categories,siteLabels}),category:id=>categories.find(c=>c.id===id)?.label||t("cat_other"),

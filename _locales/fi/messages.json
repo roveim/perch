@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Varmuuskopio viety ($1 kiinnitettyä sivustoa, $2 päivää tilastoja)."
   },
+  "exportNoStats": {
+    "message": "Asetukset viety, mutta tilastoja ei voitu lukea, eivätkä ne ole tiedostossa. Yritä myöhemmin uudelleen."
+  },
   "importConfirmWithStats": {
     "message": "Korvataanko nykyiset asetukset ja yhdistetäänkö $1 päivää paikallisia tilastoja tästä varmuuskopiosta?"
   },

@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Backup exported ($1 pinned sites, $2 days of stats)."
   },
+  "exportNoStats": {
+    "message": "Settings exported, but statistics could not be read and are not in the file. Try again later."
+  },
   "importConfirmWithStats": {
     "message": "Replace current settings and merge $1 days of local browsing stats from this backup?"
   },

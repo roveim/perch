@@ -130,7 +130,7 @@ export function setupQuickSearch({ form, query, list, t, getRows, getMode, getHi
     else window.location.assign(item.url);
   }
 
-  function paint(items) {
+  function paint(items, active = -1) {
     if (!list) return;
     matches = items;
     activeIndex = -1;
@@ -177,7 +177,6 @@ export function setupQuickSearch({ form, query, list, t, getRows, getMode, getHi
       hint.className = "quick-hint";
       hint.textContent = "↵";
       a.append(hint);
-      a.addEventListener("mouseenter", () => setActive(i));
       a.addEventListener("mousedown", ev => {
         if (ev.button !== 0) return;
         ev.preventDefault();
@@ -187,6 +186,7 @@ export function setupQuickSearch({ form, query, list, t, getRows, getMode, getHi
       list.append(li);
     });
     list.hidden = false;
+    setActive(active);
   }
 
   function render() {
@@ -201,14 +201,15 @@ export function setupQuickSearch({ form, query, list, t, getRows, getMode, getHi
         const existing = sites.map(s => safeURL(s.item.url)?.href).filter(Boolean);
         const hist = await fetchHistoryPages(needle, existing);
         if (token !== historyToken || query.value.trim() !== needle) return;
-        if (hist.length) paint([...sites, ...hist]);
+        if (hist.length) paint([...sites, ...hist], activeIndex); // keep what the arrow keys chose
       }, 100);
     }
   }
 
   query.addEventListener("input", () => render());
   query.addEventListener("keydown", ev => {
-    if (!matches.length || list?.hidden) return;
+    // While an input method is composing, these keys pick its candidates.
+    if (ev.isComposing || ev.keyCode === 229 || !matches.length || list?.hidden) return;
     if (ev.key === "ArrowDown") {
       ev.preventDefault();
       setActive((activeIndex + 1) % matches.length);

@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Cadangan diekspor ($1 situs disematkan, $2 hari statistik)."
   },
+  "exportNoStats": {
+    "message": "Pengaturan diekspor, tetapi statistik tidak dapat dibaca dan tidak ada dalam file. Coba lagi nanti."
+  },
   "importConfirmWithStats": {
     "message": "Ganti pengaturan saat ini dan gabungkan $1 hari statistik lokal dari cadangan ini?"
   },

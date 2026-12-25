@@ -5,11 +5,21 @@ export function bounds(now = Date.now()) {
   return { start: now - 30 * DAY, end: now };
 }
 
+// Routers, storage boxes and local servers seldom offer https, so an address
+// typed without a protocol starts with http there, as in Chrome's address bar.
+const localHost = host => !host.includes(".") || /^[\d.]+$/.test(host)
+  || /\.(?:local|lan|home|internal|intranet|private|corp|test|localhost|home\.arpa)$/.test(host);
+
 export function safeURL(value, base = false) {
   try {
     const raw = String(value || "").trim();
     if (!raw) return null;
-    const u = new URL(base && !/^[\w+.-]+:\/\//.test(raw) ? "https://" + raw : raw);
+    const bare = base && !/^[\w+.-]+:\/\//.test(raw);
+    let u = new URL(bare ? "https://" + raw : raw);
+    if (bare && localHost(u.hostname)) {
+      const plain = new URL("http://" + raw);
+      if (!plain.port.endsWith("443")) u = plain; // 443 and 8443 mean https
+    }
     return /^https?:$/.test(u.protocol) && !u.username && !u.password && u.hostname ? u : null;
   } catch {
     return null;

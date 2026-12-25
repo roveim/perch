@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Backup exportado ($1 sites fixados, $2 dias de estatísticas)."
   },
+  "exportNoStats": {
+    "message": "Configurações exportadas, mas não foi possível ler as estatísticas e elas não estão no arquivo. Tente novamente mais tarde."
+  },
   "importConfirmWithStats": {
     "message": "Substituir as configurações atuais e mesclar $1 dias de estatísticas locais deste backup?"
   },

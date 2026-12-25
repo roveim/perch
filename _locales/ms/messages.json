@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Sandaran dieksport ($1 laman dipin, $2 hari statistik)."
   },
+  "exportNoStats": {
+    "message": "Tetapan dieksport, tetapi statistik tidak dapat dibaca dan tiada dalam fail. Cuba lagi nanti."
+  },
   "importConfirmWithStats": {
     "message": "Gantikan tetapan semasa dan gabungkan $1 hari statistik setempat daripada sandaran ini?"
   },

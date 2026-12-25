@@ -294,7 +294,7 @@
     "message": "今天不显示"
   },
   "removeAndIgnore": {
-    "message": "删除（不再统计）"
+    "message": "删除（不再推荐）"
   },
   "removedNotice": {
     "message": "已移除 $1。"
@@ -580,6 +580,9 @@
   },
   "exportDoneWithStats": {
     "message": "已导出备份（$1 个固定站点、$2 天浏览统计）。"
+  },
+  "exportNoStats": {
+    "message": "设置已导出，但浏览统计读取失败，文件里没有统计。请稍后再试。"
   },
   "importConfirmWithStats": {
     "message": "确认导入此备份？将替换当前设置，并合并恢复 $1 天本机浏览统计。"

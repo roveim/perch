@@ -45,7 +45,7 @@ function options(id,items,selected,action){
     b.setAttribute('aria-pressed',String(selected===key));return b;
   }));
 }
-let snapshot,model,period=['yesterday','last'].find(p=>p===new URLSearchParams(location.search).get('period'))||'seven',device='all',offset=0,dayView=null,dayTrail=null,custom=[],metric='n',group='cats',filter=null,trail=[],output;
+let snapshot,model,period=['yesterday','last'].find(p=>p===new URLSearchParams(location.search).get('period'))||'today',device='all',offset=0,dayView=null,dayTrail=null,custom=[],metric='n',group='cats',filter=null,trail=[],output;
 let pinnedDay=fixedReportDay(location.search);
 let resolveForReport;
 const resolve=host=>resolveForReport(host);

@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Sikkerhetskopi eksportert ($1 festede nettsteder, $2 dager statistikk)."
   },
+  "exportNoStats": {
+    "message": "Innstillinger eksportert, men statistikken kunne ikke leses og er ikke med i filen. Prøv igjen senere."
+  },
   "importConfirmWithStats": {
     "message": "Erstatte gjeldende innstillinger og slå sammen $1 dager lokal statistikk fra denne kopien?"
   },

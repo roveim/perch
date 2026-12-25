@@ -63,10 +63,11 @@ export function classify(item, categories, categoryOverrides, label) {
 }
 
 export function resolveHost(host, {pinned, categoryOverrides, categories, siteLabels}) {
-  const item = pinned.find(v=>hostsOf(v).includes(host)) ||
-    {id:categoryOverrides.has("auto-www."+host) ? "auto-www."+host : "auto-"+host,
-     url:"https://"+host+"/",label:hostLabel(host)};
-  const label = siteLabels.get(item.id) || item.customLabel || item.label;
+  // Statistics drop "www."; what was set for a suggested site may be under either name.
+  const auto = saved => saved.has("auto-www."+host) ? "auto-www."+host : "auto-"+host;
+  const own = pinned.find(v=>hostsOf(v).includes(host));
+  const item = own || {id:auto(categoryOverrides),url:"https://"+host+"/",label:hostLabel(host)};
+  const label = siteLabels.get(own ? own.id : auto(siteLabels)) || item.customLabel || item.label;
   const cat = classify(item,categories,categoryOverrides,label) || "other";
   return {label, cat};
 }

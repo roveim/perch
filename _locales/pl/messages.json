@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Wyeksportowano kopię ($1 przypiętych stron, $2 dni statystyk)."
   },
+  "exportNoStats": {
+    "message": "Ustawienia wyeksportowane, ale nie udało się odczytać statystyk i nie ma ich w pliku. Spróbuj ponownie później."
+  },
   "importConfirmWithStats": {
     "message": "Zastąpić bieżące ustawienia i scalić $1 dni lokalnych statystyk z tej kopii?"
   },

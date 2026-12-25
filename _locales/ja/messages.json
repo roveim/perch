@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "バックアップを書き出しました（固定サイト $1 件・統計 $2 日分）。"
   },
+  "exportNoStats": {
+    "message": "設定を書き出しましたが、統計は読み込めず、ファイルに含まれていません。後でもう一度お試しください。"
+  },
   "importConfirmWithStats": {
     "message": "現在の設定を置き換え、このバックアップの閲覧統計 $1 日分を統合しますか？"
   },

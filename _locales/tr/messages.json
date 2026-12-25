@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Yedek dışa aktarıldı ($1 sabitlenmiş site, $2 günlük istatistik)."
   },
+  "exportNoStats": {
+    "message": "Ayarlar dışa aktarıldı, ancak istatistikler okunamadı ve dosyada yok. Daha sonra tekrar deneyin."
+  },
   "importConfirmWithStats": {
     "message": "Mevcut ayarlar değiştirilsin ve bu yedekteki $1 günlük yerel istatistik birleştirilsin mi?"
   },

@@ -10,6 +10,12 @@ Perch is a quiet Chrome new tab that keeps the sites you use within reach. Activ
 
 ![Perch Activity report showing visits, time, and browsing trends](./docs/preview-activity-en.png)
 
+## What’s new in 1.4.4
+
+- Activity opens on Today by default in the full report, toolbar popup, and Manage Sites view.
+- Improved site recommendations, naming and categorization; fixes for pinned sites, drag ordering and quick search.
+- Settings changes in multiple tabs are merged before saving. No new permissions.
+
 ## What’s new in 1.4.3
 
 - Weekly Activity recap, plus views for all devices, this device, or other devices.
@@ -63,6 +69,12 @@ Perch 是一个简洁的 Chrome 新标签页，让常用网站触手可及。
 [在 Chrome 商店安装](https://chromewebstore.google.com/detail/gpnhohmmammbfneinbejkpfnejbfajoj) · [官网](https://perch.rove.im/) · [观看宣传视频](https://youtu.be/mNp4WTY7ulw) · [隐私政策](./PRIVACY.md)
 
 ![Perch 中文工具栏统计弹窗：Notion 访问 50 次，停留 2 小时 22 分钟](./docs/preview-popup-zh.png)
+
+## 1.4.4 更新
+
+- 完整报告、工具栏弹窗和「管理网站」内的浏览统计默认打开「今天」。
+- 改进网站推荐、名称和分类，修复固定网站、拖拽排序和快搜问题。
+- 多标签页的设置修改会在保存前合并。未新增权限。
 
 ## 1.4.3 更新
 

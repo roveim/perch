@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Sauvegarde exportée ($1 sites épinglés, $2 jours de statistiques)."
   },
+  "exportNoStats": {
+    "message": "Réglages exportés, mais les statistiques n'ont pas pu être lues et ne sont pas dans le fichier. Réessayez plus tard."
+  },
   "importConfirmWithStats": {
     "message": "Remplacer les paramètres actuels et fusionner $1 jours de statistiques locales depuis cette sauvegarde ?"
   },

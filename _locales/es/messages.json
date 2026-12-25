@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Copia exportada ($1 sitios fijados, $2 días de estadísticas)."
   },
+  "exportNoStats": {
+    "message": "Ajustes exportados, pero no se pudieron leer las estadísticas y no están en el archivo. Inténtalo de nuevo más tarde."
+  },
   "importConfirmWithStats": {
     "message": "¿Reemplazar la configuración actual y combinar $1 días de estadísticas locales de esta copia?"
   },

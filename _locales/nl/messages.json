@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Back-up geëxporteerd ($1 vastgezette sites, $2 dagen statistieken)."
   },
+  "exportNoStats": {
+    "message": "Instellingen geëxporteerd, maar de statistieken konden niet worden gelezen en staan niet in het bestand. Probeer het later opnieuw."
+  },
   "importConfirmWithStats": {
     "message": "Huidige instellingen vervangen en $1 dagen lokale statistieken uit deze back-up samenvoegen?"
   },

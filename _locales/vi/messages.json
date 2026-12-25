@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Đã xuất bản sao lưu ($1 trang đã ghim, $2 ngày thống kê)."
   },
+  "exportNoStats": {
+    "message": "Đã xuất cài đặt, nhưng không đọc được thống kê nên tệp không có phần này. Hãy thử lại sau."
+  },
   "importConfirmWithStats": {
     "message": "Thay thế cài đặt hiện tại và gộp $1 ngày thống kê cục bộ từ bản sao lưu này?"
   },

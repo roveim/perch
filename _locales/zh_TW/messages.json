@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "已匯出備份（$1 個釘選網站、$2 天瀏覽統計）。"
   },
+  "exportNoStats": {
+    "message": "設定已匯出，但瀏覽統計讀取失敗，檔案中沒有統計。請稍後再試。"
+  },
   "importConfirmWithStats": {
     "message": "確認匯入此備份？將取代目前設定，並合併恢復 $1 天本機瀏覽統計。"
   },

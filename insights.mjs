@@ -80,7 +80,7 @@ export function mount({t,lang,resolve,category,icon,api=request,onUpdate=()=>{},
     if(!m)return (ms?Math.max(1,Math.floor(ms/1000)):0)+'s';
     return [h?h+'h':'',m%60?(m%60)+'m':''].filter(Boolean).join(' ');
   }
-  let snap,range=7,offset=0,mode,metric,filter=null,trail=[],all=false,settings=false,busy=false;
+  let snap,range=1,offset=0,mode,metric,filter=null,trail=[],all=false,settings=false,busy=false;
   const text=k=>t('pc_'+k);
   const close=()=>window.close();
   async function send(action='read',value){

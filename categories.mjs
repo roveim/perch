@@ -49,7 +49,8 @@ const CAT_RULES = [
     id: "work",
     hosts: [
       "docs.dingtalk.com", "dingtalk.com", "feishu.cn", "larksuite.com",
-      "larkoffice.com", "mail.google.com", "docs.google.com", "drive.google.com", "calendar.google.com",
+      "larkoffice.com", "mail.google.com", "docs.google.com", "sheets.google.com", "slides.google.com",
+      "drive.google.com", "calendar.google.com",
       "atlassian.net", "slack.com", "teams.microsoft.com", "outlook.live.com",
       "outlook.office.com", "office.com", "yuque.com", "wolai.com", "flowus.cn",
       "asana.com", "trello.com", "zoom.us", "meet.google.com", "docs.qq.com",
@@ -124,11 +125,15 @@ export function categoryFor(url, label = "", categories = null) {
   const u = safeURL(url);
   const host = u ? key(u.hostname) : "";
   if (host) {
+    // The most specific host wins: maps.google.com before google.com.
+    let best = "", size = 0;
     for (const rule of CAT_RULES) {
-      if (valid.has(rule.id) && rule.hosts.some(d => host === d || host.endsWith("." + d))) {
-        return rule.id;
+      if (!valid.has(rule.id)) continue;
+      for (const d of rule.hosts) {
+        if (d.length > size && (host === d || host.endsWith("." + d))) { best = rule.id; size = d.length; }
       }
     }
+    if (best) return best;
   }
   const text = String(label || "");
   if (text) {

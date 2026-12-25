@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "백업을 내보냈습니다(고정 사이트 $1개, 통계 $2일)."
   },
+  "exportNoStats": {
+    "message": "설정을 내보냈지만 통계를 읽지 못해 파일에 포함되지 않았습니다. 나중에 다시 시도해 주세요."
+  },
   "importConfirmWithStats": {
     "message": "현재 설정을 교체하고 이 백업의 방문 통계 $1일을 병합할까요?"
   },

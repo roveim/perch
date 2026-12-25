@@ -581,6 +581,9 @@
   "exportDoneWithStats": {
     "message": "Säkerhetskopia exporterad ($1 fästa sidor, $2 dagar statistik)."
   },
+  "exportNoStats": {
+    "message": "Inställningar exporterade, men statistiken kunde inte läsas och finns inte i filen. Försök igen senare."
+  },
   "importConfirmWithStats": {
     "message": "Ersätta nuvarande inställningar och slå ihop $1 dagar lokal statistik från säkerhetskopian?"
   },

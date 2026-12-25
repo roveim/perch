@@ -54,6 +54,16 @@ const PRETTY_NAMES = {
 
 const SHARED_HOSTS = /^(?:pages\.dev|vercel\.app|netlify\.app|github\.io|workers\.dev)$/;
 
+// Names are often sold one level down, as in example.co.uk. These words mean
+// that under any country's ending; the pairs are the other common ones.
+const SECOND = /^(?:com|co|net|org|gov|edu|ac|ne|or|go|gob|gouv|govt|gv)$/;
+const PAIRS = new Set("me.uk ltd.uk plc.uk sch.uk idv.tw idv.hk gr.jp lg.jp ed.jp ad.jp re.kr pe.kr web.id my.id sch.id".split(" "));
+// How many labels at the end belong to the registry, not to the site.
+export function endingSize(labels) {
+  const [second, top] = labels.slice(-2);
+  return labels.length > 2 && top.length === 2 && (SECOND.test(second) || PAIRS.has(second + "." + top)) ? 2 : 1;
+}
+
 function brief(s) {
   return s.length >= 2 && [...s].length <= 28 && s.split(" ").length <= 4 && !generic.test(s) &&
     !/[@/\\?#]|https?:|\b(?:not found|access denied|just a moment|forbidden|undefined)\b|^\d{3}\b/u.test(s.toLowerCase());
@@ -65,7 +75,7 @@ export function hostLabel(host) {
   const parts = plain.split(".");
   const core = parts.length >= 3 && SHARED_HOSTS.test(parts.slice(-2).join("."))
     ? parts[0]
-    : parts.length >= 3 && /^(com|net|org|gov|edu|co)$/.test(parts[parts.length - 2])
+    : parts.length >= 3 && (/^(com|net|org|gov|edu|co)$/.test(parts[parts.length - 2]) || endingSize(parts) === 2)
       ? parts[parts.length - 3]
       : parts.length >= 2 ? parts[parts.length - 2] : parts[0];
   return core ? core[0].toUpperCase() + core.slice(1) : plain;

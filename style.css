@@ -1636,7 +1636,7 @@ body:has(> main #sites .grid li a) > main {
   text-decoration: none;
   transition: background .12s;
 }
-.quick-item:hover,
+.quick-results:not(:has(.active)) .quick-item:hover,
 .quick-item.active {
   background: var(--hover);
 }
@@ -1684,6 +1684,8 @@ body:has(> main #sites .grid li a) > main {
   font-size: 11px;
   color: var(--subtle);
 }
+/* Enter searches unless a row was chosen with the arrow keys. */
+.quick-item:not(.active) .quick-hint { visibility: hidden; }
 
 /* Backup & restore row in Layout & Categories settings */
 .backup-row {

@@ -48,7 +48,7 @@ export function movePinnedSite(allOrderedRows, scopeRows, saved, from, to) {
   const scoped = new Set(scopeRows.map(row => row.id));
   const ids = all.filter(id => scoped.has(id));
   const start = ids.indexOf(from), finish = ids.indexOf(to);
-  if (start < 0 || finish < 0 || start === finish) return null;
+  if (start < 0 || finish < 0) return null;
   ids.splice(start, 1);
   ids.splice(finish, 0, from);
   let i = 0;
@@ -61,4 +61,13 @@ export function movePinnedSite(allOrderedRows, scopeRows, saved, from, to) {
       before.has(entry.id) && before.get(entry.id) !== after.get(entry.id)
         ? { id: entry.id, index: after.get(entry.id) } : entry),
   ].slice(0, LIMIT);
+}
+
+// Keep a site where it was dropped. `row` holds the ids of its row as shown then:
+// it takes the place of the neighbour it was moved past, and stays put if there is none.
+export function dropSite(all, row, saved, id) {
+  const place = new Map(all.map((item, index) => [item.id, index]));
+  const at = row.indexOf(id), from = place.get(id);
+  const to = place.get(row[at + 1]) < from ? row[at + 1] : place.get(row[at - 1]) > from ? row[at - 1] : id;
+  return movePinnedSite(all, all, saved, id, to);
 }
