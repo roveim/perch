@@ -10,7 +10,9 @@ test('local week starts Monday; previous week crosses year',()=>{
 test('month and comparison stay within 365 days and tracking start',()=>{
  const now=new Date(2026,11,31,16);
  const m=windowFor(now,'2026-10-01','month');
- assert.equal(m.keys.length,31);assert(!m.partial);assert.equal(m.previous.length,31);
+ assert.equal(m.keys.length,31);assert(!m.partial);
+ // The 31st compares with the whole previous calendar month, which here has 30 days.
+ assert.equal(m.previous.length,30);assert.equal(m.previous[0],'2026-11-01');assert.equal(m.previous.at(-1),'2026-11-30');
  const limited=windowFor(now,"2026-12-02","month");
  assert.equal(limited.keys.length,30);assert(limited.partial);assert.equal(limited.previous.length,0);
  assert.equal(windowFor(now,'2026-12-29','seven').keys.length,3);
