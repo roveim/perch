@@ -1,0 +1,134 @@
+name: Publish Perch website
+run-name: Perch website · ${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check files, verify Cloudflare access without deploying, or publish
+        type: choice
+        default: check
+        options:
+          - check
+          - verify
+          - publish
+
+permissions:
+  contents: read
+concurrency:
+  group: perch-website-production
+  cancel-in-progress: false
+
+jobs:
+  perch:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the selected revision
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          sparse-checkout: website
+
+      - name: Stage only the public site files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from shutil import copyfile
+          import os
+          source = Path("website")
+          public = Path(os.environ["RUNNER_TEMP"]) / "perch-public"
+          public.mkdir()
+          names = (
+              "_headers", "index.html", "en.html", "zh.html", "privacy.html", "privacy-en.html",
+              "changelog.html", "changelog-en.html",
+              "install-zh.html", "install-en.html",
+              "_redirects", "google39e5e8235ff1f457.html",
+              "site.css", "site.js", "perch.svg", "flat-en.png", "flat-zh_CN.png",
+              "group-en.png", "group-zh_CN.png", "popup-en.png", "popup-zh_CN.png",
+          )
+          for name in names:
+              item = source / name
+              if item.is_symlink() or not item.is_file():
+                  raise SystemExit(f"Missing or unsafe public asset: {name}")
+              copyfile(item, public / name)
+          # Pages removes .html from public page URLs. Serve the original bytes via a 200 rewrite.
+          copyfile(public / "google39e5e8235ff1f457.html", public / "search-console-verification.txt")
+          for name, lang in (("index.html", "en"), ("en.html", "en"), ("zh.html", "zh-CN"),
+                             ("privacy.html", "zh-CN"), ("privacy-en.html", "en"),
+                             ("changelog.html", "zh-CN"), ("changelog-en.html", "en"),
+                             ("install-zh.html", "zh-CN"), ("install-en.html", "en")):
+              if f'lang="{lang}"' not in (public / name).read_text(encoding="utf-8"):
+                  raise SystemExit(f"Unexpected language in {name}")
+          print(f"Checked {len(names)} public assets. Private notes and other projects are excluded.")
+          PY
+          python3 website/render-home-locales.py website "$RUNNER_TEMP/perch-public"
+          jq -n --arg revision "$GITHUB_SHA" '{revision:$revision}' > "$RUNNER_TEMP/perch-public/release.json"
+
+      - name: Install the pinned Pages deploy tool
+        if: inputs.mode == 'publish'
+        shell: bash
+        run: npm install --prefix "$RUNNER_TEMP/perch-wrangler" --no-audit --no-fund wrangler@4.173.1
+
+      - name: Verify Cloudflare access or publish to iperch
+        if: inputs.mode == 'verify' || inputs.mode == 'publish'
+        shell: bash
+        env:
+          PERCH_MODE: ${{ inputs.mode }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PERCH_PAGES_API_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::error::Configure the PERCH_PAGES_API_TOKEN Actions secret before publishing."
+            exit 1
+          fi
+          url="https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/iperch"
+          production_branch="$(curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$url" \
+            | jq -er '.result | select(.name == "iperch" and .subdomain == "iperch.pages.dev" and .source == null) | .production_branch | strings | select(test("^[A-Za-z0-9][A-Za-z0-9._/-]*$"))')"
+          if [[ "$PERCH_MODE" == verify ]]; then
+            printf '%s\n' 'Verified: the stored secret can access the existing iperch Pages project. No deployment was created.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          "$RUNNER_TEMP/perch-wrangler/node_modules/.bin/wrangler" pages deploy "$RUNNER_TEMP/perch-public" \
+            --project-name=iperch --branch="$production_branch"
+          origin=https://perch.rove.im
+          live="$RUNNER_TEMP/perch-live"
+          matches_release() {
+            status="$(curl --fail --silent --show-error --max-time 12 \
+              "$origin/release.json?release=$GITHUB_RUN_ID-$1" \
+              --output "$live-release.json" --write-out '%{http_code}')" || return 1
+            [[ "$status" == 200 ]] && jq -e --arg revision "$GITHUB_SHA" \
+              '.revision == $revision' "$live-release.json" >/dev/null
+          }
+          homepage_ok() {
+            local path="$1" lang="$2" status
+            status="$(curl --fail --silent --show-error --max-time 12 \
+              "$origin$path?release=$GITHUB_RUN_ID" \
+              --output "$live-home.html" --write-out '%{http_code}')" || return 1
+            [[ "$status" == 200 ]] && grep -Fq "lang=\"$lang\"" "$live-home.html"
+          }
+
+          for attempt in {1..8}; do
+            if matches_release "$attempt" && homepage_ok / en && homepage_ok /en en \
+              && homepage_ok /zh zh-CN && homepage_ok /ja ja && homepage_ok /zh-tw zh-TW; then
+              printf '%s\n' 'Verified: perch.rove.im serves this revision and the English, Chinese and sampled locale homepages.' >> "$GITHUB_STEP_SUMMARY"
+              verification_status="$(curl --silent --show-error --max-time 12 \
+                "$origin/google39e5e8235ff1f457.html" \
+                --output "$live-verification.html" --write-out '%{http_code}')" || verification_status=000
+              if [[ "$verification_status" == 200 ]] && cmp -s \
+                "$RUNNER_TEMP/perch-public/google39e5e8235ff1f457.html" "$live-verification.html"; then
+                printf '%s\n' 'Verified: the Search Console file responds with HTTP 200 and its original bytes.' >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "::warning::The Search Console verification file did not match on the canonical site. The website revision itself is live."
+              fi
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::This revision or one of the expected homepage routes is not serving on perch.rove.im."
+          exit 1

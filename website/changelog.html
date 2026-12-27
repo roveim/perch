@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perch · 更新日志</title>
+<meta name="description" content="Perch Chrome 新标签页扩展的版本更新记录。">
+<link rel="icon" href="./perch.svg">
+<link rel="stylesheet" href="./site.css?v=8">
+</head>
+<body>
+<header>
+  <a class="logo" href="./zh.html"><img src="./perch.svg" width="42" height="42" alt="">Perch</a>
+  <nav><a href="https://github.com/roveim/perch">GitHub ↗</a><a href="./changelog-en.html" lang="en">English</a></nav>
+</header>
+<article>
+  <a href="./zh.html">← Perch</a>
+  <div class="cl-head"><h1>更新日志</h1><span class="cl-date">全部更新均零后端、零新增权限</span></div>
+  <p class="cl-lead">记录 Perch 每一次克制的迭代，了解新标签页与本机浏览统计的最新进展。</p>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver">v1.4.4</span><span class="cl-tag">最新</span><span class="cl-date">2026-12-25</span></div>
+    <h2>默认看今日统计，拖动排序更稳</h2>
+    <ul>
+      <li>完整浏览报告、工具栏弹窗和网站管理中的浏览统计默认显示「今天」，仍可切换到其他时段。</li>
+      <li>修正网站拖动排序和取消拖动后的恢复，并改善固定入口的显示。</li>
+      <li>改善网站名称与分类、快搜的键盘操作，以及多标签页同时编辑设置时的合并。未新增 Chrome 权限。</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver">v1.4.3</span><span class="cl-date">2026-12-23</span></div>
+    <h2>每周小结与跨设备浏览统计</h2>
+    <ul>
+      <li>新增每周浏览小结，完整报告可切换全部设备、本机或其他设备。</li>
+      <li>时区偏移一致时，可同步近期小时汇总，实际范围受 Chrome 存储配额限制；偏移不同时仍同步每日总数。</li>
+      <li>备份保留已有的小时明细，多设备的设置修改可逐项合并。</li>
+      <li>清空统计后 5 分钟内可撤销。未新增权限。</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver">v1.4.2</span><span class="cl-date">2026-12-22</span></div>
+    <h2>浏览统计翻页更方便，对比更准确</h2>
+    <ul>
+      <li>在完整报告里切换上一期、下一期，或点进某一天查看分时统计。</li>
+      <li>按同等时间范围对比。远端日汇总无法按小时切分时，不显示不公平的环比。</li>
+      <li>优化悬停数据、站点快搜和同步状态提示，未新增权限。</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.4.1</span><span class="cl-date">2026-12-19</span></div>
+    <h2>浏览统计更顺手</h2>
+    <ul>
+      <li>按分类、网站逐级查看统计，返回时保留原来的位置。</li>
+      <li>首次统计引导更清楚，可以开启或跳过。</li>
+      <li>27 种语言统一使用 Perch 作为扩展名称，未新增 Chrome 权限。</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.4</span><span class="cl-date">2026-12-18</span></div>
+    <h2>昨日洞察，跨设备统计更可靠</h2>
+    <ul>
+      <li>开启浏览统计后，每天首次打开新标签页时，可能看到一条昨日对比。点<strong>详情</strong>可查看昨天的统计。</li>
+      <li>跨设备同步和备份恢复按原设备归属统计，避免重复计入；没有小时明细的同步数据不再堆到凌晨。</li>
+      <li>关闭同步或清空统计时会尝试移除本设备的云端统计；无法立即移除时会提示。无新增权限。</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.3.1</span><span class="cl-tag">手动安装版</span></div>
+    <h2>初次上手更清楚，每天看一眼昨日洞察</h2>
+    <ul>
+      <li>开启浏览统计后，每天首次打开新标签页时，可能看到一条简短的数据对比。点<strong>详情</strong>可打开昨天的统计。</li>
+      <li>首次使用时，可以直接选择推荐常用网站或手动添加。</li>
+      <li>修复多设备同步时，浏览统计可能重复计入的问题。无新增权限。</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.3</span></div>
+    <h2>可选 Chrome 云同步</h2>
+    <p>可通过 Chrome 同步设置和已有的浏览统计，默认关闭。</p>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.2</span><span class="cl-date">2026-12-15</span></div>
+    <h2>站点快搜、深浅色主题与 365 天时段报告</h2>
+    <ul>
+      <li><strong>搜索框常用站点快搜</strong>：输入时在下方轻量匹配常用网站，默认不劫持回车，按 <code>↓</code> 选中直达。</li>
+      <li><strong>外观主题切换</strong>：支持跟随系统、浅色、深色三档，首屏零闪烁。</li>
+      <li><strong>设置 JSON 备份与恢复</strong>：支持导出和导入快捷方式、分类与布局配置。</li>
+      <li><strong>完整统计升级至 365 天</strong>：新增每日 24 小时时段分布、近 3 个月 / 近半年 / 近一年视角与全新极光总览卡；媒体播放时不误判闲置。</li>
+      <li><strong>27 种语言</strong>：扩展多语言覆盖范围，浏览统计保持默认关闭、无新增权限。</li>
+    </ul>
+    <div class="cl-links">
+      <a href="https://github.com/roveim/perch/releases/download/v1.2/Perch-Chrome-1.2.zip">下载 1.2 ZIP ↓</a>
+      <a href="https://github.com/roveim/perch/releases/tag/v1.2" target="_blank" rel="noopener noreferrer">GitHub Release ↗</a>
+    </div>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.1</span><span class="cl-date">2026-12-14</span></div>
+    <h2>完整浏览统计报告、日期对比与 CSV 导出</h2>
+    <ul>
+      <li>新增独立完整统计页，支持自定义日期范围、上期对比与按分类/站点筛选。</li>
+      <li>支持将当前筛选结果在本机导出为 CSV 文件。</li>
+      <li>支持 18 种界面语言与对应商店本地化说明。</li>
+    </ul>
+    <div class="cl-links">
+      <a href="https://github.com/roveim/perch/releases/tag/v1.1-release" target="_blank" rel="noopener noreferrer">GitHub Release ↗</a>
+    </div>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.0</span><span class="cl-date">2026-12-13</span></div>
+    <h2>可选本机浏览统计与灵活行数控制</h2>
+    <ul>
+      <li>推出默认关闭的「浏览统计」工具栏弹窗，按域名与分类记录本机前台时长与访问次数，使用 IndexedDB 加密存储。</li>
+      <li>分类与平铺布局各自支持自定义展示行数（1–6 行或不限）。</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v0.5</span><span class="cl-date">2026-12-11</span></div>
+    <h2>首个公开上架版本</h2>
+    <ul>
+      <li>极简新标签页，支持自动按分类整理常用网站、跨分类拖拽排序与一键恢复顺序。</li>
+      <li>默认跟随 Chrome 搜索引擎（支持单次切换其他引擎），按 <code>/</code> 聚焦搜索，按住 <code>Ctrl + 1–9</code> 快捷直达。</li>
+    </ul>
+  </section>
+</article>
+<footer>
+  <span>© 2026 Perch</span>
+  <nav><a href="./privacy.html">隐私政策</a><a href="https://github.com/roveim/perch/issues">反馈</a><a href="./changelog.html">更新日志</a></nav>
+</footer>
+</body>
+</html>

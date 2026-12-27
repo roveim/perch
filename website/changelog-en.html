@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perch · Changelog</title>
+<meta name="description" content="Release history and updates for the Perch Chrome new tab extension.">
+<link rel="icon" href="./perch.svg">
+<link rel="stylesheet" href="./site.css?v=8">
+</head>
+<body>
+<header>
+  <a class="logo" href="./index.html"><img src="./perch.svg" width="42" height="42" alt="">Perch</a>
+  <nav><a href="https://github.com/roveim/perch">GitHub ↗</a><a href="./changelog.html" lang="zh-CN">中文</a></nav>
+</header>
+<article>
+  <a href="./index.html">← Perch</a>
+  <div class="cl-head"><h1>Changelog</h1><span class="cl-date">Local-first · No new permissions</span></div>
+  <p class="cl-lead">A quiet log of every Perch release—from your new tab layout to optional on-device insights.</p>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver">v1.4.4</span><span class="cl-tag">Latest</span><span class="cl-date">2026-12-25</span></div>
+    <h2>Today-first Activity and smoother drag sorting</h2>
+    <ul>
+      <li>The full Activity report, toolbar popup, and site management Activity view now open on Today. Other periods remain available.</li>
+      <li>Fixed drag ordering, restored the original order on cancel, and improved how pinned shortcuts are shown.</li>
+      <li>Improved site naming and categories, keyboard quick search, and settings edits across tabs. No new Chrome permissions.</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver">v1.4.3</span><span class="cl-date">2026-12-23</span></div>
+    <h2>Weekly recap and better multi-device Activity</h2>
+    <ul>
+      <li>Weekly Activity recap, plus views for all devices, this device, or other devices.</li>
+      <li>Recent hourly totals sync across devices with matching time-zone offsets, subject to Chrome storage limits. With different offsets, daily totals still sync.</li>
+      <li>Backups preserve hourly detail where available; settings changes from multiple devices merge.</li>
+      <li>Undo clearing Activity for five minutes. No new permissions.</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver">v1.4.2</span><span class="cl-date">2026-12-22</span></div>
+    <h2>More room to explore your Activity report</h2>
+    <ul>
+      <li>Move between periods or select a day to see its hourly breakdown.</li>
+      <li>Compare matching time windows. Perch hides comparisons when synced daily totals cannot be split by hour.</li>
+      <li>Improved hover stats, quick site search, and sync status. No new permissions.</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.4.1</span><span class="cl-date">2026-12-19</span></div>
+    <h2>Easier to explore your Activity reports</h2>
+    <ul>
+      <li>Drill down into categories and sites, then go back without losing your place.</li>
+      <li>A clearer first-run Activity guide lets you enable or skip browsing stats.</li>
+      <li>The extension name is now Perch in all 27 supported languages. No new Chrome permissions.</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.4</span><span class="cl-date">2026-12-18</span></div>
+    <h2>Yesterday at a glance and more reliable cross-device stats</h2>
+    <ul>
+      <li>When Activity is on, the first new tab of the day may show a short comparison for yesterday. Choose <strong>Details</strong> to see yesterday’s report.</li>
+      <li>Sync and backup restore keep Activity stats with their original device to prevent double-counting. Synced totals without hourly data no longer appear at midnight.</li>
+      <li>Turning off sync or clearing Activity requests removal of this device’s synced stats. Perch tells you if removal is pending. No new permissions.</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.3.1</span><span class="cl-tag">Manual edition</span></div>
+    <h2>A clearer first run and a quick look at yesterday</h2>
+    <ul>
+      <li>When Activity is on, the first new tab of the day may show one short comparison. Choose <strong>Details</strong> to open yesterday’s report.</li>
+      <li>On first launch, choose suggested sites or add your own.</li>
+      <li>Fixes double-counting that could occur when syncing Activity across devices. No new permissions.</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.3</span></div>
+    <h2>Optional Chrome Sync</h2>
+    <p>Optionally sync settings and existing Activity totals with Chrome. Off by default.</p>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.2</span><span class="cl-date">2026-12-15</span></div>
+    <h2>Quick search, themes &amp; 365-day hourly insights</h2>
+    <ul>
+      <li><strong>Quick site search</strong>: Lightweight dropdown matching familiar sites as you type—Enter still searches the web unless you select a match with <code>↓</code>.</li>
+      <li><strong>Light, Dark &amp; System themes</strong>: Explicit appearance switch with zero first-paint flicker.</li>
+      <li><strong>JSON settings backup &amp; restore</strong>: Export and import shortcuts, categories, and layout preferences.</li>
+      <li><strong>365-day Activity report</strong>: Daily 24-hour time patterns, 3-month / 6-month / 1-year presets, redesigned overview card, and audible-tab idle protection.</li>
+      <li><strong>27 languages</strong>: Expanded localization with Activity still optional and off by default.</li>
+    </ul>
+    <div class="cl-links">
+      <a href="https://github.com/roveim/perch/releases/download/v1.2/Perch-Chrome-1.2.zip">Download 1.2 ZIP ↓</a>
+      <a href="https://github.com/roveim/perch/releases/tag/v1.2" target="_blank" rel="noopener noreferrer">GitHub Release ↗</a>
+    </div>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.1</span><span class="cl-date">2026-12-14</span></div>
+    <h2>Full Activity reports, comparisons &amp; CSV export</h2>
+    <ul>
+      <li>Full-page local Activity report with custom date ranges, period comparisons, and category/site filters.</li>
+      <li>On-device CSV export for the currently filtered view.</li>
+      <li>Expanded localization to 18 languages.</li>
+    </ul>
+    <div class="cl-links">
+      <a href="https://github.com/roveim/perch/releases/tag/v1.1-release" target="_blank" rel="noopener noreferrer">GitHub Release ↗</a>
+    </div>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v1.0</span><span class="cl-date">2026-12-13</span></div>
+    <h2>Optional local Activity &amp; flexible row limits</h2>
+    <ul>
+      <li>Introduced opt-in local Activity popup tracking foreground time and visits per domain/category using encrypted IndexedDB.</li>
+      <li>Independent row limits (1–6 rows or unlimited) for Grouped and Grid layouts.</li>
+    </ul>
+  </section>
+
+  <section class="cl-item">
+    <div class="cl-meta"><span class="cl-ver past">v0.5</span><span class="cl-date">2026-12-11</span></div>
+    <h2>First public Chrome Web Store release</h2>
+    <ul>
+      <li>Quiet new tab with automatic on-device categorization, drag-and-drop ordering, and one-click restore.</li>
+      <li>Follows Chrome’s default search engine (with single-query switching), <code>/</code> to focus search, and hold <code>Ctrl + 1–9</code> to jump straight in.</li>
+    </ul>
+  </section>
+</article>
+<footer>
+  <span>© 2026 Perch</span>
+  <nav><a href="./privacy-en.html">Privacy</a><a href="https://github.com/roveim/perch/issues">Feedback</a><a href="./changelog-en.html">Release notes</a><a href="https://youtu.be/mNp4WTY7ulw" target="_blank" rel="noopener noreferrer">Meet Perch</a></nav>
+</footer>
+</body>
+</html>
