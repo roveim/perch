@@ -16,3 +16,32 @@ jobs:
         with:
           persist-credentials: false
       - run: node --version && node --test
+
+      - name: Build and verify extension ZIP without publishing
+        shell: python
+        run: |
+          import json, os, re
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+
+          manifest = json.loads(Path("manifest.json").read_text())
+          version = manifest["version"]
+          if not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,3}", version):
+              raise SystemExit("Invalid extension version")
+          archive = Path(os.environ["RUNNER_TEMP"]) / f"Perch-Chrome-{version}.zip"
+          patterns = ["manifest.json", "LICENSE", "*.html", "*.css", "*.js", "*.mjs",
+                      "icons/*.png", "icons/*.svg", "_locales/*/messages.json"]
+          with ZipFile(archive, "w", ZIP_DEFLATED) as out:
+              for pattern in patterns:
+                  for item in sorted(Path(".").glob(pattern)):
+                      if item.is_file() and not item.name.endswith(".test.mjs"):
+                          out.write(item)
+          with ZipFile(archive) as package:
+              required = {manifest["background"]["service_worker"], manifest["options_page"],
+                          manifest["action"]["default_popup"], *manifest["icons"].values(),
+                          *manifest["chrome_url_overrides"].values(),
+                          f'_locales/{manifest["default_locale"]}/messages.json'}
+              missing = required.difference(package.namelist())
+              if missing or package.testzip() or json.loads(package.read("manifest.json"))["version"] != version:
+                  raise SystemExit(f"Invalid package, missing files: {missing}")
+              print(archive.name, len(package.namelist()), "entries")
