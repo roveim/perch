@@ -45,3 +45,41 @@ jobs:
               if missing or package.testzip() or json.loads(package.read("manifest.json"))["version"] != version:
                   raise SystemExit(f"Invalid package, missing files: {missing}")
               print(archive.name, len(package.namelist()), "entries")
+
+      - name: Match installation links and labels to the extension version
+        shell: python
+        run: |
+          import json
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Downloads(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+                  self.active = False
+
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      href = dict(attrs).get("href", "")
+                      self.active = ".zip" in href.lower()
+                      if self.active:
+                          self.links.append([href, ""])
+
+              def handle_data(self, data):
+                  if self.active:
+                      self.links[-1][1] += data
+
+              def handle_endtag(self, tag):
+                  if tag == "a":
+                      self.active = False
+
+          version = json.loads(Path("manifest.json").read_text())["version"]
+          url = f"https://github.com/roveim/perch/releases/download/v{version}/Perch-Chrome-{version}.zip"
+          for page in ("website/install-en.html", "website/install-zh.html"):
+              parser = Downloads()
+              parser.feed(Path(page).read_text(encoding="utf-8"))
+              parser.close()
+              if not parser.links or any(href != url or version not in label.split()
+                                         for href, label in parser.links):
+                  raise SystemExit(f"{page}: expected ZIP link {url} and visible version {version}")
